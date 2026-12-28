@@ -1369,7 +1369,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
       <button type="button" data-about="guard" aria-expanded="false" aria-controls="resourceHint"><span>수비대 병력</span><b id="rdN"></b><small>명</small></button>
       <button type="button" data-about="gear" aria-expanded="false" aria-controls="resourceHint"><span>수비대 장비</span><b id="rdGear"></b><small>단계</small></button>
     </div>
-    <div class="defense-tabs" id="rdTabs" role="group" aria-label="마을 방어 항목"><button type="button" data-panel="night" aria-controls="rdBody">오늘 밤</button><button type="button" data-panel="units" aria-controls="rdBody">분대</button><button type="button" data-panel="facs" aria-controls="rdBody">시설</button></div>
+    <div class="defense-tabs" id="rdTabs" role="group" aria-label="마을 방어 항목"><button type="button" data-panel="night" aria-controls="rdBody">오늘 밤</button><button type="button" data-panel="units" aria-controls="rdBody">대장 · 분대</button><button type="button" data-panel="facs" aria-controls="rdBody">시설</button></div>
     <div class="ld-window ld-list"><div id="rdScroll" class="ssd-scroll"><div>
     <div id="rdBody"></div>
     </div></div></div>
@@ -1394,7 +1394,8 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
         </div>
       </div>
     </div>
-    <button id="rrAgain" class="btn primary" hidden>다시 막기</button>
+    <button id="rrAgain" class="btn primary" hidden><b>재도전</b><small>대장 교체 · 강화 후 처음부터</small></button>
+    <button id="rrAccept" class="btn" hidden><b>피해 감수</b><small id="rrAcceptS"></small></button>
     <button id="rrGuard" class="btn">마을 방어</button>
     <button id="rrTown" class="btn" data-focus>마을로</button>
   </div>

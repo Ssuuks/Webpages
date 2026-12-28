@@ -24,7 +24,7 @@
 | `starsOf` |  |  | 회차 c의 레벨별 별(그 회차의 진행으로 이미 깬 레벨은 적어도 별 1로 친다 — 별을 못 적던 옛 저장도 마을이 선다) |
 | `townDay` | 공개 |  | 출격 날짜(출격 1번 = 하루) |
 | `townPop` | 공개 |  | 마을 주민 수 |
-| `townPopInfo` | 공개 |  | 주민 수 { total, rescued, migrants } |
+| `townPopInfo` | 공개 |  | 주민 수 { total, rescued, migrants, … , gone } — gone은 막지 못한 밤에 끌려가 아직 돌아오지 못한 사람(guard.LOSS) |
 | `townStage` | 공개 |  | 마을 성장 단계(1~5) |
 | `townStageInfo` | 공개 |  | 지금 마을 단계의 이름과 모습, 전기가 들어왔는지(lit) |
 | `upgState` | 공개 |  | 강화 하나 { lv, cap(지금 살 수 있는 끝), max(이 단계의 끝), canBuy, locked, maxed, at(더 올리려면 깨야 하는 레벨 — 1회차만), stage } |

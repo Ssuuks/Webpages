@@ -25,6 +25,7 @@ import { createFieldScenery, drawFieldArt } from './pix/bg3-field-scenery.js';
 import { createFieldArt, cageHeadBadge, cageCaptiveRect, fieldSawFallbackPose } from './pix/bg3-field-art.js';
 import { SPECIAL_ART, SPECIAL_CAPTIVE_SHEET, specialArt, CAGE_HEAD_CELL, CAGE_HEAD_IMAGE } from './pix/bg3-cage-heads.generated.js';
 import { Raster, frameRaster, outline } from './pix/raster.js';
+import { SQUAD_FLARE } from './catalog/battle-facilities.js';
 import { facilityRaster, FACILITY_ART_IDS } from './pix/townprops.js';
 import { folkCell, folkWalkStep, FOLK_SHEET, FOLK_CELL, FOLK_FOOT, FOLK_TALL, FOLK_DISPLAY_SCALE } from './pix/folk.js';
 import { ATLAS_SRC as TOWN_ATLAS, SPRITES as TOWN_SPRITES } from './townart.js';
@@ -2005,6 +2006,7 @@ export function createRenderer(cvs, opt = {}) {
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
+  let flares = [], crewDrawn = 0;
   let raidFacilities = {}, raidFacilityDrawn = [], facilityFx=[], facilityEvents=0, facilityStates=[], facilityOwnedDrawn=[], facilityEventTypes={};
   function setRaidGate(tier, facilities = {}) {
     raidGate = clamp(tier | 0, 0, 3);
@@ -2030,7 +2032,7 @@ export function createRenderer(cvs, opt = {}) {
     bossHudAnchor=null;
     vfxBinding?.reset();heroVfx.reset();spMarks.length=0;spHealed=null;bg3Anchors.clear();bodyFrontMuzzles.length=0;bodyTracerOrigins.clear();launchOrigins.clear();bossDamageAnchor=null;
     raidEntry = null;
-    raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
+    flares = []; crewDrawn = 0; raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
     for (const p of parts) p.on = false;
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
@@ -2777,6 +2779,29 @@ export function createRenderer(cvs, opt = {}) {
         case 'lose':
           screenFlash(0.45, '200,30,50');
           shake(0.5);
+          break;
+        case 'breach': {   // 적이 부대에 닿지 않고 방어선을 넘었다
+          const z = s.raid.front.lineZ;
+          float(e.x, 1.6, z, '돌파', '#FFB4A8', { life: 0.9, nativeLabel: true });   // 한글은 비트맵 글꼴에 없다
+          ring(e.x, z, 0.3, 1.8, 0.4, '#FF6B5E', { thick: 2 });
+          screenFlash(0.1, '200,30,50');
+          break;
+        }
+        // 분대가 한 일(방어전)
+        case 'crewBlock':
+          float(e.x, 1.9, e.z, `${e.n}명 막음`, '#BFF3D2', { life: 1, rise: 0.8, nativeLabel: true });
+          burst(e.x, 0.8, e.z, 8, ['#C89551', '#8A5B2E', '#F1D8A0'], 3, 3);
+          break;
+        case 'crewBreak':
+          float(e.x, 2.8, e.z, '바리케이드 부서짐', '#FFB4A8', { life: 1.2, rise: 0.4, nativeLabel: true });
+          for (const dx of [-3, 0, 3]) burst(e.x + dx, 0.8, e.z, 10, ['#C89551', '#8A5B2E', '#F1D8A0'], 4, 4);
+          break;
+        case 'crewBuild':
+          float(e.x, 2.8, e.z, '바리케이드 다시 세움', '#FFE49A', { life: 1.2, rise: 0.4, nativeLabel: true });
+          break;
+        case 'crewFlare':
+          if (flares.length < 4) flares.push({ x: e.hitX, z: e.hitZ, secs: e.secs, t0: s.t });
+          float(q.x, 3.2 + 0.3 * R, q.z, '조명탄', '#FFE49A', { life: 0.9, rise: 0.5, nativeLabel: true });
           break;
         case 'folkJoin':
           countTint = 1;
@@ -7116,6 +7141,76 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
 
+  /* 방어전에 세운 것 한 조각: 그림 → 내구 줄. f.id 시설 그림의 f.level 단계를 쓴다. 화면 밖이면 null */
+  function drawRaidGear(f, x0, z0, art, fieldArt) {
+    if (!project(view, x0, 0, z0)) return null;
+    const btFac=f.level===1&&atlas.isHD('bt_fac_'+f.id)?'bt_fac_'+f.id:'';   // AP-BT 시설 1단계 그림(없으면 예전 그림)
+    const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
+    const labArt = labFacilities?.get(f.id+':'+f.level+':'+(broken?'broken':f.maxHp>0&&f.hp<=f.maxHp*.5?'damaged':'intact'));
+    const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(btFac?w:w*art.h/art.w));
+    // 내구 줄은 실제로 그린 그림 바로 위에 붙는다
+    const top=!labArt&&fieldArt&&!broken?Math.round(fieldArt.h*Math.min(w/fieldArt.w,h/fieldArt.h)):f.rebuilt!==undefined&&broken?Math.round(h*.55):h;
+    const x=Math.round(P.x-w/2),y=Math.round(P.y-h),bar=Math.round(P.y-top)-3;
+    if(x+w<0||x>=BW||y>=BH||y+h<0)return null;
+    ctx.save();
+    ctx.globalAlpha=broken?.43:inactive?.55:1;
+    if(labArt){
+      // Square 3× atlas frame replaces only the lower, existing footprint.
+      ctx.drawImage(labArt.img,labArt.sx,labArt.sy,labArt.w,labArt.h,x,P.y-w,w,w);
+    }else if(drawFieldArt(ctx, fieldArt, P.x, P.y, w, broken?Math.round(h*.55):h)){
+      fieldFacilityDrawn.add(f.id);
+      // The approved raster is shared; discreet amber pips preserve the upgraded visual grade.
+      if(!broken&&!inactive&&f.level>1){
+        ctx.fillStyle='#C89551';
+        for(let mark=1;mark<f.level;mark++)ctx.fillRect(x+w-2*mark,y+h-2,1,1);
+      }
+    }else if(!btFac||!atlas.fill(ctx,btFac,0,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h))ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
+    ctx.globalAlpha=1;
+    if(!inactive&&!broken){
+      ctx.fillStyle='#241A2C';ctx.fillRect(x,bar,w,2);
+      const ratio=f.maxHp>0?Math.max(0,Math.min(1,f.hp/f.maxHp)):1;
+      ctx.fillStyle='#8EE6B1';ctx.fillRect(x,bar,Math.round(w*ratio),2);
+      if(f.cdTicks>0){ctx.fillStyle='#241A2C';ctx.fillRect(x,bar-3,w,2);ctx.fillStyle='#D8B36D';ctx.fillRect(x,bar-3,Math.round(w*Math.max(0,Math.min(1,1-f.cdTicks/(f.spec?.cd||f.cdTicks)))),2);}
+    }else if(broken&&f.rebuilt!==undefined){   // 공병조가 다시 세우는 중: 노란 줄이 차면 선다
+      ctx.fillStyle='#241A2C';ctx.fillRect(x,bar,w,2);ctx.fillStyle='#FFD36B';ctx.fillRect(x,bar,Math.round(w*f.rebuilt),2);
+    }else{ctx.strokeStyle='#D78D88';ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+w,y+h-2);ctx.stroke();}
+    ctx.restore();
+    return {x,y,w,h};
+  }
+  /* 공병조 바리케이드: 부대 앞에 세 토막. 마을 시설과 같은 그림을 등급 단계로 쓴다 */
+  function drawCrewWall(s, g) {
+    const f={id:'barricade',level:clamp(s.raid.crew?.engineer|0,1,3),active:true,state:g.state,hp:g.hp,maxHp:g.maxHp,rebuilt:g.rebuilt};
+    const art=facilityArt.get('barricade:'+f.level);
+    if(!art)return;
+    const fieldArt=atlas.hdOn&&fieldScenery?.facility('barricade');
+    crewDrawn=0;
+    for(const [dx,dz] of g.parts)if(drawRaidGear(f,g.x+dx,g.z+dz,art,fieldArt))crewDrawn++;
+  }
+  /* 정찰조 조명탄: 부대에서 떠올라 떨어진 자리를 밝힌다. 밝은 동안 그 안의 적이 느리다 */
+  function drawFlares(s) {
+    flares=flares.filter(e=>s.t>=e.t0&&s.t-e.t0<SQUAD_FLARE.flight+e.secs);
+    for(const e of flares){
+      const age=s.t-e.t0-SQUAD_FLARE.flight;
+      ctx.save();
+      if(age<0){
+        const u=1+age/SQUAD_FLARE.flight;
+        if(project(view,sq.x+(e.x-sq.x)*u,1.5+Math.sin(Math.PI*u)*6,sq.z+(e.z-sq.z)*u)){
+          const x=Math.round(P.x),y=Math.round(P.y);
+          ctx.globalAlpha=.35;ctx.fillStyle='#FFE49A';ellipse(x,y,6,6);
+          ctx.globalAlpha=1;ctx.fillStyle='#FFF7D6';ctx.fillRect(x-1,y-1,3,3);
+        }
+      }else if(project(view,e.x,0,e.z)){
+        const k=Math.min(1,(e.secs-age)/.6),x=P.x,y=P.y,r=SQUAD_FLARE.r*P.s;
+        ctx.fillStyle='#FFE49A';ctx.globalAlpha=.10*k;ellipse(x,y,r,r*.36);ctx.globalAlpha=.13*k;ellipse(x,y,r*.6,r*.22);
+        if(project(view,e.x,3.2+Math.sin(age*3)*.2,e.z)){
+          const lx=Math.round(P.x),ly=Math.round(P.y);
+          ctx.globalAlpha=.4*k;ellipse(lx,ly,7,7);ctx.globalAlpha=k;ctx.fillStyle='#FFF7D6';ctx.fillRect(lx-1,ly-1,3,3);
+        }
+      }
+      ctx.restore();
+    }
+  }
+
   // D8: immutable world anchors. No fake turret fire or unowned facility effect.
   function drawFixedRaidLine(s) {
     if (atlas.hdOn) fieldScenery?.prepFacility();
@@ -7144,36 +7239,9 @@ export function createRenderer(cvs, opt = {}) {
       facilityStates=s.raid.facilities.map(f=>({id:f.id,level:f.level,state:f.state,cdTicks:f.cdTicks,hp:f.hp,maxHp:f.maxHp,uses:f.uses}));
       for(const f of [...s.raid.facilities].sort((a,b)=>b.z-a.z)){
         const art=facilityArt.get(f.id+':'+f.level); if(!art)continue;
-        const btFac=f.level===1&&atlas.isHD('bt_fac_'+f.id)?'bt_fac_'+f.id:'';   // AP-BT 시설 1단계 그림(없으면 예전 그림)
-        const broken=f.state==='BROKEN', inactive=f.state==='INACTIVE'||!f.active;
         const fieldArt = atlas.hdOn && fieldScenery?.facility(f.id);
-        const labArt = labFacilities?.get(f.id+':'+f.level+':'+(broken?'broken':f.maxHp>0&&f.hp<=f.maxHp*.5?'damaged':'intact'));
         for(const [dx,dz] of f.parts||[[0,0]]){
-          if(!project(view,f.x+dx,0,f.z+dz))continue;
-          const w=Math.max(3,Math.round((f.id==='barricade'?2.8:1.65)*P.s)),h=Math.max(3,Math.round(btFac?w:w*art.h/art.w));
-          const x=Math.round(P.x-w/2),y=Math.round(P.y-h);
-          if(x+w<0||x>=BW||y>=BH||y+h<0)continue;
-          ctx.save();
-          ctx.globalAlpha=broken?.43:inactive?.55:1;
-          if(labArt){
-            // Square 3× atlas frame replaces only the lower, existing footprint.
-            ctx.drawImage(labArt.img,labArt.sx,labArt.sy,labArt.w,labArt.h,x,P.y-w,w,w);
-          }else if(drawFieldArt(ctx, fieldArt, P.x, P.y, w, broken?Math.round(h*.55):h)){
-            fieldFacilityDrawn.add(f.id);
-            // The approved raster is shared; discreet amber pips preserve the upgraded visual grade.
-            if(!broken&&!inactive&&f.level>1){
-              ctx.fillStyle='#C89551';
-              for(let mark=1;mark<f.level;mark++)ctx.fillRect(x+w-2*mark,y+h-2,1,1);
-            }
-          }else if(!btFac||!atlas.fill(ctx,btFac,0,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h))ctx.drawImage(art.img,art.sx,art.sy,art.w,art.h,x,broken?y+Math.round(h*.45):y,w,broken?Math.round(h*.55):h);
-          ctx.globalAlpha=1;
-          if(!inactive&&!broken){
-            ctx.fillStyle='#241A2C';ctx.fillRect(x,y-3,w,2);
-            const ratio=f.maxHp>0?Math.max(0,Math.min(1,f.hp/f.maxHp)):1;
-            ctx.fillStyle='#8EE6B1';ctx.fillRect(x,y-3,Math.round(w*ratio),2);
-            if(f.cdTicks>0){ctx.fillStyle='#241A2C';ctx.fillRect(x,y-6,w,2);ctx.fillStyle='#D8B36D';ctx.fillRect(x,y-6,Math.round(w*Math.max(0,Math.min(1,1-f.cdTicks/(f.spec?.cd||f.cdTicks)))),2);}
-          }else{ctx.strokeStyle='#D78D88';ctx.beginPath();ctx.moveTo(x,y+2);ctx.lineTo(x+w,y+h-2);ctx.stroke();}
-          ctx.restore();
+          if(!drawRaidGear(f,f.x+dx,f.z+dz,art,fieldArt))continue;
           if(!facilityOwnedDrawn.includes(f.id))facilityOwnedDrawn.push(f.id);
           if(f.active&&!raidFacilityDrawn.includes(f.id))raidFacilityDrawn.push(f.id);
         }
@@ -7342,6 +7410,8 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle='#FFE9FA';ctx.fillRect(x,y,1,1);
     }
 
+    if (flares.length) drawFlares(s);
+
     // 정렬할 것 모으기
     nItems = 0;
     if (s.mode !== 'raid') scenery(bio);
@@ -7363,6 +7433,7 @@ export function createRenderer(cvs, opt = {}) {
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
     for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
     for (const g of s.folk ?? []) if (g.state === 'walk' && g.z < zMax && g.z > view.camZ + 1.5) push(g.z, 19, g);
+    for (const g of s.crewGear ?? []) if (g.cls === 'engineer') push(g.z, 20, g);
     // 돌진 위치·준비 동작은 위험을 읽는 정보이므로 장식 효과와 달리 줄이지 않는다.
     const chargePose=bossChargePose(s.bossCharge,s.boss,s.t-lag);
     if (s.boss?.hp > 0) for (const o of s.bossClones ?? []) push(o.z, 15, o);
@@ -7428,6 +7499,7 @@ export function createRenderer(cvs, opt = {}) {
         case 17: drawShotgunBlasts(s, alpha); break;
         case 18: drawShotgunTracer(s, it.o, alpha); break;
         case 19: drawFolk(s, it.o, lag); break;
+        case 20: drawCrewWall(s, it.o); break;
         default:
       }
     }
@@ -7610,6 +7682,7 @@ export function createRenderer(cvs, opt = {}) {
         terrain: { active:[...envReady.keys()].filter(k=>ground.hasEnv(k)) },
         camera: { x: view.camX, z: view.camZ, back: view.back, dolly },
         fieldScenery: { scenery:[...fieldSceneDrawn], facilities:[...fieldFacilityDrawn] },
+        crewGear: { wall: crewDrawn, flares: flares.length },
         raidFacilities: { active: {...raidFacilities}, drawn: [...raidFacilityDrawn], states: facilityStates.map(f=>({...f})), ownedDrawn:[...facilityOwnedDrawn], events: facilityEvents, eventTypes:{...facilityEventTypes} },
         squad: { units: units.length, visibleUnits:units.filter(u=>!unitHidden(u)).length, rowGaps:rowFoot.slice(1).map((y,i)=>+(y-rowFoot[i]).toFixed(1)),fillers:fArr?.packed?{all:fArr.fill.length,hidden:fillOff.size}:null,members:units.filter(u=>!unitHidden(u)&&u.pose).map(u=>({t:u.t,r:fPos[u.slot]?.r,x:u.pose.px,foot:u.pose.foot})), heroClearSlot:clearHeroSlot, fading: fading.length, comp: fComp ? fComp.join(',') : '', displayComp:fArr?.comp ?? '', displayCapacity:fArr?.cap ?? null, displayScale:(fArr?.scale ?? 1)*actorArtScale, rows: fArr ? fArr.sizes.join('.') : '', plans: formPlans },
       };

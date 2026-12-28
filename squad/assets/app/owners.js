@@ -29,6 +29,9 @@ export function rosterFactsOf(game){
 /** 장면 · 인연 판정에 넘길 읽기 전용 문맥을 게임 상태에서 모은다. */
 export const narrativeCtx=(catalog,g,extra={})=>({progress:g.progress,roster:g.roster,defense:g.defense,village:g.village,
   relationship:g.relationship,scene:g.scene,wallet:walletPort(catalog,g.wallet),receipt:false,...extra});
+/* 합류해 있고 파견 중이 아닌 동료(화면이 쓰는 짧은 ID) */
+const presentMates=g=>{const away=new Set(g.village.send.map(x=>x.id));
+  return Object.keys(g.roster.members).filter(id=>id.startsWith('mate:')&&!away.has(id)).map(id=>id.slice(5));};
 const fail=(r,owner,command)=>{const why=r?.why??r?.error?.why;throw new StepError(r?.code??r?.error?.code??'REJECTED',owner,command,typeof why==='string'?why:undefined);};
 const validProgress=p=>p&&typeof p==='object'&&p.endless&&p.stats&&p.cyc&&Number.isSafeInteger(p.maxL);
 
@@ -49,7 +52,7 @@ function runOne(catalog,g,owner,command,{internal,revision}){
       g.roster=r.roster;g.wallet=r.wallet;return {steps:[],events:r.events,outcome:r.outcome};
     }
     case 'M03':{
-      const r=reduceDefense(g.defense,{progress:g.progress,town:g.village.town,quest:g.village.quest},command,port);
+      const r=reduceDefense(g.defense,{progress:g.progress,town:g.village.town,quest:g.village.quest,present:presentMates(g)},command,port);
       if(!r.ok)fail(r,owner,command);
       if(r.already)return {steps:[],events:[],outcome:null};
       g.defense=r.defense;g.wallet=r.wallet;

@@ -2,7 +2,7 @@
 // detached read projection; Wallet owns ALL balances and blueprint knowledge.
 // No writer, no receipt journal, no battle simulation, no implicit RNG.
 import {GUARD,classReward,openClass,BLUEPRINTS,raidDue,guardOn,unitSlots,
-  baseB,raidReward,owedBlueprints,syncRaid,recordSettle} from '../guard.js';
+  baseB,raidReward,owedBlueprints,syncRaid,recordSettle,raidFall,lossFolk,goneFolk,rescueCost} from '../guard.js';
 import {FAC,facLv,facCost,facUnlocked,squadCost,autoOpen,autoCalc,autoCost,sideReward,syncDefense} from '../defense.js';
 import {raidL} from '../core.js';
 import {WALLET_IDS as W,blueprintId} from '../catalog/wallet-data.js';
@@ -17,7 +17,8 @@ export function createDefense(){
   return deepFreeze({guard:null,raid:{c:1,done:{},rec:{},coin:[],woke:0},fort:{fac:{}}});
 }
 /** Read adapter for shared existing policy. No balances copied into owner state.
- * ctx.progress = M01 owner snapshot, ctx.town and ctx.quest = M05 facts.
+ * ctx.progress = M01 owner snapshot, ctx.town and ctx.quest = M05 facts,
+ * ctx.present = joined member IDs not away on dispatch (M02 + M05; set-lead only).
  * wallet.balance/plan are M04 ports over the same current snapshot.
  */
 function projection(state,ctx,wallet){
@@ -59,6 +60,13 @@ function opens(d,k){
 }
 const validAlert=(d,cmd)=>{const a=raidDue(d);return a&&a.c===cmd.c&&a.k===cmd.k;};
 const blocked=()=>reject('BLOCKED');
+/* 진 방어 하나를 적는다. 앞의 실패는 덮어써 쌓이지 않고, n이 달라져 옛 화면의 '피해 감수'는 STALE이 된다. */
+function fell(d,how,c,k,at={}){
+  const f={c,k,n:(raidFall(d)?.n??0)+1,how,...at};
+  return d.raid.fall={...f,gone:lossFolk(d,f)};
+}
+/* 막으면 앞서 끌려간 사람도 행렬에서 함께 돌아온다. */
+function comeBack(d){const n=goneFolk(d);delete d.raid.gone;delete d.raid.fall;return n;}
 function payPlan(wallet,changes){return wallet.plan(changes.map(({id,delta})=>({id,delta})));}
 /** Expected version/receipt, draw tape and alarm target belong to A01 admission.
  * Calls with stale target are rejected before producing candidate state.
@@ -95,6 +103,23 @@ export function reduceDefense(state,ctx,cmd,wallet){
       if(!g||!Array.isArray(ids)||new Set(ids).size!==ids.length||!ids.every(x=>findUnit(d,x))||ids.length>unitSlots(d))return blocked();
       for(const u of g.units)u.out=ids.includes(u.id);
       outcome={n:ids.length};break;}
+    case 'set-lead':{
+      if(!g||typeof id!=='string'||!ctx.present?.includes(id))return blocked();
+      g.lead=id;outcome={lead:id};break;}
+    case 'accept-loss':{
+      const f=raidFall(d);
+      if(!f||f.c!==cmd.c||f.k!==cmd.k||f.n!==cmd.n)return reject('STALE');
+      const {c,k,gone}=f;
+      d.raid.gone=goneFolk(d)+gone;d.raid.done[raidL(k)]='lost';delete d.raid.fall;
+      outcome={c,k,gone};
+      emit('DefenseVillageResult',{runId:`accept:${c}:${k}`,won:false,lead:''});
+      emit('DefenseResolved',{how:'lost',won:false,...outcome});break;}
+    case 'rescue-folk':{
+      const n=goneFolk(d);
+      if(!n||cmd.expected!==n)return reject('STALE');
+      const coin=rescueCost(d);
+      cost(changes,{coin},'raid-rescue');delete d.raid.gone;outcome={n,coin};
+      emit('FolkRescued',outcome);break;}
     case 'build-facility':{
       if(!own(FAC,id)||!count(cmd.expectedLv)||cmd.expectedLv!==facLv(d,id))return reject('STALE');
       if(!facUnlocked(d,id)||!guardOn(d))return blocked();
@@ -115,14 +140,15 @@ export function reduceDefense(state,ctx,cmd,wallet){
       if(won){
         const rw=sideReward(d,c,k,'auto',B),bp=drawBlueprint(d,raidReward(d,c,k,B).bp,rnd);reward(changes,rw,'raid-auto');
         if(bp)credit(changes,blueprintId(bp),1,'raid-blueprint');
-        d.raid.woke+=rw.woke;Object.assign(outcome,rw,{bp,open:opens(d,k)});d.raid.done[L]='auto';
-      }   // 지면 경보가 남는다 — 잃는 것은 값뿐이고, 이길 때까지 다시 막는다
+        d.raid.woke+=rw.woke;Object.assign(outcome,rw,{bp,open:opens(d,k),back:comeBack(d)});d.raid.done[L]='auto';
+      }else outcome.fall=fell(d,'auto',c,k);   // 지면 경보가 남는다 — 다시 막거나 피해를 감수한다
       emit('DefenseResolved',{how:'auto',...outcome});break;}
     case 'terminal':{
       const f=cmd.facts;
       if(!f||f.kind!=='defense'||typeof f.runId!=='string'||!f.runId||
         typeof cmd.receipt!=='boolean'||!['won','lost'].includes(f.outcome)||
         !positive(f.cycle)||!positive(f.k)||f.k>12||
+        [f.breach,f.breachLimit].some(x=>x!==undefined&&!count(x))||
         !Array.isArray(f.facilities)||f.facilities.some((x,i)=>x.index!==i||!['town','run-only'].includes(x.scope)))
         return reject('INVALID_RESULT');
       if(cmd.receipt)return deepFreeze({ok:true,already:true,changes:[],events:[]});
@@ -138,8 +164,8 @@ export function reduceDefense(state,ctx,cmd,wallet){
         const open=opens(d,k),was=d.raid.rec[L]??{},got={};
         for(const key of ['p','a','f'])if(cmd.rec[key]&&!was[key])got[key]=1;
         if(Object.keys(got).length)d.raid.rec[L]={...was,...got};
-        d.raid.done[L]='direct';outcome={...rw,bp,open,rec:got};
-      }else outcome={};   // 져도 수비대 · 시설은 줄지 않는다. 판 안에서 부서진 시설은 다음 판에 멀쩡하다
+        d.raid.done[L]='direct';outcome={...rw,bp,open,rec:got,back:comeBack(d)};
+      }else outcome={fall:fell(d,'direct',c,k,{breach:f.breach??0,limit:f.breachLimit??0})};   // 져도 수비대 · 시설은 줄지 않는다. 판 안에서 부서진 시설은 다음 판에 멀쩡하다
       emit('DefenseVillageResult',{runId:f.runId,won,lead:cmd.lead??''});
       emit('DefenseTerminal',{runId:f.runId,won,c,k,result:copy(outcome),facilities:copy(f.facilities)});
       break;}

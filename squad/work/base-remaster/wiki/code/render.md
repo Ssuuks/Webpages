@@ -158,6 +158,7 @@
 - `drawCount`
 - `drawCracks`
 - `drawCrate`
+- `drawCrewWall`
 - `drawCut`
 - `drawDecals`
 - `drawDivider`
@@ -170,6 +171,7 @@
 - `drawFire`
 - `drawFireSkin`
 - `drawFixedRaidLine`
+- `drawFlares`
 - `drawFlies`
 - `drawFlips`
 - `drawFloats`
@@ -190,6 +192,7 @@
 - `drawPeeks`
 - `drawProjectedTrap`
 - `drawRaidApproach`
+- `drawRaidGear`
 - `drawRockets`
 - `drawRow`
 - `drawSaw`

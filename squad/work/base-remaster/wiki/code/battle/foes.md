@@ -27,6 +27,7 @@ CD-E04/E05-B BE — enemy spawn window, typed movement intent (walk / charge / l
 | `clampX` |  |  |  |
 | `consumeAndCull` | 공개 |  | After C1: bitten foes are consumed by domain remove (no kill credit) |
 | `createFoes` | 공개 |  | 적과 보스가 없는 처음 상태를 만든다 |
+| `crossLine` | 공개 |  | Defence line: foes that walked 'depth' m behind the squad this tick, each reported once |
 | `detectContacts` | 공개 |  | R4: body contact with the squad's legacy rectangle (±hitHalf(R), ±0.55R) vs the foe footprint; one bite each |
 | `drainers` | 공개 |  | Thieves (bfoe.drain): active foes that drain a nearby gate cell this tick (BF applies it: BR R4 after… |
 | `enterArena` | 공개 |  | 보스를 전장에 세우고 패턴 시계와 고유 싸움을 준비한다 |
