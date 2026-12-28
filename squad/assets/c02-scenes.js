@@ -34,6 +34,8 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
       const batch=region.id+':'+trigger+':'+L;
       // Town talk belongs to its region: once the region is over it no longer queues up.
       if(scene.optional)rules.push({...clear(end),op:'lt'});
+      // A first glimpse makes no sense once they have met.
+      if(scene.until)rules.push({kind:'not',child:{kind:'fact',fact:{kind:'scene-seen',id:vnId(scene.until)}}});
       const previous=scene.after;
       if(previous&&batches.get(previous)!==batch)rules.push({kind:'fact',fact:{kind:'scene-seen',id:vnId(previous)}});
       batches.set(scene.id,batch);

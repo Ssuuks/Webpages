@@ -111,7 +111,7 @@ test('a close shot holds through the sentences of one line',()=>{
   assert.deepEqual(f.map(x=>x.framing),['upper','upper']);
 });
 
-test('the P01 return stays on its own day; Click arrives during P02 without a combat grant',()=>{
+test('the P01 return stays on its own day; Click is glimpsed, met and settled on separate stages without a combat grant',()=>{
   const puppy=byId('br_puppy_settle'),discover=byId('br_click_discover'),settle=byId('br_click_settle');
   assert.equal(puppy.source.path,'work/base-remaster/cast/puppy.md');
   assert.equal(puppy.after,'dawn2_1');
@@ -120,7 +120,7 @@ test('the P01 return stays on its own day; Click arrives during P02 without a co
   assert.match(text(discover.id),/내 목소리가 자꾸 들려서 와 봤어.*딸깍이라고 해요/);
   assert.equal(settle.after,discover.id);
   assert.match(text(settle.id),/여기 완전 살기 좋다.*빵을 반으로 나눴다/);
-  assert.equal(byId('dawn2_2').after,discover.id,'optional settlement read is not a required beat');
+  assert.equal(byId('dawn2_2').after,'c02p01_meal','meeting Click is not a required beat of the base');
   for(const s of [puppy,discover,settle])assert.doesNotMatch(text(s.id),/전투 합류|보상 지급|편성 해금/);
 });
 test('Jjallang joins at L43, scene and join card together, after she has been seen in every region before it',()=>{
@@ -154,8 +154,18 @@ test('one clear never carries several days: after a win only that day plays, the
   }
   const at=id=>{const c=publishedCatalog.require('narrative-scene','narrative-scene:'+id).data.condition.children;
     return (c.find(x=>x.metric?.kind==='trigger-level')??c.find(x=>x.metric?.kind==='max-cleared-level')).value;};
-  assert.deepEqual(['c02p01_meal','br_click_discover','br_click_settle','c02p04_stamp','deulkkak','c02p05_records','lastline','chief56'].map(at),[16,19,22,58,70,71,72,74]);
+  assert.deepEqual(['c02p01_meal','br_click_glimpse','br_click_discover','br_click_settle','c02p04_stamp','deulkkak','c02p05_records','lastline','chief56'].map(at),[16,19,33,38,58,70,71,72,74]);
   assert.equal(publishedCatalog.require('narrative-scene','narrative-scene:c02p05_records').data.trigger,'card');
+});
+test('the glimpse of Click never follows the meeting: a save that already knows her skips it',async()=>{
+  const {boot}=await import('../ar-a01/fixtures.mjs');
+  const {scenesAhead}=await import('../../assets/app/commands.js');
+  const app=await boot(),g=structuredClone(app.game()),after={kind:'after',cycle:2},id='narrative-scene:br_click_glimpse';
+  Object.assign(g.progress,{maxL:116,endSeen:1,cycle:2});g.progress.cyc[2]={maxL:20,cur:20,stars:{},best:{},fails:{},roll:{}};
+  g.scene.seen=['narrative-scene:c02p01_meal'];
+  assert.ok(scenesAhead(app.catalog,g,after).includes(id));
+  g.scene.seen.push('narrative-scene:br_click_discover');
+  assert.ok(!scenesAhead(app.catalog,g,after).includes(id));
 });
 test('P04 current shutdown leads to the documentary clue, not the P05 answer',()=>{
   const evidence=byId('c02p04_evidence');
@@ -239,7 +249,7 @@ test('early field beats are chapter cards, without adding hard dependencies to l
     assert.deepEqual(data.condition.children.slice(0,2).map(x=>x.value),[2,L]);
   }
   assert.equal(byId('dawn2_1').after,'c02p01_crossing');
-  assert.equal(byId('dawn2_2').after,'br_click_discover');
+  assert.equal(byId('dawn2_2').after,'c02p01_meal');
   assert.equal(byId('c02p03_trace').after,'dawn2_2');
   // 2026-12-25 user decision: the squad now hopes Bingsu is a person too, but nobody ties that person to the captain
   // until the face shows after the battle.
@@ -276,7 +286,7 @@ test('P05 unlock reactions reuse authored lines and play one at a time between t
 
 test('Eutteum introduces applicable research in the next region, after the event that inspired it, without a new combat or unlock gate',()=>{
   for(const [id,L,after,ammo] of [
-    ['br_eutteum_progress_c2_01',20,'br_click_discover','속사탄'],
+    ['br_eutteum_progress_c2_01',20,'c02p01_meal','속사탄'],
     ['br_eutteum_progress_c2_02',30,'dawn2_2','빙결탄'],
     ['br_eutteum_progress_c2_04',45,'c02p03_memorial',null],
     ['br_eutteum_progress_c2_05',60,'c02p04_evidence','작렬탄'],
@@ -398,8 +408,8 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
   Object.assign(g.progress,{maxL:116,endSeen:1,cycle:2,stars:fill(115)});
   g.progress.cyc[2]={maxL:21,cur:21,stars:fill(20),best:{},fails:{},roll:{}};
   const visit={kind:'event',event:'sortie-prep'};
-  assert.equal(sceneUpcoming(app.catalog,g,visit),false,'the discovery scene comes first');
-  g.scene.seen=['narrative-scene:br_click_discover'];
+  assert.equal(sceneUpcoming(app.catalog,g,visit),false,'the main line comes first');
+  g.scene.seen=['narrative-scene:c02p01_meal'];
   assert.equal(sceneUpcoming(app.catalog,g,visit),true);
   assert.equal(sceneUpcoming(app.catalog,g,{kind:'event',event:'town-visit'}),false);
   g.progress.cyc[2].maxL=20;assert.equal(sceneUpcoming(app.catalog,g,visit),false);
@@ -408,7 +418,7 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
-  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p04_half','c02p03_kong',
+  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_glimpse','c02p04_half','c02p03_kong','br_click_settle',
     'br_click_pair_puppy_01','c02p04_slot3','c02p04_watch','c02p04_stamp','c02p05_guest','br_cat_daily_19',
     'c02p06_bite','c02p06_late','br_click_pair_penguin_01','c02p06_haru']);
   for(const s of daily){
@@ -419,7 +429,7 @@ test('town talk is optional, never a required beat, and is not replayed once its
     assert.ok(rules.find(x=>x.op==='gte').value<end);
   }
   const bad=structuredClone(C02_VN_PLAN);
-  bad['C02-P02'].scenes.at(-1).after='br_click_settle';
+  bad['C02-P02'].scenes.at(-1).after='br_click_glimpse';
   assert.throws(()=>compileC02Preview({plan:bad}),/optional/);
 });
 

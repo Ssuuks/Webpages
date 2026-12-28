@@ -112,6 +112,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       if((s.optional||s.opens)&&!s.afterStage||r.scenes.some(x=>(x.optional||x.opens)&&x.id===s.after))throw Error('Invalid optional C02 scene: '+s.id);
       if(s.joins&&(!Object.hasOwn(WHO,s.joins)||noPortrait.has(s.joins)||!s.afterStage))throw Error('Invalid C02 join scene: '+s.id);
       if(productNarrativeDefinitions().some(x=>x.id==='narrative-scene:'+s.id))throw Error('C02 preview shadows a shipped scene: '+s.id);
+      if(s.until&&(!s.optional||!Object.values(plan).some(x=>x.scenes.some(y=>y.id===s.until))))throw Error('Invalid C02 until: '+s.id);
       prior.add(s.id);
       const cast=s.cast?readCast(s.cast,s.id):null;
       // Played in another region than the one that owns the text: the source section stays where it was written.
@@ -151,7 +152,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
       const condition={kind:'compare',metric:{kind:'trigger-event'},op:'eq',value:'lab:c02:'+s.id};
       defs.push({namespace:'narrative-scene',id:'narrative-scene:'+s.id,source:path+':'+source.lines[0],
         data:{title:s.title,trigger:'event',condition,priority:defs.length,...(s.bgm?{bgm:s.bgm}:{}),frames}});
-      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),...(s.optional?{optional:true}:{}),...(s.opens?{opens:s.opens}:{}),...(s.joins?{joins:s.joins}:{}),...(s.bgm?{bgm:s.bgm}:{}),after:s.after,source,frames};
+      return {id:s.id,title:s.title,phase:s.phase,...(s.afterStage?{afterStage:s.afterStage}:{}),...(s.optional?{optional:true}:{}),...(s.opens?{opens:s.opens}:{}),...(s.joins?{joins:s.joins}:{}),...(s.until?{until:s.until}:{}),...(s.bgm?{bgm:s.bgm}:{}),after:s.after,source,frames};
     });
     return {id,title:r.title,mapId:r.mapId,provisionalStageCount:r.provisionalStageCount,rewardCandidates,scenes};
   });

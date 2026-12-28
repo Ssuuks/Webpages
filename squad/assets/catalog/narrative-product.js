@@ -55622,7 +55622,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_01",
-    "source": "work/base-remaster/cast/click.md:143 #de79bbd4d6d9cdfb",
+    "source": "work/base-remaster/cast/click.md:170 #de79bbd4d6d9cdfb",
     "data": {
       "title": "우리 좀 귀엽지 않아?",
       "trigger": "event",
@@ -55821,7 +55821,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_02",
-    "source": "work/base-remaster/cast/click.md:172 #f7a7508ee211d2b5",
+    "source": "work/base-remaster/cast/click.md:199 #f7a7508ee211d2b5",
     "data": {
       "title": "추구미가 너무 많아",
       "trigger": "event",
@@ -55988,7 +55988,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_03",
-    "source": "work/base-remaster/cast/click.md:201 #845d7f2dd10f5dd1",
+    "source": "work/base-remaster/cast/click.md:228 #845d7f2dd10f5dd1",
     "data": {
       "title": "오히려 좋아",
       "trigger": "event",
@@ -56163,7 +56163,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_04",
-    "source": "work/base-remaster/cast/click.md:230 #57802a978406e957",
+    "source": "work/base-remaster/cast/click.md:257 #57802a978406e957",
     "data": {
       "title": "너니까 괜찮아",
       "trigger": "event",
@@ -56340,7 +56340,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_bond_05",
-    "source": "work/base-remaster/cast/click.md:259 #2831c1d5b0bbf12a",
+    "source": "work/base-remaster/cast/click.md:286 #2831c1d5b0bbf12a",
     "data": {
       "title": "오늘은 데이트",
       "trigger": "event",
@@ -56650,7 +56650,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_morning",
-    "source": "work/base-remaster/cast/click.md:383 #7fc738ffec264902",
+    "source": "work/base-remaster/cast/click.md:410 #7fc738ffec264902",
     "data": {
       "title": "아침 방송",
       "trigger": "event",
@@ -56748,7 +56748,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_food",
-    "source": "work/base-remaster/cast/click.md:411 #939ac9c90cc09766",
+    "source": "work/base-remaster/cast/click.md:438 #939ac9c90cc09766",
     "data": {
       "title": "빵 한 조각",
       "trigger": "event",
@@ -56846,7 +56846,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_fashion",
-    "source": "work/base-remaster/cast/click.md:439 #92deca2ea38393ca",
+    "source": "work/base-remaster/cast/click.md:466 #92deca2ea38393ca",
     "data": {
       "title": "오늘의 비주얼",
       "trigger": "event",
@@ -56929,7 +56929,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_shop",
-    "source": "work/base-remaster/cast/click.md:467 #197cb38bd54f3396",
+    "source": "work/base-remaster/cast/click.md:494 #197cb38bd54f3396",
     "data": {
       "title": "색깔별로",
       "trigger": "event",
@@ -57012,7 +57012,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_money",
-    "source": "work/base-remaster/cast/click.md:495 #6e87aefa856c2db6",
+    "source": "work/base-remaster/cast/click.md:522 #6e87aefa856c2db6",
     "data": {
       "title": "아까는 있었는데",
       "trigger": "event",
@@ -57095,7 +57095,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_town",
-    "source": "work/base-remaster/cast/click.md:523 #f4fb0f837eeefa25",
+    "source": "work/base-remaster/cast/click.md:550 #f4fb0f837eeefa25",
     "data": {
       "title": "우리 동네",
       "trigger": "event",
@@ -57178,7 +57178,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_plaza",
-    "source": "work/base-remaster/cast/click.md:551 #c9767a5a65be0490",
+    "source": "work/base-remaster/cast/click.md:578 #c9767a5a65be0490",
     "data": {
       "title": "자리 있어요",
       "trigger": "event",
@@ -57261,7 +57261,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_radio",
-    "source": "work/base-remaster/cast/click.md:579 #d1728c598f20d90b",
+    "source": "work/base-remaster/cast/click.md:606 #d1728c598f20d90b",
     "data": {
       "title": "신청곡 통",
       "trigger": "event",
@@ -57344,7 +57344,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_record",
-    "source": "work/base-remaster/cast/click.md:607 #0316e95a4fbffc25",
+    "source": "work/base-remaster/cast/click.md:634 #0316e95a4fbffc25",
     "data": {
       "title": "잡음 제거",
       "trigger": "event",
@@ -57442,7 +57442,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_notice",
-    "source": "work/base-remaster/cast/click.md:635 #f666274eff3cb842",
+    "source": "work/base-remaster/cast/click.md:662 #f666274eff3cb842",
     "data": {
       "title": "공지 읽기",
       "trigger": "event",
@@ -57540,7 +57540,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_party",
-    "source": "work/base-remaster/cast/click.md:663 #3b019fb9355f9608",
+    "source": "work/base-remaster/cast/click.md:690 #3b019fb9355f9608",
     "data": {
       "title": "저녁에 뭐 해",
       "trigger": "event",
@@ -57623,7 +57623,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_rest",
-    "source": "work/base-remaster/cast/click.md:691 #0df29e6a5b731aba",
+    "source": "work/base-remaster/cast/click.md:718 #0df29e6a5b731aba",
     "data": {
       "title": "잠깐 쉬어",
       "trigger": "event",
@@ -57706,7 +57706,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_return",
-    "source": "work/base-remaster/cast/click.md:719 #977b7c930450f07f",
+    "source": "work/base-remaster/cast/click.md:746 #977b7c930450f07f",
     "data": {
       "title": "왔다~!",
       "trigger": "event",
@@ -57789,7 +57789,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_night",
-    "source": "work/base-remaster/cast/click.md:747 #96c9e41e2139cbff",
+    "source": "work/base-remaster/cast/click.md:774 #96c9e41e2139cbff",
     "data": {
       "title": "좀 더 놀자",
       "trigger": "event",
@@ -57880,7 +57880,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_rain",
-    "source": "work/base-remaster/cast/click.md:775 #6733fb5b5787552c",
+    "source": "work/base-remaster/cast/click.md:802 #6733fb5b5787552c",
     "data": {
       "title": "빨래와 비",
       "trigger": "event",
@@ -57963,7 +57963,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_memo",
-    "source": "work/base-remaster/cast/click.md:803 #594b803a2e642eac",
+    "source": "work/base-remaster/cast/click.md:830 #594b803a2e642eac",
     "data": {
       "title": "오늘도 추억 하나",
       "trigger": "event",
@@ -58046,7 +58046,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_brunch",
-    "source": "work/base-remaster/cast/click.md:1139 #86dcb892b6e419cd",
+    "source": "work/base-remaster/cast/click.md:1166 #86dcb892b6e419cd",
     "data": {
       "title": "브런치 야호",
       "trigger": "event",
@@ -58234,7 +58234,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_daily_requests",
-    "source": "work/base-remaster/cast/click.md:1167 #b7e598bd95b15bb0",
+    "source": "work/base-remaster/cast/click.md:1194 #b7e598bd95b15bb0",
     "data": {
       "title": "신청곡 받아요",
       "trigger": "event",
@@ -58422,7 +58422,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_camp_01",
-    "source": "work/base-remaster/cast/click.md:290 #043b3e0e27ffe466",
+    "source": "work/base-remaster/cast/click.md:317 #043b3e0e27ffe466",
     "data": {
       "title": "br_click_camp_01",
       "trigger": "event",
@@ -58483,7 +58483,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_camp_02",
-    "source": "work/base-remaster/cast/click.md:321 #e63084bff9bd69f7",
+    "source": "work/base-remaster/cast/click.md:348 #e63084bff9bd69f7",
     "data": {
       "title": "br_click_camp_02",
       "trigger": "event",
@@ -58544,7 +58544,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_click_camp_03",
-    "source": "work/base-remaster/cast/click.md:352 #80539a62e231fd05",
+    "source": "work/base-remaster/cast/click.md:379 #80539a62e231fd05",
     "data": {
       "title": "br_click_camp_03",
       "trigger": "event",

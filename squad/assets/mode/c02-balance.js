@@ -49,7 +49,7 @@ export const C02_MAP_TYPES=Object.freeze({
   'C02-P01:7':{type:'swarm',seed:101,bossSecs:23,vars:{troops:190,tough:240}},
   'C02-P01:8':{type:'elite',seed:101,bossSecs:18,vars:{troops:190,tough:270,boxes:1}},
   'C02-P01:13':{type:'trick',seed:101,bossSecs:20,vars:{troops:190,tough:240,boxes:1}},
-  // 보급로: one per later region, for 짤랑 (she joins after L15). Stages whose quest is two crates, or free of road pieces.
+  // 보급로: one per later region, for 짤랑. She joins after L43, so the first two (L19, L28) come before her and are played without her. Stages whose quest is two crates, or free of road pieces.
   'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,vars:{troops:190,tough:300}},
   'C02-P03:3':{type:'supply',seed:102,bossSecs:33.2,vars:{troops:190,tough:305}},
   'C02-P04:8':{type:'supply',seed:103,bossSecs:30,vars:{troops:190,tough:235}},

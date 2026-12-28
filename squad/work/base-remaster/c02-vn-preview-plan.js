@@ -91,23 +91,20 @@ export const C02_VN_PLAN = {
       f('**현실 귀환.**',6,'urak'), f('**현실 귀환.**',7,'fox',null,close('upper','fox:happy')),
       f('**현실 귀환.**','기사님이 빈 그릇을 두 손으로 내밀었다.','narr'),
     ]))),
-    afterStage(4,castScene('click','br_click_discover','사람이다','safeReturn','c02p01_meal','p06-plaza',[
-      authored(0,'narr',null,{beats:{2:show('click')}}), authored(1,'click'), authored(2,'click'), authored(3,'narr',null,show('click')), authored(4,'click'),
-      authored(5,'click',null,show('click:happy')), authored(6,'click'),
-    ])),
-    starEvent(5,'rapid',castScene('eutteum','br_eutteum_progress_c2_01','으뜸의 속사탄','safeReturn','br_click_discover','town-workshop',[
+    // 말을 걸기 전에 먼저 보인다. 이미 딸깍을 만난 저장에는 나오지 않는다.
+    daily(4,{...castScene('click','br_click_glimpse','스피커 앞의 여자','safeReturn','c02p01_meal','p06-plaza',[
+      authored(0,'narr',null,{beats:{2:show('click:serious')}}),
+    ]),until:'br_click_discover'}),
+    starEvent(5,'rapid',castScene('eutteum','br_eutteum_progress_c2_01','으뜸의 속사탄','safeReturn','c02p01_meal','town-workshop',[
       authored(0,'narr',null,show('mungchi','eutteum')), authored(1,'eutteum',null,show('mungchi','eutteum')), authored(2,'mungchi',null,show('mungchi:happy','eutteum')), authored(3,'eutteum',null,close('upper','eutteum:serious')),
     ])),
-    daily(7,castScene('click','br_click_settle','우리 동네 좋다','safeReturn','br_click_discover','town-plaza',[
-      authored(0,'narr',null,{beats:{0:show('click'),1:show('resident')}}), authored(1,'click'), authored(4,'narr',null,show('click')), authored(5,'click',null,close('upper','click:happy')),
-    ])),
-    scene('c02p02_rollcall','아직 누굴 찾는 소리','preBoss','br_click_discover','p02-watchtower',[
+    scene('c02p02_rollcall','아직 누굴 찾는 소리','preBoss','c02p01_meal','p02-watchtower',[
       f('**결전 직전.** 눈보라','눈보라 속에서 점호 소리가 들렸다.','narr',null,{cue:fx(fade)}),
       f('**결전 직전.** 눈보라',0,'bingsu',null,{actors:['bingsu!king'],cue:fx(shake())}),
       f('**결전 직전.** 눈보라',1,'penguin',null,show('nabi:serious','penguin:serious')), f('**결전 직전.** 눈보라',2,'nabi',null,show('nabi:serious','penguin:serious')),
       f('**결전 직전.** 눈보라',3,'mungchi',null,show('nabi:serious','mungchi')),
     ]),
-    scene('dawn2_2','대답이 돌아오는 점호','postClear','br_click_discover','p02-watchtower',[
+    scene('dawn2_2','대답이 돌아오는 점호','postClear','c02p01_meal','p02-watchtower',[
       f('빙수가 무너졌다.','빙수가 무너졌다. 얼음이 떨어져 나간 자리에 사람 얼굴이 있었다. 나비가 먼저 총을 내렸다.','narr',null,{cue:fx(shake()),beats:{0:show('bingsu!king'),2:show('nabi:serious')}}),
       f('빙수가 무너졌다.',0,'nabi',null,close('upper','nabi:sad')), f('빙수가 무너졌다.','방울이 뒤늦게 알아봤다.','narr',null,show('penguin:sad')),
       // Nobody answered this roll call in C01 L35. Here the two of them do.
@@ -138,11 +135,17 @@ export const C02_VN_PLAN = {
     starEvent(5,'frost',castScene('eutteum','br_eutteum_progress_c2_02','으뜸의 빙결탄','safeReturn','dawn2_2','town-workshop',[
       authored(0,'eutteum'), authored(2,'nabi',null,close('upper','nabi')), authored(3,'eutteum',null,show('eutteum:serious')),
     ])),
+    afterStage(8,castScene('click','br_click_discover','사람이다','safeReturn','dawn2_2','p06-plaza',[
+      authored(0,'click'), authored(1,'click'), authored(2,'click'), authored(3,'click',null,show('click:happy')), authored(4,'click'),
+    ])),
     daily(10,scene('c02p03_kong','길에서 따라왔어요','safeReturn','dawn2_2','town-plaza',[
       f('- **콩이.** (`c02p03_kong`','보리가 뭔가를 안고 돌아왔다.','narr',null,show('bori:happy')),
       f('- **콩이.** (`c02p03_kong`',0,'bori',null,show('bori:happy','kongi')),
       f('- **콩이.** (`c02p03_kong`',1,'fox',null,show('fox:serious','kongi')),
       f('- **콩이.** (`c02p03_kong`',2,'bori',null,show('bori','kongi')),
+    ])),
+    daily(13,castScene('click','br_click_settle','우리 동네 좋다','safeReturn','br_click_discover','town-plaza',[
+      authored(0,'narr',null,{beats:{0:show('click'),1:show('resident')}}), authored(1,'click'), authored(4,'narr',null,show('click')), authored(5,'click',null,close('upper','click:happy')),
     ])),
     scene('c02p03_trace','숲길 표식','preBoss','dawn2_2','p04-forest',[
       f('**전투 직전 · 산림 초소.**','이슬이 초소 문기둥 앞에 멈췄다. 손톱만 한 표식이 새겨져 있었다.','narr',null,show('sprite:serious')),
@@ -184,7 +187,7 @@ export const C02_VN_PLAN = {
     // 짤랑은 입구에서 기다리기만 하던 사람이다. L1·L15·L28·L41에서 차례로 보인 뒤에 함께 나간다(2026-12-28 사용자 지적).
     // The grant sits on the same clear, so scene and card stay together.
     joinEvent(3,'puppy',castScene('puppy','join_puppy','오늘부터 출격 서비스','safeReturn','c02p03_memorial','town-plaza',[
-      authored(0,'narr',null,{beats:{1:show('puppy')}}), authored(1,'narr',null,show('puppy:serious')), authored(2,'mungchi',null,show('puppy','mungchi:serious')),
+      authored(0,'narr',null,{beats:{1:show('puppy')}}), authored(2,'mungchi',null,show('puppy','mungchi:serious')),
       authored(3,'puppy',null,show('puppy','mungchi:serious')), authored(4,'puppy',null,close('upper','puppy:sad')),
       authored(5,'puppy',null,{actors:['puppy:signature']}),
     ])),

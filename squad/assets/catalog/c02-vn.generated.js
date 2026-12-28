@@ -678,9 +678,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1913,
-            1914,
-            1915
+            1916,
+            1917,
+            1918
           ]
         },
         "frames": [
@@ -1244,7 +1244,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1948
+            1951
           ]
         },
         "frames": [
@@ -1596,10 +1596,12 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "br_click_discover",
-        "title": "사람이다",
+        "id": "br_click_glimpse",
+        "title": "스피커 앞의 여자",
         "phase": "safeReturn",
         "afterStage": 4,
+        "optional": true,
+        "until": "br_click_discover",
         "after": "c02p01_meal",
         "source": {
           "path": "work/base-remaster/cast/click.md",
@@ -1631,92 +1633,8 @@ export const C02_PREVIEW_REGIONS = [
                 {
                   "who": "click",
                   "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "어? 사람이다!",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "혹시 그 방송 들었어요? 내 목소리가 자꾸 들려서 와 봤어.",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "여자가 스피커를 가리켰다.",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "나 예전에 여기서 방송했거든. 근데 왜 아직도 나오는 거지?",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "아, 맞다! 딸깍이라고 해요.",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
                   "slot": "center",
-                  "expression": "happy"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "여기 뭐 알아보러 온 거예요? 나도 같이 봐도 돼요?",
-            "visual": {
-              "background": "p06-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
+                  "expression": "serious"
                 }
               ]
             }
@@ -1729,7 +1647,7 @@ export const C02_PREVIEW_REGIONS = [
         "phase": "safeReturn",
         "afterStage": 5,
         "opens": "rapid",
-        "after": "br_click_discover",
+        "after": "c02p01_meal",
         "source": {
           "path": "work/base-remaster/cast/eutteum.md",
           "lines": [
@@ -1833,116 +1751,14 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
-        "id": "br_click_settle",
-        "title": "우리 동네 좋다",
-        "phase": "safeReturn",
-        "afterStage": 7,
-        "optional": true,
-        "after": "br_click_discover",
-        "source": {
-          "path": "work/base-remaster/cast/click.md",
-          "lines": [
-            104
-          ]
-        },
-        "frames": [
-          {
-            "who": "narr",
-            "text": "광장으로 나온 딸깍이 주민들에게 손을 흔들었다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "한 주민이 천을 널고 다른 주민이 빈 의자를 닦았다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "resident",
-                  "art": "resident",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "여기 완전 살기 좋다! 저기 뭐 만드는 데야?",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "밥은 어디서 먹어?",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "잠시 뒤 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눴다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "이거 맛있지 않아요? 내일도 여기서 봐요!",
-            "framing": "upper",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center",
-                  "expression": "happy"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
         "id": "c02p02_rollcall",
         "title": "아직 누굴 찾는 소리",
         "phase": "preBoss",
-        "after": "br_click_discover",
+        "after": "c02p01_meal",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1950
+            1953
           ]
         },
         "frames": [
@@ -2048,13 +1864,13 @@ export const C02_PREVIEW_REGIONS = [
         "id": "dawn2_2",
         "title": "대답이 돌아오는 점호",
         "phase": "postClear",
-        "after": "br_click_discover",
+        "after": "c02p01_meal",
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1960,
-            1964,
-            1965
+            1963,
+            1967,
+            1968
           ]
         },
         "frames": [
@@ -2329,7 +2145,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2003
+            2006
           ]
         },
         "frames": [
@@ -2497,7 +2313,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2092
+            2095
           ]
         },
         "frames": [
@@ -2651,6 +2467,92 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "br_click_discover",
+        "title": "사람이다",
+        "phase": "safeReturn",
+        "afterStage": 8,
+        "after": "dawn2_2",
+        "source": {
+          "path": "work/base-remaster/cast/click.md",
+          "lines": [
+            103
+          ]
+        },
+        "frames": [
+          {
+            "who": "click",
+            "text": "어? 사람이다!",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "혹시 그 방송 들었어요? 내 목소리가 자꾸 들려서 와 봤어.",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "나 예전에 여기서 방송했거든. 근데 왜 아직도 나오는 거지?",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "아, 맞다! 딸깍이라고 해요.",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "여기 뭐 알아보러 온 거예요? 나도 같이 봐도 돼요?",
+            "visual": {
+              "background": "p06-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "c02p03_kong",
         "title": "길에서 따라왔어요",
         "phase": "safeReturn",
@@ -2660,7 +2562,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2020
+            2023
           ]
         },
         "frames": [
@@ -2741,6 +2643,108 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "br_click_settle",
+        "title": "우리 동네 좋다",
+        "phase": "safeReturn",
+        "afterStage": 13,
+        "optional": true,
+        "after": "br_click_discover",
+        "source": {
+          "path": "work/base-remaster/cast/click.md",
+          "lines": [
+            131
+          ]
+        },
+        "frames": [
+          {
+            "who": "narr",
+            "text": "광장으로 나온 딸깍이 주민들에게 손을 흔들었다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "한 주민이 천을 널고 다른 주민이 빈 의자를 닦았다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "resident",
+                  "art": "resident",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "여기 완전 살기 좋다! 저기 뭐 만드는 데야?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "밥은 어디서 먹어?",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "잠시 뒤 딸깍은 모르는 주민 옆에 앉아 빵을 반으로 나눴다.",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "이거 맛있지 않아요? 내일도 여기서 봐요!",
+            "framing": "upper",
+            "visual": {
+              "background": "town-plaza",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "c02p03_trace",
         "title": "숲길 표식",
         "phase": "preBoss",
@@ -2748,7 +2752,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2007
+            2010
           ]
         },
         "frames": [
@@ -2967,10 +2971,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2009,
-            2011,
-            2013,
-            2015
+            2012,
+            2014,
+            2016,
+            2018
           ]
         },
         "frames": [
@@ -3389,15 +3393,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2028,
-            2030,
             2031,
-            2032,
             2033,
             2034,
             2035,
             2036,
-            2037
+            2037,
+            2038,
+            2039,
+            2040
           ]
         },
         "frames": [
@@ -3629,21 +3633,6 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "narr",
-            "text": "짤랑이 제 손바닥을 한 번 봤다.",
-            "visual": {
-              "background": "town-plaza",
-              "actors": [
-                {
-                  "who": "puppy",
-                  "art": "puppy",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
-            }
-          },
-          {
             "who": "mungchi",
             "text": "…방금 그거, 네가 한 거야?",
             "visual": {
@@ -3814,7 +3803,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "work/base-remaster/cast/click.md",
           "lines": [
-            1072
+            1099
           ]
         },
         "frames": [
@@ -3948,7 +3937,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2091
+            2094
           ]
         },
         "frames": [
@@ -4024,7 +4013,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2093
+            2096
           ]
         },
         "frames": [
@@ -4147,10 +4136,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2039,
-            2041,
             2042,
-            2043,
             2044,
             2045,
             2046,
@@ -4164,8 +4150,11 @@ export const C02_PREVIEW_REGIONS = [
             2054,
             2055,
             2056,
+            2057,
             2058,
-            2059
+            2059,
+            2061,
+            2062
           ]
         },
         "frames": [
@@ -4562,15 +4551,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2063,
-            2064,
-            2065,
-            2071,
-            2072,
-            2073,
+            2066,
+            2067,
+            2068,
             2074,
             2075,
-            2076
+            2076,
+            2077,
+            2078,
+            2079
           ]
         },
         "frames": [
@@ -4837,7 +4826,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2103
+            2106
           ]
         },
         "frames": [
@@ -4954,10 +4943,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2078,
-            2080,
             2081,
-            2082
+            2083,
+            2084,
+            2085
           ]
         },
         "frames": [
@@ -5145,7 +5134,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2174
+            2177
           ]
         },
         "frames": [
@@ -5306,7 +5295,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2105
+            2108
           ]
         },
         "frames": [
@@ -5589,8 +5578,8 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2109,
-            2111
+            2112,
+            2114
           ]
         },
         "frames": [
@@ -5928,14 +5917,11 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2119,
-            2120,
-            2121,
             2122,
             2123,
+            2124,
             2125,
             2126,
-            2127,
             2128,
             2129,
             2130,
@@ -5946,7 +5932,10 @@ export const C02_PREVIEW_REGIONS = [
             2135,
             2136,
             2137,
-            2138
+            2138,
+            2139,
+            2140,
+            2141
           ]
         },
         "frames": [
@@ -6427,9 +6416,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2144,
-            2145,
-            2146,
             2147,
             2148,
             2149,
@@ -6451,7 +6437,10 @@ export const C02_PREVIEW_REGIONS = [
             2165,
             2166,
             2167,
-            2168
+            2168,
+            2169,
+            2170,
+            2171
           ]
         },
         "frames": [
@@ -6961,13 +6950,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2244,
-            2245,
-            2246,
             2247,
             2248,
             2249,
-            2250
+            2250,
+            2251,
+            2252,
+            2253
           ]
         },
         "frames": [
@@ -7348,7 +7337,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2229
+            2232
           ]
         },
         "frames": [
@@ -7456,7 +7445,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2230
+            2233
           ]
         },
         "frames": [
@@ -7539,7 +7528,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "work/base-remaster/cast/click.md",
           "lines": [
-            932
+            959
           ]
         },
         "frames": [
@@ -7667,7 +7656,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2231
+            2234
           ]
         },
         "frames": [
@@ -7772,9 +7761,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2187,
-            2188,
-            2189,
             2190,
             2191,
             2192,
@@ -7789,9 +7775,9 @@ export const C02_PREVIEW_REGIONS = [
             2201,
             2202,
             2203,
-            2207,
-            2208,
-            2209,
+            2204,
+            2205,
+            2206,
             2210,
             2211,
             2212,
@@ -7799,7 +7785,10 @@ export const C02_PREVIEW_REGIONS = [
             2214,
             2215,
             2216,
-            2217
+            2217,
+            2218,
+            2219,
+            2220
           ]
         },
         "frames": [
@@ -8281,15 +8270,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2260,
-            2261,
-            2262,
             2263,
             2264,
             2265,
-            2221,
             2266,
-            2268
+            2267,
+            2268,
+            2224,
+            2269,
+            2271
           ]
         },
         "frames": [

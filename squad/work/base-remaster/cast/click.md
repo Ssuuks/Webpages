@@ -56,6 +56,33 @@
 
 ## D. 발견·정착·전투 합류 및 인연
 
+### br_click_glimpse — 스피커 앞의 여자
+
+```yaml
+sceneID: "br_click_glimpse"
+placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"BR-N4I_user_direction","anchor":"C2-P01 종료 후 현실 놀이공원","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
+owner: "click"
+status: "proposed"
+runtimeMapping: "C2 L19 승리 뒤. 말없이 지나치는 첫 모습(2026-12-28 분산). 이미 만난 저장에는 나오지 않는다."
+event: "glimpse"
+condition: "C2-P01 우락이 인간 회복 및 현실 귀환 뒤 놀이공원에서 실제 만남; 별·인연·선택 열람 조건 없음"
+requiredJoins: []
+requiredSeen: []
+cycleLStars: "C2-P01 종료 뒤 발견 이후; 전투 별 조건 없음(선택 FIRE_LINES 예외)"
+location: "현실 놀이공원"
+cast: ["narr"]
+purpose: "말을 걸기 전에 먼저 보인다"
+conflictActionDecision: ["방송이 나오는 스피커 앞에 누군가 먼저 와 있다"]
+lines: [{"who":"narr","text":"며칠 뒤, 다시 공원에 갔다. 스피커에서 그 방송이 또 흘러나왔다. 헤드폰을 목에 건 여자가 스피커를 올려다보고 있었다."}]
+cue: "A2 현실 놀이공원 스피커 앞, 먼저 와서 살피던 딸깍의 놀람과 호기심; 기존 초상/배경 우선"
+estimatedReadingSeconds: 9
+skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."
+variants: "실제 발견 및 동행은 메인 독립; C1 등장 금지. 방송의 반복과 자기 목소리만 확인. 피해자 운명·촌장 지시·사고 전체 인과·전투 소유 공개 금지. P03 deulkkak에서 운영 책임 단서 확인."
+crossReview: ["총괄","엔진","UX"]
+canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md","story.js deulkkak"]
+compactFallback: "헤드폰을 목에 건 여자가 스피커를 올려다보고 있었다."
+```
+
 ### br_click_discover — 사람이다
 
 ```yaml
@@ -63,7 +90,7 @@ sceneID: "br_click_discover"
 placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"BR-N4I_user_direction","anchor":"C2-P01 종료 후 현실 놀이공원","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"M"}
 owner: "click"
 status: "proposed"
-runtimeMapping: "신규 발견 사건; P03 운영 책임 단서 deulkkak과 분리; 실제 발견은 선택 열람/전투 소유와 독립"
+runtimeMapping: "C2 L33 승리 뒤. L19에 먼저 보인 뒤 처음 말을 나눈다(2026-12-28 분산). 전투 소유와 독립."
 event: "discover"
 condition: "C2-P01 우락이 인간 회복 및 현실 귀환 뒤 놀이공원에서 실제 만남; 별·인연·선택 열람 조건 없음"
 requiredJoins: []
@@ -73,7 +100,7 @@ location: "현실 놀이공원"
 cast: ["narr","click"]
 purpose: "자신의 목소리를 따라 스스로 찾아온 사람"
 conflictActionDecision: ["이상한 방송의 근원을 살피던 부대와 마주침","딸깍이 자기 목소리를 따라왔음을 밝힘","서로 인사하고 함께 알아보기로 함"]
-lines: [{"who":"narr","text":"며칠 뒤, 다시 공원에 갔다. 스피커에서 그 방송이 또 흘러나왔다. 헤드폰을 목에 건 여자가 스피커를 올려다보고 있었다."},{"who":"click","text":"어? 사람이다!"},{"who":"click","text":"혹시 그 방송 들었어요? 내 목소리가 자꾸 들려서 와 봤어."},{"who":"narr","text":"여자가 스피커를 가리켰다."},{"who":"click","text":"나 예전에 여기서 방송했거든. 근데 왜 아직도 나오는 거지?"},{"who":"click","text":"아, 맞다! 딸깍이라고 해요."},{"who":"click","text":"여기 뭐 알아보러 온 거예요? 나도 같이 봐도 돼요?"}]
+lines: [{"who":"click","text":"어? 사람이다!"},{"who":"click","text":"혹시 그 방송 들었어요? 내 목소리가 자꾸 들려서 와 봤어."},{"who":"click","text":"나 예전에 여기서 방송했거든. 근데 왜 아직도 나오는 거지?"},{"who":"click","text":"아, 맞다! 딸깍이라고 해요."},{"who":"click","text":"여기 뭐 알아보러 온 거예요? 나도 같이 봐도 돼요?"}]
 cue: "A2 현실 놀이공원 스피커 앞, 먼저 와서 살피던 딸깍의 놀람과 호기심; 기존 초상/배경 우선"
 estimatedReadingSeconds: 27
 skipReplay: "선택 스킵; 다시보기 읽기 전용. 필수 기존 메인 큐·획득·보상·점수·정산과 분리."

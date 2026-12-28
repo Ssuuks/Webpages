@@ -7,8 +7,8 @@ v3_growth_role: "운영형"
 c01_appearance: "이 색인에서 근거 없음"
 c01_regions: []
 c01_scene_count: 0
-c02_regions: ["C02-P02","C02-P04","C02-P05","C02-P06"]
-c02_scene_count: 9
+c02_regions: ["C02-P02","C02-P03","C02-P04","C02-P05","C02-P06"]
+c02_scene_count: 10
 join_kind: "c01-c02-perfect"
 join_at: 90
 support_eligible: true
@@ -53,7 +53,8 @@ hd3_status: "제품 HD3 등록"
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P02](../objects/phases/c02-p02.md) (2장면) · `br_click_discover` · [원고](../../cast/click.md)
+- [C02-P02](../objects/phases/c02-p02.md) (1장면) · `br_click_glimpse` · [원고](../../cast/click.md)
+- [C02-P03](../objects/phases/c02-p03.md) (2장면) · `br_click_discover` · [원고](../../cast/click.md)
 - [C02-P04](../objects/phases/c02-p04.md) (1장면) · `br_click_pair_puppy_01` · [원고](../../cast/click.md)
 - [C02-P05](../objects/phases/c02-p05.md) (1장면) · `c02p05_depart` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P06](../objects/phases/c02-p06.md) (5장면) · `c02p05_records` · [원고](../../../../lore/SCENARIO.md)
