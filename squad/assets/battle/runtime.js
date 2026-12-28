@@ -591,6 +591,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const receipt = { id: source.id, key: r.key, def: source.def, epoch: S.st.clock.epoch, claimed: false };
       list.push(receipt);
       tickFacts.push({ kind: 'rewardEarned', receipt: clone(receipt) });
+      BA.crateCharge(ctx);
       cues.push({ kind: 'reward', what: r.kind, id: receipt.id, key: r.key });
       return;
     }

@@ -157,7 +157,7 @@ test('AB06 timed power, field skip and reinforcement',()=>{
   const cat=make({loadout:{hero:'bhero:cat'}});
   run(cat,1500);run(cat,1,{skill:true});assert.equal(cat.state().forces.hero.uses,1);
   const puppy=make({loadout:{hero:'bhero:puppy'}});
-  run(puppy,1500);run(puppy,1,{skill:true});
+  run(puppy,1700);run(puppy,1,{skill:true});   // APPROVED-DIFF (2026-12-28, user: "짤랑 28초+상자·철창 충전"): 14 s -> 28 s
   assert.equal(puppy.state().squad.n,11);   // 8% of 10 troops, at least oneassert.equal(puppy.state().squad.pool,0);
 });
 test('AB07 medic, Bori and support share one loss pool; no heal-generated reinforcement',()=>{
@@ -326,7 +326,7 @@ for (const h of heroes) test('HR production '+h+' basic damages a live target, l
  assert.ok(damage(lo)>0,JSON.stringify(lo.l2view().ledger()));assert.ok(damage(hi)>damage(lo));
  assert.equal(hi.state().forces.hero.uses,0);
  const b=make({loadout:{hero:id,kitLevels:{[id]:10},...(h==='click'?{referenceTroops:20}:{})}});
- run(b,1380);
+ run(b,h==='puppy'?1700:1380);   // 짤랑 charges in 28 s (2026-12-28)
  const before=b.state().squad.n, cues=run(b,1,{skill:true});
  assert.equal(b.state().forces.hero.uses,1);
  assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok));
@@ -533,7 +533,7 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   const iseul = joinCombatNotes('sprite', 1);
   assert.equal(iseul.skill, '적이 몰린 곳을 공격 · 일반 적 2초 발 묶임 (공격 가능) · 스킬 충전 16초');
   assert.match(iseul.passive, /길의 위험물에 잃는 병력 −50%/);
-  assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*14초/);
+  assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*스킬 충전 28초$/);   // APPROVED-DIFF (2026-12-28): 14 s -> 28 s
   assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
   assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+65%/);
   assert.match(joinCombatNotes('bori', 1).skill, /전투 손실 즉시 회복.*공격력 ×6/);

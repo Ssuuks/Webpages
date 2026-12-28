@@ -31,6 +31,8 @@ const hitBonus = factor => factor === 1 ? '피해 2배' : `피해 +${statFormat.
 const per10 = perSecond => Math.round(tidy(perSecond * 100)) / 10;
 // 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%'
 const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1).replace(/^공격 속도/, '속도') : t; });
+// 짤랑: 상자나 철창으로 차는 몫. 상자가 없는 마을 방어 설명에는 쓰지 않는다
+const chargeNotes = (hero, mode) => mode !== 'defense' && hero.chargeOnCrate ? [`상자나 철창을 부수면 스킬 충전 +${hero.chargeOnCrate}%`] : [];
 // 합류 소개도 편성 화면과 같은 레벨별 설명에 충전 시간만 덧붙인다.
 export function joinCombatNotes(id, lv, supportLv = 1) {
   const notes = trainingCombatNotes(id, lv, supportLv);
@@ -142,7 +144,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1, mode = 'att
   return {
     supportName: id === 'fox' ? '대장 화력' : '지원 스킬',
     skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
-    cd: kit.cd, skill: active.join(' · '), passive: passive.join(' · '),
+    cd: kit.cd, skill: [...active, ...chargeNotes(hero, mode)].join(' · '), passive: passive.join(' · '),
     support: effects.join(' · ') || '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),
     supportSummary: !supportMods ? (PETS[id]?.stay ? '침식 수색 정비 후 병력 유지' : '지원 편성 불가') : sameTarget(lines(supportMods, supportLevel, true)).join(' · '),

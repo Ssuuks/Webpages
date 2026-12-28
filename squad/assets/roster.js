@@ -187,7 +187,7 @@ export const HEROES = {
     unlock: { type: 'c02-clear', text: '2장 레벨 15를 깨면 합류' },
     num: { deal: [0.2, 0.3], sale: [0.08, 0.12], ahead: 22 },
     passive: { name: '흥정', text: (lv) => `보급 상자에서 얻는 병력 +${pctOf(kitMod('puppy-passive', 'gain.mul', lv) - 1)}%` },
-    skill: { name: '떨이 세일', cd: kitHero('puppy').cd, dur: 0.5, text: (lv) => `지금 병력의 ${grantPct('puppy', lv)}% 즉시 합류` },
+    skill: { name: '떨이 세일', cd: kitHero('puppy').cd, dur: 0.5, text: (lv) => `지금 병력의 ${grantPct('puppy', lv)}% 즉시 합류\n상자나 철창을 부수면 스킬 충전 +${kitHero('puppy').chargeOnCrate}%` },
   },
   eutteum: {
     name: '으뜸', role: '제어', color: '#B8A4E6',
