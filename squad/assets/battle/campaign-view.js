@@ -208,6 +208,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   });
   // 홀린 주민(방어전): 자리와 합류 여부는 방어전 판이 정한다.
   if(session.folk){screen.folk=session.folk();screen.folkJoined=session.folkJoined();}
+  if(session.breachLimit){screen.breach=p.breach;screen.breachLimit=session.breachLimit;}
   if (screen.mode==='raid'&&screen.boss) screen.boss.t=(oldBoss?.t??0)+(events&&oldPhase==='arena'?DT:0);
   screen.stats.kills=p.kills;
   const {spPk,kb,down:_,...activity}=p.activity;
@@ -312,6 +313,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
         const explosion=explosionCue(c);
         if(explosion){if(liveStep)ev.push(explosion);}else if(!luckyKills.has(c))ev.push({t:'propBreak',def:tail(c.def)});
+      } else if(c.kind==='breach'&&liveStep){
+        ev.push({t:'breach',n:c.n,limit:c.limit,x:c.x});
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;

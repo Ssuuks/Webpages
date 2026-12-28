@@ -217,6 +217,10 @@ function admitConfig(c, content) {
   if (m.troopPromotion !== undefined && (m.troopPromotion!==true || !['campaign','endless'].includes(m.kind)))
     bad('config.mode.troopPromotion', 'campaign or endless trial only');
   if (m.pursuit !== undefined && !(Number.isFinite(m.pursuit) && m.pursuit >= 0 && m.pursuit <= 1.5)) bad('config.mode.pursuit', 'lateral pursuit scale 0..1.5');
+  // Defence line: `limit` foes walking `depth` m behind the squad without touching it lose the battle.
+  if (m.breach !== undefined && (m.kind !== 'defense' || !m.breach || Object.keys(m.breach).sort().join(',') !== 'depth,limit' ||
+    !Number.isSafeInteger(m.breach.limit) || m.breach.limit < 1 || !(m.breach.depth > 0 && m.breach.depth <= s.window.back)))
+    bad('config.mode.breach', 'defense only: {limit} positive integer, {depth} inside the window');
   const l = c.loadout;
   if (!l || !Array.isArray(l.specials) || !Array.isArray(l.facilities) || !Number.isSafeInteger(l.specialCap) || l.specialCap < 0) bad('config.loadout', 'specials/facilities/specialCap');
   if(l.startSpecialCap!==undefined&&(!Number.isSafeInteger(l.startSpecialCap)||l.startSpecialCap<l.specials.length||l.startSpecialCap>l.specialCap))bad('config.loadout.startSpecialCap','initial slot cap');
@@ -277,7 +281,7 @@ export function createBattle({ config, content, ports = {} }) {
     clock: { tick: 0, t: 0, phase: 'run', endT: 0, cause: null, epoch: 0 },
     squad: BS.createSquad(sqDef, 0, 0), growth: createGrowth(),
     field: BF.createField(), foes: BE.createFoes(), forces: { body: null, hero: null, supports: [], sources: [] }, raidFac: BD.createRaidFac(),
-    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.mode.kind==='endless' && cfg.mode.growthV3!==undefined?{growthCards:{body:0,hero:0}}:{}), ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{},down:{}} },
+    mods: [], mode: { offer: null, reached: false, front: null, rerolls: 0, ...(cfg.mode.kind==='endless' && cfg.mode.growthV3!==undefined?{growthCards:{body:0,hero:0}}:{}), ...(cfg.loadout.startSpecialCap===undefined?{}:{specialCap:cfg.loadout.startSpecialCap}), ...(cfg.mode.breach===undefined?{}:{breach:0}) }, stats: { damage: {}, kills: {}, healing: {}, events: 0, activity:{gates:0,flips:0,spGot:0,spUp:0,spLost:0,spPk:{},down:{}} },
     rng: { ai: rng('ai'), field: rng('field'), squad: rng('squad') }, nextId: 1, deferred: [], pendingFacts: [], registry: {}, tombstones: {},
     diagnostics: { droppedDeferred: 0, saturated: 0, ignoredTerminalCmds: 0, hookRejected: 0, rootFallback: 0 },
   };
@@ -737,6 +741,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // collateral events, which are still drained in this barrier. Separate death payloads cannot double-fire.
     if (barrier(() => {
       BE.consumeAndCull(ctx); BF.consumeAndCull(ctx);
+      if (cfg.mode.breach) for (const f of BE.crossLine(ctx, cfg.mode.breach.depth)) cues.push({ kind: 'breach', n: ++st.mode.breach, limit: cfg.mode.breach.limit, ...f });
       // The direct contact loss has already settled, including revive/wipe. No new effects after a wipe.
       if (sq.wiped) return;
       for (const p of contactEvents) { if (eventsThisTick >= EVENT_BUDGET) followups.push(p); else runEvent(p); }
@@ -786,11 +791,13 @@ function runtime(cfg, content, st0, l20, ports) {
     }
     st.deferred = keep;
   }
+  const breached = st => cfg.mode.breach !== undefined && st.mode.breach >= cfg.mode.breach.limit;
   // R10
   function end() {
     const st = S.st;
     if (st.squad.wiped) return finish('lost', 'wipe');
     if ((cfg.mode.win === 'boss' && tickFacts.some(f => f.kind === 'bossDown')) || (cfg.mode.win === 'distance' && st.squad.z >= cfg.mode.endZ)) return finish('won', cfg.mode.win);
+    if (breached(st)) return finish('lost', 'breach');
     const facts = [...st.pendingFacts, ...tickFacts.sort((a, b) => FACT_ORDER.indexOf(a.kind) - FACT_ORDER.indexOf(b.kind))];
     st.pendingFacts = [];
     const cmds = [];
@@ -806,7 +813,7 @@ function runtime(cfg, content, st0, l20, ports) {
     st.clock.phase = outcome; st.clock.cause = cause;
     dropDeferred(); st.pendingFacts = [];
     // Terminal facts are reported for records only; commands returned here are ignored.
-    for (const f of [...facts, ...(outcome === 'lost' ? [{ kind: 'wipe' }] : [])]) if ((ports.onFact?.(f, facts_()) ?? []).length) st.diagnostics.ignoredTerminalCmds++;
+    for (const f of [...facts, ...(outcome === 'lost' && st.squad.wiped ? [{ kind: 'wipe' }] : [])]) if ((ports.onFact?.(f, facts_()) ?? []).length) st.diagnostics.ignoredTerminalCmds++;
     cues.push({ kind: 'end', outcome });
   }
 
@@ -1059,7 +1066,7 @@ function runtime(cfg, content, st0, l20, ports) {
     return deepFreeze(clone({ runId: cfg.runId, mode: cfg.mode, outcome: st.clock.phase, cause: st.clock.cause,
       troops: { start: sqDef.start, end: sq.n, peak: sq.peak, lost: sq.ledger.lost, gained: sq.ledger.gained, healed: sq.ledger.healed, byCause: sq.ledger.byCause },
       kills: { byDef }, contributions: { byRole: st.stats.damage }, specials: sq.sp, stats: st.stats, diagnostics: st.diagnostics,
-      facilities: BD.resultOf(ctx), rerolls: st.mode.rerolls }));
+      facilities: BD.resultOf(ctx), rerolls: st.mode.rerolls, ...(st.mode.breach === undefined ? {} : { breach: st.mode.breach }) }));
   }
   const domainDigest = () => hash(canonical(S.st)).toString(16).padStart(8, '0');
   function guard(fn) {
@@ -1137,7 +1144,10 @@ function runtime(cfg, content, st0, l20, ports) {
     const terminal = TERMINAL.has(c.phase);
     need(terminal ? typeof c.cause === 'string' && c.endT >= 0 : c.cause === null && c.endT === 0, 'clock.cause', 'cause/endT iff terminal');
     need(terminal ? l2.tick <= c.tick : l2.tick === c.tick, 'clock.tick', 'L2 tick differs from the battle tick');
-    need((c.phase === 'lost') === sq.wiped, 'clock.phase', 'lost iff the squad is wiped');
+    const limit = cfg.mode.breach?.limit;
+    need((st.mode.breach === undefined) === (limit === undefined), 'mode.breach', 'only with a defence line');
+    if (limit !== undefined) int(st.mode.breach, 0, Number.MAX_SAFE_INTEGER, 'mode.breach');
+    need(c.phase === 'lost' ? sq.wiped || c.cause === 'breach' && st.mode.breach >= limit : !sq.wiped, 'clock.phase', 'lost iff the squad is wiped or the line is breached');
     if (terminal) need(!st.deferred.length && !st.pendingFacts.length && !st.mode.offer, 'clock.phase', 'terminal keeps no deferred/pending/offer');
     // Growth holds only irreducible counters/coordinates; derived role and step never persist.
     const g = st.growth;

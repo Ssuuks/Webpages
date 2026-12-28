@@ -133,7 +133,7 @@ const flat=(ctx,state,w)=>{
  return d;
 };
 const raidFact=(outcome='won')=>({kind:'defense',runId:'raid-1',outcome,cycle:1,k:1,facilities:[{id:'barricade',index:0,scope:'town',state:'BROKEN'},{id:'barricade',index:1,scope:'run-only',state:'BROKEN'}]});
-test('M03 alarm, settlement history, direct reward and defeat; a loss takes nothing from the village',()=>{
+test('M03 alarm, settlement history, direct reward and defeat; a loss only leaves the question, nothing is taken yet',()=>{
  const ctx=ctxAt(),w=rich(),s=sync(ctx,w),d=flat(ctx,s,w);
  {const {L,k,c}=G.raidDue(d);assert.deepEqual({L,k,c},{L:5,k:1,c:1});}
  const f=raidFact(),cmd={type:'terminal',facts:f,receipt:false,rec:{p:1},rolls:[0.1,0.2],lead:'mungchi'};
@@ -146,7 +146,8 @@ test('M03 alarm, settlement history, direct reward and defeat; a loss takes noth
  assert.equal(must(reduceDefense(a.defense,ctx,{...cmd,receipt:true},port(a.wallet))).already,true);
  assert.equal(reduceDefense(a.defense,ctx,cmd,port(a.wallet)).code,'STALE');
  const loss=must(reduceDefense(s,ctx,{...cmd,facts:raidFact('lost')},port(w)));
- assert.deepEqual(loss.defense,s);assert.deepEqual(loss.wallet,w);
+ // APPROVED-DIFF 2026-12-28: the lost night keeps one record for the player's choice (retry or accept).
+ assert.deepEqual(loss.defense,{...s,raid:{...s.raid,fall:loss.outcome.fall}});assert.deepEqual(loss.wallet,w);assert.equal(loss.outcome.fall.gone,G.lossFolk(d));
  assert.deepEqual(G.raidDue(flat(ctx,loss.defense,w)),G.raidDue(d));
  for(const kind of ['repair','campaign'])assert.equal(reduceDefense(s,ctx,{...cmd,facts:{...f,kind}},port(w)).code,'INVALID_RESULT');
  // Beating a night again draws one of the blueprints still missing.
@@ -178,7 +179,7 @@ test('M03 automatic defence charges the quoted price with the shown odds; a loss
   assert.equal(a.wallet.balances[C],d.coins-D.autoCost(d)+rw.coin);assert.equal(a.wallet.balances[P],d.parts+rw.parts);
   assert.equal(a.defense.raid.done[due.L],won?'auto':undefined);assert.equal(a.defense.raid.woke,s.raid.woke+rw.woke);
   assert.deepEqual(a.defense.fort,s.fort);
-  if(!won){ // the alarm stays: the same raid can be tried again until it is stopped (2026-12-25 user decision)
+  if(!won){ // the alarm stays: the same raid can be tried again, or its loss accepted (2026-12-28 user decision)
    assert.deepEqual(a.defense.guard,s.guard);const after=flat(ctx,a.defense,w);
    assert.deepEqual(G.raidDue(after),due);assert.equal(G.raidBlocks(after,due.c,1e3),true);
    assert.equal(must(reduceDefense(a.defense,ctx,{...cmd,rolls:[0,0.2]},port(w))).outcome.won,true);
@@ -186,6 +187,22 @@ test('M03 automatic defence charges the quoted price with the shown odds; a loss
   assert.equal(reduceDefense(s,ctx,cmd,port(wallet())).ok,false);
   const noTower=structuredClone(s);noTower.fort.fac={};assert.equal(reduceDefense(noTower,ctx,cmd,port(w)).code,'BLOCKED');
  }
+});
+test('M03 chapter two: an accepted loss ends that night alone, the captain is kept, and a held night brings everyone home',()=>{
+ const base=ctxAt(116),at=L=>({...base,progress:{...structuredClone(base.progress),endSeen:1,cyc:{2:{maxL:L}}},present:['bori']}),ctx=at(7),w=rich(),s=must(reduceDefense(sync(ctx,w),ctx,{type:'set-lead',id:'bori'},port(w))).defense;
+ const d=flat(ctx,s,w),due=G.raidDue(d);assert.deepEqual([due.c,due.k],[2,1]);
+ assert.equal(reduceDefense(s,{...ctx,present:[]},{type:'set-lead',id:'bori'},port(w)).code,'BLOCKED');
+ const lost=must(reduceDefense(s,ctx,{type:'terminal',facts:{...raidFact('lost'),cycle:2,breach:13,breachLimit:13},receipt:false,rolls:[]},port(w))),f=lost.outcome.fall;
+ assert.equal(f.gone,Math.round(townPop(d)*(G.LOSS.base+G.LOSS.breach)));
+ for(const wrong of [{c:1},{k:2},{n:f.n+1}])assert.equal(reduceDefense(lost.defense,ctx,{type:'accept-loss',c:2,k:1,n:f.n,...wrong},port(w)).code,'STALE');
+ const gave=must(reduceDefense(lost.defense,ctx,{type:'accept-loss',c:2,k:1,n:f.n},port(w)));
+ assert.deepEqual(gave.changes,[]);assert.equal(gave.defense.raid.done[5],'lost');assert.equal(gave.defense.guard.lead,'bori');
+ assert.equal(reduceDefense(gave.defense,ctx,{type:'accept-loss',c:2,k:1,n:f.n},port(w)).code,'STALE');
+ const next=at(12),later=must(reduceDefense(gave.defense,next,{type:'sync-defense'},port(w))).defense,seen=flat(next,later,w);
+ assert.deepEqual([G.raidDue(seen).c,G.raidDue(seen).k],[2,2]);assert.equal(later.raid.done[5],'lost');
+ const won=must(reduceDefense(later,next,{type:'terminal',facts:{...raidFact(),cycle:2,k:2},receipt:false,rec:{},rolls:[.9]},port(w)));
+ assert.equal(won.outcome.back,f.gone);assert.equal(G.goneFolk(flat(next,won.defense,w)),0);
+ for(const bad of [{breach:-1},{breachLimit:1.5}])assert.equal(reduceDefense(s,ctx,{type:'terminal',facts:{...raidFact('lost'),cycle:2,...bad},receipt:false,rolls:[]},port(w)).code,'INVALID_RESULT');
 });
 test('M03 a squad sent to wait stays waiting through automatic defence; the shown chance is the one that rolls',()=>{
  // 2026-12-27: with places free, the automatic path refilled the team after the screen had shown the smaller team's chance.

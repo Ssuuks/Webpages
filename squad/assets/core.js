@@ -2952,6 +2952,8 @@ export const RAID = {
   muts: ['armor', 'rush', 'tunnel', 'sawroad', 'thieves', 'rollroad', 'minefield', 'fireroad'],   // 판을 만들 때 걸 수 있는 변이(roster.MUTATIONS — 1단계)
   mutN: (c) => (c >= 3 ? 2 : c === 2 ? 1 : 0),   // 2회차 하나 · 순찰(메아리 행렬) 둘
   flare: 0.05,             // 정찰조 조명탄: 등급마다 우두머리 체력 −5%
+  // 돌파(2026-12-28): 부대에 닿지 않고 방어선을 넘은 적. 그 밤에 오는 적의 share만큼(min마리 이상) 넘으면 병력이 남아도 진다
+  breach: { share: 0.35, min: 10 },
   // 홀린 주민(2026-12-26 사용자 결정): 적 사이에 섞여 걸어오고, 맞으러 간 쪽이면 부대에 합류한다. 놓쳐도 마을로 들어가 손해가 없다.
   // groups 무리가 우두머리가 나오기 전에 고르게 온다. 한 무리 = 시작 병력 × frac(min명 이상), lanes = 걷는 자리(m), reach = 맞이하는 폭(m), call = 확성기가 있을 때의 폭
   folk: { groups: 4, frac: 0.1, min: 2, first: 3, speed: 4.5, reach: 1.8, call: 2.6, meetZ: 1.2, homeZ: -6, lanes: [-3, 2.8, -1.4, 3.2] },

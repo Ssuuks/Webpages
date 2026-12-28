@@ -48,7 +48,7 @@ export function cyclePop(d, c) {
   }
   return { rescued, migrants };
 }
-/* 주민 수 { total, rescued, migrants } */
+/* 주민 수 { total, rescued, migrants, … , gone } — gone은 막지 못한 밤에 끌려가 아직 돌아오지 못한 사람(guard.LOSS) */
 export function townPopInfo(d) {
   let rescued = 0, migrants = 0;
   for (let c = 1; c <= Math.min(maxCycle(d), RESCUE.cycles); c++) {
@@ -60,7 +60,9 @@ export function townPopInfo(d) {
   const quest = d.quest ? Object.keys(d.quest).length * RESCUE.quest : 0;   // 현장 의뢰로 구한 사람(8-E1)
   const dawn = dawnPop(d);   // 새벽 지도 이주민(7-E1 — 셈)
   const mig = Math.max(0, (d.town && d.town.mig) | 0);   // 만족도로 온 이주민(7-E1 — deco.dayDeco가 쌓는다)
-  return { total: rescued + migrants + woke + quest + dawn + mig, rescued, migrants, woke, quest, dawn, mig };
+  const all = rescued + migrants + woke + quest + dawn + mig;
+  const gone = d.raid ? Math.min(all, Math.max(0, d.raid.gone | 0)) : 0;
+  return { total: all - gone, rescued, migrants, woke, quest, dawn, mig, gone };
 }
 /** 마을 주민 수. */
 export const townPop = (d) => townPopInfo(d).total;

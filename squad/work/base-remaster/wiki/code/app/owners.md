@@ -16,6 +16,7 @@ AR-I-A01: ordered owner-step executor over ONE provisional game candidate
 | `fail` |  |  |  |
 | `freezeGame` | 공개 |  | 게임 상태를 복사해 바꿀 수 없게 얼린다 |
 | `narrativeCtx` | 공개 |  | 장면 · 인연 판정에 넘길 읽기 전용 문맥을 게임 상태에서 모은다 |
+| `presentMates` |  |  | 합류해 있고 파견 중이 아닌 동료(화면이 쓰는 짧은 ID) |
 | `projectNotices` | 공개 |  | N03 projection of one admitted batch; last step before CAS |
 | `rosterFactsOf` | 공개 |  | M02 progress/village facts derived from the provisional candidate |
 | `runOne` |  |  | Run one owner command against 'g' (mutable working copy of frozen parts) |

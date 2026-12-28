@@ -2778,6 +2778,13 @@ export function createRenderer(cvs, opt = {}) {
           screenFlash(0.45, '200,30,50');
           shake(0.5);
           break;
+        case 'breach': {   // 적이 부대에 닿지 않고 방어선을 넘었다
+          const z = s.raid.front.lineZ;
+          float(e.x, 1.6, z, '돌파', '#FFB4A8', { life: 0.9, nativeLabel: true });   // 한글은 비트맵 글꼴에 없다
+          ring(e.x, z, 0.3, 1.8, 0.4, '#FF6B5E', { thick: 2 });
+          screenFlash(0.1, '200,30,50');
+          break;
+        }
         case 'folkJoin':
           countTint = 1;
           float(e.x, 2.4, e.z, '+' + e.n, '#DDF3FF', { icon: 'men', out: PANEL.good.out, life: 1.1 });

@@ -21,22 +21,27 @@
 ### `createRaidView` 안의 함수
 
 - `D`
+- `accept`
+- `acceptText`
 - `act`
 - `actions`
 - `auto`
 - `build`
 - `card`
+- `choices`
 - `drawGate`
 - `due`
 - `el`
 - `facilities`
+- `fellText`
 - `finish`
 - `gains`
 - `guide`
 - `joined`
+- `leads`
 - `li`
 - `list`
-- `lostLines`
+- `missing`
 - `nameOf`
 - `night`
 - `offer`
@@ -48,6 +53,7 @@
 - `result`
 - `resultBox`
 - `section`
+- `settleLoss`
 - `showResult`
 - `squads`
 - `start`
