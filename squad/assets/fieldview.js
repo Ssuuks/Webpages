@@ -57,7 +57,7 @@ function regionArt(i) {
 }
 
 function icon(name) {
-  const node = el('i', `hud-art hud-${name}`);
+  const node = el('i', `hud-art hud-${name} menu-emblem`);
   node.setAttribute('aria-hidden', 'true');
   return node;
 }

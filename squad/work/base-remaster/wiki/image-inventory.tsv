@@ -2451,7 +2451,7 @@ file:squad/assets/ui/icons/icon-menu-settings.png	product.assets.ui.icons.icon-m
 file:squad/assets/ui/icons/icon-menu-shop.png		asset-outside-export	f50be4957792b7619ffd7eb5876654b6f5c5598a	-
 file:squad/assets/ui/icons/icon-objective-flag-v01.png		asset-outside-export	08ca02968fba2ca2997b5db3654f6d2778a7eee1	-
 file:squad/assets/ui/icons/icon-record-memorial-v01.png		asset-outside-export	81060ac3ddec9e9016930846cc63e17b55c1a544	-
-file:squad/assets/ui/icons/icon-resource-coins.png		asset-outside-export	f1f4c11cf0d1121bf261504db842707c12393f4e	-
+file:squad/assets/ui/icons/icon-resource-coins.png	product.assets.ui.icons.icon-resource-coins	product-export	f1f4c11cf0d1121bf261504db842707c12393f4e	current:assets/ui/icons/icon-resource-coins.png
 file:squad/assets/ui/icons/icon-roster-group-v01.png	product.assets.ui.icons.icon-roster-group-v01	product-export	e2f9e70e62d0c89fb562b1057b6f8c5dacd23a57	current:assets/ui/icons/icon-roster-group-v01.png
 file:squad/assets/ui/icons/icon-settings-gear-v01.png		asset-outside-export	bddc905a442ee673cef61a0d90cb8b2871e10662	-
 file:squad/assets/ui/icons/icon-site-headquarters-v01.png	product.assets.ui.icons.icon-site-headquarters-v01	product-export	613850acdd3991142a221832ecee52877e8ddaa3	current:assets/ui/icons/icon-site-headquarters-v01.png

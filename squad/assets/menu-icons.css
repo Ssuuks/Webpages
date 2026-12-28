@@ -1,0 +1,77 @@
+/* 메뉴 아이콘의 원화와 틀. 같은 기능은 표시되는 화면마다 같은 원화를 참조한다.
+   버튼과 터치 영역의 크기는 화면이 정하고, 원화에 그려진 옛 테두리는 안쪽 그림에서 제외한다. */
+:is(.menu-emblem,.ssd-icon,.village-group-icon){
+  --menu-frame:polygon(22% 0,78% 0,100% 22%,100% 78%,78% 100%,22% 100%,0 78%,0 22%);
+  position:relative;clip-path:var(--menu-frame);
+  background:linear-gradient(155deg,#f1c572,#fff0bb 23%,#b07938 49%,#fbd685 76%,#855126)
+}
+:is(.menu-emblem,.ssd-icon,.village-group-icon)::before,
+:is(.menu-emblem,.ssd-icon,.village-group-icon)::after{
+  content:'';position:absolute;inset:0;background:#26344a;pointer-events:none
+}
+/* 32px 그림에서는 각 변에 1.5px의 테두리. */
+:is(.menu-emblem,.ssd-icon,.village-group-icon)::before{transform:scale(.90625);clip-path:var(--menu-frame)}
+:is(.menu-emblem,.ssd-icon,.village-group-icon)::after{
+  clip-path:var(--emblem-clip,none);transform:translateY(var(--emblem-y,0));
+  background-image:var(--emblem);background-size:var(--emblem-size,100% 100%);
+  background-position:center;background-repeat:no-repeat;background-blend-mode:lighten
+}
+
+[data-nav-group="home"] .village-group-icon{
+  --emblem:var(--product-assets-ui-icons-icon-site-village-v01);
+  --emblem-y:3%;
+  --emblem-clip:polygon(15% 39%,31% 26%,48% 31%,62% 13%,77% 25%,78% 40%,89% 54%,90% 70%,73% 70%,73% 77%,29% 77%,29% 70%,10% 70%,15% 54%)
+}
+[data-nav-group="operations"] .village-group-icon,.ssd-icon-alarm{
+  --emblem:var(--product-assets-ui-icons-icon-site-headquarters-v01);
+  --emblem-y:3%;
+  --emblem-clip:polygon(47% 16%,73% 16%,83% 30%,70% 32%,85% 47%,87% 74%,13% 74%,15% 47%,46% 30%)
+}
+[data-nav-group="training"] .village-group-icon,.ssd-icon-lab{
+  --emblem:var(--product-assets-ui-icons-icon-site-training-v01);
+  --emblem-clip:inset(18% 19% 20% round 18%)
+}
+[data-nav-group="social"] .village-group-icon{
+  --emblem:var(--product-assets-ui-icons-icon-menu-campfire);
+  --emblem-clip:inset(11% 16% 12% round 15%)
+}
+.ssd-icon-map,.hud-map{
+  --emblem:var(--product-assets-ui-icons-icon-menu-map);
+  --emblem-clip:inset(14% 12% 15% round 12%)
+}
+.ssd-icon-gear{
+  --emblem:var(--product-assets-ui-icons-icon-site-maintenance-v01);
+  --emblem-clip:inset(17% 17% 23% round 8%)
+}
+.ssd-icon-settings,.hud-menu{
+  --emblem:var(--product-assets-ui-icons-icon-menu-settings);
+  --emblem-clip:inset(15% round 20%)
+}
+.ssd-icon-save{
+  --emblem:var(--product-assets-ui-icons-icon-wallet-blueprint-v01);
+  --emblem-size:73% auto;--emblem-clip:inset(10% round 18%)
+}
+.ssd-icon-crew,.ssd-icon-upg-start,.hud-mates{
+  --emblem:var(--product-assets-ui-icons-icon-roster-group-v01);
+  --emblem-clip:inset(24% 10% 25% round 15%)
+}
+.ssd-icon-up{
+  --emblem:var(--product-assets-ui-icons-icon-growth-progress-v01);
+  --emblem-clip:inset(24% 18% 23% round 10%)
+}
+.ssd-icon-upg-fire{
+  --emblem:var(--product-assets-ui-icons-icon-battle-attack);
+  --emblem-clip:inset(14% 15% 13% 14% round 10%)
+}
+.ssd-icon-upg-coin{
+  --emblem:var(--product-assets-ui-icons-icon-resource-coins);
+  --emblem-clip:inset(21% 15% 17% round 16%)
+}
+
+/* 보유량 · 가격 · 보상은 작은 재화 그림을 공유한다. 코인 보급은 강화 항목이다. */
+i.hud-art.hud-coins,.coinchip::before,#resRewards [data-icon=coins] span::before{
+  background:var(--product-assets-ui-icons-icon-wallet-coins-v01) center/contain no-repeat
+}
+i.hud-art.hud-parts,#resRewards [data-icon=parts] span::before{
+  background:var(--product-assets-ui-icons-icon-wallet-parts-v01) center/contain no-repeat
+}

@@ -598,13 +598,8 @@
   background-repeat: no-repeat;
 }
 .hud-sortie { background-position: 0 0; }
-.hud-map { background-position: 33.333% 0; }
-.hud-mates { background-position: 66.667% 0; }
 .hud-guard { background-position: 100% 0; }
-.hud-coins { background-position: 0 100%; }
-.hud-parts { background-position: 33.333% 100%; }
 .hud-stars { background-position: 66.667% 100%; }
-.hud-menu { background-position: 100% 100%; }
 
 #scrTown .town-strip { width: calc(100% - max(28px, env(safe-area-inset-left) + env(safe-area-inset-right))); }
 #scrTown #btnPlay {

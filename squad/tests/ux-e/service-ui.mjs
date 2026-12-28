@@ -51,12 +51,13 @@ test('village defence: building, promoting and picking squads lock while saving,
   CLASSES:Object.values(CLASS),CLASS,classOpen:()=>true,classReward:()=>[],GUARD:{reward:{}},BLUEPRINTS:[],BP:{},RAID_CHUNK_NAME:{},raidInfo:()=>({name:'거구',what:'',lead:'',plan:[],region:0}),raidDue:()=>due,guardOn:()=>true,unitSlots:()=>1,unitsOut:x=>x.guard.units.filter(u=>out.includes(u.id)),guardReady:()=>({n:30}),hasScout:()=>false,raidReward:()=>({coin:1,parts:1}),
   autoCalc:()=>({p:.7}),autoOpen:()=>true,autoWhy:()=>'',autoCost:()=>50,sideReward:()=>({coin:1,parts:1}),raidOpts:()=>({}),raidTwistInfo:()=>null,raidKinds:()=>({good:[]}),unitGood:()=>false,facLv:x=>x.fort.fac.tower|0,facCost:x=>x.fort.fac.tower?null:{lv:1,coin:100,parts:0,bpOk:true},facUnlocked:()=>true,squadCost:(x,u)=>({lv:u.grade+1,coin:200,parts:10,bpOk:true}),FACS,FAC:{tower:FACS[0]},syncDefense:()=>false,FACILITY_UNLOCK:{},FACILITY_C02_REWARD:{},defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:canvas});
  get('rdGate').getContext=()=>({drawImage(){}});
- const view=create({data:()=>d,defense:p.send,purchaseFacility:async(id,lv)=>{const r=await p.send({type:'build-facility',id,expectedLv:lv});return r.ok?{ok:true,lv:1}:r;},storyFirst:async()=>{},sfx:p.sfx,toast:p.toast,open(){},goTitle(){},panels(){},story:{},settleAuto:p.send,start(){throw Error('launch during pending');},withWriter:f=>f()});
+ const successes=[];
+ const view=create({data:()=>d,success:t=>successes.push(t),defense:p.send,purchaseFacility:async(id,lv)=>{const r=await p.send({type:'build-facility',id,expectedLv:lv});return r.ok?{ok:true,lv:1}:r;},storyFirst:async()=>{},sfx:p.sfx,toast:p.toast,open(){},goTitle(){},panels(){},story:{},settleAuto:p.send,start(){throw Error('launch during pending');},withWriter:f=>f()});
  view.openSheet();const root=get('rdBody'),btn=t=>button(root,t),picks=()=>walk(root).filter(e=>e.className==='rd-pick');
  btn('짓기').click();btn('짓기').click();btn('2등급으로').click();get('rdGo').click();get('rdAuto').click();
  assert.deepEqual(p.calls,[{type:'build-facility',id:'tower',expectedLv:0}]);assert.ok(btn('짓기').disabled&&btn('2등급으로').disabled&&get('rdGo').disabled&&get('rdAuto').disabled);
  p.resolve({ok:false,why:'STALE'});await flush();assert.ok(p.messages.includes('STALE'));assert.equal(btn('짓기').disabled,false);
- btn('짓기').click();d.fort.fac.tower=1;p.resolve({ok:true});await flush();assert.ok(p.messages.some(x=>x.startsWith('탑 1단계!')));assert.ok(!walk(root).some(e=>e.textContent==='짓기'));
+ btn('짓기').click();d.fort.fac.tower=1;p.resolve({ok:true});await flush();assert.deepEqual(successes,['탑 1단계!']);assert.deepEqual(p.messages,['STALE']);assert.ok(!walk(root).some(e=>e.textContent==='짓기'));
  btn('2등급으로').click();await flush();assert.deepEqual(p.calls.at(-1),{type:'promote',uid:'u1',expectedGrade:1});p.resolve({ok:true});await flush();
  const n=p.calls.length;picks()[1].click();assert.equal(p.calls.length,n,'one place: the other squad steps back first');
  picks()[0].click();assert.deepEqual(p.calls.at(-1),{type:'set-team',uids:[]});out=[];p.resolve({ok:true});await flush();

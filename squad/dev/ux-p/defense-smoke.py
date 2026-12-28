@@ -44,6 +44,10 @@ def check(page):
         expect(loc('#resourceHint')).to_contain_text(part)
     shot('village-folk'); loc('#townPop').tap(); expect(loc('#resourceHint')).to_be_hidden()
     shot('village-alarm')
+    assert page.evaluate("""()=>{
+      const pop = document.querySelector('#townPop').getBoundingClientRect();
+      return pop.height >= 48 && document.querySelector('#raidBand').getBoundingClientRect().top - pop.bottom >= 8;
+    }"""), '주민과 경보 터치 영역'
     loc('#raidBand').tap()
     talk('#scrRaid')
     expect(loc('#scrRaid .village-tabs')).to_be_hidden()
@@ -59,10 +63,12 @@ def check(page):
     wall=loc('#rdBody [data-facility="barricade"] .buy')
     if wall.is_enabled():
         wall.tap()
+        expect(loc('#toast.raid-only')).to_be_visible()
         expect(loc('#rdBody [data-facility="barricade"] b')).to_have_text('바리케이드 1단계')
         expect(loc('#rdTabs [data-panel="facs"]')).to_have_attribute('aria-pressed','true')
         shot('facs-built','#scrRaid')
     loc('#rdBack').tap()
+    assert not loc('#toast.raid-only').is_visible()
     expect(loc('#raidBand')).to_be_visible()
     # 7번째 밤까지 진행한 마을: 지나간 밤의 분대가 모두 합류해 있고, 고를 분대가 자리보다 많다
     page.evaluate(more,[22,70])
@@ -106,6 +112,13 @@ def check(page):
     for _ in range(12):
         if not loc('#rdAuto').is_enabled():break
         loc('#rdAuto').tap(); expect(loc('#scrRaidRes')).to_be_visible(); page.wait_for_timeout(300)
+        assert page.evaluate("""()=>{
+          const guard = document.querySelector('#rrGuard'), town = document.querySelector('#rrTown');
+          const a = getComputedStyle(guard), b = getComputedStyle(town);
+          return a.borderImageSource.includes('button-compact-navy') &&
+            (document.querySelector('#rrAgain').hidden ? b.borderImageSource.includes('button-primary-gold') :
+              a.borderImageSource === b.borderImageSource && guard.offsetHeight === town.offsetHeight && a.fontSize === b.fontSize);
+        }"""), '방어 결과의 주 버튼과 보조 버튼'
         if loc('#rrTitle.won').count():break
         shot('auto-lost'); loc('#rrAgain').tap(); page.wait_for_timeout(300)
     expect(loc('#scrRaidRes')).to_be_visible()

@@ -26,7 +26,7 @@ def home(page, query=""):
         page.wait_for_timeout(300)
         skip = page.locator('#storyVN [data-vn="skip"]')
         if page.locator("#scrNotice").is_visible():
-            title = page.locator("#noticeTitle").inner_text()
+            title = page.locator("#noticeTitle").inner_text().replace("\u00a0", " ")
             page.locator("#scrNotice").get_by_role("button", name=notices[title], exact=True).tap()
         elif skip.is_visible():
             skip.tap()

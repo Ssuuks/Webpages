@@ -537,6 +537,7 @@ function toast(text, ms = 2200, townOnly = false) {
   const el = $('toast');
   el.classList.toggle('town-only',townOnly);
   el.classList.toggle('hero-only',mode==='hero');
+  el.classList.remove('raid-only');
   el.textContent = text;
   el.hidden = false;
   clearTimeout(toastT);
@@ -682,6 +683,7 @@ function revealField() {
 function show(id) {
   if(id!=='scrTown' && $('toast').classList.contains('town-only'))$('toast').hidden=true;
   if(id!=='scrHero' && $('toast').classList.contains('hero-only'))$('toast').hidden=true;
+  if(id!=='scrRaid' && $('toast').classList.contains('raid-only'))$('toast').hidden=true;
   closeResourceHint();
   vnBattleReveal?.cancel();
   vnBattleReveal = null;
@@ -1420,6 +1422,12 @@ function defensePanels(prefix, onPanel) {
   return sync;
 }
 const raidView = createRaidView({
+  // 저장 오류 등 공통 경고는 남기고, 건설·승급 완료 안내만 준비 화면에 한정한다.
+  success: (text, ms) => {
+    if (mode !== 'raid') return;
+    toast(text, ms);
+    $('toast').classList.add('raid-only');
+  },
   panels:defensePanels('rd', panel => raidView.guide(panel)), still: stillHero,
   data: () => data, defense: (c) => ownerAct('M03', c), purchaseFacility, storyFirst: (id) => storyFirst(id), settleAuto: settleAutoRaid, sfx, vibe, toast, story, goTitle: () => goTitle(), returnTown: () => goTitle(false, false, true),
   open: (name, id) => { mode = name; show(id); armHistory(); },
@@ -1720,7 +1728,7 @@ function showUnlocks(list, after, open) {
       text = document.createElement('small'), go = document.createElement('button');
     row.className = 'notice-row';
     icon.className = 'notice-icon'; icon.setAttribute('aria-hidden', 'true');
-    if (MAJOR_ICON[x.icon]) icon.classList.add('ssd-icon-' + MAJOR_ICON[x.icon]); else icon.append(iconEl(x.icon, 3));
+    if (MAJOR_ICON[x.icon]) icon.classList.add('menu-emblem', 'ssd-icon-' + MAJOR_ICON[x.icon]); else icon.append(iconEl(x.icon, 3));
     name.textContent = x.name; text.textContent = x.text;
     go.type = 'button'; go.className = 'btn'; go.textContent = x.label;
     go.addEventListener('click', () => { sfx.click(); $('scrNotice').hidden = true; seen(); open(x); });

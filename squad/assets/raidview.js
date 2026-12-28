@@ -38,7 +38,7 @@ const bpFrom = (d, id) => {
 
 /** 밤 행렬 경보 · 마을 방어 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
-  /* ctx: { data(), defense(command) → M03, purchaseFacility(id, lv), storyFirst(feature), settleAuto(alert), sfx, vibe(p), toast(t, ms), story, open(mode, screenId),
+  /* ctx: { data(), defense(command) → M03, purchaseFacility(id, lv), storyFirst(feature), settleAuto(alert), sfx, vibe(p), toast(t, ms), success(t, ms), story, open(mode, screenId),
      goTitle(), returnTown() 전투를 마치고 돌아가기, start(level, state, meta), withWriter(fn), panels(reset, want) } */
   const D = () => ctx.data();
   let drumFor = '';       // 북소리를 이미 울린 경보(c:k — 한 세션에 한 번)
@@ -249,7 +249,7 @@ export function createRaidView(ctx) {
         if (!res.storage) { ctx.sfx.deny(); ctx.toast(res.why || '수비대 상태가 바뀌었어요. 다시 확인해 주세요.', 2200); }
         return;
       }
-      if (okText) { ctx.sfx.coin(); ctx.toast(okText, 1800); }
+      if (okText) { ctx.sfx.coin(); ctx.success(okText, 1800); }
     } catch (error) {
       console.warn('defense command failed', error);
       ctx.sfx.deny();
@@ -259,7 +259,7 @@ export function createRaidView(ctx) {
   /* 장비는 지은 시설 단계의 합에서 나오므로, 지어서 오르면 함께 알린다 */
   const build = (id, lv, name) => { const up = guardGear(D()); void act(async () => {
     const res = await ctx.purchaseFacility(id, lv);
-    if (res.ok) { ctx.sfx.coin(); ctx.toast(`${name} ${res.lv}단계!${guardGear(D()) > up ? ` 수비대 장비도 ${guardGear(D())}단계가 됐어요` : ''}`, 2200); }
+    if (res.ok) { ctx.sfx.coin(); ctx.success(`${name} ${res.lv}단계!${guardGear(D()) > up ? ` 수비대 장비도 ${guardGear(D())}단계가 됐어요` : ''}`, 2200); }
     return res;
   }); };
   const promote = (u, name) => void act(async () => { await ctx.storyFirst(u.cls); return ctx.defense({ type: 'promote', uid: u.id, expectedGrade: u.grade }); }, `${name} ${u.grade + 1}등급!`);
@@ -305,7 +305,15 @@ export function createRaidView(ctx) {
     return ul;
   }
   function gains(ul, res, joined = 0) {
-    li(ul, rewardText({ ...res, woke: 0 }));
+    const rewards = el('li', 'raid-rewards');
+    for (const [key, label, amount] of [['coins', '코인', res.coin], ['parts', '부품', res.parts]]) {
+      if (key === 'parts' && !amount) continue;
+      const item = el('span'), icon = el('i', 'hud-art hud-' + key);
+      icon.setAttribute('aria-hidden', 'true');
+      item.append(icon, label + ' +' + fmt(amount));
+      rewards.append(item);
+    }
+    ul.append(rewards);
     if (res.bp) li(ul, `${BP[res.bp].name} 설계도를 얻었어요`);
     if (res.woke) li(ul, `새 주민 +${res.woke}명${joined ? ` (함께 싸운 ${joined}명 포함)` : ''} — 밤 행렬에 홀린 사람을 구했어요`);
     for (const id of res.open || []) li(ul, `새 분대: ${CLASS[id].name} 합류`);

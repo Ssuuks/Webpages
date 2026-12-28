@@ -18,7 +18,7 @@ export function villagePlate({ n, lit }, phase = 'day') {
 // product registry, never substitute a separate icon library or duplicate asset.
 export const VILLAGE_UI_ART = Object.freeze([
   'icon-site-village-v01','icon-site-headquarters-v01','icon-site-training-v01','icon-menu-campfire',
-  'icon-roster-group-v01','icon-battle-attack','icon-wallet-coins-v01',
+  'icon-roster-group-v01','icon-battle-attack','icon-resource-coins',
 ].map(id=>productImage('product.assets.ui.icons.'+id)));
 
 /** 저사양은 늘 정지. 기기 동작 감소는 동료 모션 항상 재생(기본 켜짐)이 켜져 있으면 예외. */

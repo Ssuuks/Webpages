@@ -42876,6 +42876,10 @@
       "source": "current:assets/ui/icons/icon-status-star-v01.png"
     },
     {
+      "id": "product.assets.ui.icons.icon-resource-coins",
+      "source": "current:assets/ui/icons/icon-resource-coins.png"
+    },
+    {
       "id": "product.assets.ui.icons.icon-wallet-coins-v01",
       "source": "current:assets/ui/icons/icon-wallet-coins-v01.png"
     },

@@ -48,3 +48,24 @@ test('level-up lives in the campfire only; the lineup screen just leads there',(
   assert.doesNotMatch(lineup,/raise-lead/);
   assert.match(lineup,/ctx\.openGrowth\(id\)/);
 });
+test('menu icons and wallet artwork are shared across screens and cached offline',()=>{
+  const icons=read('assets/menu-icons.css');
+  assert.ok(html.includes('href="./assets/menu-icons.css"'));
+  assert.ok(read('sw.js').includes("'./assets/menu-icons.css'"));
+  const styles=['ssd7','ux-r','settlement','menu-icons'].map(n=>read('assets/'+n+'.css')).join('\n');
+  const roles=[
+    ['icon-menu-map',['.ssd-icon-map','.hud-map']],
+    ['icon-menu-settings',['.ssd-icon-settings','.hud-menu']],
+    ['icon-roster-group-v01',['.ssd-icon-crew','.ssd-icon-upg-start','.hud-mates']],
+    ['icon-site-training-v01',['[data-nav-group="training"] .village-group-icon','.ssd-icon-lab']],
+    ['icon-site-headquarters-v01',['[data-nav-group="operations"] .village-group-icon','.ssd-icon-alarm']],
+    ['icon-wallet-coins-v01',['i.hud-art.hud-coins','.coinchip::before','#resRewards [data-icon=coins] span::before']],
+    ['icon-wallet-parts-v01',['i.hud-art.hud-parts','#resRewards [data-icon=parts] span::before']],
+  ];
+  for(const [asset,selectors] of roles){
+    const ref='var(--product-assets-ui-icons-'+asset+')';
+    assert.equal(styles.split(ref).length-1,1,asset);
+    const rule=icons.split('}').find(block=>block.includes(ref));
+    for(const selector of selectors)assert.ok(rule?.includes(selector),selector);
+  }
+});
