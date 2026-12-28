@@ -52,6 +52,12 @@ export const C02_REGION_DESIGN = [
         "label": "침식 수색 유물",
         "status": "pending",
         "afterStage": 10
+      },
+      {
+        "id": "mortar",
+        "label": "박격포",
+        "status": "pending",
+        "afterStage": 15
       }
     ]
   },
@@ -97,11 +103,6 @@ export const C02_REGION_DESIGN = [
         "status": "pending",
         "afterStage": 5,
         "scene": "br_eutteum_progress_c2_05"
-      },
-      {
-        "id": "mortar",
-        "label": "박격포",
-        "status": "pending"
       }
     ]
   },

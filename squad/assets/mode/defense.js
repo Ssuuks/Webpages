@@ -21,12 +21,14 @@ export function selectRaidMix(k0,c,{raid:RAID,raidK,shuffle,hash,version:VERSION
   const k = raidK(k0);
   const kind = RAID.kinds[k - 1];
   if (kind !== 'mix') return [kind];
+  if (c <= 1 && RAID.nights[k]) return RAID.nights[k].mix.slice();
   return shuffle({ rs: hash(VERSION, 'raidmix', Math.max(1, c | 0), k) }, RAID.kinds.slice(1, 8)).slice(0, RAID.mixOf[k]);
 }
 
 /** 무리 종류에 맞춰 적 물결의 차례를 정한다. */
 export function selectRaidPlan(k0,c,{raid:RAID,raidK,raidMix}) {
   const k = raidK(k0);
+  if (c <= 1 && RAID.nights[k]) return RAID.nights[k].plan.slice();
   const kinds = raidMix(k, c);
   if (kinds.length === 1) return RAID.plan[kinds[0]].slice();
   const out = [];
