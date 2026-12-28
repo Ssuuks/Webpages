@@ -2,7 +2,7 @@
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
   segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf,trimT,segBk} from '../core.js';
-import {CALL} from '../roster.js';
+import {BIOMES,CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
@@ -173,7 +173,10 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,gro
       current.foes=[];current.props=[];current.saws=[];
     }
     Object.assign(current,copy(m.policy));
-    current.mapId=segInfo(k).mapId;   // the renderer picks road art by region, never by the stand-in level
+    // The renderer picks road art, name and music by region, never by the stand-in level. The segment's own boss says
+    // which region it is, so a run saved before the regions were matched keeps its boss, road and name together.
+    const home=m.arena?.boss?.slice('bboss:'.length);
+    current.mapId=BIOMES.some(b=>b.id===home)?home:segInfo(k).mapId;
     current.stats.bossT=m.bossT??0;current.stats.segs=copy(m.segs??[]);current.stats.luck=copy(m.luck??[0,0,0,0]);
     return current;
   };
@@ -182,6 +185,8 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,gro
   const sync=(withEvents=false)=>{
     const st=update(),luckyEvents=withEvents?session.takeLuckyRewardEvents():[];
     syncCampaignView(st,asView,{events:withEvents,luckyRewardIds:luckyEvents.map(e=>e.receiptId)});
+    // Which king the great king looks like is a picture only: kept out of the battle catalog so saved battles stay restorable.
+    if(st.boss?.def==='bboss:grand')st.boss.look=st.mapId+'-king';
     // Click is a committed selected rest/segment support, not a BR attack kit.
     // Show her escort too, without spawning a simulation body or adding effects.
     if(petsOf(m.policy).some(p=>p.id==='click'))st.supportHeroes.push({id:'click',sourceId:'segment:click',segmentOnly:true});

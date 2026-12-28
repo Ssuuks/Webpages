@@ -93,7 +93,7 @@ test('the endless great king changes its fight twice and wears a sprite its regi
   assert.equal(endlessBossDef(6),'bboss:grand');assert.equal(endlessBossDef(12),'bboss:grand');
   for(const seg of [1,2,3,4,5,7])assert.equal(endlessBossDef(seg),'bboss:'+BIOMES[segInfo(seg).biome].id);
   const d=content.battle.require('bboss','bboss:grand').data;
-  assert.equal(actorRegion({group:'boss-named',id:d.look}),segInfo(6).mapId);
+  assert.equal(actorRegion({group:'boss-named',id:segInfo(6).mapId+'-king'}),segInfo(6).mapId);   // endless-product.js dresses it in its region's king
   const phases=new Set(),used=new Set();play('grand',{seconds:120,hp:14000,troops:200,each:s=>{const b=s.view().boss;if(b){phases.add(b.phase);if(b.duel.act)used.add(b.duel.act);}}});
   assert.deepEqual([...phases],[0,1,2]);for(const r of ['rollcall','split','corner'])assert.ok(used.has(r),r+': '+[...used]);
 });

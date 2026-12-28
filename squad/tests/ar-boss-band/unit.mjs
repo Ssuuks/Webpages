@@ -9,8 +9,8 @@ import {BIOMES} from '../../assets/roster.js';
 import {C1_LEVELS,c1BossDef,isMidBossDef,isKingBossDef,midBossOf} from '../../assets/c1.js';
 import {C02_LEVELS,C02_FINAL_BOSS} from '../../assets/c02.js';
 import {c02StageAt} from '../../assets/mode/c02-campaign.js';
-import {segInfo,levelTag,liveBossTag} from '../../assets/core.js';
-import {endlessBossDef} from '../../assets/battle/endless-product.js';
+import {segInfo,levelTag,liveBossTag,newEndless} from '../../assets/core.js';
+import {endlessBossDef,makeEndlessProduct} from '../../assets/battle/endless-product.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
@@ -91,4 +91,14 @@ test('endless bosses are named by their segment grade, not by the stand-in level
   }
   assert.equal(liveBossTag({battleTag:'hard',params:{tag:'super'}}),'hard');
   assert.equal(liveBossTag({params:{tag:'super'}}),undefined);
+});
+
+test('a run saved before the regions were matched keeps its own boss, road and name together',()=>{
+  const run=checkpoint=>makeEndlessProduct({content,runId:'band',growthV3:true,...(checkpoint?{checkpoint}:{screen:newEndless({seed:7,start:64,fire:10,hero:{id:'mungchi',lv:5},build:2,unl:3,gun:'rifle',ammoOpen:['pierce']})})});
+  const fresh=run();assert.equal(fresh.screen.mapId,'desert');
+  for(const [boss,mapId] of [['bboss:forest','forest'],['bboss:lava','lava'],['bboss:desert','desert'],['bboss:grand',segInfo(1).mapId]]){
+    const saved=JSON.parse(JSON.stringify(fresh.checkpoint()));saved.mode.arena.boss=boss;
+    const s=run(saved).screen;assert.equal(s.mapId,mapId,boss);
+    assert.equal(bossBand(1,s.L,'',boss,true,s.mapId).name,BIOMES.find(b=>b.id===mapId).boss.name,boss);
+  }
 });

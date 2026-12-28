@@ -1381,7 +1381,7 @@ const story = createStoryView({
     finish: (id, sessionId, read) => act({ type: 'scene.finish', id, sessionId, read }),
     advance: (id, sessionId, cursor) => act({ type: 'scene.advance', id, sessionId, cursor }),
     continue: continueSceneRoute,
-    active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay, frames: a.frames } : null; },
+    active: () => { const a = app.game().app.sceneSession; return a ? { occurrenceId: a.occurrenceId, sessionId: a.sessionId, cursor: a.cursor, replay: a.replay, title: a.title, frames: a.frames } : null; },
   }, cover: () => cover.hold(), sfx, faceEl: townFaceEl, petFaceEl: (id, sc) => petFaceEl(id, sc), pop: () => townPop(data),
   open: (name, id) => { mode = name; show(id); armHistory(); },
   onFirstRecall: () => { if (mode === 'title' && firstVillageUnlocked()) townView.showFirstReturn(); },
@@ -3302,7 +3302,13 @@ function nextUnlockText(nx) {
   return `다음: ${cond}${what ? ` → ${what}` : ''}`;
 }
 /* 구간 이름: '3구간 · 무너진 도시' */
-function segName(k) { const i = segInfo(k); return `${i.k}구간 · ${BIOMES[i.biome].name}`; }
+/* 구간의 지역. 지금 구간과 방금 끝낸 구간은 화면이 실제로 보여 준 지역(s.mapId)을 따른다 — 지역을 맞추기 전에 저장한 판도 이름과 보스가 어긋나지 않는다 */
+let bossSeg = { seg: 0, mapId: '' };
+function segBiome(k) {
+  const id = s?.endless?.seg === k ? s.mapId : bossSeg.seg === k ? bossSeg.mapId : segInfo(k).mapId;
+  return BIOMES.find((b) => b.id === id) ?? BIOMES[segInfo(k).biome];
+}
+function segName(k) { return `${segInfo(k).k}구간 · ${segBiome(k).name}`; }
 /* 구간이 시작될 때 알림: '정예 보스 · 3구간 · 무너진 도시' */
 /* 39.6 구간 성격: 개편 판만(시드·구간으로 정해져 미리 안다) */
 const MOOD_TEXT = { rich: '풍요: 좋은 칸이 커요', lean: '기근: 나쁜 칸이 커요' };
@@ -3452,6 +3458,7 @@ function prepareEndless() {
   run.fin = { fire: finLv(data, 'fire'), def: finLv(data, 'start') };   // 최종 강화(57.7 — 무한모드에만): 화력 · 방호(시작 병력 칸)
   // 72절(B1): 무한모드에는 2회차에서 배운 것만(2회차를 다 깼거나 시험 주소면 null — 다)
   const learn = endlessParam ? null : learnedOf(data);
+  bossSeg = { seg: 0, mapId: '' };
   restInfo = null; restAck = 0;   // 93절: 지난 판의 정비 보고를 들고 오지 않는다
   const res = resForRun(data, [...(hero ? [hero.id] : []), ...petsForRun().map((p) => p.id)]);   // 단계 3: 공명(원정 판에만 — 없으면 필드도 없다)
   const lab = labOpt(data);   // 연구소(village → lab.js — 8-E3): 고른 갈래 가운데 판 안의 것
@@ -3539,7 +3546,7 @@ async function finishEndless(onWriteFailure) {
   if (got.opened.length) lines.push(['새로 열림', `${got.opened.join(', ')} — 다음 판부터`]);
   if (got.paid && (townEventDue() || townScene())) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
   fieldView.renderResult(got.news, 'lab');
-  renderResultStats(lines,{stage:`침식 수색 · ${e.seg}구간`,region:i.biome,won:false,hero:st.hero?.id});
+  renderResultStats(lines,{stage:`침식 수색 · ${e.seg}구간`,region:BIOMES.indexOf(segBiome(e.seg)),won:false,hero:st.hero?.id});
   fillResDmg(true);   // 39.3: 무한모드 — 출처별 피해·잃은 병력·구간별 병력 곡선
   $('resNear').hidden = true;
   const cause = CAUSE[s.cause] || CAUSE.foe;
@@ -3844,7 +3851,7 @@ function renderPick() {
 /* 93절 정비 보고: 보스를 잡은 뒤 카드보다 먼저 한 번(눌러야 넘어간다) — 의용군 합류 · 마을에 정착 · 다음 구간 출발 병력 · 코인.
    restInfo = 그 보스의 'rest'(core trimB) + 'segClear'(코인) + 'bossClear'(보스전 결과). restAck = 이미 넘긴 구간 */
 let restInfo = null, restAck = 0, restAt = 0;
-function restRegion(seg) { const i = segInfo(seg); return { i, R: LORE.region[BIOMES[i.biome].id] || { town: BIOMES[i.biome].name, free: '' } }; }
+function restRegion(seg) { const biome = segBiome(seg); return { i: segInfo(seg), biome, R: LORE.region[biome.id] || { town: biome.name, free: '' } }; }
 function restRows(r) {
   const rows = [];
   if (r.secs != null) rows.push(['보스전', `${r.secs}초 · ${r.perfect ? '완벽!' : r.close ? '아슬아슬!' : r.lost > 0 ? `−${fmtN(r.lost)}명` : '깔끔'}`, r.perfect ? 'gold' : '']);
@@ -3862,8 +3869,8 @@ function restText(r) { return restRows(r).map(([a, b, , c]) => `${a} ${b}${c ? `
 function restFull() {
   const r = restInfo;
   if (!r) return null;
-  const { i, R } = restRegion(r.seg);
-  return { ...r, R, head: `${R.town} 해방!`, kind: `${r.seg}구간 · ${bossNameOf(i.L, i.tag, BIOMES[i.biome])} 격파 · 정비 보고` };
+  const { i, biome, R } = restRegion(r.seg);
+  return { ...r, R, head: `${R.town} 해방!`, kind: `${r.seg}구간 · ${bossNameOf(i.L, i.tag, biome)} 격파 · 정비 보고` };
 }
 function renderRest() {
   const r = restFull();
@@ -3876,7 +3883,7 @@ function renderRest() {
   box.replaceChildren();
   total.replaceChildren();
   $('restScroll').scrollTop=0;
-  $('pickRest').style.setProperty('--result-scene','var(--product-assets-town-story-'+resultRegions[segInfo(r.seg).biome%resultRegions.length]+')');
+  $('pickRest').style.setProperty('--result-scene','var(--product-assets-town-story-'+resultRegions[BIOMES.indexOf(segBiome(r.seg))%resultRegions.length]+')');
   for (const [a, b, cls, sub] of restRows(r)) {
     const d = document.createElement('div');
     if (cls) d.className = cls;
@@ -4584,7 +4591,7 @@ async function resumeOwned() {
   if(pendingRun()?.id!==r.id){renderTitle();return;}
   ownedRunId = r.id;
   attract = false;
-  s = st;
+  s = st; bossSeg = { seg: 0, mapId: '' };
   restInfo = null; restAck = 0;   // 93절: 이어 한 판은 정비 보고 없이 카드로(보고는 그 자리에서 한 번)
   if (endless) {
     run = { id: r.id, mode: 'endless', seed: r.seed, L: s.L, start: r.start, fire: r.fire, support: 0, hero: r.hero || null, worst: null, arenaN: 0 };
@@ -5657,6 +5664,7 @@ function updateHud() {
   $('hud').classList.toggle('live-hud-paused',mode!=='play'||guideHold);
   $('hud').classList.toggle('live-hud-boss-active',!$('bossBar').hidden);
   const region=s.raid?'':screenBiome(s,runCycle).name;
+  if(s.endless&&s.boss&&!s.boss.dead)bossSeg={seg:s.endless.seg,mapId:s.mapId};
   if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
   updateLiveStatus(s,renderer.skillIntroActive);
   const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}`:'';
