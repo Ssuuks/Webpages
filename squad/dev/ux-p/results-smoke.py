@@ -17,14 +17,15 @@ window.previewResult = variant => {
     renderPauseUnits();renderPauseRestart();show('scrPause');pSpMore();
     return;
   }
+  const fall={c:1,k:1,how:'direct',breach:2,limit:5,gone:Math.min(3,townPop(data))};
   if(variant==='repair'){
     const broken={id:'barricade',level:1,state:'BROKEN',contribution:{absorbed:4}};
-    raidView.finish({phase:'lost',raid:{c:1,k:1,front:true,facilities:[broken]},squad:{n:0}},{start:40},{});
+    raidView.finish({phase:'lost',raid:{c:1,k:1,front:true,facilities:[broken]},squad:{n:0}},{start:40},{fall});
     return;
   }
   if(variant.startsWith('raid')){
     raidView.finish({phase:variant==='raid-win'?'won':'lost',raid:{c:1,k:1,front:true},squad:{n:24}},
-      {start:40},{coin:170,parts:2,open:[],rec:{},woke:2});
+      {start:40},{coin:170,parts:2,open:[],rec:{},woke:2,fall:variant==='raid-win'?null:fall});
     return;
   }
   if(['pick','rest','rest-relic'].includes(variant)){
@@ -50,7 +51,7 @@ window.previewResult = variant => {
   mode='result';
   $('scrResult').classList.toggle('lost',!won);
   $('resTitle').toggleAttribute('data-endless',endless);
-  $('resTitle').textContent=endless?'무한모드 끝':won?'승리!':'패배';
+  $('resTitle').textContent=endless?'침식 수색 끝':won?'승리!':'패배';
   $('resStars').hidden=!won;
   [...$('resStars').children].forEach((el,i)=>el.classList.toggle('on',i<2));
   $('resCause').hidden=won;
@@ -59,7 +60,7 @@ window.previewResult = variant => {
   const lines=[['처치','75'],['획득 코인',won?'+170':'+12'],['최대 병력','129명']];
   if(won)lines.push(['남은 병력','98명'],['부품','+5 (대왕 첫 격파)']);
   if(endless)lines.push(['잡은 보스','12 · 최고 기록!'],['부품','+3'],['이정표 첫 보상','부품 +10 · 시작 유물 무료 1번'],['신호','뭉치 +1<br>모루 +1']);
-  renderResultStats(lines,{stage:endless?'무한모드 · 13구간':'1장 · 레벨 15 · 모래 고개',region:0,won,stars:won?2:0,hero:won?'fox':'mungchi'});
+  renderResultStats(lines,{stage:endless?'침식 수색 · 13구간':'1장 · 레벨 15 · 모래 고개',region:0,won,stars:won?2:0,hero:won?'fox':'mungchi'});
   show('scrResult');
 };
 """
@@ -120,7 +121,13 @@ with sync_playwright() as pw:
                 if variant=='raid-win':
                     for key in ('coins','parts'):
                         expect(page.locator('.raid-rewards .hud-'+key)).to_be_in_viewport(ratio=1)
-                expect(page.locator('#rrTown')).to_be_in_viewport(ratio=1)
+                    for key in ('rrGuard','rrTown'):
+                        expect(page.locator('#'+key)).to_be_in_viewport(ratio=1)
+                    assert page.evaluate("getComputedStyle(rrGuard).borderImageSource === getComputedStyle(rrTown).borderImageSource")
+                else:
+                    for key in ('rrAgain','rrAccept'):
+                        expect(page.locator('#'+key)).to_be_in_viewport(ratio=1)
+                    expect(page.locator('#rrTown')).to_be_hidden()
             elif variant.startswith('rest'):
                 expect(page.locator('#restOk')).to_contain_text('유물' if variant=='rest-relic' else '카드')
                 if variant=='rest':

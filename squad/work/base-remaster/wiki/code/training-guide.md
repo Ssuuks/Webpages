@@ -12,11 +12,10 @@
 | --- | --- | --- | --- |
 | `atLevel` |  |  |  |
 | `heroBasicStats` | 공개 |  | 대장의 레벨별 기본 공격 수치(피해 · 간격 · 사거리)를 셈한다 |
-| `heroGrowthForPlayer` | 공개 |  | Product screens use the same growth data without internal engine/version jargon |
+| `heroGrowthForPlayer` | 공개 |  | 화면에 보일 대장 성장 기준 |
 | `heroGrowthOf` | 공개 |  |  |
 | `hitBonus` |  |  | 해당 타격 피해의 100% 추가 = 피해 2배 |
 | `joinCombatNotes` | 공개 |  | 합류 소개도 편성 화면과 같은 레벨별 설명에 충전 시간만 덧붙인다 |
-| `oneLine` |  |  |  |
 | `per10` |  |  | 레벨 · 성마다 달라지는 값이 보이게 소수 한 자리까지 |
 | `rounded` |  |  | 화면의 수치는 소수 한 자리까지 |
 | `sameTarget` |  |  | 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%' |

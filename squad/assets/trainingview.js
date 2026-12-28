@@ -379,7 +379,7 @@ export function createTrainingView(ctx) {
       const blocked = st.maxed || st.locked;
       const fin = ctx.finalOf?.(u);
       if (fin) {   // 최종 강화(무한모드 효과): 같은 줄에 +N 단계와 가격
-        list.append(row({ lead: icon('upg-' + u.id), title: `${u.id === 'coin' ? '코인 보급' : u.name} · ${fin.name} +${fin.n}`, desc: `+${fin.n} → +${fin.n + 1} · 무한모드 ${fin.what} ${fin.next}`,
+        list.append(row({ lead: icon('upg-' + u.id), title: `${u.id === 'coin' ? '코인 보급' : u.name} · ${fin.name} +${fin.n}`, desc: `+${fin.n} → +${fin.n + 1} · 침식 수색 ${fin.what} ${fin.next}`,
           right: price(fin.cost), disabled: d.coins < fin.cost, onClick: () => ctx.buyFinal(u) }));
         continue;
       }

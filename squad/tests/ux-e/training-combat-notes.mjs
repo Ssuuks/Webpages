@@ -94,10 +94,10 @@ test('short effect copy keeps the reference troops, the mode, the gate kind and 
   const line=(mode,step,x)=>`${mode} ${step}마다 +${x.pct}%`;
   for(const id of Object.keys(HEROES)){
     const text=heroGrowthForPlayer(id)[1], role=heroGrowthOf(id)[0];
-    if(role==='공격형')assert.equal(text,[line('본편',`${p.kills}처치`,p),line('무한모드',`${e.kills}처치`,e)].join('\n'),id);
-    else if(role==='방어형')assert.equal(text,[line('본편',`${p.mm/WORLD_UNIT_MM}m 전진`,p),line('무한모드',`${e.mm/WORLD_UNIT_MM}m 전진`,e)].join('\n'),id);
+    if(role==='공격형')assert.equal(text,[line('본편',`${p.kills}처치`,p),line('침식 수색',`${e.kills}처치`,e)].join('\n'),id);
+    else if(role==='방어형')assert.equal(text,[line('본편',`${p.mm/WORLD_UNIT_MM}m 전진`,p),line('침식 수색',`${e.mm/WORLD_UNIT_MM}m 전진`,e)].join('\n'),id);
     if(role!=='운영형')assert.equal(heroGrowthForPlayer(id)[3],`최대 +${MAX_GROWTH_BONUS_PCT}%`,id);
-    if(role==='운영형')assert.match(text,/본편·무한모드 모두 병력이 많을수록/,id);
+    if(role==='운영형')assert.match(text,/본편·침식 수색 모두 병력이 많을수록/,id);
   }
   for(const text of [HEROES.click.skill.text(1),trainingCombatNotes('click',1).skill]){
     assert.match(text,/지금 병력의 8% 즉시 합류/);   // v2.133.0: 모든 모드가 지금 병력 기준
@@ -150,4 +150,18 @@ test('ability descriptions use the catalog for distances, timing, recovery and d
     assert.ok(text.includes(def.duration+'초간 시설 공격력 +'+Number(((siege.value[lv-1]-1)*100).toFixed(1))+'%'));
     assert.doesNotMatch(text,/게이트/);
   }
+});
+
+test('basic effects and end-of-run support use their own game data', async () => {
+  const { BUILD, PETS, petP, starPetLv } = await import('../../assets/roster.js');
+  for (let star=1;star<=5;star++) {
+    const lv=starPetLv(star);
+    const keep=BUILD.trim.keep*100+PETS.click.stay[lv-1];
+    assert.ok(trainingCombatNotes('click',1,lv).support.includes(keep+'%'));
+    const chance=Math.round(petP('puppy',lv)*1000)/10;
+    assert.ok(trainingCombatNotes('puppy',1,lv).support.includes('코인 2배 확률 '+chance+'%'));
+  }
+  for (const id of ['newt','eutteum','click']) assert.match(trainingCombatNotes(id,1).passive,/일반 적 밀치기/);
+  assert.match(trainingCombatNotes('puppy',1).passive,/일반 적 끌어당기기/);
+  assert.doesNotMatch(trainingCombatNotes('fox',1).passive,/밀치기/);
 });

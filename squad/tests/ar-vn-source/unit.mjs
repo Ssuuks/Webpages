@@ -10,23 +10,24 @@ import {C02_PREVIEW_REGIONS} from '../../assets/catalog/c02-vn.generated.js';
 import {appCatalog} from '../../assets/app/catalog.js';
 import {SCENES} from '../../assets/story.js';
 import {narrativeSceneId} from '../../assets/domain/scene.js';
+import {RAID_AT} from '../../assets/c1.js';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const manifest=JSON.parse(read('work/base-remaster/narrative-intake.json'));
 test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,413);
- assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat'].includes(e.source.approval)));
+ assert.equal(defs.length,421);
+ assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat','pending-user-merge-2026-12-28'].includes(e.source.approval)));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
   assert.ok(d.data.frames.every(f=>f.visual.background||f.visual.cg));
  }
  for(const id of ['narrative-scene:prologue','narrative-scene:c1p02_ep0','narrative-scene:br_p03_city_entry','narrative-scene:br_p04_forest_entry','narrative-scene:br_p05_volcano_entry','narrative-scene:c1p06_ep1'])
   assert.ok(defs.some(d=>d.id===id),id);
- for(const id of ['br_cat_discover','br_sprite_discover','br_puppy_discover'])
+ for(const id of ['br_cat_discover','br_sprite_discover','br_puppy_discover','br_eutteum_discover'])
   assert.ok(defs.some(d=>d.id==='narrative-scene:'+id),id);
- for(const id of ['br_mungchi_discover','br_newt_discover','br_eutteum_discover'])
+ for(const id of ['br_mungchi_discover','br_newt_discover'])
   assert.ok(!defs.some(d=>d.id==='narrative-scene:'+id),id);
  const first=manifest.entries.find(e=>e.id==='prologue'),firstDef=defs.find(d=>d.id==='narrative-scene:prologue');
  const rows=parseSource(sourceBlock(read(first.source.path),first),first,manifest.voices);
@@ -44,9 +45,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 413 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 421 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,413);
+ assert.equal(manifest.entries.length,421);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -69,7 +70,11 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  has('fox','그래요, 가 봐요. 틀리면 뭉치 씨 고기는 이슬이 거예요.');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
  assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi','mungchi']);
- for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&!f.visual.cg)assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
+ // The night broadcast is a voice, never a person: mid-screen words, nobody standing there (2026-12-28 user decision).
+ const heard=[...frames,...C02_PREVIEW_REGIONS.flatMap(r=>r.scenes.flatMap(x=>x.frames))].filter(f=>f.who==='bcast');
+ assert.equal(heard.length,7);
+ for(const f of heard)assert.deepEqual([f.type,f.blackout,f.visual.actors??[]],['center_text',false,[]],f.text);
+ for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='bcast'&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&!f.visual.cg)assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
@@ -117,7 +122,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2232);
+ assert.equal(frames.length,2321);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -270,7 +275,12 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.doesNotMatch(t('br_p06_empty_costume'),/빈 탈|안은 비어|쓰러지고 탈/);
  assert.match(t('c1p06_empty_costume_after'),/안은 비어 있(?:다|었다)/);
  assert.equal(value('c1p06_empty_costume_after','max-cleared-level'),115);
- assert.ok(s('c1p06_empty_costume_after').priority<s('ending1').priority&&s('ending1').priority<s('c1p06_ep9').priority);
+ assert.ok(s('c1p06_empty_costume_after').priority<s('ending1').priority&&s('ending1').priority<s('br_eutteum_discover').priority&&s('br_eutteum_discover').priority<s('c1p06_ep9').priority);
+ // The pierce ammo opens with the ending, so the one who brings it must be there. Support opens at the C02 departure, not here.
+ assert.equal(s('br_eutteum_discover').trigger,'ending');assert.match(t('br_eutteum_discover'),/선물이야[\s\S]*관통탄/);
+ assert.doesNotMatch(t('c1p06_ep9'),/같이 나갈 수 있어/);
+ // Jjallang says why she stays, and C02 picks up from the same sign.
+ assert.match(t('c1p06_empty_costume_after'),/치우고 갈게[\s\S]*팻말을 뒤집었다/);
  // Bingsu's two C01 hints are the ones C02 answers. The gap in the radio log had no answer, so it stays out.
  assert.doesNotMatch(t('dawn1_2'),/무전 기록|대침식|돌아봤다/);
  assert.match(t('boss_p02_l15'),/교대 왔다!.*……교대 아니야/s);
@@ -460,18 +470,18 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to their witnessed beats',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 20, "p02-village-volunteers", "town-yard-fire", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
+ const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 22, "p02-village-volunteers", "town-yard-fire", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
    assert.deepEqual(picked.visual,{background:bg,cg:slug,actors:[]},id);
    assert.ok(def.frames.some(f=>f.visual.cg===slug),id);
    if(id==='raid_form'){
-     assert.match(def.frames[18].text,/출격을 말렸던 주민이 먼저 손을 들었다/);
-     assert.equal(def.frames[18].visual.cg,undefined);
-     assert.equal(def.frames[19].visual.cg,undefined);
+     assert.match(def.frames[20].text,/출격을 말렸던 주민이 먼저 손을 들었다/);
+     assert.equal(def.frames[20].visual.cg,undefined);
+     assert.equal(def.frames[21].visual.cg,undefined);
      assert.match(defs.get('c1p02_ep0').frames[7].text,/그사이에 뭐라도 오면요/);
-     assert.match(def.frames[19].text,/여긴 제 집/);
+     assert.match(def.frames[21].text,/여긴 제 집/);
      assert.match(def.frames[frame+1].text,/여덟, 아홉, 열/);
      assert.deepEqual(def.frames[frame+1].visual,picked.visual);
    }
@@ -491,7 +501,11 @@ test('first defense restores the established night backdrop and preserves the re
  const raid=defs.find(d=>d.id==='narrative-scene:raid_form');
  const before=defs.find(d=>d.id==='narrative-scene:dawn1_1');
  const later=defs.find(d=>d.id==='narrative-scene:ending1');
- assert.equal(raid.data.frames.length,24);
+ assert.equal(raid.data.frames.length,26);
+ // The night broadcast always comes first and the drums follow, so players learn that one brings the other.
+ const order=(id,...re)=>{const f=defs.find(d=>d.id==='narrative-scene:'+id).data.frames,at=re.map(r=>f.findIndex(x=>r.test(x.text)));assert.ok(at.every((n,i)=>n>=0&&(!i||n>at[i-1])),id+' '+at);};
+ order('raid_form',/모시러 갑니다/,/북소리/,/줄지어 올라왔다/);order('c1p03_broadcast_first',/모시러 가겠습니다/,/이게 먼저였어/,/북소리/);
+ assert.equal(defs.find(d=>d.id==='narrative-scene:c1p03_broadcast_first').data.condition.children[1].value,RAID_AT[2],'it plays on the return that brings the third raid');
  const woods=defs.find(d=>d.id==='narrative-scene:c1p04_ep6');
  assert.equal(woods.data.frames.length,5);
  assert.ok(woods.data.frames.every(f=>f.who!=='bogeul'));
@@ -521,7 +535,9 @@ test('power return and P06 restore the established lit village backdrop',()=>{
  const defs=productNarrativeDefinitions();
  const frames=id=>defs.find(d=>d.id==='narrative-scene:'+id).data.frames;
  assert.ok(frames('dawn1_5').every(f=>f.visual.background==='town-lit'));
- assert.ok(frames('c1p06_ep9').every(f=>f.visual.background==='town-lit'));
+ // The village grows on screen: a dirt lane when the newcomers arrive, the paved lit street once their houses stand.
+ assert.deepEqual([...new Set(frames('c1p06_ep9').map(f=>f.visual.background))],['town-lane','town-lit']);
+ assert.match(frames('c1p06_ep9').find(f=>f.visual.background==='town-lit').text,/집이 올라갔다/);
  // The morning talk happens in the village; the park only appears once the squad arrives.
  assert.ok(frames('c1p06_ep1').slice(0,16).every(f=>f.visual.background==='town-plaza'));
  assert.ok(frames('c1p06_ep1').slice(16).every(f=>f.visual.background==='p06-entrance'));
@@ -688,7 +704,7 @@ test('no condition waits for a scene that does not exist',()=>{
 const reviewedCgSpans={
  'prologue-awakening':['prologue',1,3],
  'p01-settlement-bag':['p01_settlement',5,7],
- 'p02-village-volunteers':['raid_form',20,23],
+ 'p02-village-volunteers':['raid_form',22,25],
  'p04-drying-cloth':['c1p04_ep8',0,0],
  'p06-empty-costume':['c1p06_empty_costume_after',0,0],
  'p06-empty-chair':['ending1',16,19],

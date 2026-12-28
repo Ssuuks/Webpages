@@ -152,6 +152,18 @@ cases.extend([
         {"text": "따뜻한 그릇", "background": "town-lit", "actor": "mungchi", "count": 2},
     ]},
 ])
+# Real product lines with authored upper framing: assert the new native square
+# file (not a blown-up fullbody crop), at all three mobile viewports.
+cases.extend([
+    {"name": "native-upper-cat", "scene": "narrative-scene:boss_p03_l10", "sizes": all_sizes, "steps": [
+        {"text": "…저한테요.", "background": "p03-street", "actor": "cat", "framing": "upper",
+         "file": "cat-vn-upper-base-v01.webp", "native_upper": True, "count": 1},
+    ]},
+    {"name": "native-upper-sprite", "scene": "narrative-scene:boss_p04_l10", "sizes": all_sizes, "steps": [
+        {"text": "이슬은 이 일을 기억할 것입니다.", "background": "p04-forest", "actor": "sprite", "framing": "upper",
+         "file": "sprite-vn-upper-serious-v01.webp", "native_upper": True, "count": 1},
+    ]},
+])
 selection = os.environ.get("VN_SCENE_CASES")
 if selection:
     names = set(selection.split(","))
@@ -270,6 +282,15 @@ try:
                         if step.get("file"):
                             assert step["file"] in (actor.get_attribute("src") or ""), case["name"]
                         assert actor.evaluate("img => getComputedStyle(img).objectFit") == "contain", case["name"]
+                        if step.get("native_upper"):
+                            expect(actor).to_have_class(re.compile(r"\bvn-upper-native\b"))
+                            assert actor.evaluate("img => img.naturalWidth === img.naturalHeight && img.naturalWidth >= 1024")
+                            bounds, clip_bounds = actor.bounding_box(), stage.bounding_box()
+                            # A close-up fills most of the stage height, centred; hands may leave the sides.
+                            assert bounds and clip_bounds and bounds["height"] >= clip_bounds["height"] * .7
+                            assert abs(bounds["x"] + bounds["width"] / 2 - clip_bounds["x"] - clip_bounds["width"] / 2) <= 1
+                            assert bounds["y"] >= clip_bounds["y"] - 1
+                            assert bounds["y"] + bounds["height"] <= clip_bounds["y"] + clip_bounds["height"] + 1
                     else:
                         assert actors.count() == 0, case["name"]
                     assert page.locator('#storyVN .vn-actor[data-actor="cmd"]').count() == 0

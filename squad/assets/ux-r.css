@@ -448,7 +448,7 @@
 
 /* 3. 버튼: 보조 = button.compact.navy 9-slice, 높이 48, 16/700 */
 :is(#scrLanding,#scrLevels,#scrCard,#scrPause,#scrNotice,#scrSet,#scrBackup,#scrLoad,#scrNotes,#scrLog,#scrHero,#scrResult,#scrSocial):not(.field-screen) :is(.btn,.back,.card-hero):not(.primary):not(.lv):not(.ux-bond-stage):not(.ld-opt):not(.hero-pick):not(.deck-slot),
-#scrRaidRes #rrGuard,#scrRaidRes #rrTown,
+#scrRaidRes #rrGuard,#scrRaidRes #rrTown,#scrRaidRes #rrAccept,#scrRaid .rd-accept,
 #resumeCard .btn:not(.primary){
   display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
   min-height:48px;height:auto;padding:4px 8px;margin:0;

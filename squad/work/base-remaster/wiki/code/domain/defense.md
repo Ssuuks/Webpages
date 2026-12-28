@@ -11,10 +11,12 @@ AR-I-M03: permanent defense owner
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `blocked` |  |  |  |
+| `comeBack` |  |  | 막으면 앞서 끌려간 사람도 행렬에서 함께 돌아온다 |
 | `cost` |  |  |  |
 | `createDefense` | 공개 |  | 방어전 · 수비대 · 방어시설 기록의 처음 값을 만든다 |
 | `credit` |  |  |  |
 | `drawBlueprint` |  |  | 막은 밤의 설계도(직접 · 자동 같다): 처음이면 그 밤의 것, 이미 있으면 확률로 아직 없는 것 하나 |
+| `fell` |  |  | 진 방어 하나를 적는다 |
 | `findUnit` |  |  |  |
 | `guardStock` | 공개 |  | guard.bp read field, derived from M04 balances (never stored in M03) |
 | `opens` |  |  |  |

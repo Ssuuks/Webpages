@@ -22,6 +22,8 @@
 | `defaults` | 공개 |  | 옛 한 덩어리 저장 모양의 처음 값을 만든다 |
 | `end2Done` | 공개 |  |  |
 | `endedCycles` | 공개 |  | 끝낸(엔딩을 본 것으로 치는) 가장 높은 회차 |
+| `endlessEntered` | 공개 |  | 무한모드로 출격할 수 있는지 본다 |
+| `endlessReady` | 공개 |  | 무한모드를 소개할 때가 됐는지 본다(2장 엔딩 뒤) |
 | `endlessUnlocks` | 공개 |  | 무한모드 빌드의 해금(단계 해금 기획서 1절) |
 | `finLv` | 공개 |  | 최종 강화(57.7): 그 강화가 최종 상한(CAPS.upgFinal)이면 열린다 |
 | `finOpenFor` | 공개 |  | 기본 강화를 끝까지 올려 최종 강화가 열렸는지 본다 |
@@ -45,6 +47,7 @@
 | --- | --- | --- | --- |
 | `CYCLE_LEVELS` | 공개 |  | 회차 하나는 L1~CYCLE_LEVELS |
 | `CYC_LEVELS` | 공개 |  | C01 115, C02 90 (the final arena is release-gated); legacy patrol remains 60 |
+| `ENDLESS_SCENE` | 공개 |  | 무한모드 출격 자체는 2장 엔딩 뒤 소개 장면을 보면 열린다(2026-12-28 사용자 결정) |
 | `LAST_CAMPAIGN_CYCLE` | 공개 |  |  |
 | `SAVE_V` | 공개 |  |  |
 | `UPGRADES` | 공개 |  | 강화 |

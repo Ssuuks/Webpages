@@ -165,5 +165,157 @@
         "sha256": "3ebf4c3e0983a28397c3949a13d5a71ba9ba04b8317043a1c3b2f66e4365e6cf"
       }
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.newt.vn.upper.base",
+      "path": "squad/art-concepts/br-character/newt/newt-vn-upper-base-v01.webp",
+      "sha256": "87edb02411990308212437a2413cfc4b11a70575b04933334dab9f7bff60fa38",
+      "bytes": 331034,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/newt/newt-vn-base-v02-proportion.webp",
+      "sourceSha256": "4f270ee470a865f2b0f364805e20d9126ad1affd105dc1c01a4f69af41c1f226",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "newt-base.png",
+      "originalPngSha256": "29e4e25119cbfeafbee238896c24d86040b8e0e83ff0e56732967129fb133b16",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        66,
+        70,
+        952,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.newt.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/newt/newt-vn-upper-happy-v01.webp",
+      "sha256": "7a87c9ef436eafadf9377a9bcca5848a76afeeb972bef9ef667f57d8ff498c45",
+      "bytes": 347704,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/newt/newt-vn-pose-happy-v02-proportion.webp",
+      "sourceSha256": "7cb6458bcf231e89ab68870207cba41f8ab63fa9c67017e882cb3e900a0cf286",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "newt-happy.png",
+      "originalPngSha256": "a356ecfdffbef23c9f9ff2a6a8e286323d5ccb2c902ac3ee86a8bb62e9f5d02b",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        44,
+        72,
+        950,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.newt.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/newt/newt-vn-upper-sad-v01.webp",
+      "sha256": "f208d64136c4ebc76a85d7b5d37f76306d6657d6313d4a0275eab3e2980b217b",
+      "bytes": 256828,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/newt/newt-vn-pose-sad-v02-proportion.webp",
+      "sourceSha256": "72b3c150ca258fd2a906119776c4d959441d11204dd39e8cc6a15daea9bc4730",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "newt-sad.png",
+      "originalPngSha256": "74a83590eb4f843fa4154574e87af4ede7cdaac20ba3d76ab3799321b3769e43",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        229,
+        69,
+        805,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.newt.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/newt/newt-vn-upper-serious-v01.webp",
+      "sha256": "8587b06ed7fb541934e4a931b8a5965a566a8687c8c84dc204cbda4ca48b184a",
+      "bytes": 343298,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/newt/newt-vn-pose-serious-v02-proportion.webp",
+      "sourceSha256": "5c63dfed2f9f551bc5637fa1d549aa3bd85e67347751413b75de0868b8f43d70",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "newt-serious.png",
+      "originalPngSha256": "6366d7a973fd36f971fc887740e4e4d5a7ab6a191df2003788905c556c907250",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        116,
+        68,
+        954,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.newt.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/newt/newt-vn-upper-signature-v01.webp",
+      "sha256": "1ce44d3b1c2383d614f07c15eb95616162034e5254c82d202431beb05fd770e4",
+      "bytes": 351374,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/newt/newt-vn-pose-signature-v02-proportion.webp",
+      "sourceSha256": "f9fdbdf3454e0bbf627f9cac9d3585afefb5ecbb8c1c1825ad18d464bf7a59cd",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "newt-signature.png",
+      "originalPngSha256": "a69db183821aaf144fe4d5d86c7ee3a2296f557c1635ecc6d6a9a650ad06e286",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        60,
+        70,
+        966,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }

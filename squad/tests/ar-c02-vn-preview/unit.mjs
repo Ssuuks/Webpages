@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,413);
+  assert.equal(productNarrativeDefinitions().length,421);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
@@ -85,7 +85,7 @@ test('late chapter two keeps the order in which people learn things, and Haru st
 // 2026-12-26 사용자 승인: 2장의 가벼운 장면. 웃음은 정해진 자리에만 두고, 마지막에 한 번 뒤집힌다.
 test('light chapter-two beats set up the parade line and the ending, and stay out of the grave scenes',()=>{
   const at=id=>scenes.indexOf(byId(id));
-  for(const [id,after,stage] of [['c02p03_kong','dawn2_2',7],['c02p04_half','c02p03_memorial',3],['c02p04_watch','c02p03_memorial',13],
+  for(const [id,after,stage] of [['c02p03_kong','dawn2_2',10],['c02p04_half','c02p03_memorial',3],['c02p04_watch','c02p03_memorial',13],
     ['c02p05_guest','c02p04_evidence',7],['c02p06_bite','chief56',3],['c02p06_late','chief56',8]]){
     const s=byId(id);assert.deepEqual([s.after,s.afterStage,s.optional],[after,stage,true],id);
   }
@@ -229,23 +229,23 @@ test('early field beats are chapter cards, without adding hard dependencies to l
   assert.match(text('c02p03_approach'),/따라와/);
   assert.doesNotMatch(text('c02p03_trace'),/따라와/);
   // 이슬 talks casually with the squad in both chapters; the one formal line is her running joke.
-  const formal=scenes.flatMap(s=>s.frames).filter(f=>f.who==='sprite'&&/(요|니다|세요)[.?!]?$/.test(f.text)).map(f=>f.text);
+  const formal=[...scenes.flatMap(s=>s.frames),...publishedCatalog.require('narrative-scene','narrative-scene:c2_unlock_dispatch').data.frames].filter(f=>f.who==='sprite'&&/(요|니다|세요)[.?!]?$/.test(f.text)).map(f=>f.text);
   assert.deepEqual(formal,['……이슬은 이 일을 기억할 것입니다.']);
 });
 
 import {labOpen} from '../../assets/lab.js';
+import {supportOpen} from '../../assets/mates.js';
 test('P05 unlock reactions reuse authored lines and play one at a time between the confession and the parade',()=>{
-  const shock=byId('br_eutteum_progress_c2_03'), research=byId('c02p05_research');
-  for(const maxL of [70,71,75,76,80,81])assert.equal(labOpen({cyc:{2:{maxL}}}),maxL>=81);
+  const shock=byId('br_eutteum_progress_c2_03');
+  // The laboratory spends what field requests earn, so it follows the first finished one after the ending.
+  for(const [endSeen,quest,open] of [[1,{1:1},false],[2,{},false],[2,{1:1},true]])assert.equal(labOpen({endSeen,quest,cyc:{2:{maxL:91}}}),open);
   assert.equal(shock.source.path,'work/base-remaster/cast/eutteum.md');
   assert.equal(shock.after,'chief56');
-  assert.equal(research.after,'chief56','the laboratory never waits for a star unlock');
   assert.equal(byId('chief56').after,'lastline');
   assert.ok(shock.frames.some(f=>f.who==='fox'&&f.text.includes('이리 줘')));
   assert.ok(shock.frames.some(f=>f.who==='narr'&&f.visual.background==='black'));
-  assert.match(text(research.id),/연구소까지.*내 천재성을.*내 설계도.*내일은 걷어 줄게/);
   assert.equal(byId('parade').after,'chief56');
-  for(const [s,L,previous] of [[shock,75,'chief56'],[research,80,'chief56']]){
+  for(const [s,L,previous] of [[shock,75,'chief56']]){
     const def=publishedCatalog.require('narrative-scene','narrative-scene:'+s.id).data;
     assert.deepEqual(def.condition.children.filter(x=>x.metric?.kind==='max-cleared-level').map(x=>x.value),[L]);
     assert.equal(def.condition.children.at(-1).fact.id,'narrative-scene:'+previous);
@@ -341,7 +341,14 @@ test('star ammo opens with its sortie-prep scene once stars and progress are bot
   assert.equal(ammoOpenOf(save(91),'rapid'),false);
   assert.equal(ammoOpenOf(save(21,{seen:saw('rapid')}),'rapid'),true);
   assert.deepEqual(ammoEventReady(save(21,{seen:saw('rapid')})),[]);
-  assert.deepEqual(ids(save(1)),['pierce','slot1']);
+  // The first sortie choices come with their reasons: the gift at the party and the extra pair of hands at departure.
+  const gift='narrative-scene:br_eutteum_discover',depart='narrative-scene:prologue2';
+  assert.deepEqual(ids(save(1)),[]);
+  assert.deepEqual(ids(save(1,{seen:[gift]})),['pierce']);
+  assert.deepEqual(ids(save(1,{seen:[gift,depart]})),['pierce','slot1']);
+  assert.equal(supportOpen(save(1)),false);assert.equal(supportOpen(save(1,{seen:[depart]})),true);
+  assert.equal(supportOpen(save(2)),true,'a save already past the departure keeps its support');
+  assert.equal(supportOpen({...defaults(),story:{...defaults().story,seen:[depart]}}),false);
   assert.deepEqual(ids(save(76)),[]);
   assert.deepEqual(ids(save(76,{seen:saw('shock')})),['shock']);
   assert.deepEqual(ids(save(88,{seen:saw('shock')})),['shock'],'late stars still announce');
@@ -380,7 +387,7 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
-  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_dispatch','c02p03_kong','c02p03_relics',
+  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','c02p01_slot2','br_click_settle','c02p03_kong',
     'c02p04_half','br_click_pair_puppy_01','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
     'c02p06_bite','c02p06_late','br_click_pair_penguin_01','c02p06_haru']);
   for(const s of daily){

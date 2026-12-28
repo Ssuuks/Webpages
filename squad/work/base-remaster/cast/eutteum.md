@@ -59,20 +59,20 @@ NPC 정착(C1 엔딩) → 개발 서비스(C2 각 지역) → 엔딩 지급(별 
 
 ```yaml
 sceneID: "br_eutteum_discover"
-placement: {"state":"draft","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-END","notes":["Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
+placement: {"state":"approved","kind":"lifecycle","role":"MAIN_LIFECYCLE_CANDIDATE","review":"plan_anchor_review","anchor":"C1-END","notes":["2026-12-28 1장 엔딩 연결안. 사용자 머지로 발행 승인.","Discovery and settlement separate from combat ownership. Existing optional/mandatory and skip semantics retained; no forced replay."],"flowCandidate":"I"}
 owner: "eutteum"
-status: "proposed"
-runtimeMapping: "C1 ending1 파티 후일담에서 NPC 발견과 관통탄 첫 소개 동시; 실제 지급 연결은 별도"
+status: "product"
+runtimeMapping: "C1 엔딩 순서에 연결. 엔딩 확인과 함께 관통탄이 열리고 2장 첫 출격 준비에서 안내"
 event: "discover"
-condition: "C1-P06 승리 파티 실제 귀환 후; 정착 표시 전"
+condition: "C1-P06 승리 잔치 중(ending1 뒤, EP9 앞)"
 requiredJoins: []
 requiredSeen: []
 cycleLStars: "C1 L20 승리·귀환·축하 이후; 전투 소유 불필요"
 location: "축하 파티 광장"
-cast: ["narr","eutteum","mungchi","newt"]
+cast: ["narr","eutteum","mungchi","newt","fox"]
 purpose: "당대 최고의 지성"
-conflictActionDecision: ["승리 파티 조명 관찰","으뜸이 자발적으로 거처 요청","지휘관이 처음부터 작업 공간 제공"]
-lines: [{"who":"narr","text":"승리 축하 파티. 보라색 머리의 여성이 파티에 쓰인 조명을 살피다 지휘관 쪽으로 걸어온다."},{"who":"eutteum","text":"광량의 편차가 상당하군. 축하 행사의 미학적 완성도에는 개선의 여지가 있어."},{"who":"narr","text":"그녀가 조명 하나를 바로잡고 밝아진 광장을 만족스럽게 본다."},{"who":"eutteum","text":"으뜸. 명실상부한 당대 최고의 지성이자 발명가. 영광인 줄 알아."},{"who":"narr","text":"으뜸이 작업대 위에 탄약 상자를 올려놓는다."},{"who":"eutteum","text":"터무니없이 약한 너희를 위한 선물이야. 관통탄. 앞의 적을 뚫고 뒤까지 맞혀."},{"who":"mungchi","text":"고마운데, 우리 방금 싸움 끝났어."},{"who":"eutteum","text":"…그래? 나 밤새 만들었는데."},{"who":"eutteum","text":"내 연구를 계속할 장소가 필요해. 네 마을이면 적합하겠군."},{"who":"narr","text":"지휘관은 망설임 없이 작업 공간을 가리킨다."},{"who":"eutteum","text":"합리적인 판단이야. 적어도 의사결정권자의 지적 수준은 기대해 볼 만하겠어."},{"who":"newt","text":"저 조명 내가 단 건데?"}]
+conflictActionDecision: ["승리 파티 조명 관찰","국밥 한 숟갈 뒤 으뜸이 자발적으로 거처 요청","지휘관이 처음부터 작업 공간 제공"]
+lines: [{"who":"narr","text":"처음 보는 여자가 광장 조명을 올려다보고 있었다."},{"who":"eutteum","text":"광량의 편차가 상당하군."},{"who":"eutteum","text":"축하 행사의 미학적 완성도에는 개선의 여지가 있어."},{"who":"narr","text":"여자가 조명 하나를 비틀었다. 광장이 한결 밝아졌다."},{"who":"mungchi","text":"오! 근데… 누구?"},{"who":"eutteum","text":"으뜸. 명실상부한 당대 최고의 지성이자 발명가."},{"who":"eutteum","text":"영광인 줄 알아."},{"who":"narr","text":"으뜸이 식탁에 탄약 상자를 올려놓았다."},{"who":"eutteum","text":"터무니없이 약한 너희를 위한 선물이야."},{"who":"eutteum","text":"관통탄. 앞의 적을 뚫고 뒤까지 맞혀."},{"who":"mungchi","text":"고마운데, 우리 방금 싸움 끝났어."},{"who":"eutteum","text":"…그래? 나 밤새 만들었는데."},{"who":"narr","text":"모루가 말없이 국밥 한 그릇을 밀어 주었다. 으뜸이 한 숟갈 떴다."},{"who":"eutteum","text":"…내 연구를 계속할 장소가 필요해. 네 마을이면 적합하겠군."},{"who":"narr","text":"빈 작업대를 가리켰다."},{"who":"eutteum","text":"합리적인 판단이야. 의사결정권자의 지적 수준은 기대해 볼 만하겠어."},{"who":"newt","text":"근데 저 조명, 내가 단 건데?"}]
 cue: "A1 개인 등장 컷/조명; 지휘관 비식별. 메인 축하 군중은 A2"
 estimatedReadingSeconds: 39
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -893,7 +893,7 @@ location: "광장/수첩"
 cast: ["mungchi","narr","eutteum"]
 purpose: "으뜸어 사전"
 conflictActionDecision: ["으뜸어 사전","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"mungchi","text":"지휘관! 으뜸이 하는 말을 모아 봤어. 번역까지 했다고!"},{"who":"narr","text":"수첩에는 ‘비생산적: 쓸데없다’, ‘인지 처리 저하: 졸리다’라고 적혀 있었다. 발명가 으뜸이 어깨 너머로 들여다봤다."},{"who":"eutteum","text":"원문의 의미론적 정밀성이 심각하게 훼손됐군."},{"who":"mungchi","text":"오, 잠깐만. 그것도 적을게."},{"who":"narr","text":"뭉치가 맨 아래에 ‘마음에 안 든다’라고 썼다."}]
+lines: [{"who":"mungchi","text":"지휘관! 으뜸이 하는 말을 모아 봤어. 번역까지 했다고!"},{"who":"narr","text":"수첩에는 ‘비생산적: 쓸데없다’, ‘인지 처리 저하: 졸리다’라고 적혀 있었다. 으뜸이 어깨 너머로 들여다봤다."},{"who":"eutteum","text":"원문의 의미론적 정밀성이 심각하게 훼손됐군."},{"who":"mungchi","text":"오, 잠깐만. 그것도 적을게."},{"who":"narr","text":"뭉치가 맨 아래에 ‘마음에 안 든다’라고 썼다."}]
 cue: "초상/지문 우선; 신규 표정·행동·소품 구현 HOLD"
 estimatedReadingSeconds: 20
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."

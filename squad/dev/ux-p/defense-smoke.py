@@ -87,10 +87,20 @@ def check(page):
         loc(f'#scrRaid .raid-readiness [data-about="{key}"]').tap(); expect(loc('#resourceHint')).to_be_visible()
     shot('late-folk'); loc('#rdTitle').tap(); expect(loc('#resourceHint')).to_be_hidden()
     loc('#rdTabs [data-panel="units"]').tap()
+    leaders=loc('#rdBody .rd-lead')
+    if leaders.count()>1:
+        leader = leaders.last
+        leader.tap()
+        expect(leader).to_have_attribute('aria-pressed','true')
+        detail=loc('.rd-lead-skill')
+        expect(detail).to_contain_text(leader.inner_text().strip()+' Lv')
+        expect(detail).to_be_in_viewport(ratio=1)
+        shot('leader','#scrRaid')
     picks=loc('#rdBody .rd-pick')
     expect(loc('#rdBody .rd-pick[aria-pressed="true"]')).to_have_count(2)
+    picks.first.scroll_into_view_if_needed()
     assert picks.first.evaluate("""b=>{
-      // 출전 체크는 이름 줄에 있고, 목록을 열자마자 보인다
+      // 출전 체크는 이름 줄에 있고, 대장 목록을 지나 분대가 보이면 구매 버튼과 겹치지 않는다
       const r=b.getBoundingClientRect(),view=document.querySelector('#rdScroll').getBoundingClientRect(),buy=b.parentElement.querySelector('.buy').getBoundingClientRect();
       return r.height>=48 && r.bottom<=view.bottom && r.bottom<=buy.top+1;
     }""")

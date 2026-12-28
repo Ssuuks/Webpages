@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
-import {VN_POSE_ART,VN_DIALOGUE_BASE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART} from '../../assets/vn-pose-registry.js';
+import {VN_POSE_ART,VN_UPPER_ART,VN_DIALOGUE_BASE_ART,VN_FULLBODY_ART,VN_BOSS_FORM_ART} from '../../assets/vn-pose-registry.js';
 import {poseVisual,resolvePoseArt,VN_STILLS} from '../../assets/vn-pose.js';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const read=p=>readFileSync(resolve(root,p));
@@ -243,4 +243,59 @@ test('Kongi ships as a small standee, only where the text has her awake, and kee
   assert.ok(!f.framing,scene.id);
  }
  assert.deepEqual([...seen].sort(),['c02p03_kong','c02p06_bite','parade']);
+});
+
+
+test('45 separately generated solo upper portraits are distinct, approved, and exported',()=>{
+ const actors=['cat','click','eutteum','fox','nabi','newt','penguin','puppy','sprite'];
+ assert.deepEqual(Object.keys(VN_UPPER_ART).sort(),actors);
+ const sw=read('squad/sw.js').toString('utf8'), hashes=new Set();
+ for(const who of actors){
+  const set=VN_UPPER_ART[who], moods=['base','happy','sad','serious','signature'];
+  assert.deepEqual(Object.keys(set).sort(),moods);
+  for(const exp of moods){
+   const key='fullbody.'+who+'.vn.upper.'+exp;
+   const binding=delivery.bindings.find(x=>x.assetKey===key);
+   assert.equal(binding?.status,'APPROVED_ASSET');
+   const asset=delivery.assets.find(x=>x.assetId===binding.assetId);
+   assert.equal(asset.semantic.variant,'vn-upper');
+   assert.equal(asset.semantic.actorId,who);
+   assert.equal(asset.semantic.expression,exp);
+   assert.equal(asset.file.path,'squad/'+set[exp].slice(2));
+   const m=JSON.parse(read(asset.sourceRef.path)).upperSlots[exp], bytes=read(asset.file.path);
+   assert.equal(m.sha256,sha(bytes));assert.equal(asset.file.sha256,m.sha256);
+   assert.equal(sha(read(m.sourcePath)),m.sourceSha256);
+   assert.equal(sha(Buffer.concat([Buffer.from('blob '+bytes.length),Buffer.from([0]),bytes]),'sha1'),asset.file.gitBlobSha);
+   assertAlphaWebp(bytes,asset.file.width,asset.file.height);
+   assert.ok(asset.file.width>=1024&&asset.file.width===asset.file.height);
+   assert.match(m.originalPngSha256,/^[a-f0-9]{64}$/);
+   assert.ok(!hashes.has(m.sha256));hashes.add(m.sha256);
+   assert.ok(sw.includes("'"+set[exp]+"'"));
+   assert.ok(delivery.runtimeImages.some(x=>x.source==='delivery:'+asset.assetId));
+   assert.equal(resolvePoseArt('upper:'+who+':'+exp),set[exp]);
+   const original={who,slot:'center',art:'clean:'+who};
+   const visual={background:'camp',actors:[original]};
+   const frame={who,expression:exp==='base'?'normal':exp};
+   const normal=poseVisual(visual,frame);
+   const upper=poseVisual(visual,{...frame,framing:'upper'});
+   assert.equal(upper.actors[0].art,'upper:'+who+':'+exp);
+   assert.equal(upper.actors[0].fallbackArt,normal.actors[0].art);
+   for(const framing of ['full','thigh'])assert.deepEqual(poseVisual(visual,{...frame,framing}),normal);
+   assert.deepEqual(poseVisual({...visual,cg:'cg'},{...frame,framing:'upper'}),{...visual,cg:'cg'});
+   const withMotion={actors:[{...original,motion:'idle'}]};
+   assert.deepEqual(poseVisual(withMotion,{...frame,framing:'upper'}),withMotion);
+  }
+ }
+ assert.equal(hashes.size,45);
+ for(const who of ['mungchi','bori']){
+  const v={actors:[{who,art:'clean:'+who,slot:'center'}]};
+  assert.deepEqual(poseVisual(v,{who,expression:'happy',framing:'upper'}),poseVisual(v,{who,expression:'happy'}));
+ }
+ assert.equal(resolvePoseArt('upper:cmd:base'),null);
+ const pair={actors:[{who:'nabi',art:'clean:nabi',slot:'left'},{who:'click',art:'clean:click',slot:'right'}]};
+ assert.deepEqual(poseVisual(pair,{who:'nabi',expression:'happy',framing:'upper'}),poseVisual(pair,{who:'nabi',expression:'happy'}));
+ const explicit={actors:[{who:'nabi',art:'fullbody.nabi.vn.pose.sad',slot:'center'}]};
+ assert.equal(poseVisual(explicit,{who:'nabi',framing:'upper'}).actors[0].art,'upper:nabi:sad');
+ const other={actors:[{who:'nabi',art:'some-explicit-cg',slot:'center'}]};
+ assert.deepEqual(poseVisual(other,{who:'nabi',framing:'upper'}),other);
 });

@@ -86,7 +86,7 @@ export function heroGrowthGuide(id,kind,{first=false,brief=false,moved=false}={}
   const step=role==='attack'?`${p.kills}마리마다`:`${p.mm/1000}m마다`,crowd=kits.get('bhero:'+id)?.crowd;
   const how=role==='operations'?'병력을 잃으면 기본 공격도 약해져요'+(crowd?`\n크게 불리면 최대 +${crowd.bonusPct}%까지 더 세져요`:'')
     :`${step} 기본 공격 +${p.pct}%\n최대 +${MAX_GROWTH_BONUS_PCT}%. 출격마다 새로 쌓여요`;
-  if(moved&&role!=='operations')return g(`${kind==='endless'?'무한모드':'본편'}의 성장 기준`,`강해지는 기준이 달라요 — ${name}: ${how}`);
+  if(moved&&role!=='operations')return g(`${kind==='endless'?'침식 수색':'본편'}의 성장 기준`,`강해지는 기준이 달라요 — ${name}: ${how}`);
   return first?g('대장의 성장',`대장은 전투 중에 강해져요 — ${name}: ${GROWS[role]}\n${how}`):g(`${name} · 새로운 성장`,`${GROWS[role]} — ${how}`);
 }
 /** 대장 스킬. 쓰는 법은 첫 대장에서 한 번만 멈춰 알리고, 다음 대장부터는 효과만 한 줄(brief). 효과 글은 훈련소와 같은 원본을 쓴다. */
