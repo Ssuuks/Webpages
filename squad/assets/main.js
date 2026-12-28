@@ -1673,7 +1673,7 @@ const townEventDue = () => !story.hasDue({ kind: 'after' }) && story.hasDue({ ki
    이어지는 안내(offerMajorNotices)는 새 탄 소개와 같은 길을 쓴다. */
 const TOWN_NEW = Object.freeze({ kind: 'event', event: TOWN_UNLOCK, limit: 1 });
 const TALK = Object.freeze({ kind: 'event', event: TOWN_TALK, limit: 1 });
-let townTalked = true;   // 출격(finishNow)이나 방어(commitRaidResult·settleSideRaid)를 마친 귀환에서만 한 번 연다. 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
+let townTalked = true;   // 출격(finishNow·settleEndless)이나 방어(commitRaidResult·settleSideRaid)를 마친 귀환에서만 한 번 연다. 앱을 켜서 들어온 마을에서는 메뉴를 막지 않는다
 /* 해금 장면은 귀환 전에 앱을 껐어도 다시 켠 마을에서 한 번 이어진다(일상 장면은 귀환에서만). */
 let unlockOwed = true;
 const townScene = () => raidDue(data) || story.hasDue({ kind: 'after' }) ? null
@@ -3480,6 +3480,7 @@ async function settleEndless(st, id) {
     activity: activityOf(st), testRun: !!testRun(), testUnl: testUnl.unl != null, testFlame: testUnl.flame != null, telemetry: runTelemetry({ bot: !!testRun() }) };
   const got = await app.settle({ runId: id, source: 'endless', payload: { type: 'endless', facts, ctx, result: brFor(st)?.result?.() ?? null } });
   if (!got.ok) { if (STORAGE_CODES.includes(got.code)) toast(storageText(got.code), 3000); return { paid: false, commitFailed: true, code: got.code, stored: got.pending === true }; }
+  townTalked = false;   // 침식 수색에서 돌아온 것도 귀환이다 — 마을 장면(파견 · 의뢰 소개 등)이 이어진다
   if (got.already || !got.value) return { paid: false, coins: 0, bosses: e.bosses | 0, record: false, prev, opened: [], news: [] };
   const v = got.value;
   return { ...v, lucky: (facts.coinMultiplier || 1) > 1, opened: unlockedBy(before, endlessUnlocks(data, CARD.stageMax)), news: newsOf(got) };
@@ -3534,6 +3535,7 @@ async function finishEndless(onWriteFailure) {
   if (e.relics && e.relics.length) lines.push(['유물', e.relics.map((id) => nb((RELICS[id] ? RELICS[id].name : id) + ((e.spent || []).includes(id) ? '(썼어요)' : ''))).join(' · ')]);
   // 이 판의 기록으로 새 단계가 열렸으면(캠페인의 '새 탄종 열림'과 같은 자리) — 다음 판 출발 카드가 한 줄로 다시 알린다
   if (got.opened.length) lines.push(['새로 열림', `${got.opened.join(', ')} — 다음 판부터`]);
+  if (got.paid && (townEventDue() || townScene())) lines.push(['마을 소식', '마을에 새 이야기가 있어요']);
   fieldView.renderResult(got.news, 'lab');
   renderResultStats(lines,{stage:`침식 수색 · ${e.seg}구간`,region:i.biome,won:false,hero:st.hero?.id});
   fillResDmg(true);   // 39.3: 무한모드 — 출처별 피해·잃은 병력·구간별 병력 곡선

@@ -220,6 +220,8 @@ test('the return flow runs talk before the notice, only after a finished sortie'
     'unlock scenes come first and survive a restart; daily talk stays return-only');
   assert.match(main,/let unlockOwed = true;/);
   assert.match(main,/clearRaidSettlement\(p\.id\);townTalked=false;/,'a defence win counts as a return');
+  const endless=main.slice(main.indexOf('async function settleEndless('),main.indexOf('function unlockedBy('));
+  assert.match(endless,/if \(!got\.ok\)[^\n]*return[^\n]*\n\s*townTalked = false;/,'so does a settled endless run, never a failed one');
   assert.equal(conditionValue({kind:'fact',fact:{kind:'feature-new',id:'heavy'}},()=>undefined),undefined);
 });
 
