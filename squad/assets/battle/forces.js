@@ -11,7 +11,7 @@ import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
-import { inTargetRange, pickTarget, targetMetadata } from './targeting.js';
+import { inTargetRange, leadPool, pickTarget, targetMetadata } from './targeting.js';
 import { inCone } from './l2/geometry.js';
 import { shouldAutoActivateHero } from './hero-auto.js';
 import { bossExposed } from './boss-duel.js';
@@ -272,7 +272,7 @@ const candidates = (ctx, ability, foes) => {
 function aimOf(ctx, k, a, foes) {
   const ability = abilityOf(ctx, a.ability), mode = ability.targeting.mode;
   if (mode !== 'target' && mode !== 'point') return {};
-  let pool = candidates(ctx, a.ability, typeof foes==='function'?foes():foes);
+  let pool = leadPool(ctx, ability, candidates(ctx, a.ability, typeof foes==='function'?foes():foes));
   if (a.clearFront) {
     // A fixed trap's rear edge must clear the live squad shape at placement.
     const body = ctx.l2.body(ctx.st.forces.body.l2);

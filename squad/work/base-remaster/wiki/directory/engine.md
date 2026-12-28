@@ -123,8 +123,8 @@
         - [README.md](../../../combat-design/cd-bal2-c02-2026-12-26/README.md)
       - **cd-bal2-raid-2026-12-26/**
         - [README.md](../../../combat-design/cd-bal2-raid-2026-12-26/README.md)
-      - **cd-bal3-chase-2026-12-28/**
-        - [README.md](../../../combat-design/cd-bal3-chase-2026-12-28/README.md)
+      - **cd-bal3-skill-hits-2026-12-28/**
+        - [README.md](../../../combat-design/cd-bal3-skill-hits-2026-12-28/README.md)
     - **defense-remaster/**
       - [DESIGN.md](../../../defense-remaster/DESIGN.md)
       - [ENGINE-TRIAL.md](../../../defense-remaster/ENGINE-TRIAL.md)

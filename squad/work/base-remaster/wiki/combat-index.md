@@ -54,5 +54,5 @@
 | [분열](encounters/bfoe-split.md) | 특수 적 | bfoe:split | 2 | HD3 등록 |
 | [게이트 도둑](encounters/bfoe-thief.md) | 특수 적 | bfoe:thief | 2 | HD3 등록 |
 | [오염](encounters/bfoe-toxic.md) | 특수 적 | bfoe:toxic | 2 | HD3 등록 |
-| [밀려오는 벽](encounters/bfoe-wall.md) | 보스 소환물 | bfoe:wall | 2 | HD3 등록 없음 |
-| [금 간 벽](encounters/bfoe-wall-weak.md) | 보스 소환물 | bfoe:wall-weak | 2 | HD3 등록 없음 |
+| [밀려오는 벽](encounters/bfoe-wall.md) | 전투 오브젝트 | bfoe:wall | 2 | 별도 렌더 경로 |
+| [금 간 벽](encounters/bfoe-wall-weak.md) | 전투 오브젝트 | bfoe:wall-weak | 2 | 별도 렌더 경로 |

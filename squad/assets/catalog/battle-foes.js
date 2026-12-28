@@ -259,8 +259,8 @@ export const battle = [
   // Bodies a boss brings into its fight: sized and armed per fight (ACT), so hp/attack here are only defaults.
   foe('sentry', { tier: 1, targetPriority: 11, tags: ['melee'], label: '얼어붙은 보초', speed: 3.2, moveScale: 1, seek: 0.8 }),
   foe('decoy', { tier: 2, targetPriority: 16, tags: ['melee'], label: '분신', hp: 150, r: 1.1, speed: 2.2, moveScale: 1, attack: 28, seek: 0.5 }),
-  foe('wall', { tier: 2, targetPriority: 17, tags: ['obstacle'], label: '밀려오는 벽', defense: 'building', hp: 2400, r: 1.6, speed: 3.4, moveScale: 1, attack: 36 }),
-  foe('wall-weak', { tier: 2, targetPriority: 14, tags: ['obstacle'], label: '금 간 벽', defense: 'building', hp: 280, r: 1.6, speed: 3.4, moveScale: 1, attack: 26 }),
+  foe('wall', { targetLabel: 'prop', pushable: false, tier: 2, targetPriority: 17, tags: ['obstacle'], label: '밀려오는 벽', defense: 'building', hp: 2400, r: 1.6, speed: 3.4, moveScale: 1, attack: 36 }),
+  foe('wall-weak', { targetLabel: 'prop', pushable: false, tier: 2, targetPriority: 14, tags: ['obstacle'], label: '금 간 벽', defense: 'building', hp: 280, r: 1.6, speed: 3.4, moveScale: 1, attack: 26 }),
   foe('hot-drum', { targetLabel: 'prop', tier: 2, targetPriority: 15, tags: ['explosive', 'obstacle'], label: '불붙은 드럼통', defense: 'building', hp: 108, r: 0.9, speed: 5.2, moveScale: 1, attack: 22, seek: 1.5 }),
   foe('hot-coal', { targetLabel: 'prop', tier: 2, targetPriority: 20, tags: ['explosive', 'obstacle'], label: '불붙은 석탄', defense: 'building', hp: 108, r: 0.9, speed: 5.2, moveScale: 1, attack: 22, seek: 1.5 }),
   // beat: walks for `go` s, halts for `rest` s; the whole band shares the battle clock, so it steps together.
