@@ -39,6 +39,7 @@ export const l2 = [
   ab('spit', { ...point(1.2, 0.9), range: M(18), period: S(2.4), coefficient: 1.1 }),
   ab('toxic-pool', { ...event(1.5, 0.8, 5, 0.5), coefficient: 0.35 }),
   ab('bomb-hostile', { ...event(2.2), coefficient: 0.8 }),
+  ab('bomb-dodge-hostile', { ...event(2.2), coefficient: 0.8 }),
   ab('bomb-collateral', { ...event(2.2), targetLabels: ['foe','boss','prop'], coefficient: 1.5 }),
   ab('leap', { ...event(1.2), coefficient: 1.2 }),
   ab('heal', { attackType: undefined, ...event(3), ...friendly, coefficient: 0.5, period: S(0.8), effects: ['l2effect:mend'] }),
@@ -206,6 +207,8 @@ const PURSUIT = Object.freeze({
   flanker: steer(3.2, 30, { react: 0.25, flank: { dx: 1.5, until: 16 }, rush: { within: 5, mul: 1.2 } }),
   heavy: steer(0.8, 30, { react: 0.6 }),
   hunter: steer(2.6, 32, { react: 0.2, rush: { within: 8, mul: 1.6 } }),
+  // 자폭 on the roads of chapter 2: keeps out of the straight fire on the side away from the squad, then turns in and rushes for the last 8 m.
+  dodger: steer(3.9, 60, { react: 0.2, flank: { dx: 4, until: 8 }, rush: { within: 8, mul: 1.6 } }),
   front: steer(1.0, 26, { react: 0.5, spread: 0.9 }),
   mixed: steer(1.2, 24, { react: 0.45, spread: 0.9 }),
   slow: steer(0.8, 24, { react: 0.6 }),
@@ -220,6 +223,7 @@ const PURSUIT = Object.freeze({
 export const FOE_ROAD_TUNING = Object.freeze({
   'bfoe:cart': Object.freeze({speed:4/3.2}),
   'bfoe:bomb': Object.freeze({speed:3.5/4.4,hp:45/36}),
+  'bfoe:bomb-dodge': Object.freeze({speed:3.5/4.4,hp:45/36}),
 });
 export const PURSUIT_MODE_SCALE = Object.freeze({ campaign: 0.7, endless: 0.7, endlessV3: 1, raid: 1 });
 // CD-BAL 4단계 — 무한모드 적 공격력 성장. 체력 위협처럼 공격력도 구간 기준 병력을 따라간다. 기준 병력 = min(구간 시작 병력, T(k)).
@@ -243,6 +247,7 @@ export const battle = [
   foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, steer: PURSUIT.mixed, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
   foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4, steer: PURSUIT.front }),
   foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 45, speed: 3.5, r: 0.55, steer: PURSUIT.hunter, contact: contact('bite', blast('bomb')), death: bombDeath }),
+  foe('bomb-dodge', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], label: 'bomb', hp: 45, speed: 3.5, r: 0.55, steer: PURSUIT.dodger, contact: contact('bite', [contactEvent('bomb-dodge-hostile', 4, 'enemy'), contactEvent('bomb-collateral', 6, 'ally')]), death: bombDeath }),
   // A walking foe that carries a drum: its body hits with its own attack; only drums on the road take a share of the squad.
   foe('cart', { tier: 2, targetPriority: 81, tags: ['melee', 'explosive'], hp: 48, speed: 4, moveScale: 1, r: 0.55, attack: 4, steer: PURSUIT.slow, contact: crashContact, death: drumDeaths }),
   foe('leap', { tier: 2, targetPriority: 71, tags: ['fast', 'area'], hp: 45, attack: 5, move: { kind: 'leap', trigger: 20, warn: 1.1, ability: A('leap') } }),
@@ -283,7 +288,7 @@ export const battle = [
   ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: { first: 3.5, routes: MID_ROUTES[advance] }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
   policy('bite','hit','normal','foe'), policy('mob-bite','hit','normal','foe',0.015), policy('mycelium-bite','hit','normal','mycelium'),
   policy('spit','hit','normal','spit'), policy('toxic-pool','hit','normal','toxin'),
-  policy('bomb-hostile','hit','normal','bomb'), policy('bomb-collateral','hit','normal','bomb'),
+  policy('bomb-hostile','hit','normal','bomb'), policy('bomb-dodge-hostile','hit','normal','bomb',0.08), policy('bomb-collateral','hit','normal','bomb'),
   policy('leap','hit','normal','leap'), policy('fire-trail','hit','normal','fire'), policy('fire-death','hit','normal','fire'),
   policy('emerge','hit','normal','mole'), policy('cannon','hit','normal','cannon'),
   policy('clash','hit','normal','boss-clash'), policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
@@ -294,7 +299,7 @@ export const battle = [
 const bind = (namespace, keys, prefix) => Object.fromEntries(keys.map(key => [namespace + ':' + key, [prefix + key]]));
 export const bindings = {
   ...bind('foe', ['grunt','runner','mob','mob-runner','brute','spit'], 'bfoe:'),
-  ...bind('elite', ['toxic','split','shield','bomb','cart','leap','healer','thief','firez','mole','cannon','ice','officer','mycelium'], 'bfoe:'),
+  ...bind('elite', ['toxic','split','shield','bomb','bomb-dodge','cart','leap','healer','thief','firez','mole','cannon','ice','officer','mycelium'], 'bfoe:'),
   ...bind('boss', ['desert','snow','city','forest','lava','park'], 'bboss:'),
   ...bind('kingboss', ['desert-king','snow-king','city-king','forest-king','lava-king','park-king','last-parade'], 'bboss:'),
   ...bind('midboss', ['mid-lost-giant','mid-yeti','mid-demolition','mid-mycelium','mid-coal','mid-conductor'], 'bboss:'),

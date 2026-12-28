@@ -30,6 +30,7 @@
 | [빙수](encounters/bboss-snow-king.md) | 진보스 | bboss:snow-king | 5 | HD3 등록 |
 | [행진 악대](encounters/bfoe-band.md) | 보스 소환물 | bfoe:band | 1 | HD3 등록 없음 |
 | [자폭](encounters/bfoe-bomb.md) | 특수 적 | bfoe:bomb | 2 | HD3 등록 |
+| [bomb](encounters/bfoe-bomb-dodge.md) | 특수 적 | bfoe:bomb-dodge | 2 | HD3 등록 없음 |
 | [거구](encounters/bfoe-brute.md) | 일반 적 | bfoe:brute | 3 | HD3 등록 |
 | [대포](encounters/bfoe-cannon.md) | 특수 적 | bfoe:cannon | 3 | HD3 등록 |
 | [수레](encounters/bfoe-cart.md) | 특수 적 | bfoe:cart | 2 | HD3 등록 |

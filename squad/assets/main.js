@@ -6124,7 +6124,7 @@ fontsReady.then(() => {
 window.__squad = {
   br: brActions, // existing debug/verification surface; production UI shares the callbacks above
   auto: false, get state() { return s; }, set state(v) { s = v; }, get mode() { return mode; }, get data() { return data; },
-  startLevel, startEndless, radius, UNLOCK, skill() { skillPressed = true; }, pick(i) { choosePick(i); },
+  startLevel, startEndless, startRaid, radius, UNLOCK, skill() { skillPressed = true; }, pick(i) { choosePick(i); },
   // 충돌 크기 보기: 시뮬레이션이 재는 모양을 그림 위에 그린다(주소에 ?hitbox=1 을 붙여도 켜진다)
   get hitbox() { return renderer.hitbox; }, set hitbox(v) { renderer.setHitbox(v); },
   get info() { return renderer.info; },   // 렌더러 상태(그리는 시간·늦은 굽기 수·아틀라스 페이지·들고 있는 지역 그림 등)

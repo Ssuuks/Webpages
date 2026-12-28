@@ -91,3 +91,6 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
   const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&MOB[f.kind]?{...f,hp:most(f.hp*SOFT),max:most(f.max*SOFT)}:f;
   return {...level,saws,nextId:id,foes:[...level.foes.map(thin),...added].sort((a,b)=>a.z-b.z||a.id-b.id)};
 }
+
+/** 2장 길의 자폭 좀비: 사격을 피해 비켜 오다 마지막에 달려든다. 겉모습과 체력은 같다. */
+export const dodgeBombs=level=>({...level,foes:level.foes.map(f=>f.elite==='bomb'?{...f,as:'bomb-dodge'}:f)});

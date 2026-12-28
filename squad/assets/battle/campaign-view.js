@@ -6,7 +6,7 @@ import {strikeSpan} from './strike-aim.js';
 import {MORTAR_FLIGHT,SQUAD_FLARE} from '../catalog/battle-facilities.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
-const SAME_LOOK = {mob:'grunt','mob-runner':'runner'};   // drawn as the walker it varies
+const SAME_LOOK = {mob:'grunt','mob-runner':'runner','bomb-dodge':'bomb'};   // drawn as the walker it varies
 const lookOf = def => {const id=tail(def);return SAME_LOOK[id]??id;};
 // Presentation only: restored/current receipts are seeded on every silent projection.
 const observedRewardClaims = new WeakMap();
@@ -17,7 +17,7 @@ const DECOY = 'decoy';
 // Contact consumption is not a kill and never triggers a second damage event.
 const DRUMS = new Set(['bprop:drum','bprop:roll','bfoe:rolling-drum','bfoe:cart']);
 function explosionCue(c, touch=false) {
-  if (c.def === 'bfoe:bomb') return {t:'bomb',x:c.x,z:c.z,r:2.2,touch};
+  if (lookOf(c.def) === 'bomb') return {t:'bomb',x:c.x,z:c.z,r:2.2,touch};
   if (DRUMS.has(c.def)) return {t:'blast',x:c.x,z:c.z,r:touch?0.8:2.2,by:touch?'contact':'shot'};
   return null;
 }

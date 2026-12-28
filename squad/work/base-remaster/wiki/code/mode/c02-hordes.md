@@ -12,6 +12,7 @@ C02 무리: 1회차 길을 빌린 2회차 레벨의 빈 구간을 약한 적의 
 | --- | --- | --- | --- |
 | `addHordes` | 공개 |  | 빈 구간마다 약한 적의 무리를 세운다 |
 | `clamp` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |
+| `dodgeBombs` | 공개 |  | 2장 길의 자폭 좀비: 사격을 피해 비켜 오다 마지막에 달려든다 |
 | `most` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |
 | `occupied` |  |  | Stretches no horde may stand on: gate rows with room to pick a cell, props and road hazards |
 | `q` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |

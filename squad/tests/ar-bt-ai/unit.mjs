@@ -30,7 +30,7 @@ test('CD-BAL AI catalog: every walking melee/support class has a bounded pursuit
     const p=lateral(key);
     assert.ok(p,`${key} has steer`);
     assert.ok(p.speed>0&&p.speed<16/4,`${key} lateral cap ${p.speed} stays far below the 16 m/s squad`);
-    assert.ok(p.distance>0&&p.distance<=32);
+    assert.ok(p.distance>0&&p.distance<=(key==='bomb-dodge'?60:32)); // APPROVED-DIFF 2026-12-28 (user): the 자폭 of chapter 2 roads leaves the line of fire from afar, then rushes in
   }
   // Fixed, ranged-stop, telegraphed and obstacle classes keep their own movement rule.
   for(const key of ['spit','thief','cannon','leap','mole','rolling-drum']) assert.equal(lateral(key),undefined,key);

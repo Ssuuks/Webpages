@@ -12,7 +12,12 @@ import {createProductBattleContent} from '../../assets/battle/product.js';
 import {runTrial} from '../../tools/combat-growth-sim.mjs';
 import {prepareDonorLevel} from '../../assets/core.js';
 import {mainStoryLevel} from '../../assets/battle/campaign-session.js';
-import {layout,loadGame,runEncounter} from '../../tools/encounter-check.mjs';
+import {GEAR,layout,loadGame,runEncounter} from '../../tools/encounter-check.mjs';
+import {roadX} from '../../tools/map-type-check.mjs';
+import {C1_LEVELS} from '../../assets/c1.js';
+import {prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
+import {appCatalog} from '../../assets/app/catalog.js';
+import {validGame} from '../../assets/app/game.js';
 import {loadRaid,runRaid} from '../../tools/raid-encounter.mjs';
 
 const roads=Array.from({length:C02_LEVELS},(_,i)=>prepareC02CampaignLevel(i+1)).filter(l=>!C02_MAP_TYPES[l.stageId]);
@@ -111,4 +116,35 @@ test('stages the first version took away are won again',async()=>{
 });
 test('방어전: a town with only a tower and a barricade is not saved by a strong captain alone',async()=>{
   const g=await loadRaid();for(const k of [5,12])assert.equal(runRaid(g,2,k,{town:'few',hero:'fox',lv:7}).won,false,'2-'+k);
+});
+
+// 사용자 제안 2026-12-28: 자폭 좀비는 아군을 피하다가 마지막에 붙는다. 전에는 162마리 중 하나도 닿지 못했다.
+test('자폭: it comes round the fire, some reach the squad, and the blast costs 8% of the troops',async()=>{
+  const g=await loadGame(),G=GEAR.high;const blasts=[];let near=0,touched=0;
+  for(const L of [3,4,13,58,61,64,67,70,73,75,77]){
+    const level=g.level(L,2),s=g.create({content:g.content,level,runId:'bomb:'+L,biome:level.mapId??g.biomeOf(L).id,bossGap:g.core.BOSS_GAP,star3Troops:g.core.starGoals(g.core.parFor(level),level).three,
+      start:G.start,fire:G.fire,weapon:'rifle',growthV3:g.growthV3Stage(L,2),spitLead:true,troopPromotion:true,hero:{id:'mungchi',lv:G.lv,charge:35},supports:[],traceFoes:true});
+    const seen=new Set();let tx=0;
+    while(!s.result()&&s.view().phase!=='arena'&&s.view().tick<60*200){
+      const v=s.view();if(v.tick%15===0)tx=roadX(level,v,'medic');
+      for(const f of v.foes)if(f.def==='bfoe:bomb-dodge'&&f.z<v.squad.z+12)seen.add(f.id);
+      s.step({tx,autoSkill:true});const cues=s.cues();touched+=cues.filter(q=>q.kind==='foeTrace'&&q.def==='bfoe:bomb-dodge'&&q.reason==='contactConsumed').length;
+      for(const q of cues)if(q.kind==='loss'&&q.cause==='bomb')blasts.push(q.raw/v.n);
+    }
+    near+=seen.size;
+  }
+  assert.ok(roads.every(l=>l.foes.every(f=>f.elite!=='bomb'||f.as==='bomb-dodge')));
+  for(let L=1;L<=C1_LEVELS;L++)assert.ok(prepareC01CampaignLevel(L).foes.every(f=>f.as!=='bomb-dodge'),'chapter one keeps its own');
+  assert.ok(near>=8,`${near} came near`);assert.ok(touched>=1,`${touched} touched`);
+  assert.ok(blasts.length&&blasts.every(b=>b>=.07&&b<=.09),`${blasts.map(b=>(b*100).toFixed(1))}% a blast`);
+});
+test('시험판(testlab/play): a valid chapter 2 game for every pick, kept in memory only',async()=>{
+  const {pick,chapterTwoGame,GEARS,HEROES,ISOLATED_PROFILE}=await import('../../testlab/play.js');
+  assert.equal(ISOLATED_PROFILE,true);
+  for(const gear of Object.keys(GEARS)){
+    assert.deepEqual([GEARS[gear].up,GEARS[gear].lv],[GEAR[gear].fire,GEAR[gear].lv],gear);
+    for(const {id} of HEROES)assert.ok(validGame(appCatalog,chapterTwoGame({stage:10,gear,hero:id})),`${gear} ${id}`);
+  }
+  assert.deepEqual(pick('?stage=999&night=0&gear=x&hero=y'),{stage:0,night:0,gear:'high',hero:'mungchi'});
+  assert.equal(pick('?stage=90').stage,90);
 });
