@@ -162,6 +162,7 @@ test('M05 all 60 approved quest predicates use complete terminal facts and rejec
  const f=terminal(perfect);
  assert.equal(questDecision(state,board,campaign(4,f),port(w)).earned,true);
  assert.equal(questDecision(state,board,campaign(4,f,{prevStars:1}),port(w)).earned,false);
+ assert.equal(questDecision(state,{...board,questsOpen:false},campaign(4,f),port(w)).earned,false,'nobody has asked for anything yet');
 });
 test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
  const result={runId:'q27',mode:{kind:'learning',cycle:2,level:27,tag:'normal'},outcome:'won',
@@ -203,12 +204,13 @@ test('M05 native terminal fact projection, G01 settlement and M01 command',()=>{
 });
 test('M05 research unlock/notes/choice, free switch, rounding, M02 signals and duplicate receipt',()=>{
  const normal=context();
- const ctx={...normal,progress:{...normal.progress,cyc:{...normal.progress.cyc,2:{...normal.progress.cyc[2],maxL:81}}}},w=wallet(),state=cp(createVillage());
+ const ctx={...normal,progress:{...normal.progress,endSeen:2,cyc:{...normal.progress.cyc,2:{...normal.progress.cyc[2],maxL:81}}}},w=wallet(),state=cp(createVillage());
  state.quest=Object.fromEntries(Array.from({length:55},(_,i)=>[i+1,1]));
  assert.equal(reduceVillage(createVillage(),ctx,{type:'choose-research',row:5,id:'coin'},port(w)).ok,false);
  assert.equal(reduceVillage(state,ctx,{type:'choose-research',row:0,id:'coin'},port(w)).ok,false);
- // Clearing L75 is not enough; the L76 clear opens it together with its scene.
- assert.equal(reduceVillage(state,{...ctx,progress:{...ctx.progress,cyc:{...ctx.progress.cyc,2:{...ctx.progress.cyc[2],maxL:80}}}},{type:'choose-research',row:0,id:'card4'},port(w)).ok,false);
+ // Before the C02 ending the laboratory stays shut, whatever the notes; without a note it stays shut after it.
+ assert.equal(reduceVillage({...state,quest:{}},ctx,{type:'choose-research',row:0,id:'card4'},port(w)).ok,false);
+ assert.equal(reduceVillage(state,{...ctx,progress:{...ctx.progress,endSeen:1}},{type:'choose-research',row:0,id:'card4'},port(w)).ok,false);
  let a=apply(state,ctx,w,{type:'choose-research',row:0,id:'card4'});
  assert.deepEqual(L.labOpt(old(a.state,ctx,w)),['card4']);
  a=apply(a.state,ctx,w,{type:'choose-research',row:5,id:'coin'});

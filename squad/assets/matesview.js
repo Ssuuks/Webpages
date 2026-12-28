@@ -6,7 +6,7 @@ import { c02RewardLevel } from './c02.js';
 import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf, radioMemberIds } from './mates.js';
 import { MATE_LINES, RES_OPEN } from './story.js';
 import { bondInfo, shoutOf } from './bond.js';
-import { sendInfo } from './send.js';
+import { sendInfo, sendOpen } from './send.js';
 import { keepTogether } from './text-lines.js';
 import { heroBasicStats, joinCombatNotes, trainingCombatNotes, statFormat, powerFormat } from './training-guide.js';
 export { heroBasicStats, joinCombatNotes, trainingCombatNotes } from './training-guide.js';
@@ -30,7 +30,7 @@ export function createMatesView(ctx) {
   const formationFace = (id, scale, detail=false) => ctx.formationFaceEl?.(id,scale,detail) ?? face(id,scale);
   const face = (id, scale) => (HEROES[id] ? ctx.faceEl(id, scale) : el('span', 'fallback', '?'));   // 단계 4: 아홉 모두 30×30 얼굴
   const slots = () => (ctx.petOpen() ? D().pets.slots : 0);
-  const slotHelp=i=>i===0?'지원 1칸: 1장 엔딩 필요':
+  const slotHelp=i=>i===0?'지원 1칸: 2장 시작 필요':
     `지원 ${i+1}칸: 코인 ${ko(PET_SLOTS[i])}${i>1?'(앞 칸 먼저)':''} 또는 2장 레벨 ${c02RewardLevel('slot'+(i+1))}`;
   const done = () => { ctx.renderTitle(); };
   const mate = (id) => 'mate:' + id;
@@ -109,7 +109,7 @@ export function createMatesView(ctx) {
       const lv = Math.max(1, heroLvOf(D(), id));
       // 외침은 이름 아래에 이미 있고, 성 특성은 접어 둔다. 원정도 같은 대장 효과를 쓰므로 따로 적지 않는다
       lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>` + roleRow('스킬', H.skill.name, notes?.skill ?? H.skill.text(lv)) + roleRow('지속 효과', H.passive.name, notes?.passive ?? H.passive.text(lv)) +
-        (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 무한모드에서 지속 효과 · 스킬 수치 +${rp.lead}%</em>` : '');
+        (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 침식 수색에서 지속 효과 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
@@ -117,7 +117,7 @@ export function createMatesView(ctx) {
       // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
       const supportText = at => trainingCombatNotes(id, 1, at).support;
       sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>` + roleRow('지금 효과', notes?.supportName ?? P.fxName, keepTogether(notes?.support ?? supportText(lv))) +
-        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${keepTogether(changedValues(supportText(lv), supportText(lv + 2)))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 무한모드에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${keepTogether(changedValues(supportText(lv), supportText(lv + 2)))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 침식 수색에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;
@@ -241,8 +241,8 @@ export function createMatesView(ctx) {
     for (let i = 0; i < PET_SLOTS.length; i++) {
       const id = available.includes(d.deck.sup[i]) ? d.deck.sup[i] : '';
       if (i < n) deck.appendChild(slot(id || '', id ? `지원 ${i + 1}` : '빈 지원 칸'));
-      else if (!ctx.petOpen()) deck.appendChild(slot('', i===0?'1장 엔딩 필요':'잠김', () => {
-        ctx.toast(i===0?slotHelp(i):'1장 엔딩 필요\n'+slotHelp(i));
+      else if (!ctx.petOpen()) deck.appendChild(slot('', i===0?'2장 시작 필요':'잠김', () => {
+        ctx.toast(i===0?slotHelp(i):'2장 시작 필요\n'+slotHelp(i));
       }));
       else if (i === n) {
         const cost = PET_SLOTS[i];
@@ -306,7 +306,7 @@ export function createMatesView(ctx) {
       }
       if (canSup(d, id)) {
         const inDeck = d.deck.sup.includes(id), n = slots();
-        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원: 1장 엔딩 필요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
+        const b = el('button', 'btn', id === d.deck.lead ? '대장으로 편성 중 · 지원 불가' : inDeck ? '지원에서 빼기' : isAway(d, id) ? '파견 중 · 지원으로 편성 불가' : !n ? '지원: 2장 시작 필요' : d.deck.sup.length >= n ? `지원 칸이 찼어요 (${d.deck.sup.length}/${n})` : `지원으로 함께 (${d.deck.sup.length}/${n})`);
         b.disabled = busy || id === d.deck.lead || (!inDeck && (isAway(d, id) || !n || d.deck.sup.length >= n));
         b.addEventListener('click', () => { send(ctx.roster, { type: 'toggle-support', id: mate(id) }, renderHouse).then((r) => { if (!r.ok) return; ctx.sfx.click(); done(); renderHouse(); }); });
         act.appendChild(b);
@@ -346,7 +346,7 @@ export function createMatesView(ctx) {
       const info = stage(box, id, radioMood);
       const s = nextStep(m), left = sigLeft(m);
       const up = el('button', 'btn' + (left ? '' : ' glow'));
-      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 무한모드 전용 (준비 중)</small>`;
+      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 침식 수색 전용</small>`;
       up.classList.add('pet-up');
       up.disabled = busy || left > 0;
       up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }, renderRadio).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); if (radioView === id) radioMood = 'happy'; renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });
@@ -405,6 +405,9 @@ export function createMatesView(ctx) {
 
   /* 호출(성 올리기)과 파견은 탭으로 나눈다. 무대와 확정 버튼은 고정하고 목록만 넘긴다 */
   function showRadioTab() {
+    const sending = sendOpen(D());
+    if (!sending) radioTab = 'call';   // 파견은 열린 뒤에만 보인다
+    document.getElementById('petTabs').hidden = !sending;
     const calling = radioTab === 'call';
     for (const id of ['petDetail', 'petList', 'petTraits', 'petEgg']) document.getElementById(id).hidden = !calling;
     document.getElementById('sendBoard').hidden = calling;

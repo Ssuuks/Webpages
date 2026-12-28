@@ -60,6 +60,9 @@ function stagedActors(list) {
   });
 }
 
+// The night broadcast is a voice from the park, never a person: every line sits mid-screen with nobody shown.
+export const HEARD={type:'center_text',blackout:false};
+
 // Keep short sentences of one utterance on one beat; narration stays one sight or sound per beat.
 const BEAT=34; // under two lines on a phone
 export function beatsOf(who,text) {
@@ -132,7 +135,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
           const held=f.cue?.framing&&!beats[i]?.actors?{framing:f.cue.framing}:{};
           const cue=i===0||!f.cue?{...f.cue,...beats[i]?.cue}:{...held,...beats[i]?.cue};
           if(Object.keys(cue).some(k=>!cueKeys.has(k)))throw Error('Invalid C02 cue: '+s.id);
-          return {who,text,...cue,visual:visualFor(beats[i]??{})};
+          return {who,text,...(who==='bcast'?HEARD:{}),...cue,visual:visualFor(beats[i]??{})};
         });
       });
       if(!authored.length)throw Error('Empty C02 preview scene: '+s.id);

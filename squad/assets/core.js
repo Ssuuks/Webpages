@@ -29,7 +29,7 @@ import { DT } from './kernel/contracts.js';
 
 export { hash, DT };
 
-import { HEROES, unitVal, SP_LV_MAX, heroCapC, HERO_LV_HARD, CAPS, finFireLv, PETS, PET_MAX_LV, AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, ENH, COMBO_IDS2, GUNS, gunVal, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, STAR_TRAIT } from "./roster.js";
+import { BIOMES, HEROES, unitVal, SP_LV_MAX, heroCapC, HERO_LV_HARD, CAPS, finFireLv, PETS, PET_MAX_LV, AMMO, AMMO_IDS, AMMO_IDS2, FX_NEW, fxK, FX_SLOTS, FX_BASE_LV, COMBOS, COMBO_IDS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, MUT_MAX_LV, EGG, OBSTACLES, OBSTACLE_IDS, BUILD, fx2Val, ENH, COMBO_IDS2, GUNS, gunVal, lvNext, RELIC_CUT, RELIC_REGION, LAB, LAB_RUN, LEARN, LEARN_IDS, MUT_NEED, STAR_TRAIT } from "./roster.js";
 
 import { CAL } from './caltable.js';
 
@@ -1788,12 +1788,12 @@ function bkScale(lv, f) {
   }
 }
 
-/* 구간 k(1부터)의 지역·등급·가상 레벨 */
+/* 구간 k(1부터)의 지역(biome 번호 · mapId)·등급·가상 레벨. L은 난이도를 셈하는 자리일 뿐 지역이 아니다 — 그림·보스·이름은 mapId로 고른다 */
 export function segInfo(k) {
   const n = Math.max(1, Math.floor(k));
   const bi = (n - 1) % 6;
   const tag = n % 6 === 0 ? 'super' : n % 6 === 3 ? 'hard' : '';
-  return { k: n, loop: Math.floor((n - 1) / 6), biome: bi, tag, L: 60 + 10 * bi + (tag === 'super' ? 10 : tag === 'hard' ? 5 : 2) };
+  return { k: n, loop: Math.floor((n - 1) / 6), biome: bi, mapId: BIOMES[bi].id, tag, L: 60 + 10 * bi + (tag === 'super' ? 10 : tag === 'hard' ? 5 : 2) };
 }
 
 /* 보스 b마리를 잡은 판에서 쓰러뜨린 대왕 수(6구간마다 대왕 — segInfo와 같은 규칙) */
@@ -1827,7 +1827,7 @@ const ENDLESS_MIX = { stake: 0.3, jack: 0.4, plain: 0.3 };
 
 function segParams(k) {
   const i = segInfo(k);
-  const p = levelParams(i.L, 2);   // 원정의 가상 레벨은 예전 10판 장 등급(BT-C의 1회차 지역 등급과 무관 — 원정 지도는 닫아 둠)
+  const p = levelParams(i.L, 2);   // 원정의 가상 레벨은 예전 10판 장 등급(BT-C의 1회차 지역 등급과 무관 — 난이도만 셈한다)
   const E = ENDLESS;
   p.endless = true;
   p.seg = i.k;

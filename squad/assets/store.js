@@ -113,6 +113,12 @@ export function endlessUnlocks(d, stageMax = 1) {
   else if (unl >= 3) { const id = RELIC_IDS.find((r) => !relics.includes(r)); if (id) next = { relic: id, kings: RELICS[id].kings }; }
   return { unl, flame: ended >= 2, relics, next };
 }
+/* 무한모드 출격 자체는 2장 엔딩 뒤 소개 장면을 보면 열린다(2026-12-28 사용자 결정). 위 단계표는 그 안에서 무엇이 나오는지만 정한다 */
+export const ENDLESS_SCENE = 'narrative-scene:c2_unlock_endless';
+/** 무한모드를 소개할 때가 됐는지 본다(2장 엔딩 뒤). */
+export const endlessReady = (d) => (d.endSeen | 0) >= 2;
+/** 무한모드로 출격할 수 있는지 본다. */
+export const endlessEntered = (d) => endlessReady(d) && !!d.story?.seen?.includes(ENDLESS_SCENE);
 /* 72절: 무한모드가 아는 것(B1 — 2회차의 그 레벨을 깨야 무한모드에도 나온다). 2회차를 다 깼으면(끝낸 회차 2 이상) null = 다 안다(예전 무한모드 그대로).
    아니면 { id: true } — 2회차에서 깬 레벨(1..maxL−1)이 가르친 것만. 고르는 순서는 LEARN_IDS(판 안 지문이 저장마다 같게) */
 export function learnedOf(d) {
@@ -141,7 +147,7 @@ export const placedN = (d, bid) => { const p = d.town && d.town.place && d.town.
 
 /* 강화 */
 export const UPGRADES = [
-  { id: 'start', name: '시작 병력', max: 10, effect: (lv) => `${12 + 2 * lv}명으로 출발${lv ? ` · 무한모드 게이트 밖 손실 −${Math.round(100 * (1 - 1 / (1 + 0.007 * lv)))}%` : ''}` },   // 71절(66.2): 무한모드 방호(core BUILD.startDef)
+  { id: 'start', name: '시작 병력', max: 10, effect: (lv) => `${12 + 2 * lv}명으로 출발${lv ? ` · 침식 수색 게이트 밖 손실 −${Math.round(100 * (1 - 1 / (1 + 0.007 * lv)))}%` : ''}` },   // 71절(66.2): 무한모드 방호(core BUILD.startDef)
   { id: 'fire', name: '화력', max: 10, effect: (lv) => `총알 피해 +${5 * lv}%` },
   { id: 'coin', name: '보급', max: 10, effect: (lv) => `받는 코인 +${10 * lv}%` },
 ];

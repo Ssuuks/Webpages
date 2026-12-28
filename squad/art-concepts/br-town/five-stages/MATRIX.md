@@ -16,7 +16,7 @@
 | 보건소 · 광장 오른쪽 | V1~V4 낮 | c1p01_town_clinic, c1p04_infirmary_after, dawn2_2 · infirmary / br_bori_bond_02 · infirmary-window | 침대 위 몬스터 그림이 원고 단서라 #719 유지. 커튼이 시기 차를 가린다. 초반 타일과 전등은 검토 필요. L66은 침대와 바닥을 언급하므로 실내 유지. 방어 의무실과 별개. |
 | 주거 골목 · 아래 테라스 | V2 자재 확보 직후 낮 | c1p03_ep2 · lit → p03-home, c1p03_ep3 / c1p03_ep7 · lit | **lane**. 새 지붕과 국밥집. 창문을 여닫는 집 안은 기존 p03-home. |
 | 국밥집 앞 · 골목 | V2 저녁 정전 → 복구한 밤 | br_p05_volcano_entry · lit → night / dawn1_5, ending1 · lit | **outage**. 불이 꺼진 뒤에만 사용. 복구 뒤는 기존 lit 창과 전등을 유지. 마지막 의자 CG는 그대로 둔다. |
-| 작전본부 · 왼쪽 상단 | V2 낮 → V3·V4 낮 | br_cat_bond_03 · hq / c02p01_slot2, c02p03_dispatch, c02p04_slot3, c02p05_records · hq | **office**. 이른 회의에는 컨테이너 본부와 종이 배식표. 후기에는 현행 현대식 회의실. |
+| 작전본부 · 왼쪽 상단 | V2 낮 → V3·V4 낮 | br_cat_bond_03 · hq / c02p01_slot2, c2_unlock_dispatch, c02p04_slot3, c02p05_records · hq | **office**. 이른 회의에는 컨테이너 본부와 종이 배식표. 후기에는 현행 현대식 회의실. |
 | 본부 통신 별실 | V2~V4 실내 | br_penguin_daily_10·14·15·16·20 · comms | 흐린 작은 창과 무전기 유지. 마을 방송 부스와 구분. |
 | 정비고 · 서비스 도로 | V2 낮 → V3·V4 낮 | c1p05_ep3, c1p05_ep3_l15, br_newt_bond_02 · workshop / br_eutteum_progress_c2_05 · workshop | **garage**. 비어 있던 창고의 첫 작업대. 후기에는 전용 차량 정비고 외관 재사용. |
 | 광장 · 벤치와 불자리 | V2 복구 후~V4 낮·밤 | br_mungchi_bond_02 · plaza-open, br_bori_bond_05 · plaza-bench, c02p03_kong · plaza / confession, chief56, c02p06_haru · campfire | 전구를 쓸 수 있는 시기. 인연 CG 앞뒤 시점 보존. 추모비는 아직 없다. |

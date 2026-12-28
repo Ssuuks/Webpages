@@ -105,7 +105,7 @@ test('대장 스킬은 준비된 순간에. 자동이면 써 버리기 전에',(
 test('본편과 무한모드의 성장 기준은 따로 배운다',()=>{
   const at=(id,role,endless)=>screen({t:4,...(endless?{endless:{seg:1}}:{}),hero:{id,lv:1,charge:0},growth:{role,bonusPct:0}}),known=seenSet('grow','grow-attack-campaign','grow-fox','grow-operations','grow-mungchi','stars');
   const next=nextGuide(at('fox','attack',true),{...known,since:4}),e=GROWTH_PACE.default,c=GROWTH_PACE.campaign;
-  assert.equal(next.id,'grow-attack-endless');assert.ok(!next.brief);assert.match(next.head,/무한모드/);
+  assert.equal(next.id,'grow-attack-endless');assert.ok(!next.brief);assert.match(next.head,/침식 수색/);
   assert.ok(next.text.includes(`${e.kills}마리마다 기본 공격 +${e.pct}%`));
   assert.equal(nextGuide(at('fox','attack'),{...known,since:4}),null,'본편은 이미 안다');
   assert.equal(nextGuide(at('mungchi','operations',true),{...known,since:4}),null,'병력 성장은 기준이 같다');

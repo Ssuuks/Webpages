@@ -4,6 +4,7 @@ import { guardOn, guardN } from './guard.js';
 import { BUILDINGS, townPop, townDay, townStageInfo, dayPhase } from './town.js';
 import { alertAt } from './alerts.js';
 import { labOpen } from './lab.js';
+import { sendOpen } from './send.js';
 import { boardOpen } from './fieldview.js';
 import { biomeOf, MATES, BIOMES } from './roster.js';
 import { P01_END, C1_LEVELS, worldOf, RAID_AT } from './c1.js';
@@ -48,9 +49,9 @@ export const PAST_TYPES = Object.freeze([{id:'story',label:'본편'},{id:'villag
 const archiveTown = new Set([
   'raid_form','br_p02_chief','c1p03_ep3','c1p03_ep7',
   'br_eutteum_pair_mungchi_01','c02p01_slot2','c02p01_meal','br_click_settle',
-  'c02p03_dispatch','c02p03_kong','c02p03_relics','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
+  'c02p03_kong','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
   'c02p04_half','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',
-  'c02p06_bite','c02p06_late','c02p05_research','br_click_pair_penguin_01'
+  'c02p06_bite','c02p06_late','br_click_pair_penguin_01'
 ]);
 const conditionLeaves = c => c?.children ? c.children.flatMap(conditionLeaves) : c ? [c] : [];
 /** 이미 본 특별·동료 대화는 모닥불의 해당 동료에서 다시 볼 수 있다. */
@@ -85,6 +86,7 @@ function archiveKey(def) {
   if(L==null&&feature) {
     const unit=CLASS[feature];
     if(unit)L=Math.max(RAID_AT[unit.k-1],unit.afterL??0);
+    else if(feature==='quests'||feature==='lab')L=C02_LEVELS;
     else if(FACILITY_C02_REWARD[feature])L=c02RewardLevel(FACILITY_C02_REWARD[feature]);
     else if(FACILITY_UNLOCK[feature])L=FACILITY_UNLOCK[feature]-1;
   }
@@ -132,11 +134,11 @@ export function villageGroups(d, flags = {}) {
   ];
   const [ops,training]=groups;
   if(boardOpen(d))ops.tabs.push(tab('quests','의뢰','scrQuests'));
-  if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','원정','scrDawn'));
+  if(flags.endlessMapOpen)ops.tabs.push(tab('dawn','침식 수색','scrDawn'));
   if(flags.ammoOpen===false)training.tabs=training.tabs.filter(t=>t.id!=='ammo');
   if(labOpen(d))training.tabs.push(tab('lab','연구','scrLab'));
   if(flags.guardOpen)ops.tabs.push(tab('guard','마을 방어','scrRaid'));
-  if(flags.petOpen)ops.tabs.push(tab('pet','호출·파견','scrPet'));
+  if(flags.petOpen)ops.tabs.push(tab('pet',sendOpen(d)?'호출·파견':'호출','scrPet'));
   return groups;
 }
 /* 아래 줄의 첫 칸. 기능군과 같은 수준이고 탭은 없다. */
