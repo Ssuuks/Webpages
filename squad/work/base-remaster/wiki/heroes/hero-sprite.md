@@ -6,7 +6,7 @@ battle_row: "후열"
 v3_growth_role: "방어형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P04","C1-P05","C1-P06"]
-c01_scene_count: 48
+c01_scene_count: 47
 c02_regions: ["C02-P03","C02-P04","C02-P06"]
 c02_scene_count: 7
 join_kind: "clear"
@@ -50,7 +50,7 @@ hd3_status: "제품 HD3 등록"
 
 - C1-P04 (40장면) · `br_sprite_discover` · [원고](../../cast/sprite.md)
 - C1-P05 (3장면) · `br_p05_volcano_entry` · [원고](../../../../lore/SCENARIO.md)
-- C1-P06 (5장면) · `c1p06_ep1_gate` · [원고](../../../../lore/SCENARIO.md)
+- C1-P06 (4장면) · `c1p06_ep4` · [원고](../../../../lore/SCENARIO.md)
 
 ## C02 제품 서사 근거
 

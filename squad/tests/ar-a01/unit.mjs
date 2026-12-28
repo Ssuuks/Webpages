@@ -834,6 +834,7 @@ test('C1 P02 L15: discovery may be skipped, only L30 victory grants radio compan
   assert.equal(has(join),true);
   ok(await app.dispatch({type:'scene.enqueue',where:join}));
   await finishScene(app,'narrative-scene:br_penguin_join','radio-join',true);
+  await finishScene(app,'narrative-scene:c1p02_ep3','radio-training',true);
   await finishScene(app,'narrative-scene:c1p02_penguin_bingsu','radio-snow',true);
   assert.equal(has(join),false);
   const replay=ok(await earn(app,'radio-replay',{L}));

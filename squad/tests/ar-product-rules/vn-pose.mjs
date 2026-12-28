@@ -198,7 +198,7 @@ test('Bangul, Iseul and Yeongcha use new static VN-only proportion sets, keeping
  }
 });
 
-test('chief serious resolves independently and is staged in the four grave C02 scenes',async()=>{
+test('chief serious resolves independently and is staged in the three grave C02 scenes',async()=>{
  const p=VN_POSE_ART.chief.serious;
  const base=VN_FULLBODY_ART.chief;
  const actor=poseVisual({actors:[{who:'chief',art:'clean:chief'}]},{who:'chief',expression:'serious'}).actors[0];
@@ -210,7 +210,7 @@ test('chief serious resolves independently and is staged in the four grave C02 s
  const grave=new Set();
  for(const s of C02_PREVIEW_REGIONS.flatMap(r=>r.scenes))for(const f of s.frames)
   for(const a of f.visual.actors??[])if(a.who==='chief'){assert.equal(a.expression,'serious',s.id);grave.add(s.id);}
- assert.deepEqual([...grave].sort(),['c02p05_records','chief56','deulkkak','ending2']);
+ assert.deepEqual([...grave].sort(),['c02p05_records','chief56','ending2']);
 });
 
 test('Kongi ships as a small standee, only where the text has her awake, and keeps the canon original out of the product',async()=>{

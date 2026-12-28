@@ -171,7 +171,6 @@ export const C02_VN_PLAN = {
       f('**첫 번째 확인.**','쪽지가 이름을 한 줄씩 짚었다. 짚을 때마다 셌다. 마흔하나. 옆에서 나도 같이 세고 있었다.','narr',null,{actors:['cat:serious'],beats:{2:{actors:[],cue:{type:'center_text',blackout:false,emphasis:true}},3:{actors:[]}}}),
       f('**별도 실종 단서.**',0,'mungchi',null,close('upper','mungchi:sad')), f('**별도 실종 단서.**',1,'sprite',null,show('sprite:sad','mungchi:sad')),
       f('**별도 실종 단서.**',2,'cat',null,show('cat:serious','mungchi:sad')), f('**별도 실종 단서.**',3,'mungchi',null,show('cat:serious','mungchi:serious')), f('**별도 실종 단서.**',4,'cat',null,show('cat:serious','mungchi:serious')),
-      f('**귀환.** 지휘관이 늘 하던 대로',0,'cat'),
     ]),
   ]),
   'C02-P04': region('용암 협곡','lava',15,[
@@ -179,8 +178,8 @@ export const C02_VN_PLAN = {
   ],[
     scene('c02p04_depart','협곡으로 출발','entry','c02p03_memorial','town-hq',[
       f('(마을. 쪽지가','쪽지가 협곡 발전소에서 챙겨 온 일지를 펼쳤다.','narr','town-hq',show('cat')),
-      f('쪽지: “일지는 다',0,'cat','town-hq'), f('쪽지: “통로 건너',0,'cat','town-hq'),
-      f('영차: “협곡 길이라면',0,'newt','town-hq'), f('뭉치: “건너편은',0,'mungchi','town-hq',show('mungchi:serious')),
+      f('쪽지: “경위서엔 ‘일시적인',0,'cat','town-hq'), f('쪽지: “통로 건너',0,'cat','town-hq'),
+      f('영차: “협곡 길이라면',0,'newt','town-hq'),
       f('짤랑: “침식으로',0,'puppy','town-hq',{actors:['puppy:signature'],beats:{1:{actors:['puppy:signature'],cue:{framing:'upper'}}}}), f('영차: “허허, 그래도',0,'newt','town-hq',show('newt:happy')),
       f('쪽지: “그날 흔적은',0,'cat','town-hq',show('cat:serious')), f('영차: “섞여 있을지도',0,'newt','town-hq',show('newt:serious')),
     ]),
@@ -276,14 +275,14 @@ export const C02_VN_PLAN = {
       f('**승리 뒤 · 회사 본사.**',6,'cat',null,show('cat:sad','mungchi:serious')),
       f('**승리 뒤 · 회사 본사.**','쪽지가 서류철을 품에 안았다.','narr',null,show('cat:sad')), f('**승리 뒤 · 회사 본사.**',7,'mungchi',null,close('upper','mungchi:sad')),
       f('**승리 뒤 · 회사 본사.**',8,'cat',null,show('cat:serious','mungchi:serious')),
-      f('**귀환 · 마을.**',0,'chief','town-hq',show('chief:serious')), f('**귀환 · 마을.**',1,'cat','town-hq'),
     ]),
   ]),
   'C02-P06': region('놀이공원','park',20,[
     ['shock','전격탄',5],['execute','소멸탄 소개 후보 (지급 미정)'],['eutteum','으뜸 전투 합류'],['relic-all','유물 선택 폭'],['cap-final','최종 강화'],['click','딸깍 (전체 3성 별도)'],
   ],[
-    // 본사에서 찾은 기록은 다음 출격 전에 맞춰 보고, 신원은 그다음 귀환에서 밝힌다. 한자리에서 75컷이 이어지지 않게 나눴다(2026-12-28).
+    // 본사 장면은 쪽지의 고백에서 끝내고, 둘러앉는 말부터 기록 대조까지는 한 회의라 여기서 한 번에 한다. 공원으로 가는 까닭이 이 회의에서 나오므로 첫 출격 앞에 둔다. 신원은 그다음 귀환에서 밝힌다. 한자리에서 75컷이 이어지지 않게 나눴다(2026-12-28).
     toldElsewhere('C02-P05',scene('c02p05_records','20시 41분','entry','deulkkak','town-hq',[
+      f('촌장: “그려. 다들 앉아.',0,'chief',null,show('chief:serious')), f('쪽지: “숲의 비석, 발전소',0,'cat'),
       f('쪽지: “20시 41분.',0,'cat'),
       f('영차: “그 전에 과부하가',0,'newt',null,show('newt:serious')),
       f('뭉치: “꽃수레가 먼저',0,'mungchi',null,show('mungchi:serious')), f('영차: “과부하 때문에',0,'newt',null,show('newt:serious')),

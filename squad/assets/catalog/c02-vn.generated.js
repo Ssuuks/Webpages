@@ -27,7 +27,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1851
+            1844
           ]
         },
         "frames": [
@@ -305,7 +305,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1853
+            1846
           ]
         },
         "frames": [
@@ -678,9 +678,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1932,
-            1933,
-            1934
+            1921,
+            1922,
+            1923
           ]
         },
         "frames": [
@@ -767,7 +767,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1855
+            1848
           ]
         },
         "frames": [
@@ -901,7 +901,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1857
+            1850
           ]
         },
         "frames": [
@@ -1244,7 +1244,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1967
+            1956
           ]
         },
         "frames": [
@@ -1438,7 +1438,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1861
+            1854
           ]
         },
         "frames": [
@@ -1758,7 +1758,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1969
+            1958
           ]
         },
         "frames": [
@@ -1868,9 +1868,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            1979,
-            1983,
-            1984
+            1968,
+            1972,
+            1973
           ]
         },
         "frames": [
@@ -2145,7 +2145,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2022
+            2011
           ]
         },
         "frames": [
@@ -2313,7 +2313,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2111
+            2099
           ]
         },
         "frames": [
@@ -2562,7 +2562,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2039
+            2028
           ]
         },
         "frames": [
@@ -2752,7 +2752,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2026
+            2015
           ]
         },
         "frames": [
@@ -2971,10 +2971,9 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2028,
-            2030,
-            2032,
-            2034
+            2017,
+            2019,
+            2021
           ]
         },
         "frames": [
@@ -3322,34 +3321,6 @@ export const C02_PREVIEW_REGIONS = [
                 }
               ]
             }
-          },
-          {
-            "who": "cat",
-            "text": "경위서엔 ‘일시적인 전력 이상’으로 행사를 멈췄다고 돼 있어요.",
-            "visual": {
-              "background": "p04-memorial-clean",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "발전소부터 확인해 봐요.",
-            "visual": {
-              "background": "p04-memorial-clean",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
           }
         ]
       }
@@ -3393,21 +3364,34 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2047,
-            2049,
-            2050,
-            2051,
-            2052,
-            2053,
-            2054,
-            2055,
-            2056
+            2036,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044
           ]
         },
         "frames": [
           {
             "who": "narr",
             "text": "쪽지가 협곡 발전소에서 챙겨 온 일지를 펼쳤다.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "경위서엔 ‘일시적인 전력 이상’으로 행사를 멈췄다고 돼 있어요.",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -3485,36 +3469,6 @@ export const C02_PREVIEW_REGIONS = [
                   "who": "newt",
                   "art": "newt",
                   "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "건너편은 공원 안에 모래 고개 정류장이 있던 데야.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
-            }
-          },
-          {
-            "who": "mungchi",
-            "text": "그 길이 그대로겠어?",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center",
-                  "expression": "serious"
                 }
               ]
             }
@@ -3937,7 +3891,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2110
+            2098
           ]
         },
         "frames": [
@@ -4013,7 +3967,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2112
+            2100
           ]
         },
         "frames": [
@@ -4136,25 +4090,25 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2046,
+            2048,
+            2049,
+            2050,
+            2051,
+            2052,
+            2053,
+            2054,
+            2055,
+            2056,
+            2057,
             2058,
+            2059,
             2060,
             2061,
             2062,
             2063,
-            2064,
             2065,
-            2066,
-            2067,
-            2068,
-            2069,
-            2070,
-            2071,
-            2072,
-            2073,
-            2074,
-            2075,
-            2077,
-            2078
+            2066
           ]
         },
         "frames": [
@@ -4551,15 +4505,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2070,
+            2071,
+            2072,
+            2078,
+            2079,
+            2080,
+            2081,
             2082,
-            2083,
-            2084,
-            2090,
-            2091,
-            2092,
-            2093,
-            2094,
-            2095
+            2083
           ]
         },
         "frames": [
@@ -4826,7 +4780,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2122
+            2110
           ]
         },
         "frames": [
@@ -4943,10 +4897,10 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2097,
-            2099,
-            2100,
-            2101
+            2085,
+            2087,
+            2088,
+            2089
           ]
         },
         "frames": [
@@ -5134,7 +5088,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2193
+            2181
           ]
         },
         "frames": [
@@ -5295,7 +5249,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2124
+            2112
           ]
         },
         "frames": [
@@ -5578,8 +5532,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2128,
-            2130
+            2116
           ]
         },
         "frames": [
@@ -5821,49 +5774,6 @@ export const C02_PREVIEW_REGIONS = [
                 }
               ]
             }
-          },
-          {
-            "who": "chief",
-            "text": "그려. 다들 앉아. 끝까지 들어 보자.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "chief",
-                  "art": "chief",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "숲의 비석, 발전소 일지, 본사 서류요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
-          },
-          {
-            "who": "cat",
-            "text": "한자리에 놓고 맞춰 봐요.",
-            "visual": {
-              "background": "town-hq",
-              "actors": [
-                {
-                  "who": "cat",
-                  "art": "cat",
-                  "slot": "center"
-                }
-              ]
-            }
           }
         ]
       }
@@ -5917,28 +5827,73 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2124,
+            2125,
+            2126,
+            2127,
+            2128,
+            2129,
+            2130,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2137,
             2138,
             2139,
             2140,
             2141,
             2142,
+            2143,
             2144,
-            2145,
-            2146,
-            2147,
-            2148,
-            2149,
-            2150,
-            2151,
-            2152,
-            2153,
-            2154,
-            2155,
-            2156,
-            2157
+            2145
           ]
         },
         "frames": [
+          {
+            "who": "chief",
+            "text": "그려. 다들 앉아. 끝까지 들어 보자.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "chief",
+                  "art": "chief",
+                  "slot": "center",
+                  "expression": "serious"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "숲의 비석, 발전소 일지, 본사 서류요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
+          {
+            "who": "cat",
+            "text": "한자리에 놓고 맞춰 봐요.",
+            "visual": {
+              "background": "town-hq",
+              "actors": [
+                {
+                  "who": "cat",
+                  "art": "cat",
+                  "slot": "center"
+                }
+              ]
+            }
+          },
           {
             "who": "cat",
             "text": "20시 41분. 이게 전기가 끊긴 시간이죠?",
@@ -6416,6 +6371,18 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2151,
+            2152,
+            2153,
+            2154,
+            2155,
+            2156,
+            2157,
+            2158,
+            2159,
+            2160,
+            2161,
+            2162,
             2163,
             2164,
             2165,
@@ -6428,19 +6395,7 @@ export const C02_PREVIEW_REGIONS = [
             2172,
             2173,
             2174,
-            2175,
-            2176,
-            2177,
-            2178,
-            2179,
-            2180,
-            2181,
-            2182,
-            2183,
-            2184,
-            2185,
-            2186,
-            2187
+            2175
           ]
         },
         "frames": [
@@ -6950,13 +6905,13 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2263,
-            2264,
-            2265,
-            2266,
-            2267,
-            2268,
-            2269
+            2251,
+            2252,
+            2253,
+            2254,
+            2255,
+            2256,
+            2257
           ]
         },
         "frames": [
@@ -7337,7 +7292,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2248
+            2236
           ]
         },
         "frames": [
@@ -7445,7 +7400,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2249
+            2237
           ]
         },
         "frames": [
@@ -7656,7 +7611,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2250
+            2238
           ]
         },
         "frames": [
@@ -7761,14 +7716,23 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
+            2194,
+            2195,
+            2196,
+            2197,
+            2198,
+            2199,
+            2200,
+            2201,
+            2202,
+            2203,
+            2204,
+            2205,
             2206,
             2207,
             2208,
             2209,
             2210,
-            2211,
-            2212,
-            2213,
             2214,
             2215,
             2216,
@@ -7778,17 +7742,8 @@ export const C02_PREVIEW_REGIONS = [
             2220,
             2221,
             2222,
-            2226,
-            2227,
-            2228,
-            2229,
-            2230,
-            2231,
-            2232,
-            2233,
-            2234,
-            2235,
-            2236
+            2223,
+            2224
           ]
         },
         "frames": [
@@ -8270,15 +8225,15 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2279,
-            2280,
-            2281,
-            2282,
-            2283,
-            2284,
-            2240,
-            2285,
-            2287
+            2267,
+            2268,
+            2269,
+            2270,
+            2271,
+            2272,
+            2228,
+            2273,
+            2275
           ]
         },
         "frames": [

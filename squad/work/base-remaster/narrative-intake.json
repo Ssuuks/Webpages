@@ -4791,7 +4791,7 @@
       },
       "runtime": {
         "title": "밤마다 한 바퀴",
-        "trigger": "after",
+        "trigger": "event",
         "priority": 141,
         "condition": {
           "kind": "all",
@@ -4799,18 +4799,10 @@
             {
               "kind": "compare",
               "metric": {
-                "kind": "trigger-cycle"
+                "kind": "trigger-event"
               },
               "op": "eq",
-              "value": 1
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "eq",
-              "value": 27
+              "value": "join:nabi"
             },
             {
               "kind": "fact",
@@ -5162,7 +5154,7 @@
       },
       "runtime": {
         "title": "통신실",
-        "trigger": "after",
+        "trigger": "event",
         "priority": 165,
         "condition": {
           "kind": "all",
@@ -5170,18 +5162,10 @@
             {
               "kind": "compare",
               "metric": {
-                "kind": "trigger-cycle"
+                "kind": "trigger-event"
               },
               "op": "eq",
-              "value": 1
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "eq",
-              "value": 32
+              "value": "join:penguin"
             },
             {
               "kind": "fact",
@@ -12227,7 +12211,7 @@
         "priority": 0,
         "card": {
           "world": 4,
-          "local": 7
+          "local": 6
         }
       },
       "visuals": [
@@ -12837,7 +12821,7 @@
       },
       "runtime": {
         "title": "새로운 단골",
-        "trigger": "after",
+        "trigger": "event",
         "priority": 219,
         "condition": {
           "kind": "all",
@@ -12845,18 +12829,10 @@
             {
               "kind": "compare",
               "metric": {
-                "kind": "trigger-cycle"
+                "kind": "trigger-event"
               },
               "op": "eq",
-              "value": 1
-            },
-            {
-              "kind": "compare",
-              "metric": {
-                "kind": "max-cleared-level"
-              },
-              "op": "eq",
-              "value": 67
+              "value": "join:sprite"
             },
             {
               "kind": "fact",
@@ -16198,7 +16174,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP6 — 발전소가 조용해졌다 / dawn1_5 전반",
-        "until": "#### EP7 — 불이 켜진 밤 / dawn1_5 후반·귀환",
+        "until": "#### EP7 — 오늘은 불을 켜고 밥을 먹자 / dawn1_5 후반·귀환",
         "excludeLines": [
           "C1 필수 공개는 일지 시각만. 일지 수집/해독/별도 인벤토리/필수 선택 열람 없음. 도장, 실제 사고 당시 과부하·인과, 영차/화르륵의 과거 상하 관계·정체 직접 공개 금지. 현재의 넘치는 불꽃은 가상 악몽 표현이며 일지 시각과 사고의 인과를 연결하지 않는다. 영차 개인의 기억 상태도 일률 확정하지 않는다. br_newt_progress_lava_50은 이후 안전한 회상/선택 반응으로 유지; 메인 정적과 동일 순간에 중복 재생 금지.",
           "",
@@ -16422,18 +16398,18 @@
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "#### EP7 — 불이 켜진 밤 / dawn1_5 후반·귀환",
-        "until": "#### EP7 후반 — 오늘은 불을 켜고 밥을 먹자 / L98 승리 뒤",
+        "heading": "#### EP7 — 오늘은 불을 켜고 밥을 먹자 / dawn1_5 후반·귀환",
+        "until": "#### EP7 뒷이야기 — 불 켜진 집이 몇 채 / L98 승리 뒤 다른 날 저녁",
         "excludeLines": [
           "발전소 복구·야간 외형 변화에 이어 탄약고 접근 안내. 전력 복구가 마을의 생활과 보급 준비를 안정시키는 흐름이지, 전기가 있어야 탄약을 보관할 수 있다는 기술 설정이나 신규 탄약 제조 기능이 아니다.",
           "복구된 발전소의 필요한 정상 가동과 침식으로 강제 가동되던 상태를 구분. L20 승리·지역 해방 milestone에서 발전소/탄약고 접근 및 야간 외형 발전(구매/설치/강화 상한과 별도). 발전소는 서사·외형 상태와 승인된 서비스의 연결이며 별도 전력 관리 루프 없음. 탄약고는 기존 방어시설 접근이며 무료 설치·신규 탄종·보급 수치 변경 없음. 접근 자격은 장면 열람·스킵·실제 편성·성급·선택 이벤트와 독립, 안내는 해당 필수 장면 뒤 표시하고 재접속/스킵에도 누락·중복 금지. 무전탑 전력 확보는 현재 시설 정상화이며 C1 엔딩 호출/지원/완전 위임 및 C2 파견을 앞당기지 않는다. 모래 고개와 놀이공원은 가장 가까운 지역이다. 협곡 경유·통로 개방은 방문 조건이 아니다. P04 추모비에 이어 복구된 전력으로 공원 조명이 켜지고, 뭉치와 지휘관의 무의식적인 감정이 P06 출발을 이끈다. 신규 무전/새 위협 없음.",
           ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "e791d35d900c28d5"
+        "fingerprint": "51f3550896de7d18"
       },
       "runtime": {
-        "title": "불이 켜진 밤",
+        "title": "오늘은 불을 켜고 밥을 먹자",
         "trigger": "after",
         "priority": 0,
         "condition": {
@@ -16473,6 +16449,159 @@
         {
           "background": "town-lit",
           "actors": []
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "art": "clean:mungchi",
+              "expression": "normal",
+              "slot": "right"
+            }
+          ]
+        },
+        {
+          "background": "town-lit",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "left",
+              "art": "clean:fox",
+              "expression": "normal"
+            },
+            {
+              "who": "newt",
+              "slot": "right",
+              "art": "clean:newt",
+              "expression": "normal"
+            }
+          ]
         },
         {
           "background": "town-lit",
@@ -16627,7 +16756,7 @@
             }
           ]
         },
-        "3": {
+        "12": {
           "effects": [
             {
               "type": "brightness",
@@ -16636,33 +16765,29 @@
             }
           ]
         },
-        "7": {
+        "16": {
           "framing": "upper"
         }
       }
     },
     {
-      "id": "dawn1_5_supper",
+      "id": "dawn1_5_windows",
       "publish": true,
       "source": {
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
-        "heading": "#### EP7 후반 — 오늘은 불을 켜고 밥을 먹자 / L98 승리 뒤",
+        "heading": "#### EP7 뒷이야기 — 불 켜진 집이 몇 채 / L98 승리 뒤 다른 날 저녁",
         "until": "#### 이벤트 매핑 및 밀도 계약",
         "excludeLines": [
           "발전소 복구·야간 외형 변화에 이어 탄약고 접근 안내. 전력 복구가 마을의 생활과 보급 준비를 안정시키는 흐름이지, 전기가 있어야 탄약을 보관할 수 있다는 기술 설정이나 신규 탄약 제조 기능이 아니다.",
           "복구된 발전소의 필요한 정상 가동과 침식으로 강제 가동되던 상태를 구분. L20 승리·지역 해방 milestone에서 발전소/탄약고 접근 및 야간 외형 발전(구매/설치/강화 상한과 별도). 발전소는 서사·외형 상태와 승인된 서비스의 연결이며 별도 전력 관리 루프 없음. 탄약고는 기존 방어시설 접근이며 무료 설치·신규 탄종·보급 수치 변경 없음. 접근 자격은 장면 열람·스킵·실제 편성·성급·선택 이벤트와 독립, 안내는 해당 필수 장면 뒤 표시하고 재접속/스킵에도 누락·중복 금지. 무전탑 전력 확보는 현재 시설 정상화이며 C1 엔딩 호출/지원/완전 위임 및 C2 파견을 앞당기지 않는다. 모래 고개와 놀이공원은 가장 가까운 지역이다. 협곡 경유·통로 개방은 방문 조건이 아니다. P04 추모비에 이어 복구된 전력으로 공원 조명이 켜지고, 뭉치와 지휘관의 무의식적인 감정이 P06 출발을 이끈다. 신규 무전/새 위협 없음.",
-          "",
-          "쪽지와 주민들이 흩어져 있던 탄약 상자를 한곳으로 옮겼다.",
-          "- 쪽지: 이제 탄약도 한곳에서 관리할 수 있겠네요.",
-          "- 쪽지: 필요한 때에 수비대가 바로 가져갈 수 있도록요.",
-          "- 영차: 좋지! 필요한 물건은 필요한 곳에 제대로 있어야 하는 법일세."
+          ""
         ],
         "regionId": "C1-P05",
-        "fingerprint": "c20bc3cf53310d82"
+        "fingerprint": "767d536ec5e11619"
       },
       "runtime": {
-        "title": "오늘은 불을 켜고 밥을 먹자",
+        "title": "불 켜진 집이 몇 채",
         "trigger": "after",
         "priority": 0,
         "condition": {
@@ -16688,57 +16813,6 @@
         }
       },
       "visuals": [
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
         {
           "background": "town-lit",
           "actors": [
@@ -16902,113 +16976,11 @@
               "expression": "happy"
             }
           ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "mungchi",
-              "art": "clean:mungchi",
-              "expression": "normal",
-              "slot": "right"
-            }
-          ]
-        },
-        {
-          "background": "town-lit",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "newt",
-              "slot": "right",
-              "art": "clean:newt",
-              "expression": "normal"
-            }
-          ]
         }
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "11": {
+        "8": {
           "framing": "upper"
         }
       }
@@ -17020,12 +16992,12 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "#### EP1 — 다시 켜진 불빛 / L1 전",
-        "until": "#### EP1 후반 — 공원 입구 / L2 전",
+        "until": "#### EP2 — 영업 중 / L5 승리 뒤",
         "excludeLines": [
           ""
         ],
         "regionId": "C1-P06",
-        "fingerprint": "8ca7d23cbc676b24"
+        "fingerprint": "1ae3de8e6de2866f"
       },
       "runtime": {
         "title": "다시 켜진 불빛",
@@ -17266,39 +17238,7 @@
               "expression": "normal"
             }
           ]
-        }
-      ],
-      "visualDirection": "VN-I03",
-      "cues": {
-        "2": {
-          "framing": "upper"
-        }
-      }
-    },
-    {
-      "id": "c1p06_ep1_gate",
-      "publish": true,
-      "source": {
-        "kind": "scenario",
-        "path": "lore/SCENARIO.md",
-        "heading": "#### EP1 후반 — 공원 입구 / L2 전",
-        "until": "#### EP2 — 영업 중 / L5 승리 뒤",
-        "excludeLines": [
-          ""
-        ],
-        "regionId": "C1-P06",
-        "fingerprint": "6e8ac4eb221b05ee"
-      },
-      "runtime": {
-        "title": "공원 입구",
-        "trigger": "card",
-        "priority": 0,
-        "card": {
-          "world": 6,
-          "local": 2
-        }
-      },
-      "visuals": [
+        },
         {
           "background": "p06-entrance",
           "actors": []
@@ -17397,33 +17337,10 @@
           "background": "p06-entrance",
           "actors": [
             {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
-            },
-            {
-              "who": "sprite",
-              "slot": "right",
-              "art": "clean:sprite",
-              "expression": "normal"
             }
           ]
         },
@@ -17432,56 +17349,19 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "p06-entrance",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "serious"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "normal"
             }
           ]
         }
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "0": {
+        "2": {
+          "framing": "upper"
+        },
+        "16": {
           "effects": [
             {
               "type": "fade",
@@ -17489,7 +17369,7 @@
             }
           ]
         },
-        "5": {
+        "21": {
           "framing": "upper"
         }
       }
@@ -34763,7 +34643,7 @@
         "priority": 0,
         "card": {
           "world": 3,
-          "local": 4
+          "local": 5
         }
       },
       "visuals": [

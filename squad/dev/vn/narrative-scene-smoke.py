@@ -68,7 +68,7 @@ cases = [
         {"text": "원정대는 지금 싸울 여력도 없잖아요", "background": "town-yard-fire", "actor": "resident"},
         {"text": "마을은 저희가 지킬게요", "cg": "p02-village-volunteers", "fallback": "town-yard-fire", "count": 0},
     ]},
-    {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1_gate", "sizes": all_sizes, "steps": [
+    {"name": "park-guide", "scene": "narrative-scene:c1p06_ep1", "sizes": all_sizes, "steps": [
         {"text": "오늘 안내를 맡은", "background": "p06-entrance", "actor": "mungchi"},
     ]},
     {"name": "city-map", "scene": "narrative-scene:br_p03_city_entry", "sizes": wide, "steps": [
@@ -145,7 +145,7 @@ cases.extend([
     {"name": "p05-same-village-lights", "scene": "narrative-scene:dawn1_5", "sizes": all_sizes, "steps": [
         {"text": "마을에 돌아오자 불이 하나씩 켜졌다.", "background": "town-lit", "count": 0},
     ]},
-    {"name": "p05-supper-lights", "scene": "narrative-scene:dawn1_5_supper", "sizes": all_sizes, "steps": [
+    {"name": "p05-window-count", "scene": "narrative-scene:dawn1_5_windows", "sizes": all_sizes, "steps": [
         {"text": "저 집도 켜졌어!", "background": "town-lit", "actor": "sprite", "count": 2},
     ]},
     {"name": "p06-a-seat-awaits", "scene": "ending1", "sizes": all_sizes, "steps": [

@@ -17,7 +17,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,423);
+ assert.equal(defs.length,422);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat','pending-user-merge-2026-12-28'].includes(e.source.approval)));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -45,9 +45,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 423 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 422 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,423);
+ assert.equal(manifest.entries.length,422);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -122,7 +122,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2313);
+ assert.equal(frames.length,2310);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -261,6 +261,7 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  const value=(id,key)=>s(id).condition.children.find(x=>x.metric?.kind===key)?.value;
  const pairs=[
   [35,'c1p02_bingsu_before','dawn1_2'],
+  [40,'c1p03_cat_before','br_cat_discover'],
   [95,'c1p05_ep5','c1p05_ep6'],
   [106,'c1p06_ep4','c1p06_theatre_after'],
   [110,'c1p06_memory_before','confession'],
@@ -277,7 +278,6 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  // The mask is what the L115 win leaves behind; the ending is the feast and the gift. The days-later wrap-up waits for C02.
  assert.equal(s('c1p06_empty_costume_after').trigger,'after');assert.ok(s('ending1').priority<s('br_eutteum_discover').priority);
  assert.equal(s('c1p06_ep9').trigger,'after');assert.equal(value('c1p06_ep9','trigger-cycle'),2);assert.equal(value('c1p06_ep9','max-cleared-level'),3);
- assert.equal(value('c1p03_cat_before','trigger-level'),39);
  // The pierce ammo opens with the ending, so the one who brings it must be there. Support opens at the C02 departure, not here.
  assert.equal(s('br_eutteum_discover').trigger,'ending');assert.match(t('br_eutteum_discover'),/선물이야[\s\S]*관통탄/);
  assert.doesNotMatch(t('c1p06_ep9'),/같이 나갈 수 있어/);
@@ -307,10 +307,19 @@ test('C01 reveals, joins, and authored camp replies obey their revised boundarie
  assert.ok(definitions.every(d=>d.data.frames.every(f=>!f.text.includes('금관'))));
  assert.ok(s('dawn1_1').frames[1].visual.actors.some(a=>a.who==='urak'));
  assert.deepEqual(s('dawn1_1').frames[2].visual.actors,[]);
- assert.deepEqual(s('c1p02_penguin_bingsu').condition,s('br_penguin_join').condition);
- assert.ok(s('br_penguin_join').priority<s('c1p02_penguin_bingsu').priority);
- // What a newcomer does later plays after a later win, and only for someone who joined.
- for(const [mate,L,follow] of [['nabi',27,'c1p02_nabi_bingsu'],['penguin',32,'c1p02_ep3'],['cat',47,'c1p03_ep2'],['sprite',67,'c1p04_ep3']]){
+ // "Come eat" and "that way, let's go" lead straight into the next scene, so no battle may sit between them.
+ for(const [mate,join,follow] of [
+  ['nabi','join_nabi','c1p02_nabi_bingsu'],
+  ['penguin','br_penguin_join','c1p02_ep3'],
+  ['penguin','br_penguin_join','c1p02_penguin_bingsu'],
+  ['sprite','join_sprite','c1p04_ep3'],
+ ]){
+  assert.equal(value(follow,'trigger-event'),'join:'+mate);
+  assert.deepEqual(s(follow).condition,s(join).condition);
+  assert.ok(s(join).priority<s(follow).priority);
+ }
+ // The new roof is days later, so it plays after a later win, and only once 쪽지 joined.
+ for(const [mate,L,follow] of [['cat',47,'c1p03_ep2']]){
   assert.equal(s(follow).trigger,'after',follow);assert.equal(value(follow,'max-cleared-level'),L,follow);
   assert.ok(s(follow).condition.children.some(x=>x.fact?.kind==='member-owned'&&x.fact.id==='mate:'+mate),follow);
  }
@@ -533,15 +542,15 @@ test('마을 배경은 그 장면 때의 발전 단계를 따른다',()=>{
 test('power return and P06 restore the established lit village backdrop',()=>{
  const defs=productNarrativeDefinitions();
  const frames=id=>defs.find(d=>d.id==='narrative-scene:'+id).data.frames;
- for(const id of ['dawn1_5','dawn1_5_supper'])assert.ok(frames(id).every(f=>f.visual.background==='town-lit'));
+ for(const id of ['dawn1_5','dawn1_5_windows'])assert.ok(frames(id).every(f=>f.visual.background==='town-lit'));
  // The park lights close the L95 night, because the next sortie opens with "어제 불 켜진 곳".
  assert.match(frames('dawn1_5').map(f=>f.text).join('\n'),/대관람차[\s\S]*눈을 떼지 못했다/);
  // The village grows on screen: a dirt lane when the newcomers arrive, the paved lit street once their houses stand.
  assert.deepEqual([...new Set(frames('c1p06_ep9').map(f=>f.visual.background))],['town-lane','town-lit']);
  assert.match(frames('c1p06_ep9').find(f=>f.visual.background==='town-lit').text,/집이 올라갔다/);
  // The morning talk happens in the village; the park only appears once the squad arrives.
- assert.ok(frames('c1p06_ep1').every(f=>f.visual.background==='town-plaza'));
- assert.ok(frames('c1p06_ep1_gate').every(f=>f.visual.background==='p06-entrance'));
+ assert.ok(frames('c1p06_ep1').slice(0,16).every(f=>f.visual.background==='town-plaza'));
+ assert.ok(frames('c1p06_ep1').slice(16).every(f=>f.visual.background==='p06-entrance'));
 });
 
 test('Mungchi autograph beat keeps her portrait and the old photo stays in its reveal',()=>{

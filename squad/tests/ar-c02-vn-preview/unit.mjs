@@ -16,7 +16,7 @@ test('C02 preview is sourced, region-local, and separate from the C01 shipping c
   assert.deepEqual(regions.map(r=>r.provisionalStageCount),[15,10,15,15,15,20]);
   assert.equal(readFileSync(new URL('../../assets/catalog/c02-vn.generated.js',import.meta.url),'utf8'),renderC02Preview());
   for(const r of regions)for(const candidate of r.rewardCandidates)assert.equal(candidate.status,'pending');
-  assert.equal(productNarrativeDefinitions().length,423);
+  assert.equal(productNarrativeDefinitions().length,422);
   for(const s of scenes)assert.equal(!!publishedCatalog.get('narrative-scene','narrative-scene:'+s.id),true);
   assert.match(readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8'),/prepareC02CampaignLevel/);
 });
@@ -36,12 +36,17 @@ test('P03 asks what happened to the staff; P05 proves identity; P06 remembers ow
   assert.match(text('c02p03_memorial'),/마흔하나.*나도 같이 세고 있었다.*하루 이름은 없네.*여긴 놀러 왔던 사람들만 있어.*일하던 사람들은 어떻게 됐을까요/);
   assert.doesNotMatch(text('c02p03_memorial'),/안전요원 한 사람|실종/);
   assert.doesNotMatch(text('c02p03_memorial'),/지휘관님이에요/);
-  assert.match(text('c02p03_memorial'),/직원 기록은 회사에 따로 있겠죠.*‘일시적인 전력 이상’으로 행사를 멈췄다고.*발전소부터 확인해 봐요/);
+  assert.match(text('c02p03_memorial'),/직원 기록은 회사에 따로 있겠죠\.$/);
+  // The grave scene ends on the names. Where to go next is said at the departure.
+  assert.doesNotMatch(text('c02p03_memorial'),/발전소/);
   // 1장의 일지는 번져서 날짜가 없다. 사고 난 밤의 기록이라는 것은 발전소에서 날짜를 맞춰 본 뒤에만 말한다.
-  assert.match(text('c02p04_depart'),/20시 41분만 남았어요.*사고 난 밤 기록인지/);
+  assert.match(text('c02p04_depart'),/‘일시적인 전력 이상’으로 행사를 멈췄다고.*20시 41분만 남았어요.*사고 난 밤 기록인지/);
   assert.match(text('c02p04_evidence'),/20시 41분이 있어요.*날짜도 사고 난 날이에요/);
   assert.equal(byId('c02p04_depart').after,'c02p03_memorial');
   assert.match(text('deulkkak'),/한 장에서 멈췄다.*돌아가서 말할게요.*제가 쳤습니다.*네가\?.*서류를 하나도 못 버렸구나/);
+  // The headquarters scene ends on 쪽지's confession; the meeting is one sitting and opens the park.
+  assert.match(text('deulkkak'),/이번에는 빠짐없이 적겠습니다\.$/);
+  assert.match(text('c02p05_records'),/^그려\. 다들 앉아\..*그 방송, 우리가 끝내자\.$/);
   assert.match(text('lastline'),/회사가 따로 보관한 실종 보고서.*안전요원 한 분.*사진 속 사람은 나였다.*이거 너잖아.*3년 전 그날 밤에 실종/);
   assert.ok(byId('lastline').frames.every(f=>f.visual.background==='town-campfire'));
   assert.deepEqual(['chief56','parade','ending2'].map(id=>byId(id).after),['lastline','chief56','parade']);
