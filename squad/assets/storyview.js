@@ -587,7 +587,9 @@ export function createStoryView(ctx) {
   function resume(done) {
     const a = ctx.scene.active();
     if (!a || a.replay || isOpen()) return false;
-    const sc = ctx.scene.definition?.(a.occurrenceId);
+    // 읽던 도중 업데이트로 장면이 목록에서 빠졌어도, 저장된 제목과 대사로 끝까지 읽게 한다. 못 열면 다음 장면이 모두 막힌다
+    const sc = ctx.scene.definition?.(a.occurrenceId)
+      ?? (a.frames?.length ? { id: a.occurrenceId, title: a.title, lines: a.frames, catalogVisual: true } : null);
     if (!sc) return false;
     queue = []; queue.replay = false;
     after = done || null;

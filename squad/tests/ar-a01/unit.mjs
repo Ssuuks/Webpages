@@ -483,7 +483,7 @@ async function storyHarness(t, failAt) {
   const app=await createApp({adapter,handlers:{...handlers,'test.story-progress':tx=>{
     tx.editProgress(p=>{p.maxL=5;p.cur=5;});
     return {};
-  },'test.story-progress-second':tx=>{tx.editProgress(p=>{p.maxL=10;p.cur=10;});return{};}},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
+  },'test.scene-session':(tx,{session})=>{tx.patchApp(a=>{a.sceneSession=session;});return {};},'test.story-progress-second':tx=>{tx.editProgress(p=>{p.maxL=10;p.cur=10;});return{};}},settlers,lock:{held:true,acquire:async()=>true,steal:async()=>true,release(){},onLost(){}},log:null});
   ok(await app.dispatch({type:'test.story-progress'}));
   const command=async(stage,cmd)=>{
     if(stage===failAt&&!failed){fault='QuotaExceededError';failed=true;}
@@ -521,6 +521,31 @@ async function storyHarness(t, failAt) {
   };
   const tap=()=>el('scrStory').click({target:{closest:()=>null}});
   return {app,view,el,wait,tap};
+}
+// v2.157.0 took these three scenes out of chapter two. A save made while reading one still holds its title and lines.
+for(const id of ['c02p03_dispatch','c02p03_relics','c02p05_research'])for(const read of [true,false]){
+  test('a scene removed by an update is still read to the end from its save: '+id+(read?' read':' skipped'),async t=>{
+    const {app,view,wait,tap}=await storyHarness(t,null);
+    const {catalogScenePresentation}=await import('../../assets/domain/scene.js');
+    const {sceneNow}=await import('../../assets/app/commands.js');
+    const occurrenceId='narrative-scene:'+id;
+    assert.equal(catalogScenePresentation(occurrenceId,app.catalog),null,'gone from the catalog');
+    const frames=['오늘부터 파견 접수합니다.','그래?','돌아와서 제일 먼저 볼 칸이니까요.'].map((text,i)=>({who:i===1?'sprite':'cat',text,visual:{background:'town-hq'}}));
+    ok(await app.dispatch({type:'test.scene-session',session:{kind:'scene',occurrenceId,sessionId:'before-update',cursor:1,frames,replay:false,recall:false,
+      title:'파견 첫 접수',noise:false,band:null,choices:{},followups:[],continuation:{kind:'hub'}}}));
+    assert.equal(sceneNow(app.catalog,app.game()).nextId,null,'nothing else can start before it closes');
+    let done=0;
+    assert.equal(view.playWhere({kind:'card',cycle:1,L:5},()=>{done++;}),true,'the saved scene reopens first');
+    await wait(()=>view.isOpen());
+    if(read)for(let i=0;i<8&&app.game().app.sceneSession;i++){tap();await new Promise(r=>setTimeout(r,20));}
+    else view.skip();
+    await wait(()=>!app.game().app.sceneSession);
+    const h=app.game().scene.history[occurrenceId];
+    assert.deepEqual([h.read,h.skipped,h.omitted],[read,!read,false]);
+    await wait(()=>!view.isOpen());assert.equal(done,1);
+    assert.equal(view.playWhere({kind:'card',cycle:1,L:5},()=>{}),true,'later scenes open again');
+    await wait(()=>app.game().app.sceneSession?.occurrenceId==='narrative-scene:p01_ep2');
+  });
 }
 for(const failAt of [null,'enqueue','start','finish']){
   test('story card continuation: '+(failAt??'normal')+' (real N01/P01)',async t=>{
@@ -881,7 +906,7 @@ test('C1 later anchors: scoped cards, first-clear scenes and no C2 reveal',async
   assert.ok(productFrames('join_newt').some(l=>l.text.includes('마을까지 제대로 보내려면 안쪽 설비를 되찾아야')));
   assert.ok(productFrames('confession').some(l=>l.text.includes('하루')));
   assert.ok(!productFrames('ending1').some(l=>l.text.includes('부활')));
-  assert.equal(productScene('br_eutteum_discover'),undefined); // C1-END candidate remains draft/HOLD.
+  assert.ok(productScene('br_eutteum_discover')); // 2026-12-28: the pierce gift now has its giver at the C1 ending.
 });
 test('C1 115 victory and original ending ID are the only owner path to the ending',async()=>{
   const {sceneNow}=await import('../../assets/app/commands.js');
@@ -909,6 +934,9 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'ENDING_SCENE_PENDING');
   ok(await app.dispatch({type:'scene.finish',id,sessionId,read:false}));
   assert.equal(app.game().scene.history[id].skipped,true);
+  const gift='narrative-scene:br_eutteum_discover';
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,gift);
+  await finishScene(app,gift,'eutteum-gift',true);
   assert.equal(sceneNow(app.catalog,app.game()).nextId,'narrative-scene:c1p06_ep9');
   const grant=ok(await app.dispatch({type:'campaign.ending',cycle:1}));
   assert.ok(grant.value.parts>0);
