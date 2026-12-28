@@ -212,6 +212,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     if (!src) return;
     const img = document.createElement('img');
     img.alt=''; img.className=className; img.decoding='async';
+    if(typeof key==='string'&&key.startsWith('upper:')&&src!==fallback)img.classList.add('vn-upper-native');
     const rendition = motionKey && resolve(motionKey);
     const motion = allowMotion() && (typeof rendition==='string' ? rendition : rendition?.animated);
     const sheet = allowMotion() && rendition?.sheet;
@@ -247,7 +248,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     }
     img.onerror=()=>{
       if(motion && img.getAttribute('src')===motion){img.src=src;return;}
-      if(fallback && img.getAttribute('src')!==fallback){img.src=fallback;return;}
+      if(fallback && img.getAttribute('src')!==fallback){img.classList.remove('vn-upper-native');img.src=fallback;return;}
       img.remove();
     };
     img.src=(sheet?src:motion) || src;

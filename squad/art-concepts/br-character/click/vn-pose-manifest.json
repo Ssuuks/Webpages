@@ -92,5 +92,157 @@
       "review": "VISUAL_80_SELF_REVIEW",
       "product": "vn-pose-registry"
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.click.vn.upper.base",
+      "path": "squad/art-concepts/br-character/click/click-vn-upper-base-v01.webp",
+      "sha256": "f18629d1efe47824c5b175003eab013806c42000e149e39cd90cb30f61f563cc",
+      "bytes": 242786,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+      "sourceSha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "click-vn-upper-base.png",
+      "originalPngSha256": "a7e022ee2a2940bc8eb0857a141598138d032df8847bf0eeedd5dff6f6d33db5",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        169,
+        83,
+        892,
+        1023
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.click.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/click/click-vn-upper-happy-v01.webp",
+      "sha256": "57e067901a00112e1e87695e0b8d676e231d6ac52cba116d7bdbb7f0768f03f1",
+      "bytes": 235764,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/click/click-vn-pose-happy-v01.webp",
+      "sourceSha256": "fc261d34da04a0bea38697cda4f3a73719e423ca1cf1c01521d422f4332c7ed2",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "click-vn-upper-happy.png",
+      "originalPngSha256": "cb20e5ba47b36e8adf91d7a628bd987a053c9dfef2c2dce7c34eff243ca6bd9d",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        72,
+        95,
+        901,
+        1021
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.click.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/click/click-vn-upper-sad-v01.webp",
+      "sha256": "7457d896bc8a4852545a2708c2d435698a22efc08d47a727cbb997fbc12247f4",
+      "bytes": 199450,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/click/click-vn-pose-sad-v01.webp",
+      "sourceSha256": "78eaedfbb6cabc130f9f0d61c0ca404b7274ea3594d37d2c79ad097ff5720219",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "click-vn-upper-sad.png",
+      "originalPngSha256": "7be4a402d52bd967dd6dc20a71d3e0c6c55972bc16c836b383b3d331ca0c8093",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen; uniform 1254→952 in 1024 square, centered bottom",
+      "alphaBbox128": [
+        289,
+        100,
+        800,
+        1017
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.click.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/click/click-vn-upper-serious-v01.webp",
+      "sha256": "0fc86d0f4941c3fd704ae4a5921979688980b703b92775144197cf03878841a6",
+      "bytes": 233224,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/click/click-vn-pose-serious-v01.webp",
+      "sourceSha256": "bf94531c29bab1772f9439e16af1b1008fddfd76960ec48510316b5a26125894",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "click-vn-upper-serious.png",
+      "originalPngSha256": "17f21d3c96fedd503ef44e974af14d5de4d3bbe84f6679708af4d3df8eb869d9",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen; uniform 1254→952 in 1024 square, centered bottom",
+      "alphaBbox128": [
+        187,
+        89,
+        873,
+        1010
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.click.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/click/click-vn-upper-signature-v01.webp",
+      "sha256": "70e778d5005159e5e58fa2be605d44aefb1ae92ab65a91bfe337fb73966fd662",
+      "bytes": 227310,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/click/click-vn-pose-signature-v01.webp",
+      "sourceSha256": "58cfcba8ad11327a319c1b91c9b279ac40c8d169ecdf1c027f3cdbb787783434",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "click-vn-upper-signature.png",
+      "originalPngSha256": "4ccfc681346a9f06cff79e01280bc1be9a00e5b765742118b57772c24e5afa2c",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen; uniform 1254→952 in 1024 square, centered bottom",
+      "alphaBbox128": [
+        267,
+        93,
+        886,
+        1020
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }

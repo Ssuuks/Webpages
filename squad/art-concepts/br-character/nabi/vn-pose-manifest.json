@@ -152,5 +152,157 @@
         "height": 1536
       }
     ]
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.nabi.vn.upper.base",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-base-v01.webp",
+      "sha256": "12cab50815117f6ecc46108eeec0acf9b443d618c87899dc86935969531e6060",
+      "bytes": 272478,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-fullbody-v23-transparent.png",
+      "sourceSha256": "198c78f8a31e4d079d64b7869c264d372fba0946976ae5dab960cda2425664a1",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "nabi-vn-upper-base.png",
+      "originalPngSha256": "69461adf56c6233b9f184a83997bcc640194e27debd39b5f59c6e70aed75c158",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        94,
+        110,
+        931,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.nabi.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-happy-v01.webp",
+      "sha256": "35b6af6d55b1a60a433d5731198b66cb467ff8b9b3e1234a6d9ef5a81bd490e0",
+      "bytes": 315064,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-happy-v01-standard.webp",
+      "sourceSha256": "13d7dd792aa3d8d1ab2691527b8e9ba5192ecdce97cc99993999a697e05b01e6",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "nabi-vn-upper-happy.png",
+      "originalPngSha256": "5f2f989f3fb1f69256710838aa5cab36d23815f7d3a47366b11a602d078f8c4f",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        50,
+        112,
+        964,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.nabi.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-sad-v01.webp",
+      "sha256": "11d3e8ac97db57bad8f62a9c7d57370496bca74a33dde9ed657f37f83a511cc6",
+      "bytes": 287592,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-sad-v01-standard.webp",
+      "sourceSha256": "a8f3884d06968ab0a14b040eead6256014fbf02fd12843b9dbac6fbc74ea42f6",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "nabi-vn-upper-sad.png",
+      "originalPngSha256": "000848d995ada921172dd11721be11161976c1377d75b850bde9e76dc885f9b6",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        84,
+        114,
+        941,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.nabi.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-serious-v01.webp",
+      "sha256": "10d04def2c7b2a3b193f8ef8adfd2a7dfe658bc9f60b0d585325f3cfcc34983e",
+      "bytes": 311990,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-serious-v01-standard.webp",
+      "sourceSha256": "42a4f043ea162b3bf53a47dcd7c281450daf1f979ff6c8030492fa3c94ab5854",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "nabi-vn-upper-serious.png",
+      "originalPngSha256": "883dd6e32a4830dab739aa4e9c7bc8c56706cf50f6c195c45d9e53b205976e95",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        54,
+        93,
+        972,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.nabi.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/nabi/nabi-vn-upper-signature-v01.webp",
+      "sha256": "9e2bb13a69d8b405408978e98591f470e1863a54d33de2b971451598a42c7e02",
+      "bytes": 277586,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/nabi/nabi-vn-pose-signature-v01-standard.webp",
+      "sourceSha256": "6a49c13060d993aa3d01a06cb7d12b4883d2cb228420265e9825f7113ca95eb6",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "nabi-vn-upper-signature.png",
+      "originalPngSha256": "deb87b50786a07068dc1e25800023e43d625406f8706678cfa83cc0e6a171cd9",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        72,
+        114,
+        954,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }
