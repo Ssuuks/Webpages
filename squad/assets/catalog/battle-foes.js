@@ -34,7 +34,6 @@ export const l2 = [
   effect('officer', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.25 }, duration: S(1), group: 'officer-command', stacking: refresh }),
   effect('ice-death', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.6 }, duration: S(1.5), group: 'ice-death', stacking: refresh }),
   ab('bite', { attackType: 'l2attack:light', range: M(2.5) }, 'FOE_BASE/contact'),
-  ab('chaser-bite', { attackType: 'l2attack:light', range: M(2.5) }),
   ab('mob-bite', { attackType: 'l2attack:light', range: M(2.5) }),
   ab('mycelium-bite', { attackType: 'l2attack:light', range: M(2.5), effects: [...direct, E('mycelium')] }),
   ab('spit', { ...point(1.2, 0.9), range: M(18), period: S(2.4), coefficient: 1.1 }),
@@ -235,8 +234,6 @@ export const endlessAttackMul = (seg, ref, g = ENDLESS_ATTACK_GROWTH, gradeMul =
 export const battle = [
   foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),
   foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, moveScale: .9, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
-  // 추격전 only (map-types.js CHASE): looks and moves like 질주 좀비, but a bite takes a share of the squad, so it hurts a big squad as much as a small one.
-  foe('chaser', { tier: 2, targetPriority: 35, tags: ['melee', 'fast'], label: '추격하는 질주 좀비', hp: 22, speed: 10, r: 0.36, attack: 1, steer: PURSUIT.flanker, contact: contact('chaser-bite') }),
   // 무리 좀비 (CD-BAL §3.27): the thin bodies of a horde. One bite costs a small share of the squad, so a leak hurts a squad of 900 and does not end one of 30.
   foe('mob', { tier: 1, targetPriority: 8, tags: ['melee'], label: '무리 좀비', worth: .05, hp: 12, attack: 1, steer: PURSUIT.walker, contact: contact('mob-bite') }),
   foe('mob-runner', { tier: 1, targetPriority: 22, tags: ['melee', 'fast'], label: '무리 질주 좀비', worth: .05, hp: 9, speed: 6.2, moveScale: .9, r: 0.36, attack: 1, steer: PURSUIT.flanker, contact: contact('mob-bite') }),
@@ -284,7 +281,7 @@ export const battle = [
   // Regional midbosses.
   // The region boss's own fight, scaled down: smaller act, slower and weaker blows, no combo.
   ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: { first: 3.5, routes: MID_ROUTES[advance] }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
-  policy('bite','hit','normal','foe'), policy('chaser-bite','hit','normal','foe',0.15), policy('mob-bite','hit','normal','foe',0.015), policy('mycelium-bite','hit','normal','mycelium'),
+  policy('bite','hit','normal','foe'), policy('mob-bite','hit','normal','foe',0.015), policy('mycelium-bite','hit','normal','mycelium'),
   policy('spit','hit','normal','spit'), policy('toxic-pool','hit','normal','toxin'),
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-collateral','hit','normal','bomb'),
   policy('leap','hit','normal','leap'), policy('fire-trail','hit','normal','fire'), policy('fire-death','hit','normal','fire'),
@@ -296,7 +293,7 @@ export const battle = [
 ];
 const bind = (namespace, keys, prefix) => Object.fromEntries(keys.map(key => [namespace + ':' + key, [prefix + key]]));
 export const bindings = {
-  ...bind('foe', ['grunt','runner','chaser','mob','mob-runner','brute','spit'], 'bfoe:'),
+  ...bind('foe', ['grunt','runner','mob','mob-runner','brute','spit'], 'bfoe:'),
   ...bind('elite', ['toxic','split','shield','bomb','cart','leap','healer','thief','firez','mole','cannon','ice','officer','mycelium'], 'bfoe:'),
   ...bind('boss', ['desert','snow','city','forest','lava','park'], 'bboss:'),
   ...bind('kingboss', ['desert-king','snow-king','city-king','forest-king','lava-king','park-king','last-parade'], 'bboss:'),

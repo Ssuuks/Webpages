@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {C02_LEVELS,prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
-import {C02_MAP_TYPES,C02_CHASED} from '../../assets/mode/c02-balance.js';
+import {C02_MAP_TYPES} from '../../assets/mode/c02-balance.js';
 import {HORDE_KINDS,REGION_HORDES,HORDE_PACE,troopWalk} from '../../assets/mode/c02-hordes.js';
 import {spreadBodies} from '../../assets/mode/defense.js';
 import {RAID_TABLE} from '../../assets/raidtable.js';
@@ -19,11 +19,11 @@ import {planCampaignSettlement} from '../../assets/domain/settlement.js';
 import {layout,loadGame,runEncounter} from '../../tools/encounter-check.mjs';
 import {loadRaid,runRaid} from '../../tools/raid-encounter.mjs';
 
-const roads=Array.from({length:C02_LEVELS},(_,i)=>prepareC02CampaignLevel(i+1)).filter(l=>!C02_MAP_TYPES[l.stageId]&&!C02_CHASED.has(l.L));
+const roads=Array.from({length:C02_LEVELS},(_,i)=>prepareC02CampaignLevel(i+1)).filter(l=>!C02_MAP_TYPES[l.stageId]);
 const median=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
 
 test('every donor road of chapter 2 is a road of hordes: dense, without long gaps, and the same each time',()=>{
-  assert.equal(roads.length,75);
+  assert.equal(roads.length,78);
   const made=roads.map(l=>({L:l.L,tag:l.tag,...layout(l)}));
   for(const m of made){
     assert.ok(m.per100>=(m.tag==='rest'?25:28),`L${m.L} ${m.per100} per 100 m`);
@@ -47,9 +47,6 @@ test('hordes are thin bodies with specials in front; ids are unique, gates and h
   for(const kinds of Object.values(REGION_HORDES))for(const k of kinds)assert.ok(HORDE_KINDS[k]);
   for(const k of Object.values(HORDE_KINDS))if(k.lead){assert.ok(MAP_FOES[k.lead].elite);assert.notEqual(k.lead,'cannon');}
   assert.deepEqual(Object.keys(HORDE_PACE),['','rest','hard']);
-});
-test('a 추격전 keeps its thin waves: no horde is added',()=>{
-  for(const L of C02_CHASED)assert.ok(!prepareC02CampaignLevel(L).foes.some(f=>f.as==='mob'||f.as==='mob-runner'),'L'+L);
 });
 test('the walk hordes are sized by keeps the start and the end',()=>{
   const level=roads[0],end=level.par*.65,walk=troopWalk(level,32,end);

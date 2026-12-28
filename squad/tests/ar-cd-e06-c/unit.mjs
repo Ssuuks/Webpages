@@ -56,16 +56,16 @@ const ent=(bt,r)=>bt.l2view().entity(r.l2);
 // Status contracts test the effective catalog baseline, not a superseded balance constant.
 const baseMove=id=>{const d=C.battle.require('bfoe',id).data;return d.speed*(d.moveScale??1);};
 const kind=(c,k)=>c.filter(x=>x.kind===k);
-test('C inventory: 50 bound rows, wind is StageSpec-only, 15 added IDs including six C1 final forms and C02 finale; every binding resolves',()=>{
+test('C inventory: 49 bound rows, wind is StageSpec-only, 15 added IDs including six C1 final forms and C02 finale; every binding resolves',()=>{
   const bindings={...foes.bindings,...field.bindings};
   const old=Object.keys(bindings).filter(k=>!k.startsWith('midboss:')&&!k.startsWith('kingboss:')&&!['elite:officer','elite:mycelium'].includes(k));
-  assert.equal(old.length,50); // APPROVED-DIFF 2026-12-28 (user): + chaser (추격전), + mob · mob-runner (무리 좀비, CD-BAL §3.27)
-  assert.equal(Object.keys(bindings).length,65);
+  assert.equal(old.length,49); // APPROVED-DIFF 2026-12-28 (user): + mob · mob-runner (무리 좀비, CD-BAL §3.27)
+  assert.equal(Object.keys(bindings).length,64);
   for(const ids of Object.values(bindings)) for(const id of ids) {
     const ns=id.split(':')[0]; assert.ok((ns.startsWith('l2')?C.l2:C.battle).get(ns,id),id);
   }
   assert.equal(C.battle.list('bboss').filter(x=>!x.id.includes('c-test')).length,20); // + bboss:grand (endless great king)
-  assert.equal(C.battle.list('bfoe').length,30); // + chaser, mob, mob-runner, sentry, decoy, wall, wall-weak, hot-drum, hot-coal, band, snowball (boss duels)
+  assert.equal(C.battle.list('bfoe').length,29); // + mob, mob-runner, sentry, decoy, wall, wall-weak, hot-drum, hot-coal, band, snowball (boss duels)
   const affinity=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
   assert.equal(affinity.length,7); // APPROVED-DIFF 2026-12-23: the squad's 소총 and 산탄총 have their own affinity rows
   for(const row of affinity) for(const type of ['human','shield','large','building']) assert.ok(Number.isFinite(row[type]));
@@ -246,9 +246,9 @@ test('C production boss stagger is contact-only and pushes away before reapproac
   const copy=restoreBattle({checkpoint:near.checkpoint(),content:C});assert.equal(near.digest(),copy.digest());
 });
 
-test('TARGET01 all 50 production enemy types classified, hittable props and enemy scores unique',()=>{
+test('TARGET01 all 49 production enemy types classified, hittable props and enemy scores unique',()=>{
   const ds=[...C.battle.list('bfoe'),...C.battle.list('bboss')].filter(x=>!x.id.includes('c-test'));
-  assert.equal(ds.length,50);
+  assert.equal(ds.length,49);
   for(const {data:d} of ds){
     assert.ok(Number.isInteger(d.tier)&&d.tier>=1&&d.tier<=5);
     assert.ok(Number.isInteger(d.targetPriority)&&d.targetPriority>=0&&d.targetPriority<=100);
@@ -257,7 +257,7 @@ test('TARGET01 all 50 production enemy types classified, hittable props and enem
   const props=C.battle.list('bprop').filter(x=>x.data.hittable!==false);
   assert.equal(props.length,11);
   const scores=[...ds,...props].map(x=>x.data.targetPriority);
-  assert.equal(new Set(scores).size,61);
+  assert.equal(new Set(scores).size,60);
   assert.ok(C.battle.require('bfoe','bfoe:officer').data.targetPriority>C.battle.require('bboss','bboss:lava').data.targetPriority);
 });
 test('TARGET02 catalog rejects invalid tier, fractional priority, unknown/duplicate tag and partial metadata',()=>{

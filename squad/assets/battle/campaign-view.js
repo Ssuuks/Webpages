@@ -6,7 +6,7 @@ import {strikeSpan} from './strike-aim.js';
 import {MORTAR_FLIGHT,SQUAD_FLARE} from '../catalog/battle-facilities.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
-const SAME_LOOK = {chaser:'runner',mob:'grunt','mob-runner':'runner'};   // drawn as the walker it varies
+const SAME_LOOK = {mob:'grunt','mob-runner':'runner'};   // drawn as the walker it varies
 const lookOf = def => {const id=tail(def);return SAME_LOOK[id]??id;};
 // Presentation only: restored/current receipts are seeded on every silent projection.
 const observedRewardClaims = new WeakMap();

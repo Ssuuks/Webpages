@@ -141,33 +141,6 @@ function shotCells(n, up, [from, to], luck, hp) {
     across() { return rise(-Math.max(3, Math.round(n * RED_ACROSS.from)), n * RED_ACROSS.to, Math.max(1, Math.round(around(n * RED_ACROSS.to, RED_ACROSS.spread))), RED_CELL.secs); },
   };
 }
-/** 추격전 maps: what the sortie card says and who does well there (CD-BAL-DESIGN §3.23). */
-export const CHASE = Object.freeze({
-  from: .1, packs: 5, count: 3, hp: 5, speed: 10, lead: 8, wide: 3.6, give: .6, ease: .7,
-  name: '추격전', line: '질주 좀비가 먼저 달려들어 세게 물어요',
-  fits: Object.freeze({guns: Object.freeze([]), ammo: Object.freeze([]), heroes: Object.freeze(['bori', 'newt'])}),
-});
-/** 추격대: past `from` of the road, in each of the first `packs` waves that can spare them, `count` 졸개 become 질주 좀비 and run `lead` m
- *  ahead of their own wave, spread across the road. Earlier than that a small squad has nothing to lose yet. The road keeps
- *  its bodies: the HP the runners gain comes off the rest of their wave (never more than `give` of it), and that rest is
- *  eased to `ease`. They are `bfoe:chaser`, whose bite takes a share of the squad. Pure; `level` is not touched. */
-export function sendChasers(level, {from, ease, packs, count, hp, speed, lead, wide, give} = CHASE) {
-  const road = level.foes.filter(f => f.z < level.arenaZ).sort((a, b) => a.z - b.z || a.id - b.id), waves = [], changed = new Map();
-  const total = list => list.reduce((a, f) => a + f.hp, 0);
-  let sent = 0;
-  for (const f of road) { const w = waves.at(-1); if (w && f.z - w.at(-1).z < 9) w.push(f); else waves.push([f]); }
-  for (const wave of waves) {
-    const plain = wave.filter(f => f.kind === 'grunt' && !f.elite);
-    if (sent === packs || wave[0].z < level.arenaZ * from || plain.length < count + 2) continue;
-    sent++;
-    const ahead = plain.slice(0, count), rest = wave.filter(f => !ahead.includes(f)), was = total(ahead), others = total(rest);
-    const each = Math.min(was / count * hp, (was + others * give) / count), left = (1 - (each * count - was) / others) * ease;
-    ahead.forEach((f, i) => changed.set(f.id, {...f, kind: 'runner', x: q(-wide + 2 * wide * i / (count - 1)), z: q(wave[0].z - lead), hp: q(each), max: q(each),
-      spd: speed, r: MAP_FOES.runner.r, as: 'chaser'}));
-    rest.forEach(f => changed.set(f.id, {...f, hp: q(f.hp * left), max: q(f.max * left)}));
-  }
-  return {...level, foes: level.foes.map(f => changed.get(f.id) ?? f).sort((a, b) => a.z - b.z || a.id - b.id), mapName: CHASE.name, mapLine: CHASE.line, mapFits: CHASE.fits};
-}
 const EMPTY = ['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones','flames','plan','golden','chunks'];
 /**
  * Recipe -> campaign level. `base` lends only the stage shell (number, speed, identity).

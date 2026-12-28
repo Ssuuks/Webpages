@@ -1,8 +1,8 @@
 // 2026-12-22 user decision: map types are variable bundles of one generator; twelve C02 stages use them (기본 + 네 유형 once each, 보급로 in seven later stages).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {MAP_TYPES,MAP_VARS,MAP_FOES,MAP_HP_SCALE,mapRecipe,mapPlan,buildMap,mapHpScale,CHASE,sendChasers} from '../../assets/mode/map-types.js';
-import {C02_CHASED,C02_MAP_TYPES,c02BalanceIds,c02BossHpMul} from '../../assets/mode/c02-balance.js';
+import {MAP_TYPES,MAP_VARS,MAP_FOES,MAP_HP_SCALE,mapRecipe,mapPlan,buildMap,mapHpScale} from '../../assets/mode/map-types.js';
+import {C02_MAP_TYPES,c02BalanceIds,c02BossHpMul} from '../../assets/mode/c02-balance.js';
 import {C02_STAGES,prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from '../../assets/mode/campaign-stage-definition.js';
 import {ROAD,prepareLevel} from '../../assets/core.js';
@@ -114,20 +114,4 @@ test('older roads use the same five names; a repeated name is written once',()=>
 test('the wall quest of the 험난한 길 stage is earned by a squad that keeps to the opened gap',()=>{
   const s=playStage(content,4,{hero:'mungchi',unit:'medic'});
   assert.ok(s.won);assert.equal(s.facts.lossesByCause.prop??0,0);
-});
-test('추격전 (user request 2026-12-28): a few 질주 좀비 run ahead of their wave; the road keeps its bodies and gets no more HP; 거구 stays slow',()=>{
-  const level=build({preset:'basic',seed:7}),was=JSON.stringify(level),made=sendChasers(level),sent=made.foes.filter(f=>f.as==='chaser');
-  assert.equal(JSON.stringify(level),was);assert.equal(made.foes.length,level.foes.length);
-  assert.ok(sent.length>=CHASE.count*2&&sent.length<=CHASE.count*CHASE.packs&&sent.length%CHASE.count===0);
-  const hp=l=>l.foes.reduce((a,f)=>a+f.hp,0);assert.ok(hp(made)<=hp(level)+.01);
-  const old=new Map(level.foes.map(f=>[f.id,f]));
-  for(const f of sent){assert.equal(old.get(f.id).kind,'grunt');assert.ok(f.z<old.get(f.id).z&&f.z>level.arenaZ*CHASE.from-CHASE.lead);assert.equal(f.spd,CHASE.speed);}
-  for(const f of made.foes)if(f.as!=='chaser'){const o=old.get(f.id);assert.deepEqual([f.kind,f.elite,f.spd,f.x,f.z],[o.kind,o.elite,o.spd,o.x,o.z]);assert.ok(f.hp<=o.hp+.01);}
-});
-test('추격전: one bite takes the same share of a small squad and of a large one, and the sortie card names the map',()=>{
-  const L=[...C02_CHASED][0],level=prepareC02CampaignLevel(L),text=stageTypeText(prepareCampaignStageDefinition(L,2));
-  assert.deepEqual([text.name,text.line,text.fits.heroes],[CHASE.name,CHASE.line,['bori','newt']]);
-  const one=level.foes.find(f=>f.as==='chaser'),lane={...level,foes:[{...one,x:0,z:30,hp:9e6,max:9e6}],props:[],rows:[],saws:[],rocks:[],mines:[],fires:[],pads:[],winds:[],divs:[],lanes:[],marks:[],flames:[]};
-  const lost=n=>{const s=createCampaignSession({level:lane,content,runId:'chase',bossGap:8,start:n,biome:level.mapId});for(let t=0;t<600;t++){s.step({dir:0});const now=s.checkpoint().battle.squad.n;if(now<n)return (n-now)/n;}return 0;};
-  for(const n of [40,400])assert.ok(Math.abs(lost(n)-.15)<=.02,n+': '+lost(n));
 });

@@ -3,7 +3,7 @@
 // Order of first appearance and the story scenes follow lore/SCENARIO.md (C1-P01 ~ P06, "첫 적·기믹 안내").
 import {C1_LEVELS,P01_END,worldOf,isWorldEnd,isC1NamedEncounter} from '../c1.js';
 import {expectAt,stageTag,prepareLevel} from '../core.js';
-import {buildMap,mapRecipe,seeded,sendChasers} from './map-types.js';
+import {buildMap,mapRecipe,seeded} from './map-types.js';
 
 /** Troops at the boss for a run that takes the better gates: rises on every stage and stays under a thousand. */
 export const C01_TROOPS=Object.freeze({first:40,last:800});
@@ -129,8 +129,6 @@ const NO_FITS=Object.freeze({guns:[],ammo:[],heroes:[]});
 /** One wrong ÷2 in the first half of the gates must hurt, not end the run: the two waves behind it carry this share of their HP. Before,
  *  every growth lost there within six seconds on nine stages that open with ÷2 (17 23 41 55 69 83 90 97 111). */
 const AFTER_HALF=Object.freeze([.4,.7]);
-/** 추격전: stages where a few 질주 좀비 run ahead of their waves (map-types.js CHASE). Chosen where bots showed a clear winner. */
-const CHASED=new Set([62,73,82,108]);
 /** Help after three defeats, as a share of the usual departure; core supportFor adds what the player's own formation lacks. */
 const HELP=.5;
 const known=(kind,list,L)=>list.filter(k=>C01_FIRST[kind][k]<=L);
@@ -173,6 +171,5 @@ export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){
   const {recipe,options,line}=c01Map(L);
   // The shell's troop notes describe the older road: arrival and the help offered after three defeats follow this one.
   const shell=prepareShell(L,1),{tag}=stageTag(L,1);
-  const made={...buildMap(recipe,{...shell,tag,params:{...shell.params,tag}},options),arrive:recipe.vars.troops,helpStart:Math.round(options.start*HELP),mapFits:FITS[recipe.preset]??NO_FITS,...(line?{mapLine:line}:{})};
-  return CHASED.has(L)?sendChasers(made):made;
+  return {...buildMap(recipe,{...shell,tag,params:{...shell.params,tag}},options),arrive:recipe.vars.troops,helpStart:Math.round(options.start*HELP),mapFits:FITS[recipe.preset]??NO_FITS,...(line?{mapLine:line}:{})};
 }

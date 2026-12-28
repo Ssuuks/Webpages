@@ -18,7 +18,6 @@ Map types: variables -› placement plan -› campaign level
 | `mapRecipe` | 공개 |  | Type + overrides -› full input |
 | `q` |  |  |  |
 | `seeded` | 공개 |  | 시드 하나로 늘 같은 순서의 0~1 난수를 내는 함수를 만든다 |
-| `sendChasers` | 공개 |  | 추격대: past 'from' of the road, in each of the first 'packs' waves that can spare them, 'count' 졸개 become 질주… |
 | `shares` |  |  |  |
 | `shotCells` |  |  | The rising cells of one gate row: n = expected troops, up = gain of the good cell, (from, to) = the blue… |
 | `type` |  |  |  |
@@ -27,7 +26,6 @@ Map types: variables -› placement plan -› campaign level
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `CHASE` | 공개 |  | 추격전 maps: what the sortie card says and who does well there (CD-BAL-DESIGN §3.23) |
 | `MAP_FOES` | 공개 |  | Road foes a type may mix |
 | `MAP_FORMS` | 공개 |  |  |
 | `MAP_HP_SCALE` | 공개 |  | Combat growth V3 multiplies road, wall and boss HP by a number that depends on the stage's par |

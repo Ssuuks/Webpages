@@ -3,8 +3,7 @@ import {sendOpen} from '../../assets/send.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {C02_LEVELS,C02_REGIONS,c02RegionAt,c02ChaptersCleared,c02Playable} from '../../assets/c02.js';
-import {c02BalanceIds,c02BossHpMul,c02RoadHp,C02_MAP_TYPES,C02_CHASED,C02_FOE_REPLACEMENTS,reuseC02Foes} from '../../assets/mode/c02-balance.js';
-import {sendChasers} from '../../assets/mode/map-types.js';
+import {c02BalanceIds,c02BossHpMul,c02RoadHp,C02_MAP_TYPES,C02_FOE_REPLACEMENTS,reuseC02Foes} from '../../assets/mode/c02-balance.js';
 import {prepareC02CampaignLevel,c02StageAt} from '../../assets/mode/c02-campaign.js';
 import {createCampaignSession,mainStoryLevel,projectCampaignStage} from '../../assets/battle/campaign-session.js';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -37,9 +36,9 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       // APPROVED-DIFF (2026-12-26, full balance): C02 is fitted to the squad its open upgrades allow, so road foes carry one HP curve. Bodies, places and kinds stay the donor's.
       const hard=x=>Math.max(1,Math.round(x*c02RoadHp(L)));
       const own=donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})}));
-      const scaled=C02_CHASED.has(L)?sendChasers({...level,foes:own}).foes:own;
-      // APPROVED-DIFF 2026-12-28 (user: 적 병력을 늘려 쓸어버리는 쾌감, CD-BAL §3.27): hordes are added behind the donor's ids, and its plain walkers keep 60% of their HP. A 추격전 stays as it was.
-      const thin=f=>!C02_CHASED.has(L)&&f.z<level.arenaZ&&!f.elite&&!f.as&&(f.kind==='grunt'||f.kind==='runner')?{...f,hp:Math.max(1,Math.round(f.hp*600)/1000),max:Math.max(1,Math.round(f.max*600)/1000)}:f;
+      const scaled=own;
+      // APPROVED-DIFF 2026-12-28 (user: 적 병력을 늘려 쓸어버리는 쾌감, CD-BAL §3.27): hordes are added behind the donor's ids, and its plain walkers keep 60% of their HP. APPROVED-DIFF 2026-12-28 (user): 추격전 is gone.
+      const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&(f.kind==='grunt'||f.kind==='runner')?{...f,hp:Math.max(1,Math.round(f.hp*600)/1000),max:Math.max(1,Math.round(f.max*600)/1000)}:f;
       const kept=level.foes.filter(f=>f.id<donor.nextId);
       if(!plan)assert.deepEqual(kept,scaled.map(thin));
       else{
@@ -58,8 +57,7 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
       const pathIdentity=x=>[x.id,x.x,x.z,x.kind];
       const kept=level.foes.filter(f=>f.id<donor.nextId);
-      if(C02_CHASED.has(L))assert.equal(kept.length,donor.foes.length);
-      else assert.deepEqual(kept.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity));
+      assert.deepEqual(kept.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity));
       assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
       assert.deepEqual(level.props,donor.props);
     }
@@ -72,7 +70,6 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
     if(plan){
       const projected=projectCampaignStage(content,level).stage;
       assert.ok(projected.foes.filter(f=>f.def==='bfoe:'+plan.to).length>=changedIds.size);
-      if(C02_CHASED.has(L))assert.ok(level.foes.some(f=>f.as==='chaser'),'chase survives specialist replacement');
       if(plan.gate){const f=level.foes.find(x=>x.id===plan.id),r=level.rows.find(x=>x.id===plan.gate.id),c=r.cells[plan.gate.cell];
         assert.equal(f.x,(c.x0+c.x1)/2);assert.equal(f.z,r.z-3);assert.equal(f.spd,0);assert.ok(r.cells.some((x,i)=>i!==plan.gate.cell&&(x.op==='add'&&x.v>0||x.op==='mul'&&x.v>1)));}
     }

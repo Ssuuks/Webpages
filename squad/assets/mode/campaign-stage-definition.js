@@ -24,10 +24,10 @@ const TRAIT_TYPE=Object.freeze({T0:'basic',T1:'swarm',T5:'elite',T2:'rough',T3:'
  *  a stage with its own scene or without walls and traps brings its own line. */
 export function stageTypeText(definition){
   const own=MAP_TYPES[definition.mapType];
-  if(own)return {name:definition.mapName??own.name,line:definition.mapLine??own.line,fits:definition.mapFits??own.fits};
+  if(own)return {name:own.name,line:definition.mapLine??own.line,fits:definition.mapFits??own.fits};
   const {primary,secondary}=definition.encounterMix;
   const names=[primary,secondary].filter(Boolean).map(t=>MAP_TYPES[TRAIT_TYPE[t.id]]?.name??t.label);
-  return {name:definition.mapName??[...new Set(names)].join(' · '),line:definition.mapLine??'',fits:definition.mapFits??null};
+  return {name:[...new Set(names)].join(' · '),line:'',fits:null};
 }
 
 /** Metrics count the approach only, not the arena, the selected lane or expected bot behavior. */
