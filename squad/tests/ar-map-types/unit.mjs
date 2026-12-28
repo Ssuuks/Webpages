@@ -93,8 +93,10 @@ test('guarded 보급로 (user decision 2026-12-23): hazards stand only in the cr
     let lanes=0;for(const h of [...level.saws.map(x=>({x:x.x,z:x.z})),...level.rocks,...level.mines]){const c=near(h.z);if(c&&Math.abs(h.x-(c.x0+c.x1)/2)<=1.9)lanes++;}
     assert.ok(lanes>=12,'L'+L+' '+lanes);
   }
-  const both=play(78,'sprite',['puppy']);
-  assert.ok(both>play(78,'sprite')*1.15);assert.ok(both>play(78,'puppy')*1.05);
+  // APPROVED-DIFF 2026-12-28 (user decision, CD-BAL §3.25): crates now charge 짤랑's skill, so alone on this crate road she grew from 830 to 930 troops
+  // and 이슬 leading (884) no longer passes her. The pair is still the best squad with 짤랑 in front (1,234), so the comparison takes the better order.
+  const alone={sprite:play(78,'sprite'),puppy:play(78,'puppy')},lead=play(78,'sprite',['puppy']);
+  assert.ok(lead>alone.sprite*1.15);assert.ok(Math.max(lead,play(78,'puppy',['sprite']))>Math.max(alone.sprite,alone.puppy)*1.15);
 });
 test('보급로: crates carry about half of the growth, so the captain of crates arrives with clearly more troops',()=>{
   for(const L of [28,48]){

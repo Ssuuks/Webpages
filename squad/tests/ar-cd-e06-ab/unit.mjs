@@ -157,7 +157,7 @@ test('AB06 timed power, field skip and reinforcement',()=>{
   const cat=make({loadout:{hero:'bhero:cat'}});
   run(cat,1500);run(cat,1,{skill:true});assert.equal(cat.state().forces.hero.uses,1);
   const puppy=make({loadout:{hero:'bhero:puppy'}});
-  run(puppy,1500);run(puppy,1,{skill:true});
+  run(puppy,1700);run(puppy,1,{skill:true});   // APPROVED-DIFF (2026-12-28, user: "짤랑 28초+상자·철창 충전"): 14 s -> 28 s
   assert.equal(puppy.state().squad.n,11);   // 8% of 10 troops, at least oneassert.equal(puppy.state().squad.pool,0);
 });
 test('AB07 medic, Bori and support share one loss pool; no heal-generated reinforcement',()=>{
@@ -326,7 +326,7 @@ for (const h of heroes) test('HR production '+h+' basic damages a live target, l
  assert.ok(damage(lo)>0,JSON.stringify(lo.l2view().ledger()));assert.ok(damage(hi)>damage(lo));
  assert.equal(hi.state().forces.hero.uses,0);
  const b=make({loadout:{hero:id,kitLevels:{[id]:10},...(h==='click'?{referenceTroops:20}:{})}});
- run(b,1380);
+ run(b,h==='puppy'?1700:1380);   // 짤랑 charges in 28 s (2026-12-28)
  const before=b.state().squad.n, cues=run(b,1,{skill:true});
  assert.equal(b.state().forces.hero.uses,1);
  assert.ok(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.ok));

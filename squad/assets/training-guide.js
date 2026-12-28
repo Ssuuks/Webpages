@@ -30,6 +30,8 @@ const per10 = perSecond => Math.round(tidy(perSecond * 100)) / 10;
 // 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%'
 const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1).replace(/^공격 속도/, '속도') : t; });
 const oneLine = text => text.replaceAll('\n', ' · ');
+// 짤랑: 상자·철창으로 차는 몫과, 마을 방어에서 다른 충전 시간
+const chargeNotes = kit => [...(kit.chargeOnCrate ? [`상자·철창을 부수면 스킬 충전 +${kit.chargeOnCrate}%`] : []), ...(kit.defense && kit.defense.cd !== kit.cd ? [`마을 방어에서는 충전 ${kit.defense.cd}초`] : [])];
 // These join cards describe the current sortie kit, not its retired legacy skill.
 export function joinCombatNotes(id, lv, supportLv = 1) {
   if (id !== 'sprite' && id !== 'puppy' && id !== 'fox') return null;
@@ -58,7 +60,7 @@ export function joinCombatNotes(id, lv, supportLv = 1) {
   }
   const grant = kit.actions.find(x => x.kind === 'grantTroops');
   return {
-    skill: `지금 병력의 ${percent(atLevel(grant.fractionByLevel, lv))}% 즉시 합류 · 스킬 충전 ${kit.cd}초`,
+    skill: `지금 병력의 ${percent(atLevel(grant.fractionByLevel, lv))}% 즉시 합류 · 스킬 충전 ${kit.cd}초 · ${chargeNotes(kit).join(' · ')}`,
     passive: `상자에서 얻는 병력 +${percent(atLevel(passive.value, lv) - 1)}%`,
     support: '상자 병력 증가 · 코인 2배 기회'
   };
@@ -143,7 +145,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
   const supportEffects = (supportMods ?? []).flatMap(m => modsById.get(m.mod)?.effects ?? []);
   return {
     skillName: HEROES[id]?.skill?.name, passiveName: HEROES[id]?.passive?.name,
-    cd: kit.cd, skill: active.join(' · '), passive: [id === 'eutteum' ? '기본 공격으로 일반 적 밀치기' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? oneLine(HEROES.click.passive.text(leadLevel)) : ''),
+    cd: kit.cd, skill: [...active, ...chargeNotes(kit)].join(' · '), passive: [id === 'eutteum' ? '기본 공격으로 일반 적 밀치기' : '', lines(kit.passive, leadLevel).join(' · ')].filter(Boolean).join(' · ') || (id === 'click' ? oneLine(HEROES.click.passive.text(leadLevel)) : ''),
     // 코인 두 배는 전투 효과가 아니라 판 끝 보상이라 전투 카탈로그에 없다.
     support: supportMods ? [...lines(supportMods, supportLevel), ...(PETS[id]?.fx === 'coin' ? [PETS[id].text(supportLevel)] : [])].join(' · ') : PETS[id]?.stay ? PETS[id].text(supportLevel) : '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),

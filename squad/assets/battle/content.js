@@ -206,7 +206,8 @@ function semanticKit(k, { fail }) {
   if (d.auto?.when === 'troopsBelow' && d.auto.frac === undefined) fail('auto.frac', 'REQUIRED', 'troopsBelow needs frac');
   }
 }
-const kitFields = { label: str, ability: opt(str), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
+// chargeOnCrate: gauge gained at once when the squad opens a crate or a cage (its cooldown falls by the same share).
+const kitFields = { label: str, ability: opt(str), chargeOnCrate: opt(pos(1e6)), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
   formation: opt(enm(['front','rear'])),
   basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str), clearFront: opt(bool) })),
   power: opt(obj({ attackScale: arr(num({ min: 0, max: 1e6 }), 1, 10), troopInfluence: num({ min: 0, max: 1 }) })),

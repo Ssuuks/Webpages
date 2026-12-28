@@ -283,6 +283,13 @@ function aimOf(ctx, k, a, foes) {
   const t = pickTarget(origin, shotPool(ctx, origin, ability, pool), ability.range.value, a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
+/** A crate or cage was opened: a captain whose kit says so gains gauge at once. */
+export function crateCharge(ctx) {
+  const k = ctx.st.forces.hero, d = k && ctx.kit(k.def);
+  if (!d?.chargeOnCrate) return;
+  k.charge = Math.min(d.chargeMax, k.charge + d.chargeOnCrate);
+  k.cd = Math.max(0, k.cd - d.cd * d.chargeOnCrate / d.cost);
+}
 /** Activation condition of a kit (§6.9 grade C): resource ready, then the auto condition. */
 export function ready(k, d) { return kitActions(d).length > 0 && k.charge >= d.cost && k.cd <= 0 && k.act <= 0 && (d.uses === undefined || k.uses < d.uses); }
 function wantsAuto(ctx, k, d, foes) {
