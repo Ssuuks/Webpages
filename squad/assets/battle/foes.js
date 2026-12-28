@@ -287,7 +287,7 @@ export function onKill(ctx, ev, killerRole) {
     : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
   const back = recoilPayload(ctx, f, ev);
   if (back) payloads.push({ ...back, creditRole: killerRole });
-  return { boss: false, origin:f.origin, growthEligible: f.origin === 'stage' && !d.minor, payloads };
+  return { boss: false, origin:f.origin, growthEligible: f.origin === 'stage', payloads };
 }
 
 // ---------------- boss ----------------

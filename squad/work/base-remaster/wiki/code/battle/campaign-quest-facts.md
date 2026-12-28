@@ -12,7 +12,7 @@ Read-only campaign terminal facts for quests, shared by G01/M01/M05
 | --- | --- | --- | --- |
 | `boss` |  |  |  |
 | `companion` |  |  |  |
-| `count` |  |  |  |
+| `count` |  |  | Read-only campaign terminal facts for quests, shared by G01/M01/M05 |
 | `foe` |  |  |  |
 | `map` |  |  |  |
 | `numeric` |  |  |  |

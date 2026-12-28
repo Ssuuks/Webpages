@@ -1,8 +1,5 @@
 // Read-only campaign terminal facts for quests, shared by G01/M01/M05.
 // No runtime state, RNG, source-attribution requirement or save changes.
-import {battle as foeRows} from '../catalog/battle-foes.js';
-// 떼로 오는 약한 적은 처치 의뢰와 처치 코인에 세지 않는다.
-const MINOR=new Set(foeRows.filter(x=>x.namespace==='bfoe'&&x.data.minor).map(x=>x.id));
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const numeric=n=>Number.isFinite(n)&&n>=0;
 const map=x=>x&&typeof x==='object'&&!Array.isArray(x);
@@ -35,7 +32,7 @@ export function questFactsFromBattle(result,rewardInfo,{heroUses}={}){
   }
   const byDef=result.kills?.byDef;
   const kills=byDef&&Object.values(byDef).every(count)?
-    Object.entries(byDef).reduce((n,[id,v])=>n+(id.startsWith('bfoe:')&&!MINOR.has(id)?v:0),0):undefined;
+    Object.entries(byDef).reduce((n,[id,v])=>n+(id.startsWith('bfoe:')?v:0),0):undefined;
   const a=result.stats?.activity,t=result.troops;
   const loss=t?.byCause;
   const lossesByCause=map(loss)&&Object.values(loss).every(x=>map(x)&&count(x.lost))?

@@ -235,8 +235,8 @@ export const battle = [
   foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),
   foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, moveScale: .9, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
   // 무리 좀비 (CD-BAL §3.27): the thin bodies of a horde. One bite costs a small share of the squad, so a leak hurts a squad of 900 and does not end one of 30.
-  foe('mob', { tier: 1, targetPriority: 8, tags: ['melee'], label: '무리 좀비', minor: true, hp: 12, attack: 1, steer: PURSUIT.walker, contact: contact('mob-bite') }),
-  foe('mob-runner', { tier: 1, targetPriority: 22, tags: ['melee', 'fast'], label: '무리 질주 좀비', minor: true, hp: 9, speed: 6.2, moveScale: .9, r: 0.36, attack: 1, steer: PURSUIT.flanker, contact: contact('mob-bite') }),
+  foe('mob', { tier: 1, targetPriority: 8, tags: ['melee'], label: '무리 좀비', hp: 12, attack: 1, steer: PURSUIT.walker, contact: contact('mob-bite') }),
+  foe('mob-runner', { tier: 1, targetPriority: 22, tags: ['melee', 'fast'], label: '무리 질주 좀비', hp: 9, speed: 6.2, moveScale: .9, r: 0.36, attack: 1, steer: PURSUIT.flanker, contact: contact('mob-bite') }),
   foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: PURSUIT.heavy }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
   foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, steer: PURSUIT.mixed, death: [deathEvent('toxic-pool', 4)] }),

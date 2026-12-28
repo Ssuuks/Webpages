@@ -138,11 +138,12 @@ export function desired(ctx, n = ctx.st.squad.n) {
   for (const [k, kind] of kitsOf(f)) {
     const d = ctx.kit(k.def);
     const slots = kitAbilities(d).map(a => slot(ctx, kind, a, basicAuto(ctx, d, a), k.def));
-    if (growthOn && kind === 'hero') {
+    // The direct defence has no growth, but its captain fights with the troops as on the road.
+    if ((growthOn || ctx.cfg.mode.kind === 'defense') && kind === 'hero') {
       const lv = ctx.kitLevel(k.def), curve = d.power?.attackScale;
       // The existing permanent grade contributes once, relative to its Lv1 value. The active slot still uses kitPower.
       const grade = curve?.[0] > 0 ? curve[Math.min(lv,curve.length)-1] / curve[0] : 1;
-      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth.eligibleKills,mm:distanceMm(ctx.st.growth),cards:cards?.hero??0,pace:growthPace(ctx.cfg.mode.kind)}) * grade * heroDamageCoefficient(k.def) * (100 + crowdBonusPct(d.crowd,n,troopReference(ctx))) / 100;
+      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth?.eligibleKills??0,mm:ctx.st.growth?distanceMm(ctx.st.growth):0,cards:cards?.hero??0,pace:growthPace(ctx.cfg.mode.kind)}) * grade * heroDamageCoefficient(k.def) * (100 + crowdBonusPct(d.crowd,n,troopReference(ctx))) / 100;
       const basic = slots.find(x => x.ability === d.basic.ability);
       const raw = mul(ctx,'attack.mul',kind,attackForDps(target,abilityDef(basic.ability)),k.def);
       basic.attack = Math.min(raw,LIMIT.atk);

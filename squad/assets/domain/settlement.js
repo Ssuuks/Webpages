@@ -57,7 +57,7 @@ export function planCampaignSettlement(progress,f,ctx){
     event(events,'RunAbandoned',f,{cycle:c,L,countedFailure:ctx.restartCounts});
     return finish(f,p,steps,events,{paid:true,coins:0,parts:0,stars:0,prevStars});
   }
-  if(!validTroops(f.troops)||!count(f.kills)||f.coinKills!==undefined&&!(count(f.coinKills)&&f.coinKills<=f.kills)||!count(f.crateCoins)||!count(f.specials)||
+  if(!validTroops(f.troops)||!count(f.kills)||!count(f.crateCoins)||!count(f.specials)||
     !numeric(ctx.par)||typeof ctx.support!=='boolean'||!numeric(ctx.coinPct)||!numeric(ctx.joyPct)||
     !numeric(ctx.coinMultiplier)||ctx.coinMultiplier<1||!validActivity(ctx.activity)||
     !validDeck(ctx.deck)||!(ctx.runLead===null||ctx.runLead===ctx.deck[0]&&typeof ctx.runLead==='string')||typeof ctx.anyInput!=='boolean')return reject('INVALID_TERMS');
@@ -65,7 +65,7 @@ export function planCampaignSettlement(progress,f,ctx){
   const stars=won?(ctx.support?1:starsFor(ctx.par,f.troops.end,true,lv)):0;
   const parts=campaignParts({paid:true,won,cycle:c,L,prevStars});
   const newStars=Math.max(0,stars-prevStars);
-  const base=coinsFor(lv,{stats:{kills:f.coinKills??f.kills,coins:f.crateCoins},squad:{sp:{length:f.specials}}},won,stars,ctx.coinPct)*ctx.coinMultiplier+20*newStars;
+  const base=coinsFor(lv,{stats:{kills:f.kills,coins:f.crateCoins},squad:{sp:{length:f.specials}}},won,stars,ctx.coinPct)*ctx.coinMultiplier+20*newStars;
   const joy=Math.max(0,Math.round(base*ctx.joyPct/100));
   if(!count(base)||!count(joy)||!count(base+joy))return reject('INVALID_COIN_AMOUNT');
   add(steps,W.parts,parts,'campaign-king-first',{cycle:c,L,runId:f.runId});

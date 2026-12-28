@@ -113,7 +113,7 @@ function initRaidFront(s,lv,{raidRow,raidK,dps,folk,breach}) {
     if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + 2; }
     return { at, foe };
   }).sort((a, b) => a.at - b.at || a.foe.id - b.foe.id);
-  s.raid.front = { bite: tune.bite || 1, pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, passed: RAID_FRONT.passed,
+  s.raid.front = { bite: tune.bite || 1, blow: tune.blow, pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, passed: RAID_FRONT.passed,
     breachLimit: breachLimit(breach, pending.length),
     folkRule: folk, folk: planFolk(folk, { start: s.squad.n, k: raidK(s.raid.k), bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ }) };
   s.squad.z = 0;

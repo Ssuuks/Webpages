@@ -152,10 +152,9 @@ export function campaignSettlementFacts(result,rewards,activity={}) {
     else if (!receipt.claimed) unresolved.push(Object.freeze({key:receipt.key,type:r.type}));
   }
   const kills=Object.entries(result.kills.byDef).reduce((n,[def,count])=>n+(def.startsWith('bfoe:')?count:0),0);
-  const questFacts=questFactsFromBattle(result,key=>rewards[key],activity),coinKills=questFacts.kills;
   return Object.freeze({runId:result.runId,kind:result.mode.kind,outcome:result.outcome,level:result.mode.level,cycle:result.mode.cycle,
     tag:result.mode.tag,grade:result.mode.grade,cause:result.cause,
-    troops:result.troops,kills,...(coinKills===kills?{}:{coinKills}),crateCoins,specials:result.specials.length,questFacts,unresolved:Object.freeze(unresolved)});
+    troops:result.troops,kills,crateCoins,specials:result.specials.length,questFacts:questFactsFromBattle(result,key=>rewards[key],activity),unresolved:Object.freeze(unresolved)});
 }
 
 const portsFor = (mode, rewards, traceFoes) => ({
