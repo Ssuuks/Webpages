@@ -79,6 +79,8 @@ async function clearOverlays() {
 // goTitle schedules its join/story/notice work after 600ms. Returning from
 // several screens can leave that work in flight; only count owner revisions
 // once the hub has been quiet longer than the longest scheduled callback.
+/* A finished battle is followed by its own later commit; on a busy machine it can land after a fixed settle(). */
+async function writesQuiet() { for (let i = 0, quiet = 0, last = rev(); i < 80 && quiet < 3; i++) { await settle(120); quiet = rev() === last ? quiet + 1 : 0; last = rev(); } }
 async function settleTownWrites() {
   let previous = rev(), quiet = 0;
   for (let i = 0; i < 80; i++) {
@@ -336,6 +338,7 @@ test('device move through the backup screen, direct and automatic defense and sh
   // The lost raid stays at the gate: retry opens the preparation, and the guard goes alone until it holds (each try pays its price once).
   for (let tries = 0; !directWon && raidDue(sq.data) && tries < 40; tries++) {
     assert.equal(el('rrAgain').hidden, false, 'a lost night offers the retry');
+    await writesQuiet();
     const asked = rev();
     click('rrAgain');
     await settle();
