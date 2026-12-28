@@ -6,6 +6,8 @@ import {strikeSpan} from './strike-aim.js';
 import {MORTAR_FLIGHT,SQUAD_FLARE} from '../catalog/battle-facilities.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
+const SAME_LOOK = {chaser:'runner'};   // drawn as the walker it varies
+const lookOf = def => {const id=tail(def);return SAME_LOOK[id]??id;};
 // Presentation only: restored/current receipts are seeded on every silent projection.
 const observedRewardClaims = new WeakMap();
 // Bodies a boss brings into its own fight: walls draw as the shipped road wall, decoys as the boss itself.
@@ -156,7 +158,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   screen.duelBodies=scene.map(o=>{const was=sceneHp.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return [o.id,{hp:o.hp,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9}];});
   const hitOf=new Map(screen.duelBodies);
   screen.bossClones=scene.filter(o=>tail(o.def)===DECOY).map(o=>({id:o.id,x:o.x,z:o.z,hp:o.hp,max:o.maxHp,hitT:hitOf.get(o.id).hitT}));
-  screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=tail(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
+  screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=lookOf(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
     ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
   // 조명탄·등불로 느려진 적: 제 걸음보다 느린 동안 발밑에 고리가 보인다(방어전)
   if(screen.raid)for(const f of screen.foes){f.top=Math.max(oldFoes.get(f.id)?.top??0,f.spd);f.slowT=f.spd<f.top*.9?p.t+.1:-9;}
@@ -310,7 +312,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       } else if(c.kind==='contact'&&c.ok&&liveStep){
         const explosion=explosionCue(c,true);if(explosion)ev.push(explosion);
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
-        const id=tail(c.def);
+        const id=lookOf(c.def);
         if(id==='hot-drum'||id==='hot-coal'||id==='snowball'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
         const explosion=explosionCue(c);if(explosion&&liveStep)ev.push(explosion);
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z,...(explosion?{explosive:true}:{})});

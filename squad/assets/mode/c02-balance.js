@@ -60,6 +60,8 @@ export const C02_MAP_TYPES=Object.freeze({
   'C02-P06:13':{type:'supply',seed:111,bossSecs:22,...GUARDED,vars:{troops:190,tough:190,guard:5}},
 });
 
+/** 추격전: 질주 좀비 몇이 무리보다 먼저 달려드는 레벨(map-types.js CHASE). */
+export const C02_CHASED=new Set([32,41,79]);
 export const c02BossHpMul=L=>C02_FIT[L]?.[1]??1;
 export const c02BalanceIds=Object.freeze(Object.keys(TUNING));
 

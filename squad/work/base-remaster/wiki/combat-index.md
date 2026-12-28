@@ -33,6 +33,7 @@
 | [거구](encounters/bfoe-brute.md) | 일반 적 | bfoe:brute | 3 | HD3 등록 |
 | [대포](encounters/bfoe-cannon.md) | 특수 적 | bfoe:cannon | 3 | HD3 등록 |
 | [수레](encounters/bfoe-cart.md) | 특수 적 | bfoe:cart | 2 | HD3 등록 |
+| [추격대](encounters/bfoe-chaser.md) | 일반 적 | bfoe:chaser | 2 | HD3 등록 없음 |
 | [분신](encounters/bfoe-decoy.md) | 보스 소환물 | bfoe:decoy | 2 | HD3 등록 없음 |
 | [불](encounters/bfoe-firez.md) | 특수 적 | bfoe:firez | 2 | HD3 등록 |
 | [기본](encounters/bfoe-grunt.md) | 일반 적 | bfoe:grunt | 1 | HD3 등록 |
