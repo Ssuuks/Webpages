@@ -51,8 +51,8 @@ export function defaults() {
     parts: 0,                        // 부품(알이 나오던 자리)
     call: { pity: 0, pick: 0, packDay: -1, packN: 0 },   // 무전탑: 천장 셈 · 고르는 신호(아직 안 준 것) · 부품 꾸러미를 산 날 · 그날 산 수
     /* 밤 행렬 · 수비대(guard.js): guard는 첫 경보에 생긴다(그 전에는 null). 병력 · 장비는 저장하지 않고 주민 수와 시설에서 셈한다 */
-    guard: null,                     // { units: [{ id, cls, grade 1~3, out 함께 나감 }], open: [합류한 분대], uid }
-    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0 },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'pass'), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 구한 주민
+    guard: null,                     // { units: [{ id, cls, grade 1~3, out 함께 나감 }], open: [합류한 분대], uid, lead? 방어전 대장(없으면 편성의 대장) }
+    raid: { c: 1, done: {}, rec: {}, coin: [], woke: 0 },   // 이번 회차의 행렬(done: 경보 레벨 → 'direct' | 'auto' | 'lost' 피해 감수 | 'pass', fall? 마지막으로 진 방어, gone? 끌려간 주민), 기록(rec — 회차를 넘어 남는다), 최근 캠페인 정산(B), 행렬에서 구한 주민
     fort: { fac: {} },               // 방어 시설: 시설id → 단계, gift(감시탑을 받았다)
     bond: {},                        // 인연(STORY.md 10.2 — bond.js): 동료id → { p 점수, s 알림을 낸 단계, t 광장에서 누른 날, q 들은 모닥불 수 }. 합류한 동료만
     quest: {},                       // 현장 의뢰(STORY.md 10.1 — quest.js): 2회차에서 이룬 레벨 → 1(현장 노트)

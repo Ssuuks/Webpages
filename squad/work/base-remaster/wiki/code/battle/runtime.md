@@ -41,6 +41,7 @@ CD-E04/E05-A BR — Battle Runtime (CD-E03 §3~5, §6.1~6.10, §6.13, §10)
 - `admitInput`
 - `apply`
 - `barrier`
+- `breached`
 - `buildResult`
 - `contributions`
 - `crowdNow`

@@ -73,6 +73,7 @@ export function verifyFoeExtras(need, ctx, f, e, d) {
     need(Math.abs(f.grow.z - e.z) <= w.ahead + w.back, at + '.grow.z', 'roll start near the body');
     need(e.r >= d.r - 1e-9 && e.r <= d.grow.r + 1e-9, at + '.grow', 'size between start and full');
   }
+  need(f.past === undefined || f.past === true && ctx.cfg.mode.breach !== undefined, at + '.past', 'crossed a defence line');
   if (f.recoil === undefined) return;
   const boss = ctx.st.foes.boss, p = boss && only(f.recoil, 'damage,pat,within') ? ctx.def(boss.def).patterns[f.recoil.pat] : null;
   need(!!p?.recoil && p.foe === f.def && f.recoil.within === p.recoil.within && Number.isFinite(f.recoil.damage) && f.recoil.damage > 0 && f.recoil.damage <= MAX_MAGNITUDE, at + '.recoil', 'recoil of a boss pattern');
@@ -252,6 +253,20 @@ export function consumeAndCull(ctx) {
       if (e) ctx.drop(f.l2);
     }
   }
+}
+/** Defence line: foes that walked `depth` m behind the squad this tick, each reported once. A foe that bit the squad is
+ *  consumed on contact and never gets here, so contact loss and a breach cannot both come from one foe. Bodies a boss
+ *  throws are its attack (their gaps are the dodge) and do not count. The foe walks on until the window drops it. */
+export function crossLine(ctx, depth) {
+  const out = [], line = ctx.st.squad.z - depth;
+  for (const f of ctx.st.foes.active) {
+    if (f.past || f.bit || f.origin === 'summon') continue;
+    const e = ctx.l2.body(f.l2);
+    if (!e || !e.alive || e.z >= line) continue;
+    f.past = true;
+    out.push({ def: f.def, x: e.x, z: e.z });
+  }
+  return out;
 }
 /** L2 kill of an active foe/boss (ev: the L2 kill event with its death point x/z, E05-B P2-1). Forgets the record and
  *  returns { boss, payloads } built now from the immutable death data (no L2 id inside), or null. */

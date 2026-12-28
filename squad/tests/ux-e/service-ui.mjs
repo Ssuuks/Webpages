@@ -45,13 +45,13 @@ test('research choice pending lock, rejection, committed refresh',async()=>{
 test('village defence: building, promoting and picking squads lock while saving, show refusals and refresh',async()=>{
  const {document,get}=dom(),p=port();
  const squad=(id,cls,grade=1)=>({id,cls,grade}),d={coins:1000,parts:50,fort:{fac:{}},guard:{units:[squad('u1','sniper'),squad('u2','medic')],bp:{}},deck:{}};
- const CLASS={sniper:{id:'sniper',name:'저격조',what:''},medic:{id:'medic',name:'의무조',what:''}},FACS=[{id:'tower',name:'탑',direct:''}];let out=['u1'],due={c:1,k:1,L:5};
+ const CLASS={sniper:{id:'sniper',name:'저격조',what:''},medic:{id:'medic',name:'의무조',what:''}},FACS=[{id:'tower',name:'탑',direct:''}];let out=['u1'],due={c:1,k:1,L:5},lead='a',fall=null,gone=0;const asked=[],went=[];
  const canvas=()=>Object.assign(document.createElement(),{getContext:()=>({drawImage(){}})});
- const create=load('raidview.js','createRaidView',{document,...textKit,WHO:{},RAID_GATES:'',RAID_LINES:{sheet:{},boss:[]},SCENES:[],Image:class{addEventListener(){}},raidGateTile:()=>[0,0,1,1],townStageInfo:()=>({n:1}),townPop:()=>300,guardN:()=>30,guardGear:()=>1,baseB:()=>1,
+ const create=load('raidview.js','createRaidView',{document,...textKit,WHO:{},RAID_GATES:'',RAID_LINES:{sheet:{},lost:{},boss:[]},SCENES:[],Image:class{addEventListener(){}},raidGateTile:()=>[0,0,1,1],townStageInfo:()=>({n:1}),townPop:()=>300,guardN:()=>30,guardGear:()=>1,baseB:()=>1,
   CLASSES:Object.values(CLASS),CLASS,classOpen:()=>true,classReward:()=>[],GUARD:{reward:{}},BLUEPRINTS:[],BP:{},RAID_CHUNK_NAME:{},raidInfo:()=>({name:'거구',what:'',lead:'',plan:[],region:0}),raidDue:()=>due,guardOn:()=>true,unitSlots:()=>1,unitsOut:x=>x.guard.units.filter(u=>out.includes(u.id)),guardReady:()=>({n:30}),hasScout:()=>false,raidReward:()=>({coin:1,parts:1}),
-  autoCalc:()=>({p:.7}),autoOpen:()=>true,autoWhy:()=>'',autoCost:()=>50,sideReward:()=>({coin:1,parts:1}),raidOpts:()=>({}),raidTwistInfo:()=>null,raidKinds:()=>({good:[]}),unitGood:()=>false,facLv:x=>x.fort.fac.tower|0,facCost:x=>x.fort.fac.tower?null:{lv:1,coin:100,parts:0,bpOk:true},facUnlocked:()=>true,squadCost:(x,u)=>({lv:u.grade+1,coin:200,parts:10,bpOk:true}),FACS,FAC:{tower:FACS[0]},syncDefense:()=>false,FACILITY_UNLOCK:{},FACILITY_C02_REWARD:{},defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:canvas});
+  autoCalc:()=>({p:.7}),autoOpen:()=>true,autoWhy:()=>'',autoCost:()=>50,sideReward:()=>({coin:1,parts:1}),raidOpts:()=>({}),raidTwistInfo:()=>null,raidKinds:()=>({good:[]}),unitGood:()=>false,facLv:x=>x.fort.fac.tower|0,facCost:x=>x.fort.fac.tower?null:{lv:1,coin:100,parts:0,bpOk:true},facUnlocked:()=>true,squadCost:(x,u)=>({lv:u.grade+1,coin:200,parts:10,bpOk:true}),FACS,FAC:{tower:FACS[0]},syncDefense:()=>false,RAID:{breach:{}},buildRaid:()=>({foes:[]}),breachLimit:()=>13,MATES:{a:{name:'가'},b:{name:'나'}},guardLead:()=>lead,raidFall:()=>fall,goneFolk:()=>gone,rescueCost:()=>300,FACILITY_UNLOCK:{},FACILITY_C02_REWARD:{},defenseBadge:()=>document.createElement(),facilityRaster:()=>({}),rasterCanvas:canvas});
  get('rdGate').getContext=()=>({drawImage(){}});
- const view=create({data:()=>d,defense:p.send,purchaseFacility:async(id,lv)=>{const r=await p.send({type:'build-facility',id,expectedLv:lv});return r.ok?{ok:true,lv:1}:r;},storyFirst:async()=>{},sfx:p.sfx,toast:p.toast,open(){},goTitle(){},panels(){},story:{},settleAuto:p.send,start(){throw Error('launch during pending');},withWriter:f=>f()});
+ const view=create({data:()=>d,defense:p.send,purchaseFacility:async(id,lv)=>{const r=await p.send({type:'build-facility',id,expectedLv:lv});return r.ok?{ok:true,lv:1}:r;},storyFirst:async()=>{},sfx:p.sfx,toast:p.toast,open(){},goTitle(){},returnTown:()=>went.push(1),leads:()=>['a','b'],faceEl:()=>document.createElement('i'),confirm:(title,text,label,fn)=>asked.push({title,text,fn}),panels(){},story:{},settleAuto:p.send,start(){throw Error('launch during pending');},withWriter:f=>f()});
  view.openSheet();const root=get('rdBody'),btn=t=>button(root,t),picks=()=>walk(root).filter(e=>e.className==='rd-pick');
  btn('짓기').click();btn('짓기').click();btn('2등급으로').click();get('rdGo').click();get('rdAuto').click();
  assert.deepEqual(p.calls,[{type:'build-facility',id:'tower',expectedLv:0}]);assert.ok(btn('짓기').disabled&&btn('2등급으로').disabled&&get('rdGo').disabled&&get('rdAuto').disabled);
@@ -61,6 +61,22 @@ test('village defence: building, promoting and picking squads lock while saving,
  const n=p.calls.length;picks()[1].click();assert.equal(p.calls.length,n,'one place: the other squad steps back first');
  picks()[0].click();assert.deepEqual(p.calls.at(-1),{type:'set-team',uids:[]});out=[];p.resolve({ok:true});await flush();
  picks()[1].click();assert.deepEqual(p.calls.at(-1),{type:'set-team',uids:['u2']});out=['u2'];p.resolve({ok:true});await flush();assert.equal(picks()[1].attrs['aria-pressed'],'true');
+ // The defence captain is its own choice; the same one again asks for nothing.
+ const leads=()=>walk(root).filter(e=>e.className==='rd-lead');let at=p.calls.length;
+ leads()[0].click();assert.equal(p.calls.length,at);leads()[1].click();assert.deepEqual(p.calls.at(-1),{type:'set-lead',id:'b'});lead='b';p.resolve({ok:true});await flush();assert.equal(leads()[1].attrs['aria-pressed'],'true');
+ // Lost: two ways on, both with their outcome. Retry only opens the preparation; accepting asks once more and sends one command.
+ assert.equal(walk(root).some(e=>e.className==='rd-accept'),false,'no way out before a defeat');
+ get('rdAuto').click();fall={c:1,k:1,n:2,how:'auto',gone:15};p.resolve({ok:true,won:false,p:.7,fall});await flush();
+ assert.deepEqual(['rrAgain','rrAccept','rrGuard','rrTown'].map(id=>get(id).hidden),[false,false,true,true]);assert.match(get('rrAcceptS').textContent,/15명/);
+ const said=walk(get('rrBody')).map(e=>e.textContent).join('|');assert.match(said,/잃는 것 없음/);assert.match(said,/300명 중 15명이 끌려감/);
+ at=p.calls.length;get('rrAgain').click();assert.equal(p.calls.length,at,'retry writes nothing');assert.ok(walk(root).some(e=>e.className==='rd-accept'),'the choice waits in the preparation too');
+ get('rrAccept').click();assert.equal(p.calls.length,at);const yes=asked.at(-1).fn;yes();yes();yes();
+ assert.deepEqual(p.calls.slice(at),[{type:'accept-loss',c:1,k:1,n:2}]);assert.ok(get('rrAccept').disabled&&get('rrAgain').disabled);
+ due=null;fall=null;gone=15;p.resolve({ok:true});await flush();assert.equal(went.length,1);yes();assert.equal(went.length,1);
+ p.resolve({ok:false,code:'STALE'});await flush();assert.equal(went.length,2,'a stale answer goes home without a second loss');assert.equal(p.messages.at(-1),'이미 끝난 행렬이에요');
+ // Everyone taken away stays on top of every panel until they are fetched.
+ view.openSheet();btn('구하러 다녀오기').click();btn('구하러 다녀오기').click();assert.deepEqual(p.calls.at(-1),{type:'rescue-folk',expected:15});assert.equal(p.calls.filter(c=>c.type==='rescue-folk').length,1);
+ gone=0;p.resolve({ok:true});await flush();assert.equal(walk(root).some(e=>e.textContent==='구하러 다녀오기'),false);
 });
 
 test('mate leader cannot support itself; growth, lineup and dispatch use committed state',async()=>{

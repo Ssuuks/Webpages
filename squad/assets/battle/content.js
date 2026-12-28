@@ -168,7 +168,8 @@ const battleRules = {
   breward: { troops: { n: count1 }, special: { special: ref('bspecial') }, lose: { n: count1 }, none: {}, external: { key: str } },
   bfacBehavior: {
     attack: { minRange: opt(pos(60)), mark: opt(num({ min: 0.05, max: 60 })), markFirst: opt(bool) },
-    barricade: {},
+    // rebuild: a broken barricade stands again at full durability after this many seconds (absent = broken for the battle).
+    barricade: { rebuild: opt(num({ min: 0.5, max: 600 })) },
     supply: { every: num({ min: 0.1, max: 600 }) },
     restore: { below: opt(num({ probability: true })), every: opt(num({ min: 0.1, max: 600 })), frac: num({ probability: true }),
       budget: opt(num({ probability: true })), exclude: opt(arr(str, 1, 16)) },
