@@ -165,5 +165,157 @@
         "sha256": "f317f7d91da7dcfa5104ca61258236abdaf9864abf79b4c6add5eae77eab14fd"
       }
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.penguin.vn.upper.base",
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-base-v01.webp",
+      "sha256": "a1f6fbccecfc9eab487fce81f3e8fb01b91fcffc4f51e42ab7277e3a9517f1d2",
+      "bytes": 190578,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/penguin/penguin-vn-base-v02-proportion.webp",
+      "sourceSha256": "47c3461595890cafed390e2a20d3e1648858dce333c6b01089315ca7709c3123",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "penguin-vn-upper-base.png",
+      "originalPngSha256": "77fa5c34ebbcc44623e9f71c763de45c7a758efffa7e23d962efc04ba2100623",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        255,
+        79,
+        817,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.penguin.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-happy-v01.webp",
+      "sha256": "2a740cc22abd0091e1f07623bb77b5a0a4e0e67608469256fa4944ef42d73401",
+      "bytes": 212958,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/penguin/penguin-vn-pose-happy-v02-proportion.webp",
+      "sourceSha256": "c5cd7151a328c124fca052bf11d77e2f86484264af2b7aefb3c3aa94a58ccd8f",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "penguin-vn-upper-happy.png",
+      "originalPngSha256": "b661c28f814931f0510f6105d0fea380f2438f8c04ebab838c73a85b6001cccb",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        217,
+        101,
+        961,
+        1014
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.penguin.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-sad-v01.webp",
+      "sha256": "c66dd4825520d5548c945f7b96822784e1e648a034e3ebee8ff2db7f2a32f985",
+      "bytes": 167528,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/penguin/penguin-vn-pose-sad-v02-proportion.webp",
+      "sourceSha256": "644954ded98804a035fd335b6cab813e3e3850eff465dd18cfb0f9043b9edb5c",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "penguin-vn-upper-sad.png",
+      "originalPngSha256": "9ae4362063c36ea039b30fe181d652e4f9cafe53327696b893cb3d76e13bde3a",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        258,
+        114,
+        729,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.penguin.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-serious-v01.webp",
+      "sha256": "19c827b44a01525f5c891214e1e4890e5ccb24aee50c6335cb99d04e240a8b84",
+      "bytes": 194550,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/penguin/penguin-vn-pose-serious-v02-proportion.webp",
+      "sourceSha256": "7ee733a4532278f022f5b236732804ee213b86cbe1a3fcc7151fede1d5b47280",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "penguin-vn-upper-serious.png",
+      "originalPngSha256": "3819222910d7b68f94b4ce2608e0737cb4c841bd506de8b06e2e610cc50e3d6b",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        233,
+        92,
+        847,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.penguin.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/penguin/penguin-vn-upper-signature-v01.webp",
+      "sha256": "4b1253675c6dc66c7c645df8ec1a0bae596c4b6a6607b3d95355a47f73173846",
+      "bytes": 222516,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/penguin/penguin-vn-pose-signature-v02-proportion.webp",
+      "sourceSha256": "8a4cd339af5409e5ebcd05650bab6cacc94521c5444ce6dc1462df10bdcba910",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "penguin-vn-upper-signature.png",
+      "originalPngSha256": "9087f5644ca283abffed65985e6971578ceb55bdba9ff25efd656b8b21120d2c",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        103,
+        97,
+        901,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }

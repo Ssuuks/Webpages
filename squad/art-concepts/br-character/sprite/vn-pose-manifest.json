@@ -173,5 +173,157 @@
     "status": "APPROVED_CANONICAL_ART_REFERENCE",
     "productApplied": true,
     "note": "v2.149.5 VN 정지 5종. 합류·모닥불 모션·전투는 별도 원본 유지."
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.sprite.vn.upper.base",
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-base-v01.webp",
+      "sha256": "3d4521382376554796b0af8a39dc62a6d83ad653c0d4a531e7c2f0fa38f3899a",
+      "bytes": 396794,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/sprite/sprite-vn-base-v09.webp",
+      "sourceSha256": "8922b8b520c4a294976de1663cade1c9eba0d60bb4a771888159da9946de34b5",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "sprite-vn-upper-base.png",
+      "originalPngSha256": "af1d0ab8d77079fd4bbb03947f19e54579d97a4e403a45f98a9f4d115dc8d845",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        71,
+        71,
+        931,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.sprite.vn.upper.happy",
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-happy-v01.webp",
+      "sha256": "2b0a0ed19651de9184aa4bbbe96d55a39528ae680fbf0b78bce1448c3aa89242",
+      "bytes": 366174,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/sprite/sprite-vn-happy-v09.webp",
+      "sourceSha256": "b876117f9ed38aaaad053b697ad35582e18e7f74b6347518db983fbd1535554a",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "sprite-vn-upper-happy.png",
+      "originalPngSha256": "27d80db78864dea83d7d42075e88fde76348a7744f815fd3b573522e1d9496d5",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        82,
+        112,
+        970,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.sprite.vn.upper.sad",
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-sad-v01.webp",
+      "sha256": "4c4978e89b18f843b4318c5e85a4984939a8a2dab3d3cbbe1453e04de32cdf81",
+      "bytes": 332618,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/sprite/sprite-vn-sad-v09.webp",
+      "sourceSha256": "b7a944d03a796be1d769e6309e041d823daed5e5a1b71aee0b2d2394e8b844aa",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "sprite-vn-upper-sad.png",
+      "originalPngSha256": "ad70a506036eb34035dce24a001fae874491367f8852e9486af48f7a92dae753",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        120,
+        78,
+        855,
+        1024
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.sprite.vn.upper.serious",
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-serious-v01.webp",
+      "sha256": "9d535f79c24ce205780fbf9ac182b896fee121d6b3f790a0bc4874ecc0317a48",
+      "bytes": 338182,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/sprite/sprite-vn-serious-v09.webp",
+      "sourceSha256": "7f59d8a159fa80bc67ca2501a34759a193233d50ebc04408288c7d624a1dd95d",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "sprite-vn-upper-serious.png",
+      "originalPngSha256": "57fa234de05fd5560a2c1d0f4b0bede633d838c518d9b80f8b7e3f58282fd1cb",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        118,
+        130,
+        894,
+        1019
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.sprite.vn.upper.signature",
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-signature-v01.webp",
+      "sha256": "c7544c9f528bee04bd9b328035ab0a137dfb31fcf0c3169524855835c96287f0",
+      "bytes": 347228,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/sprite/sprite-vn-signature-v09.webp",
+      "sourceSha256": "5a153922abd1165c5428c50267933df4c16ef60c70b939f650f01f87196f7200",
+      "sourceCommit": "c0840821db319331521c9fe8e76c6e1fccf19c72",
+      "originalPngName": "sprite-vn-upper-signature.png",
+      "originalPngSha256": "efef11d75973d8f6308510deae8a8d5d82eda82f28fb7a8c5f65a1ed770e1297",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen",
+      "alphaBbox128": [
+        86,
+        126,
+        927,
+        1010
+      ],
+      "review": "USER_APPROVED_2026-12-28",
+      "product": "vn-upper-registry"
+    }
   }
 }
