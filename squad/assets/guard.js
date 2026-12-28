@@ -33,13 +33,23 @@ export const LOSS = { base: 0.05, breach: 0.05, cap: 0.2, back: 2 };
 export const CLASSES = [
   { id: 'sniper', name: '저격조', sp: '저격수', k: 2, good: ['brute', 'elite'], what: '저격수가 멀리서 거구부터 쏴요' },
   { id: 'heavy', name: '중화기조', sp: '로켓병', k: 4, good: ['rush', 'split', 'horde'], what: '로켓병이 몰려오는 적을 한꺼번에 터뜨려요' },
-  { id: 'engineer', name: '공병조', sp: '', k: 1, afterL: 22, good: ['drill', 'horde'], what: '바리케이드를 세워 충돌 손실을 먼저 받아요' },
+  { id: 'engineer', name: '공병조', sp: '', k: 1, afterL: 22, good: ['drill', 'horde'], what: '바리케이드로 충돌 손실을 먼저 받고, 부서지면 다시 세워요' },
   { id: 'medic', name: '의무조', sp: '의무병', k: 5, good: ['toxic'], what: '의무병이 전투 손실을 되살려요' },
-  { id: 'scout', name: '정찰조', sp: '', k: 6, good: ['ambush', 'elite', 'king'], what: '행렬 구성을 미리 알리고 조명탄으로 보스 체력을 깎아요' },
+  { id: 'scout', name: '정찰조', sp: '', k: 6, good: ['ambush', 'elite', 'king'], what: '조명탄으로 몰려오는 적을 느리게 하고 보스 체력을 깎아요' },
 ];
 /* 분대 2 · 3등급에 필요한 설계도 — 예전에 따로 달던 전술 장비가 그 분대의 것이 됐다 */
 export const SQUAD_BP = Object.freeze({ sniper: 'scope', heavy: 'ammo', engineer: 'sandbag', medic: 'kit', scout: 'flare' });
 export const CLASS = Object.fromEntries(CLASSES.map((c) => [c.id, c]));
+/* 분대마다 이번 판에 한 일(결과 화면). 저격·중화기·의무는 특수병 이름으로 피해와 회복이 적힌다 */
+export function crewResultStats(s) {
+  const dmg = s.stats?.dmg ?? {}, all = Object.entries(dmg).reduce((a, [k, v]) => /^(foe|boss|hazard):/.test(k) ? a : a + v, 0);
+  const gear = cls => s.crewGear?.find(g => g.cls === cls)?.contribution;
+  return Object.entries(s.raid?.crew ?? {}).map(([cls, grade]) => ({ cls, grade,
+    ...(cls === 'medic' ? { healed: s.stats?.healedBy?.['special:' + CLASS.medic.sp] ?? 0 }
+      : cls === 'engineer' ? { saved: gear(cls)?.absorbed ?? 0, rebuilt: gear(cls)?.activations ?? 0 }
+        : cls === 'scout' ? { flares: gear(cls)?.activations ?? 0 }
+          : { damage: dmg['special:' + CLASS[cls].sp] ?? 0, share: all > 0 ? (dmg['special:' + CLASS[cls].sp] ?? 0) / all : 0 }) }));
+}
 /* 행렬 종류(STORY.md 7.2) — 이름 · 무엇이 오나 · 잘 맞는 병과 */
 export const RAID_KINDS = {
   drill: { name: '연습', what: '졸개만, 짧게', good: '공병' },

@@ -2940,7 +2940,7 @@ export const RAID = {
   heroLv: 3,               // 대장은 레벨 · 성과 상관없이 Lv3 몫
   gunMax: 10,              // 공용 장비 단계 상한
   armor: 0.05,             // 장비 한 단계: 잃는 병사 ÷(1 + 0.05 × 단계)
-  wall: 0.05,              // 공병조: 아군 바리케이드가 먼저 받는 병사 = 시작 병력 × 0.05 × 등급(2명 이상)
+  wall: 0.02,              // 공병조: 바리케이드 하나가 먼저 받는 병사 = 시작 병력 × 0.02 × 등급(2명 이상). 부서지면 다시 세운다(catalog/battle-facilities.js squad-wall)
   spLv: [1, 2, 3],         // 분대 등급 → 특수병 레벨
   bossM: 0.6, bossKill: 6, bossC: 1.4,   // 우두머리 체력 = 골든 도착 병력 × bossM의 화력 × bossKill초, 닿기까지 bossC × bossKill초
   cycStep: 1.6,            // 표에 없는 회차: 표의 마지막 회차 줄 × cycStep^(넘친 회차 수)
@@ -2951,7 +2951,7 @@ export const RAID = {
   learnEvery: 6, learnMax: 2,
   muts: ['armor', 'rush', 'tunnel', 'sawroad', 'thieves', 'rollroad', 'minefield', 'fireroad'],   // 판을 만들 때 걸 수 있는 변이(roster.MUTATIONS — 1단계)
   mutN: (c) => (c >= 3 ? 2 : c === 2 ? 1 : 0),   // 2회차 하나 · 순찰(메아리 행렬) 둘
-  flare: 0.05,             // 정찰조 조명탄: 등급마다 우두머리 체력 −5%
+  flare: 0.05,             // 정찰조: 등급마다 우두머리 체력 −5%. 전투 중 조명탄은 catalog/battle-facilities.js squad-flare
   // 돌파(2026-12-28): 부대에 닿지 않고 방어선을 넘은 적. 그 밤에 오는 적의 share만큼(min마리 이상) 넘으면 병력이 남아도 진다
   breach: { share: 0.35, min: 10 },
   // 홀린 주민(2026-12-26 사용자 결정): 적 사이에 섞여 걸어오고, 맞으러 간 쪽이면 부대에 합류한다. 놓쳐도 마을로 들어가 손해가 없다.

@@ -545,7 +545,10 @@ function runtime(cfg, content, st0, l20, ports) {
         if (GROWTH_ALLIES.has(shooter?.kind) && (tgt?.kind === 'foe' || tgt?.kind === 'boss'))
           cues.push({ kind: 'shotHit', proj: ev.proj, source: shooter.kind, sourceDef: shooter.def, target: tgt.kind, tgt: tgt.id, x: ev.cx, z: ev.cz });
       }
-      if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) { if (!sq.wiped) BS.applyHeal(sq, ev.amount, sqDef, pipe()); }
+      if (ev.type === 'port' && ev.mode === 'heal' && body && ev.tgt === body.l2) {
+        const back = sq.wiped ? 0 : BS.applyHeal(sq, ev.amount, sqDef, pipe());
+        if (back > 0) { const m = st.stats.healing[who.creditRole ?? who.role] ??= {}; m.squad = (m.squad ?? 0) + back; }   // soldiers really brought back, by whoever healed
+      }
       else if (ev.type === 'port' && ev.mode === 'damage' && (!body || ev.tgt !== body.l2)) BF.onPort(ctx, ev);
       else if (ev.type === 'damage') {
         const k = who.creditRole ?? who.role, d = roleRec(ev.tgt).def; const m = st.stats.damage[k] ??= {}; m[d] = (m[d] ?? 0) + ev.amount;
@@ -1349,6 +1352,7 @@ function runtime(cfg, content, st0, l20, ports) {
       need(Object.keys(f.c).sort().join(',') === 'absorbed,acts,breach,damage,healed', 'raidFac.c', 'contribution keys');
       need(f.atk > 0 || d.attack === 0 || f.l2 === null, 'raidFac.atk', 'attack');
       need(typeof f.used === 'boolean' && (f.next === null || Number.isFinite(f.next)), 'raidFac.next', 'clock');
+      if (d.behavior?.rebuild !== undefined) need((f.state === 'BROKEN') === (f.next !== null), 'raidFac.next', 'rebuild clock only while broken');
       if (k === 'restore' && d.behavior.budget !== undefined) int(f.budget, 0, Math.ceil(d.behavior.budget * start * BD.powerScale(f.lv)), 'raidFac.budget'); else need(f.budget === null, 'raidFac.budget', 'budget only for budgeted restore');
     }
     // foes / props / gates / zones / boss (BE / BF)

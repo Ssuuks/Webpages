@@ -3,7 +3,7 @@
 import {DT} from '../kernel/contracts.js';
 import {EDGE} from './geometry.js';
 import {strikeSpan} from './strike-aim.js';
-import {MORTAR_FLIGHT} from '../catalog/battle-facilities.js';
+import {MORTAR_FLIGHT,SQUAD_FLARE} from '../catalog/battle-facilities.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
 // Presentation only: restored/current receipts are seeded on every silent projection.
@@ -158,6 +158,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   screen.bossClones=scene.filter(o=>tail(o.def)===DECOY).map(o=>({id:o.id,x:o.x,z:o.z,hp:o.hp,max:o.maxHp,hitT:hitOf.get(o.id).hitT}));
   screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=tail(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
     ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
+  // 조명탄·등불로 느려진 적: 제 걸음보다 느린 동안 발밑에 고리가 보인다(방어전)
+  if(screen.raid)for(const f of screen.foes){f.top=Math.max(oldFoes.get(f.id)?.top??0,f.spd);f.slowT=f.spd<f.top*.9?p.t+.1:-9;}
   screen.saws=[];screen.props=[];
   for(const o of p.field.props){
     if(o.def==='bprop:saw'){screen.saws.push({id:o.id,x:o.x,z:o.z,w:o.halfX,spd:0,dir:1,xa:o.sway?.xa??o.x,xb:o.sway?.xb??o.x});continue;}
@@ -201,11 +203,13 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   screen.battleBodies=p.bodies;
   screen.battleRadius=p.squad.radius;
   screen.battlePhase=p.boss?.phase??null;
-  // Town layout is the prefix; an appended run-only wall is never a town facility.
+  // Town layout is the prefix; the squads' own gear follows it and is never a town facility.
   if(screen.raid?.facilities)screen.raid.facilities.forEach((f,index)=>{
     const live=p.facilities[index];
     if(live&&tail(live.def)===f.id)Object.assign(f,{state:live.state,hp:live.dur,maxHp:live.durMax,contribution:live.contribution});
   });
+  if(session.crew)screen.crewGear=session.crew.map(g=>{const live=p.facilities[g.index];
+    return {...g,state:live.state,hp:live.dur,maxHp:live.durMax,rebuilt:live.rebuilt,contribution:live.contribution};});
   // 홀린 주민(방어전): 자리와 합류 여부는 방어전 판이 정한다.
   if(session.folk){screen.folk=session.folk();screen.folkJoined=session.folkJoined();}
   if(session.breachLimit){screen.breach=p.breach;screen.breachLimit=session.breachLimit;}
@@ -321,9 +325,21 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       } else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
       else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
       else if(c.kind==='heroSkillVfx')ev.push({...c,t:'heroSkillVfx'});
-      else if(liveStep&&screen.raid?.facilities&&(c.kind==='facilityHeal'||c.kind==='facilityBreak'||(c.kind==='allied'&&c.what==='facility'&&c.ok))){
-        // 시설이 실제로 한 일만 그린다. 맨 끝에 덧댄 판 전용 벽은 마을 시설이 아니다.
-        const i=c.facility??c.index,f=screen.raid.facilities[i];if(!f)continue;
+      else if(liveStep&&screen.raid&&(['facilityHeal','facilityBreak','facilityAbsorb','facilityRebuild'].includes(c.kind)||(c.kind==='allied'&&c.what==='facility'&&c.ok))){
+        // 시설과 분대가 실제로 한 일만 그린다. 마을 시설 뒤에 붙은 것은 분대의 장비다.
+        const i=c.facility??c.index,g=screen.crewGear?.find(x=>x.index===i);
+        if(g){
+          const at={cls:g.cls,x:g.x,z:g.z};
+          if(c.kind==='facilityAbsorb'){
+            const last=ev.find(e=>e.t==='crewBlock'&&e.cls===g.cls);   // 같은 틱에 여럿이 부딪치면 한 번에 적는다
+            if(last)last.n+=c.n;else ev.push({t:'crewBlock',...at,x:c.x??g.x,n:c.n});
+          }else if(c.kind==='facilityBreak')ev.push({t:'crewBreak',...at});
+          else if(c.kind==='facilityRebuild')ev.push({t:'crewBuild',...at});
+          else if(Number.isFinite(c.x))ev.push({t:'crewFlare',...at,hitX:c.x,hitZ:c.z,secs:SQUAD_FLARE.secs[screen.raid.flare-1]});
+          continue;
+        }
+        const f=screen.raid.facilities?.[i];if(!f)continue;
+        if(c.kind==='facilityAbsorb'||c.kind==='facilityRebuild')continue;
         const at={id:f.id,x:f.x,z:f.z},aim=Number.isFinite(c.x)?{hitX:c.x,hitZ:c.z}:null;
         if(c.kind==='facilityBreak')ev.push({t:'fac_break',...at});
         else if(c.kind==='facilityHeal')ev.push({t:f.id==='bell'?'fac_reserve':'fac_stabilize',...at,n:c.n});
@@ -353,6 +369,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
     }
     for(const [role,amounts] of Object.entries(end.contributions.byRole))
       screen.stats.dmg[role]=Object.values(amounts).reduce((a,b)=>a+b,0);
+    screen.stats.healedBy=Object.fromEntries(Object.entries(end.stats?.healing??{}).map(([role,x])=>[role,x.squad??0]));
   }
   screen.ev=ev;
   return screen;

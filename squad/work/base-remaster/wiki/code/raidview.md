@@ -29,6 +29,7 @@
 - `build`
 - `card`
 - `choices`
+- `crewText`
 - `drawGate`
 - `due`
 - `el`
