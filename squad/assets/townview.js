@@ -47,7 +47,7 @@ export function recordTitle(title,id=''){
 // Replays are a presentation-only projection of N01's existing visible history.
 export const PAST_TYPES = Object.freeze([{id:'story',label:'본편'},{id:'village',label:'마을'}]);
 const archiveTown = new Set([
-  'raid_form','br_p02_chief','c1p03_ep3','c1p03_ep7',
+  'raid_form','br_p02_chief','c1p03_ep2','c1p03_ep3','c1p03_ep7','c1p04_ep3','dawn1_5_supper','c1p06_ep9',
   'br_eutteum_pair_mungchi_01','c02p01_slot2','c02p01_meal','br_click_settle','c02p04_stamp',
   'c02p03_kong','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
   'c02p04_half','c02p04_slot3','c02p04_watch','c02p05_guest','br_cat_daily_19',

@@ -6,7 +6,7 @@ battle_row: "후열"
 v3_growth_role: "공격형"
 c01_appearance: "제품 서사 근거 있음"
 c01_regions: ["C1-P02","C1-P03","C1-P05","C1-P06"]
-c01_scene_count: 45
+c01_scene_count: 46
 c02_regions: ["C02-P01","C02-P02","C02-P04","C02-P06"]
 c02_scene_count: 9
 join_kind: "clear"
@@ -51,7 +51,7 @@ hd3_status: "제품 HD3 등록"
 - C1-P02 (36장면) · `br_penguin_discover` · [원고](../../cast/penguin.md)
 - C1-P03 (3장면) · `br_p03_city_entry` · [원고](../../../../lore/SCENARIO.md)
 - C1-P05 (3장면) · `join_newt` · [원고](../../cast/newt.md)
-- C1-P06 (3장면) · `c1p06_ep1` · [원고](../../../../lore/SCENARIO.md)
+- C1-P06 (4장면) · `c1p06_ep1` · [원고](../../../../lore/SCENARIO.md)
 
 ## C02 제품 서사 근거
 

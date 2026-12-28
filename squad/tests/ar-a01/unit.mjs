@@ -834,7 +834,6 @@ test('C1 P02 L15: discovery may be skipped, only L30 victory grants radio compan
   assert.equal(has(join),true);
   ok(await app.dispatch({type:'scene.enqueue',where:join}));
   await finishScene(app,'narrative-scene:br_penguin_join','radio-join',true);
-  await finishScene(app,'narrative-scene:c1p02_ep3','radio-training',true);
   await finishScene(app,'narrative-scene:c1p02_penguin_bingsu','radio-snow',true);
   assert.equal(has(join),false);
   const replay=ok(await earn(app,'radio-replay',{L}));
@@ -937,10 +936,11 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   const parts=app.view().parts;
   assert.equal((await app.dispatch({type:'campaign.ending',cycle:1})).code,'ENDING_SCENE_PENDING');
   assert.equal(app.view().parts,parts);
-  ok(await app.dispatch({type:'scene.enqueue',where:ending}));
+  ok(await app.dispatch({type:'scene.enqueue',where:{kind:'after',safeVillage:true}}));
   const empty='narrative-scene:c1p06_empty_costume_after';
   assert.equal(sceneNow(app.catalog,app.game()).nextId,empty);
   await finishScene(app,empty,'empty-after-victory',true);
+  ok(await app.dispatch({type:'scene.enqueue',where:ending}));
   assert.equal(sceneNow(app.catalog,app.game()).nextId,'ending1');
   const id='ending1',sessionId='c1-real-ending';
   ok(await app.dispatch({type:'owner',owner:'N01',command:{type:'start-scene',id,sessionId}}));
@@ -952,7 +952,7 @@ test('C1 115 victory and original ending ID are the only owner path to the endin
   const gift='narrative-scene:br_eutteum_discover';
   assert.equal(sceneNow(app.catalog,app.game()).nextId,gift);
   await finishScene(app,gift,'eutteum-gift',true);
-  assert.equal(sceneNow(app.catalog,app.game()).nextId,'narrative-scene:c1p06_ep9');
+  assert.equal(sceneNow(app.catalog,app.game()).nextId,null);
   const grant=ok(await app.dispatch({type:'campaign.ending',cycle:1}));
   assert.ok(grant.value.parts>0);
   assert.equal(app.view().parts,parts+grant.value.parts);
@@ -1115,7 +1115,8 @@ test('product ships no unapproved C2 scene, recording, or epilogue text',async()
   const app=await boot();
   assert.ok(productScene('ending1'));
   assert.ok(s.SCENES.every(sc=>!sc.lines?.length),'legacy scene narration is retired');
-  assert.ok(productDefinitions.every(sc=>sc.data.condition?.children?.every(c=>c.metric?.kind!=='trigger-cycle'||c.value===1)??true));
+  // c1p06_ep9 is chapter-one text about the days after the ending, so it plays after C02 L3.
+  assert.ok(productDefinitions.filter(sc=>sc.id!=='narrative-scene:c1p06_ep9').every(sc=>sc.data.condition?.children?.every(c=>c.metric?.kind!=='trigger-cycle'||c.value===1)??true));
   assert.ok(productDefinitions.every(sc=>sc.data.frames.every(l=>!l.tape&&!l.fire&&!/\bC2\b/.test(l.text))));
   assert.equal(s.CARD_LINES[2],undefined);
   assert.equal(s.GRAVES[2],undefined);
