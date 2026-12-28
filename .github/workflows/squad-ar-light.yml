@@ -58,6 +58,12 @@ jobs:
         run: |
           set -o pipefail
           node --experimental-default-type=module squad/tools/wiki.mjs impact HEAD^1 $STRICT | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Owner principles and the tests that keep them changed only by the owner
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -o pipefail
+          node --experimental-default-type=module squad/tools/principles.mjs HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Wiki matches the product after merging with main
         run: node --experimental-default-type=module squad/tools/wiki.mjs check
   light:
