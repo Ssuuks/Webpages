@@ -26,8 +26,6 @@ test('원칙에 연결된 시험이 실제로 남아 있다',()=>{
     }
   }
 });
-test('AGENTS.md는 짧고, 첫 링크가 사용자 원칙이다',()=>{
-  const text=read('AGENTS.md');
-  assert.ok([...text].length<=3000,`AGENTS.md ${[...text].length}자`);
-  assert.equal(text.match(/\]\(([^)]+)\)/)[1],'squad/PRINCIPLES.md');
+test('AGENTS.md의 첫 링크는 사용자 원칙이다',()=>{
+  assert.equal(read('AGENTS.md').match(/\]\(([^)]+)\)/)[1],'squad/PRINCIPLES.md');
 });

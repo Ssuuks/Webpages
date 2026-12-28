@@ -46,13 +46,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 40 # 커밋 메시지의 "위키 확인"을 읽는다
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Hand-written wiki pages citing the changed files
-        run: node --experimental-default-type=module squad/tools/wiki.mjs impact HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+        env:
+          STRICT: ${{ github.event_name == 'pull_request' && '--strict' || '' }}
+        run: |
+          set -o pipefail
+          node --experimental-default-type=module squad/tools/wiki.mjs impact HEAD^1 $STRICT | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Wiki matches the product after merging with main
         run: node --experimental-default-type=module squad/tools/wiki.mjs check
   light:
