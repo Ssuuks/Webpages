@@ -206,7 +206,7 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `segCoins` | 공개 |  | 구간 k의 보스를 잡으면 적립되는 코인: 그 지역의 기본 몫 × 등급 × (1 + 0.25·바퀴 수) |
 | `segDense` |  |  | 64절: min 0.7 → 0.85(14구간에서 멈춤) — 그 뒤로는 거리 대신 달리는 속도가 오른다(bldSpeed) |
 | `segFloor` | 공개 |  | 바닥선: 1구간에는 없다(누구나 제 병력 기준으로 출발한다), 2구간부터 floor0 × floorGrow^(k−1) |
-| `segInfo` | 공개 |  | 구간 k(1부터)의 지역·등급·가상 레벨 |
+| `segInfo` | 공개 |  | 구간 k(1부터)의 지역(biome 번호 · mapId)·등급·가상 레벨 |
 | `segKings` | 공개 |  | 보스 b마리를 잡은 판에서 쓰러뜨린 대왕 수(6구간마다 대왕 — segInfo와 같은 규칙) |
 | `segMood` | 공개 |  | 64절: 기근 좋은 칸 ×0.5 → 0.4 · 나쁜 칸 ×1.6 → 2(보스는 기근 전 골든 패스로 만들어 — 기근 구간은 보스 앞 병력이 모자란다) |
 | `segMul` |  |  | 76절(66.7) |

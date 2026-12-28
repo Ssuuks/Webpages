@@ -42,7 +42,7 @@ export function recallDue(d) {
 /* ---------- 보스 이름 띠 ---------- */
 // 본편(1·2장)은 같은 외침을 쓴다. 무한모드와 방어전은 원래 등장 대사 그대로다.
 const campaignLine = boss => boss.shout ?? boss.line;
-export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false) {
+export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false, mapId = '') {
   // The live boss ID and the authored C1 encounter identify the form; the
   // difficulty tag still controls stage rules, not the character's name.
   if(cycle===2&&!outsideCampaign){
@@ -59,9 +59,9 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
   const isC1 = authored !== null && (def === null || def === authored);
   const mid = midBossLabel(isC1 ? authored : def);
   if (mid) return { name: (!isC1 && tag==='hard'?'정예 ':'')+mid, kind:'중간보스', title:'지역 수문장', line:'' };
-  const boss = biomeOf(L).boss;
+  const biome = BIOMES.find(b => b.id === mapId) ?? biomeOf(L), boss = biome.boss;   // 무한모드 구간은 mapId가 지역이다
   if (!boss) return null;
-  const name = isC1 ? (isKingBossDef(authored) ? '대왕 ' : '') + boss.name : bossNameOf(L, tag);
+  const name = isC1 ? (isKingBossDef(authored) ? '대왕 ' : '') + boss.name : bossNameOf(L, tag, biome);
   return { name, kind: boss.kind, title: boss.title, line: outsideCampaign ? boss.line : campaignLine(boss) };
 }
 /** 보스 공격 이름(카드 · 알림). 이름표에 없으면 id 그대로. */

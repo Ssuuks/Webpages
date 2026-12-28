@@ -113,7 +113,6 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
     assert.equal(result.progress.cyc[2].maxL,L+1);
     assert.equal(planCampaignSettlement(result.progress,facts,{receipt:true}).already,true);
     if(L===10)assert.equal(chapterUnlocks(result.progress).slots,2);
-    if(L===27||L===28)assert.equal(sendOpen(result.progress),L===28);
     if(L===44)assert.equal(ammoOpenOf(result.progress,'acid'),false);
     if(L===45)assert.equal(ammoOpenOf(result.progress,'acid'),true);
     if(L===50)assert.equal(chapterUnlocks(result.progress).slots,3);
@@ -123,6 +122,8 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
   assert.equal(levelValid(p,2,91),false);
   assert.equal(p.cyc[2].maxL,91);
   assert.equal(planEnding(p,2).ok,true);
+  // Dispatch only goes to regions beaten in endless, so no chapter-two stage opens it.
+  assert.equal(sendOpen(p),false);assert.equal(sendOpen({...p,endless:{best:1}}),true);
 });
 test('the product receives the compiled C02 introductions and ending without an extra set of frames',()=>{
   const defs=c02NarrativeDefinitions();

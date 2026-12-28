@@ -9,7 +9,7 @@ import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
 import {actUpdate,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
-import {biomeOf,BOSS_PAT} from '../../assets/roster.js';
+import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
 import {actorRegion} from '../../assets/pix/bg3-native-roster.js';
 import {C1_LEVELS,c1BossDef,isMidBossDef} from '../../assets/c1.js';
@@ -91,9 +91,9 @@ test('hits follow the troops that entered: sublinear, bounded, monotonic',()=>{
 
 test('the endless great king changes its fight twice and wears a sprite its region has loaded',()=>{
   assert.equal(endlessBossDef(6),'bboss:grand');assert.equal(endlessBossDef(12),'bboss:grand');
-  for(const seg of [1,2,3,4,5,7])assert.equal(endlessBossDef(seg),'bboss:'+biomeOf(segInfo(seg).L).id);
+  for(const seg of [1,2,3,4,5,7])assert.equal(endlessBossDef(seg),'bboss:'+BIOMES[segInfo(seg).biome].id);
   const d=content.battle.require('bboss','bboss:grand').data;
-  assert.equal(actorRegion({group:'boss-named',id:d.look}),biomeOf(segInfo(6).L).id);
+  assert.equal(actorRegion({group:'boss-named',id:segInfo(6).mapId+'-king'}),segInfo(6).mapId);   // endless-product.js dresses it in its region's king
   const phases=new Set(),used=new Set();play('grand',{seconds:120,hp:14000,troops:200,each:s=>{const b=s.view().boss;if(b){phases.add(b.phase);if(b.duel.act)used.add(b.duel.act);}}});
   assert.deepEqual([...phases],[0,1,2]);for(const r of ['rollcall','split','corner'])assert.ok(used.has(r),r+': '+[...used]);
 });

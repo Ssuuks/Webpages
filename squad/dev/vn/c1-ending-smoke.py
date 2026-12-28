@@ -81,6 +81,8 @@ with sync_playwright() as pw:
           page.wait_for_function("i=>window.__squad?.app.game().app.sceneSession?.cursor===i",arg=i+1)
   else:
     page.get_by_role('button',name='건너뛰기',exact=True).tap()
+  page.wait_for_function(phase,arg='narrative-scene:br_eutteum_discover',timeout=18000)
+  page.get_by_role('button',name='건너뛰기',exact=True).tap()
   page.wait_for_function(phase,arg='narrative-scene:c1p06_ep9',timeout=18000)
   page.get_by_role('button',name='건너뛰기',exact=True).tap()
   expect(page.locator('#scrEnding')).to_be_visible()

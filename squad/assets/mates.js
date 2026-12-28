@@ -21,6 +21,8 @@ export const radioMemberIds=d=>MATE_IDS.filter(id=>!progressOnlyJoin(MATES[id].j
 /* 지금 그 자리에 나갈 수 있나(키트가 있고 합류했다) — 대장은 레벨도 있어야 한다 */
 export const canLead = (d, id) => !!(MATES[id] && MATES[id].lead && HEROES[id] && joined(d, id) && heroLvOf(d, id) > 0);
 /** 합류했고 지원으로 데려갈 수 있는 동료인지 본다. */
+/** 지원 자리가 열렸는지 본다. 2장 첫 출발 장면에서 이유와 함께 열린다(그 장면 전에는 편성 화면에 자리가 없다). */
+export const supportOpen = (d) => endedCycles(d) >= 1 && ((d.cyc?.[2]?.maxL ?? 1) > 1 || !!d.story?.seen?.includes('narrative-scene:prologue2'));
 export const canSup = (d, id) => !!(MATES[id] && MATES[id].sup && PETS[id] && joined(d, id));
 /* 대장의 성 특성(단계 4 — core.heroStar와 같은 문턱): 3성 이상이면 그 성, 아니면 0(판에 필드가 안 생긴다) */
 export const leadStar = (d, id) => { const n = (mateOf(d, id) || {}).star | 0; return n >= STAR_TRAIT.first.star ? Math.min(STAR_MAX, n) : 0; };

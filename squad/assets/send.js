@@ -5,7 +5,6 @@ import { partsEvent } from './playlog.js';
 import { VERSION, hash } from './core.js';
 import { BIOMES, MATES, MATE_IDS } from './roster.js';
 import { placedN } from './store.js';
-import { c02RewardLevel, c02RewardUnlocked } from './c02.js';
 import { dawnLoops, townDay } from './town.js';
 import { addSig, deckIds, isAway, joined } from './mates.js';
 import { DECOS, decoOwned } from './deco.js';
@@ -19,9 +18,10 @@ export const SEND = {
   pDeco: [0.2, 0.25, 0.3, 0.35, 0.4],            // 그 땅의 꾸미기(아직 없는 별3 · 특산 — 없으면 부품 5) [초안]
 };
 
-const SEND_LOCK = `2장 레벨 ${c02RewardLevel('dispatch')} 클리어 필요`;
+const SEND_LOCK = '침식 수색 첫 보스 승리 필요';
 export const slotsOf = (d) => SEND.slots + (placedN(d, 'radio') >= SEND.radioN ? 1 : 0);
-export const sendOpen = (d) => c02RewardUnlocked('dispatch', d.cyc?.[2]?.maxL ?? 1);   // 2장 보상 데이터가 여는 판을 정한다
+/** 파견을 쓸 수 있는지 본다. 보낼 곳이 침식 수색에서 이긴 지역뿐이라, 첫 보스를 이겨야 열린다(2026-12-28 사용자 결정). */
+export const sendOpen = (d) => (d.endless?.best | 0) > 0;
 const loopOf = (d, to) => Math.min(5, dawnLoops(d, to));
 const ownedDecosIn = (d, to) => DECOS.filter((x) => x.biome === to && (x.kind === 'star' || x.kind === 'sp'));
 
@@ -42,7 +42,7 @@ export function lands(d) {
 /** 파견 칸 · 나가 있는 동료 · 보낼 수 있는 동료와 지역을 모은다. */
 export function sendInfo(d) {
   const open = sendOpen(d), landList = lands(d);
-  const why = !open ? SEND_LOCK : !landList.length ? '원정 준비 중' : '';
+  const why = open ? '' : SEND_LOCK;
   const day = townDay(d), out = Array.isArray(d.send) ? d.send : [];
   const deck = deckIds(d);
   return {

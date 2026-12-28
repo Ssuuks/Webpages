@@ -147,7 +147,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1) {
     // 코인 두 배는 전투 효과가 아니라 판 끝 보상이라 전투 카탈로그에 없다.
     support: supportMods ? [...lines(supportMods, supportLevel), ...(PETS[id]?.fx === 'coin' ? [PETS[id].text(supportLevel)] : [])].join(' · ') : PETS[id]?.stay ? PETS[id].text(supportLevel) : '지원 편성 불가',
     leadSummary: summarizeActions(kit.actions),
-    supportSummary: !supportMods ? (PETS[id]?.stay ? '무한모드 정비 후 병력 유지' : '지원 편성 불가') : sameTarget(lines(supportMods, supportLevel, true)).join(' · '),
+    supportSummary: !supportMods ? (PETS[id]?.stay ? '침식 수색 정비 후 병력 유지' : '지원 편성 불가') : sameTarget(lines(supportMods, supportLevel, true)).join(' · '),
   };
 }
 
@@ -172,22 +172,23 @@ export function heroGrowthOf(id) {
   const role = heroGrowthRole('bhero:' + id), p = GROWTH_PACE.campaign, e = GROWTH_PACE.default;
   const crowd = heroKits.get('bhero:' + id)?.crowd;
   return role === 'operations' ? ['운영형', '병력이 많을수록 대장의 기본 공격이 세져요' + (crowd ? ` · 부대가 커질수록 최대 +${crowd.bonusPct}% 더` : '')]
-    : role === 'attack' ? ['공격형', `캠페인: 적 ${p.kills}마리마다 +${p.pct}% · 무한모드: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
-    : role === 'defense' ? ['방어형', `캠페인: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 무한모드: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'attack' ? ['공격형', `캠페인: 적 ${p.kills}마리마다 +${p.pct}% · 침식 수색: ${e.kills}마리마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
+    : role === 'defense' ? ['방어형', `캠페인: ${p.mm / WORLD_UNIT_MM}m마다 +${p.pct}% · 침식 수색: ${e.mm / WORLD_UNIT_MM}m마다 +${e.pct}% · 최대 +${MAX_GROWTH_BONUS_PCT}%`]
     : null;
 }
 
 // Product screens use the same growth data without internal engine/version jargon.
 // Keep the canonical role labels in heroGrowthOf for the generated design wiki.
-export function heroGrowthForPlayer(id) {
+/** 화면에 보일 대장 성장 기준. endless = 침식 수색이 열렸는가 — 열리기 전에는 본편 기준만 말한다. */
+export function heroGrowthForPlayer(id, endless = true) {
   const growth=heroGrowthOf(id);
   if(!growth)return null;
   // 본편과 무한모드는 기준이 다르므로 한 줄씩 따로 쓴다
   const p=GROWTH_PACE.campaign, e=GROWTH_PACE.default, crowd=heroKits.get('bhero:'+id)?.crowd;
   const max=`최대 +${MAX_GROWTH_BONUS_PCT}%`;
-  const both=step=>[['본편',p],['무한모드',e]].map(([mode,x])=>`${mode} ${step(x)}마다 +${x.pct}%`).join('\n');
+  const both=step=>(endless?[['본편 ',p],['침식 수색 ',e]]:[['',p]]).map(([mode,x])=>`${mode}${step(x)}마다 +${x.pct}%`).join('\n');
   return {
-    '운영형':['병력 비례','본편·무한모드 모두 병력이 많을수록 강화'+(crowd?`\n기준 병력의 ${crowd.fullRatio}배에서 추가로 최대 +${crowd.bonusPct}%`:''),'병력만큼 강해짐'],
+    '운영형':['병력 비례',(endless?'본편·침식 수색 모두 ':'')+'병력이 많을수록 강화'+(crowd?`\n기준 병력의 ${crowd.fullRatio}배에서 추가로 최대 +${crowd.bonusPct}%`:''),'병력만큼 강해짐'],
     '공격형':['처치 성장',both(x=>x.kills+'처치'),'처치할수록 강해짐',max],
     '방어형':['진군 성장',both(x=>x.mm/WORLD_UNIT_MM+'m 전진'),'전진할수록 강해짐',max],
   }[growth[0]]??[growth[0],growth[1],growth[1]];

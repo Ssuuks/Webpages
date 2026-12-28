@@ -41,12 +41,6 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "dispatch",
-        "label": "파견",
-        "status": "pending",
-        "afterStage": 3
-      },
-      {
         "id": "frost",
         "label": "빙결탄",
         "status": "pending",
@@ -55,7 +49,7 @@ export const C02_REGION_DESIGN = [
       },
       {
         "id": "relics",
-        "label": "원정 유물 소개",
+        "label": "침식 수색 유물",
         "status": "pending",
         "afterStage": 10
       }
@@ -123,12 +117,6 @@ export const C02_REGION_DESIGN = [
         "status": "pending",
         "afterStage": 5,
         "scene": "br_eutteum_progress_c2_03"
-      },
-      {
-        "id": "research",
-        "label": "연구소",
-        "status": "pending",
-        "afterStage": 10
       },
       {
         "id": "execute",

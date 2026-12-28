@@ -9,9 +9,9 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **413개 장면 · 2232프레임 · 배경 키 57개 · 배우 아트 키 30개.** C02 별도 실제 등록: **47개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **421개 장면 · 2321프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **44개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
-C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · 대장과 동료 9 · 해금 장면 11 · 마을 귀환 7 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
+C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · 대장과 동료 9 · 해금 장면 15 · 마을 귀환 9 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
 <!-- narrative-summary:end -->
 
 - 연결 방향: **승인 원고 → 연결 대장 ID → 제품 장면 → [장면 조건](../../../assets/domain/narrative-condition.js)·[장면 큐](../../../assets/domain/scene.js) → [서사 화면](../../../assets/storyview.js)·[VN 플레이어](../../../assets/vn-player.js)**.
@@ -68,7 +68,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`boss_p02_l15`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L15` | `after` `(회차 = 1 그리고 클리어 = 30)` | 7 | `p02-comms` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
 | [`c1p02_ep0`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP0 — 마을의 아침 / L1 출격 전` | `card` `(회차 = 1 그리고 진입 = 16 그리고 클리어 = 15)` | 15 | `town-camp-soup` · `p02-outskirts` | `clean:fox` · `clean:mungchi` · `fullbody.resident.vn.base` |
 | [`br_p02_chief`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `first-raid-safe-return` | 8 | `town-yard` | `fullbody.p01Elder.vn.base` · `fullbody.resident.vn.base` · `clean:mungchi` |
-| [`raid_form`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `(회차 = 1 그리고 클리어 = 20)` | 24 | `town-yard-fire` | `fullbody.resident.vn.base` · `fullbody.bcast.vn.base` · `fullbody.p01Elder.vn.base` · `clean:fox` · `clean:bori` · `clean:mungchi` |
+| [`raid_form`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `(회차 = 1 그리고 클리어 = 20)` | 26 | `town-yard-fire` | `fullbody.resident.vn.base` · `clean:fox` · `fullbody.p01Elder.vn.base` · `clean:bori` · `clean:mungchi` |
 | [`c1p02_ep2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP2 — 경계탑 / L10 전후` | `card` `(회차 = 1 그리고 진입 = 25 그리고 클리어 = 24)` | 7 | `p02-outskirts` | `clean:mungchi` |
 | [`c1p02_ep2_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L10 승리 뒤 — 경계 초소.**` | `after` `(회차 = 1 그리고 클리어 = 25)` | 1 | `p02-watchtower` | — |
 | [`c1p02_arsenal`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L16 출격 전 — 무기고 앞.**` | `card` `(회차 = 1 그리고 진입 = 31 그리고 클리어 = 30)` | 8 | `p02-outskirts` | `clean:mungchi` · `clean:penguin` |
@@ -82,7 +82,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 
 - **P02 지붕 한 칸 (2026-12-23 해결)**: 전투 직후 큐(`after`)에 묶여 있던 `br_p02_roof`를 마을 귀환 장면(`town-talk`)으로 옮겼다. 출격하고 마을로 돌아올 때 하나씩만 나오며, 결과 화면에서 다음 레벨로 바로 가면 나오지 않는다.
 - **P03 행정부 현장 불가 대사**: [원고](../../../lore/SCENARIO.md#ep3--l15-마을-행정부)는 동료가 현장에 없으면 주민 의견이나 지문으로 대체하도록 정한다. 현재 `c1p03_ep3`는 L50에서 편성/보유 없이 큐에 오르고 [N01의 프레임 복사 경로 · `reduceScene`](../../../assets/domain/scene.js)를 탄다. 동료 보유를 묻는 조건이 없어 모루·나비·보리의 대사가 보유 여부와 상관없이 나온다. 조건 분기가 없다는 증거이며, 이 문맥 그대로 신규 플레이에서 도달 가능한지는 미확인이다. 보리의 NPC 현장 여부와 플레이 가능 여부는 구분한다.
-- **P06 으뜸 첫 방문**: [본편 원고와 매핑](../../../lore/SCENARIO.md#ep10--당대-최고의-지성--승리-축하-이후-후일담)은 축하 뒤 첫 방문 `br_eutteum_discover`와 선택 정착 `br_eutteum_settle`을 구분한다. 둘 다 실제 314장면 카탈로그 및 레거시 장면 목록에 없고, [테스트](../../../tests/ar-vn-source/unit.mjs)는 첫 방문의 미발행을 명시적으로 잠근다. 잘못된 조건이 아니라 **현재 발행 범위 차이**다. C1 후일담으로 연결할지, 정본의 발행 상태를 보류로 명시할지 별도 결정이 필요하다.
+- **P06 으뜸 첫 방문**: [본편 원고](../../../lore/SCENARIO.md#ep10--당대-최고의-지성--잔치에-온-손님)의 `br_eutteum_discover`는 1장 엔딩에서 `ending1`과 `c1p06_ep9` 사이에 나온다. 엔딩을 확인하면 관통탄이 열리므로, 탄을 준 사람이 먼저 보인다. 선택 정착 `br_eutteum_settle`은 발행하지 않았다.
 
 | 첫 회차 전역 레벨·진입 | N01 큐 실측 순서 |
 |---|---|
@@ -95,6 +95,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 
 | 장면 ID → 제품 | 승인 원고 · 찾을 제목 | 트리거 · 주요 조건 | 프레임 | 배경 키 | 배우 아트 키 |
 | --- | --- | --- | ---: | --- | --- |
+| [`c1p03_broadcast_first`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### BROADCAST-FIRST` | `after` `(회차 = 1 그리고 클리어 = 38)` | 9 | `town-comms` | `clean:penguin` · `clean:mungchi` · `clean:nabi` |
 | [`boss_p03_l05`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L05` | `after` `(회차 = 1 그리고 클리어 = 40)` | 3 | `p03-street` | `fullbody.jangchang.vn.general` · `clean:mungchi` |
 | [`boss_p03_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L10` | `after` `(회차 = 1 그리고 클리어 = 45)` | 7 | `p03-street` | `clean:cat` · `fullbody.jangchang.vn.general` · `clean:mungchi` |
 | [`p03_l15_boss_encounter`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P03-L15` | `card` `(회차 = 1 그리고 진입 = 50 그리고 클리어 = 49)` | 8 | `p03-street` | `clean:cat` · `fullbody.jangchang.vn.general` · `clean:mungchi` |
@@ -164,9 +165,10 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`c1p06_theatre_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP4 후반 — 공연장 통로 / L11 승리 뒤` | `after` `(회차 = 1 그리고 클리어 = 106)` | 1 | `p06-plaza` | — |
 | [`confession`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 — 둘만의 약속 / L15 승리 뒤 (confession)` | `after` `(회차 = 1 그리고 클리어 = 110)` | 24 | `town-campfire` | `clean:mungchi` |
 | [`br_p06_empty_costume`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 — 빈 탈 / L20` | `card` `(회차 = 1 그리고 진입 = 115 그리고 클리어 = 114)` | 13 | `p06-plaza` | `fullbody.gomgom.vn.general` · `clean:mungchi` · `fullbody.gomgom.vn.king` · `clean:nabi` · `clean:fox` |
-| [`c1p06_empty_costume_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 후반 — 빈 탈 / L20 승리 뒤` | `ending` `(회차 = 1 그리고 클리어 = 115)` | 12 | `p06-plaza` · `p06-reopened` · `p06-entrance` | `clean:mungchi` · `clean:fox` · `clean:nabi` · `clean:puppy` |
+| [`c1p06_empty_costume_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP7 후반 — 빈 탈 / L20 승리 뒤` | `ending` `(회차 = 1 그리고 클리어 = 115)` | 15 | `p06-plaza` · `p06-reopened` · `p06-entrance` | `clean:mungchi` · `clean:fox` · `clean:nabi` · `clean:puppy` |
 | [`ending1`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP8 — 우리가 해냈다 / ending1` | `ending` `(회차 = 1)` | 26 | `town-lit` | `clean:fox` · `clean:newt` · `clean:cat` · `clean:bori` · `clean:sprite` · `clean:penguin` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
-| [`c1p06_ep9`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP9 — 이제는 맡길 수 있다 / C1 종료 해금` | `ending` `(회차 = 1)` | 10 | `town-lit` | `clean:penguin` · `clean:mungchi` · `fullbody.resident.vn.base` · `fullbody.chief.vn.base` |
+| [`br_eutteum_discover`](../../../assets/catalog/narrative-product.js) | [eutteum.md](../cast/eutteum.md) · `### br_eutteum_discover` | `ending` `(회차 = 1)` | 17 | `town-lit` | `clean:eutteum` · `clean:mungchi` · `clean:fox` · `clean:newt` |
+| [`c1p06_ep9`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP9 — 이제는 맡길 수 있다 / C1 종료 해금` | `ending` `(회차 = 1)` | 13 | `town-lane` · `town-lit` | `fullbody.resident.vn.base` · `clean:mungchi` · `clean:eutteum` · `clean:penguin` · `fullbody.chief.vn.base` |
 | [`br_puppy_discover`](../../../assets/catalog/narrative-product.js) | [puppy.md](../cast/puppy.md) · `### br_puppy_discover` | `after` `(회차 = 1 그리고 클리어 = 100)` | 16 | `p06-entrance` | `clean:puppy` · `clean:mungchi` |
 
 ## 대장과 동료
@@ -198,6 +200,10 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`c1_unlock_mg_tower`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MG-TOWER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:mg_tower 그리고 member-owned:mate:nabi)` | 11 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` · `clean:nabi` |
 | [`c1_unlock_engineer`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-ENGINEER` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:engineer)` | 10 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` · `clean:mungchi` |
 | [`c1_unlock_mortar`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MORTAR` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:mortar 그리고 member-owned:mate:nabi)` | 10 | `town-plaza` | `fullbody.chief.vn.base` · `fullbody.resident.vn.base` · `clean:nabi` · `clean:mungchi` |
+| [`c2_unlock_endless`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-ENDLESS` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:endless 그리고 member-owned:mate:penguin 그리고 member-owned:mate:nabi)` | 12 | `town-comms` | `clean:penguin` · `clean:mungchi` · `clean:nabi` |
+| [`c2_unlock_dispatch`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-DISPATCH` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:dispatch 그리고 member-owned:mate:cat 그리고 member-owned:mate:sprite)` | 11 | `town-hq` | `clean:cat` · `clean:mungchi` · `clean:sprite` |
+| [`c2_unlock_quests`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-QUESTS` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:quests 그리고 member-owned:mate:cat)` | 13 | `town-square` · `town-dining` | `clean:mungchi` · `clean:fox` · `clean:cat` |
+| [`c2_unlock_lab`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-LAB` | `event` `(이벤트 = town-unlock 그리고 ended-cycles ≥ 1 그리고 feature-new:lab 그리고 member-owned:mate:sprite)` | 7 | `town-lab` | `clean:eutteum` · `clean:sprite` |
 | [`c1_unlock_magazine`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MAGAZINE` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:magazine)` | 3 | `town-plaza` | `clean:fox` · `fullbody.resident.vn.base` |
 | [`c1_unlock_medic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-MEDIC` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:medic)` | 12 | `town-clinic-front` | `fullbody.resident.vn.base` · `clean:bori` · `fullbody.medic.vn.base` |
 | [`c1_unlock_scout`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### UNLOCK-SCOUT` | `event` `(이벤트 = town-unlock 그리고 ended-cycles = 0 그리고 feature-new:scout 그리고 member-owned:mate:cat)` | 12 | `town-plaza` | `clean:cat` · `fullbody.resident.vn.base` · `clean:mungchi` |
@@ -215,6 +221,8 @@ C1-P01 10 · C1-P02 12 · C1-P03 14 · C1-P04 11 · C1-P05 13 · C1-P06 15 · �
 | [`c1p01_town_soup`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P01-SOUP` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 15 그리고 클리어 < 20 그리고 no-alarm 그리고 scene-seen:dawn1_1)` | 10 | `town-camp-soup` | `clean:fox` · `clean:mungchi` · `fullbody.p01Elder.vn.base` |
 | [`c1p01_town_clinic`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P01-CLINIC` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 15 그리고 클리어 < 20 그리고 no-alarm 그리고 scene-seen:dawn1_1)` | 10 | `town-infirmary` | `fullbody.resident.vn.base` · `clean:bori` |
 | [`c1p02_town_high_place`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P02-HIGH-PLACE` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 35 그리고 클리어 < 56 그리고 no-alarm 그리고 member-owned:mate:penguin 그리고 member-owned:mate:nabi)` | 10 | `town-watch` | `clean:penguin` · `clean:nabi` |
+| [`c1p03_town_bricks`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-P03-BRICKS` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 45 그리고 클리어 < 75 그리고 no-alarm 그리고 member-owned:mate:cat)` | 7 | `town-lane` | `clean:mungchi` · `clean:cat` · `clean:fox` |
+| [`c2_town_relics`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### TOWN-C2-RELICS` | `event` `(이벤트 = town-talk 그리고 ended-cycles ≥ 1 그리고 no-alarm 그리고 scene-seen:narrative-scene:c2_unlock_dispatch 그리고 member-owned:mate:cat 그리고 member-owned:mate:sprite)` | 5 | `town-hq` | `clean:cat` · `clean:sprite` |
 | [`c1p04_scout_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP5 후반 — 숲길 지도 / 귀환` | `event` `(이벤트 = town-talk 그리고 클리어 ≥ 65 그리고 클리어 < 116 그리고 no-alarm 그리고 member-owned:mate:sprite 그리고 member-owned:mate:cat)` | 8 | `town-plaza` | `clean:sprite` · `fullbody.resident.vn.base` · `clean:cat` |
 
 ## 합류
