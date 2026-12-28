@@ -14,7 +14,6 @@ Read-only campaign terminal facts for quests, shared by G01/M01/M05
 | `companion` |  |  |  |
 | `count` |  |  |  |
 | `foe` |  |  |  |
-| `killWorth` | 공개 |  | 처치 수를 적의 값으로 센다(코인 · 의뢰) |
 | `map` |  |  |  |
 | `numeric` |  |  |  |
 | `questFactsFromBattle` | 공개 |  | 끝난 전투 결과에서 의뢰 판정에 쓰는 수치(상자 · 처치 · 보스 피해 · 손실)를 뽑는다 |

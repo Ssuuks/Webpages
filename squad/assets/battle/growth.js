@@ -100,10 +100,6 @@ export function heroDps({n, peak, captain, kills = 0, mm = 0, cards = 0, bonus =
   return (base + (role === null ? 0 : basis * cards / 10)) * growthMultiplier(growthStep(role, kills, mm, pace), pace) * (1 + bonus);
 }
 
-/** 처치 성장에 한 마리를 더한다. 무리 좀비는 20분의 1이라, 20분의 1 단위로 맞춰 오차를 남기지 않는다. */
-export const addKill = (kills, worth = 1) => Math.round((kills + worth) * 20) / 20;
-export const killCount = n => Number.isFinite(n) && n >= 0 && n <= Number.MAX_SAFE_INTEGER / 20 && addKill(n, 0) === n;
-
 /** 전투 성장 기록(처치 · 진군 거리)의 처음 값을 만든다. */
 export function createGrowth(z = 0) {
   return {eligibleKills: 0, priorMm: 0, originZ: z, highZ: z};

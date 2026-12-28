@@ -126,7 +126,7 @@ test('shared leader HUD shows the same three measures and only highlights actual
   const screen={phase:'run',hero:{lv:7},squad:{n:42,z:124.5},stats:{kills:30}};
   assert.deepEqual(leaderStatusModel(screen),{level:'Lv7',primary:null,troops:'병력 42',kills:'처치 30',distance:'거리 124m'});
   for(const role of ['operations','attack','defense',null]){
-    // APPROVED-DIFF 2026-12-28 (CD-BAL §3.27): a stage shows the bodies really killed (twenty 무리 좀비 grow the captain by one); 침식 수색 has none and keeps the growth count.
+    // APPROVED-DIFF 2026-12-28 (CD-BAL §3.27): a stage shows the bodies really killed (무리 좀비 do not grow the captain); 침식 수색 has none and keeps the growth count.
     const growing={...screen,growth:{role,eligibleKills:12,distanceMm:125000}},shown={level:'Lv7',primary:role,troops:'병력 42',distance:'거리 125m'};
     assert.deepEqual(leaderStatusModel(growing),{...shown,kills:'처치 30'});
     assert.deepEqual(leaderStatusModel({...growing,endless:{}}),{...shown,kills:'처치 12'});

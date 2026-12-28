@@ -11,7 +11,6 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `activeTroopPromotion` | 공개 |  | 지금 효과가 남아 있는 병력 진급 단계 |
-| `addKill` | 공개 |  | 처치 성장에 한 마리를 더한다 |
 | `attackForDps` | 공개 |  | Base single-target throughput excludes attack-speed buffs and bonus/rider effects |
 | `bodyDps` | 공개 |  | 병력 수와 보너스로 정하는 본대의 기준 초당 피해 |
 | `bodyWeaponTuning` | 공개 |  | 본대 총별 전투 성장 보정값 |
@@ -26,7 +25,6 @@
 | `heroDamageCoefficient` | 공개 |  | 영웅별 피해 계수(표에 없으면 1) |
 | `heroDps` | 공개 |  | Basic slot only |
 | `heroGrowthRole` | 공개 |  | Unassigned captains have the temporary 0.20N budget, without a formal role |
-| `killCount` | 공개 |  |  |
 | `maxGrowthStep` | 공개 |  |  |
 | `nextGrowthSegment` | 공개 |  | Rebase at the record even if the squad has retreated across the boundary |
 | `specialDps` | 공개 |  | 특수병의 기준 초당 피해(최고 병력 · 레벨 · 종류별 계수) |

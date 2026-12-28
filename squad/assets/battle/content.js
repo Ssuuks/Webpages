@@ -301,8 +301,8 @@ export const battleContracts = Object.freeze({
     // (absent = walk). evade: periodic sidestep (ai stream). death: payload/children at the L2 kill point.
     bfoe: { fields: { ...targetFields, targetLabel: opt(enm(['foe', 'prop'])), label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), r: pos(8), speed: pos(100), attack: pos(MAX_MAGNITUDE),
       contact: obj({ ability: str, reach: pos(8), events: opt(arr(obj({ ability: str, attack: pos(MAX_MAGNITUDE), team: enm(['ally', 'enemy']) }), 1, 4)) }), abilities: opt(arr(str, 0, 4)), move: opt(rule('bfoeMove')),
-      // worth: what one body counts for in kill growth, kill coins and kill quests (default 1). Twenty horde bodies are one foe.
-      worth: opt(num({ min: 0.05, max: 1 })),
+      // minor: a horde body. Like a summoned one it gives no kill growth, and no kill coins.
+      minor: opt(bool),
       moveScale: opt(pos(1)), // base ordinary movement scale, including encounter speed overrides
       // CD-BAL AI P0/P1 pursuit profile (BE R4): lateral cap, activation range, reaction lag, flank approach, close-range
       // rush, escort-behind-a-lead and light spread. Shared enemy data only; no per-stage enemy overrides.
