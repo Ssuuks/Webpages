@@ -5,7 +5,7 @@ import {presentJoinArt, createJoinPresentation, JOIN_BACKDROP} from './join-art.
 import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, levelTagInfo, starsFor, starGoals, parFor,
   progress, radius, newEndless, segInfo, expectAt,
-  CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, comboOn, swapCombos,
+  CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, swapCombos,
   relicsOf, mutLv, mutRaw, enhN, tierMax, spMax, spEscort, fxCan,
   fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf, liveBossTag,
 } from './core.js';
@@ -2619,7 +2619,19 @@ function fillCard(L) {
   $('cardNew').textContent = cardNews(runCycle===1?c01News(L):'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = runCycle===1?UNIT_IDS.find((k) => UNITS[k].unlock === L):null;
   const bb = b.boss;
-  { const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null; $('cardBoss').textContent = band ? band.title === '지역 수문장' ? `보스: ${band.name}` : `보스: ${band.name} — ${band.title.replace(/ /g, '\u00a0')}` : ''; }
+  const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null;
+  const boss = $('cardBoss');
+  boss.replaceChildren();
+  if (band) {
+    const name = document.createElement('b');
+    name.textContent = band.name;
+    boss.append(name);
+    if (band.title && band.title !== '지역 수문장') {
+      const title = document.createElement('span');
+      title.textContent = band.title;
+      boss.append(title);
+    }
+  }
   $('cardUnit').hidden = !newUnit;
   $('cardUnit').textContent = newUnit ? `${UNITS[newUnit].name}: ${UNITS[newUnit].desc}` : '';
   return tg;
@@ -2896,7 +2908,7 @@ function renderResultStats(lines,{stage,region,won,hero,stars=0}){
   $('resStars').setAttribute('aria-label', '별 '+stars+'개');
   const rewards=$('resRewards'),stats=$('resStats');
   rewards.replaceChildren();stats.replaceChildren();
-  const summary=['보상','획득 코인','부품','이정표 첫 보상','남은 병력','★★★ 기준','★★ 기준','잡은 보스','새 대장 합류','새 동료 합류','지원 편성','마을 소식','출격 준비','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
+  const summary=['보상','획득 코인','부품','이정표 첫 보상','남은 병력','★★★ 기준','★★ 기준','잡은 보스','지원 편성','마을 소식','출격 준비','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
   const rank=([label])=>summary.includes(label)?summary.indexOf(label):summary.length;
   for(const [label,value] of [...lines].sort((a,b)=>rank(a)-rank(b))){
     const row=document.createElement('div'),key=document.createElement('span'),amount=document.createElement('b');
@@ -4405,9 +4417,9 @@ function pauseSkill(box) {
     const auto=data.set.autoSkill;
     const timing='필요한 순간에 사용';
     const input=FINE?'오른쪽 대장 버튼, Space 키 또는 마우스 우클릭':'오른쪽 대장 버튼';
-    const notes=trainingCombatNotes(h.id,h.lv);
+    const notes=trainingCombatNotes(h.id,h.lv,supLv(data,h.id),isRaid() ? 'defense' : 'attack');
     popInfo(hero.skill.name,[
-      ...(notes?.skill || skillText(s)).split(' · '),
+      ...(notes?.skill || hero.skill.name).split(' · '),
       ...(auto ? ['자동 · '+timing, '직접 사용 · '+input] : ['수동 · '+input+'으로 사용']),
     ]);
   });
@@ -5146,8 +5158,6 @@ async function showCampaignResult(rec, live = null) {
   const P = prog(data, cyc);
   const coins = paid ? v.coins : 0;
   const egg = paid && v.parts > 0;
-  const joined2 = !paid ? [] : HERO_IDS.filter(id=>ownedHero(id)&&!before.heroes.includes(id));
-  const newMates = paid ? Object.keys(MATES).filter((id) => !HERO_IDS.includes(id) && mateJoined(data, id) && !before.mates.includes(id)) : [];
   const newAmmo = paid ? v.newAmmo || [] : [];
   const newGun = paid ? v.newGun || [] : [];
 
@@ -5178,10 +5188,6 @@ async function showCampaignResult(rec, live = null) {
   if (!paid) lines.push(['보상', '다른 탭에서 받음']);
   lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && view.coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
   if (egg) lines.push(['부품', `+${v.parts} (지역 첫 격파)`]);
-  if (joined2.length) lines.push(['새 대장 합류', joined2.map((id) => HEROES[id].name).join(', ')]);
-  if(newMates.includes('click')&&ownedHero('click')&&!joined2.includes('click'))lines.push(['새 대장 합류','딸깍 · 전 판 ★★★ 달성']);
-  const otherMates=newMates.filter(id=>id!=='click');
-  if (otherMates.length) lines.push(['새 동료 합류', `${otherMates.map((id) => MATES[id].name).join(', ')} — ${presettled() ? '동료 편성에서 만나요' : '훈련소에서 만나요'}`]);
   const newCampaignAmmo=paid ? campaignAmmoIds().filter(id=>ammoOpenOf(data,id)&&!before.ammo.includes(id)) : [];
   const newExpeditionAmmo=newAmmo.filter(id=>!campaignAmmoEligible(id));
   if(paid&&!before.lab&&labInfo(data).open)lines.push(['새로 열림','연구소']);
@@ -5289,12 +5295,6 @@ function canAffordUpg() {
 }
 
 /* ---------- 영웅 버튼·특수병 칩 ---------- */
-/* 판 안의 스킬 설명: 긴 나팔(속사 + 뭉치 시너지)이 켜졌으면 스킬 길이를 그 값으로(roster의 글은 기본 길이를 적는다) */
-function skillText(st) {
-  const h = st.hero, H = HEROES[h.id];
-  const t = (bldOf(st) && H.skillB ? H.skillB : H.skill).text(h.lv);   // 46.7: 개편 판 뭉치는 돌격 나팔(충격파 · 게이트에 안 듦)
-  return h.id === 'mungchi' && comboOn(st, 'rapidMungchi') ? t.replace(`${H.skill.dur}초`, `${COMBOS.rapidMungchi.v}초`) : t;
-}
 function setSkillFace() {
   const face = $('skillFace');
   face.textContent = '';

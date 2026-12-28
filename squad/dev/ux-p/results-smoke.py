@@ -56,7 +56,7 @@ window.previewResult = variant => {
   $('resCause').innerHTML='<b>보스를 막지 못했어요</b><span>큰 숫자 게이트를 골라 병력을 늘려 보세요.</span>';
   $('resPrimary').textContent=won?'다음 레벨':endless?'다시 하기':'다시 도전';
   const lines=[['처치','75'],['획득 코인',won?'+170':'+12'],['최대 병력','129명']];
-  if(won)lines.push(['남은 병력','98명'],['부품','+5 (대왕 첫 격파)'],['새 동료 합류','방울']);
+  if(won)lines.push(['남은 병력','98명'],['부품','+5 (대왕 첫 격파)']);
   if(endless)lines.push(['잡은 보스','12 · 최고 기록!'],['부품','+3'],['이정표 첫 보상','부품 +10 · 시작 유물 무료 1번'],['신호','뭉치 +1<br>모루 +1']);
   renderResultStats(lines,{stage:endless?'무한모드 · 13구간':'1장 · 레벨 15 · 모래 고개',region:0,won,stars:won?2:0,hero:won?'fox':'mungchi'});
   show('scrResult');

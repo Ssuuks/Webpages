@@ -1,6 +1,6 @@
 /* 동료 숙소(scrHero) · 무전탑(scrPet) 화면(STORY.md 12절 · lore/SYSTEMS.md 3 · 8절 — PLAN.md 단계 3). 셈은 mates.js, 대사는 story.js.
    main.js는 ctx로 그리기 도구(얼굴 · 소리 · 알림 · 저장)만 넘긴다 — main.js를 키우지 않는다 */
-import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
+import { MATES, MATE_IDS, HEROES, PETS, BIOMES, CAPS, STAR_MAX, starPetLv, STAR_TRAIT, CALL, PET_SLOTS, heroCost } from './roster.js';
 import { heroLvOf } from './store.js';
 import { c02RewardLevel } from './c02.js';
 import { mateOf, joined, canLead, canSup, supLv, nextStep, sigLeft, callOdds, packLeft, resPct, isAway, pityOf, radioMemberIds } from './mates.js';
@@ -87,37 +87,27 @@ export function createMatesView(ctx) {
     const box = el('div', 'mate-roles');
     const lead = el('div', 'skill-box');
     const H = HEROES[id], P = PETS[id], M = MATES[id];
-    // Acquisition is a short overview of the current sortie kit, not the legacy
-    // descriptions of other modes. Training keeps its full exact detail.
+    const leadLv = Math.max(1, heroLvOf(D(), id)), supportLv = supLv(D(), id);
+    const notes = join ? joinCombatNotes(id, leadLv, supportLv) : trainingCombatNotes(id, leadLv, supportLv);
+    if (!notes) return box;
     if (join) {
-      const lv = Math.max(1, heroLvOf(D(), id));
-      const notes = trainingCombatNotes(id, lv, supLv(D(), id));
-      if (notes) {
-        const compact = notes.skill
-          .replace('앞의 적을 밀치고 잠깐 멈춤', '앞의 적 밀치기·멈춤')
-          .replace(/사거리 \d+(?:\.\d+)?m에서 /g, '');
-        lead.innerHTML = '<b>출격 대장 · Lv'+lv+'</b>스킬 · '+notes.skillName+': '+compact+'<br>지속 효과 · '+notes.passiveName+': '+notes.passive;
-        const support = el('div', 'skill-box');
-        support.innerHTML = '<b>출격 지원</b>'+notes.support;
-        box.append(lead, support);
-        return box;
-      }
+      lead.innerHTML = '<b>출격 대장 · Lv'+leadLv+'</b>스킬 · '+notes.skillName+': '+notes.skill+'<br>지속 효과 · '+notes.passiveName+': '+notes.passive;
+      const support = el('div', 'skill-box');
+      support.innerHTML = '<b>출격 지원</b>'+notes.support;
+      box.append(lead, support);
+      return box;
     }
-    const notes = join ? joinCombatNotes(id, Math.max(1, heroLvOf(D(), id)), supLv(D(), id)) : null;
     const rp = showProgression && m && m.res ? resPct(m.res) : null;
     if (M.lead && H) {
-      const lv = Math.max(1, heroLvOf(D(), id));
-      // 외침은 이름 아래에 이미 있고, 성 특성은 접어 둔다. 원정도 같은 대장 효과를 쓰므로 따로 적지 않는다
-      lead.innerHTML = `<b>대장일 때 · Lv${lv}</b>` + roleRow('스킬', H.skill.name, notes?.skill ?? H.skill.text(lv)) + roleRow('지속 효과', H.passive.name, notes?.passive ?? H.passive.text(lv)) +
+      lead.innerHTML = `<b>대장일 때 · Lv${leadLv}</b>` + roleRow('스킬', notes.skillName, notes.skill) + roleRow('지속 효과', notes.passiveName, notes.passive) +
         (showProgression ? `<details class="mate-traits"><summary>성 특성</summary>${traitLine(m ? m.star : 1)}</details>` : '') + (rp ? `<br><em>공명 ${m.res}: 무한모드에서 지속 효과 · 스킬 수치 +${rp.lead}%</em>` : '');
     } else lead.innerHTML = '<b>대장일 때</b>—';
     const sup = el('div', 'skill-box');
     if (M.sup && P) {
-      const lv = supLv(D(), id), st = m ? m.star : 1;
-      // 지원 설명은 출격 카탈로그에서 읽는다(훈련소와 같은 문구). 옛 펫 설명(P.text)은 쓰지 않는다.
-      const supportText = at => trainingCombatNotes(id, 1, at).support;
-      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>` + roleRow('지금 효과', notes?.supportName ?? P.fxName, keepTogether(notes?.support ?? supportText(lv))) +
-        (showProgression && st < STAR_MAX && supportText(lv + 2) !== supportText(lv) ? `<p><em>${st + 1}성: ${keepTogether(changedValues(supportText(lv), supportText(lv + 2)))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 무한모드에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
+      const st = m ? m.star : 1;
+      const next = showProgression && st < STAR_MAX ? trainingCombatNotes(id, leadLv, starPetLv(st + 1)).support : null;
+      sup.innerHTML = `<b>지원일 때${showProgression ? ` · ${dia(st)}` : ''}</b>` + roleRow('지금 효과', notes.supportName, keepTogether(notes.support)) +
+        (next && next !== notes.support ? `<p><em>${st + 1}성: ${keepTogether(changedValues(notes.support, next))}</em></p>` : '') + (rp ? `<br><em>공명 ${m.res}: 무한모드에서 지원 효과 발동 확률 ×${(1 + rp.sup / 100).toFixed(2)}</em>` : '');
     } else sup.innerHTML = '<b>지원일 때</b>—';
     box.append(lead, sup);
     return box;

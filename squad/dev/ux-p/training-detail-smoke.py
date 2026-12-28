@@ -105,7 +105,7 @@ def check_candidate_rows(root):
     assert root.locator(".ssd-pick").evaluate_all("""rows => rows.length > 0 && rows.every(row => {
         const title = row.querySelector('.ssd-candidate-title');
         const desc = row.querySelector('small');
-        return row.offsetHeight === rows[0].offsetHeight && desc.offsetTop > title.offsetTop &&
+        return row.offsetHeight >= 44 && desc.offsetTop > title.offsetTop && desc.scrollHeight <= desc.clientHeight + 1 &&
             [row, title, title.lastElementChild, desc].every(el => el.scrollWidth <= el.clientWidth + 1);
     })""")
 
@@ -126,6 +126,14 @@ def loadout(page):
     expect(hero.locator('[data-slot="3"]')).to_have_attribute("aria-pressed", "true")
     hero.locator('[data-slot="2"]').tap()
     check_candidate_rows(hero)
+    cat = hero.locator('.ssd-pick[data-mate="cat"]')
+    cat.tap()
+    detail = hero.locator('[data-mate="cat"] + .ssd-skill-detail')
+    expect(detail).to_contain_text("다른 동료의 지원 스킬 +40% 강화")
+    expect(detail).to_be_in_viewport(ratio=1)
+    cat.tap()
+    expect(detail).to_have_count(0)
+    hero.locator('.ssd-pick[data-mate="bori"]').tap()
     hero.locator(".ssd-assign").tap()
     expect(hero.locator('[data-slot="2"]')).to_contain_text("빈 칸")
     expect(hero.locator('[data-slot="3"]')).to_contain_text("나비")
@@ -165,6 +173,7 @@ def loadout(page):
     check_candidate_rows(panel)
     page.locator('#ldHero [data-mate="bori"]').tap()
     expect(slots.locator('[data-slot="2"]')).to_contain_text("보리")
+    expect(panel.locator('[data-mate="bori"] + .ssd-skill-detail')).to_contain_text("지원 스킬")
     slots.locator('[data-slot="1"]').tap()
     page.locator('#ldHero .ssd-pick:enabled[aria-pressed="false"]').first.tap()
     expect(slots.locator('[data-slot="1"]')).not_to_contain_text("모루")
@@ -172,6 +181,8 @@ def loadout(page):
     expect(slots.locator('[data-slot="3"]')).to_contain_text("나비")
     slots.locator('[data-slot="0"]').tap()
     page.locator('#ldHero [data-mate="fox"]').tap()
+    expect(panel.locator('[data-mate="fox"] + .ssd-skill-detail')).to_contain_text("카운터")
+    expect(panel.locator('.ssd-skill-detail')).to_have_count(1)
     expect(slots.locator('[data-slot="0"]')).to_contain_text("모루")
     for section in ["ldGunWrap", "ldSupWrap", "ldAmmoWrap"]:
         page.locator(f'#ldTabs [aria-controls="{section}"]').tap()
@@ -180,11 +191,11 @@ def loadout(page):
         expect(panel.locator(".ld-current")).to_have_count(1)
         assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")
 
-    page.locator("#ldAmmo button").filter(has_text="작렬탄").tap()
-    expect(page.locator("#ldAmmo .on")).to_contain_text("작렬탄")
+    page.locator("#ldAmmo button").filter(has_text="관통탄").tap()
+    expect(page.locator("#ldAmmo .on")).to_contain_text("관통탄")
     expect(done).to_be_in_viewport(ratio=1)
     done.tap()
-    expect(page.locator("#cardHero")).to_contain_text("작렬탄")
+    expect(page.locator("#cardHero")).to_contain_text("관통탄")
 
 if __name__ == "__main__":
     run(scenario)

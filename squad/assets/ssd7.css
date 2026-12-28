@@ -338,7 +338,7 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 .ssd-candidate-title{display:flex;align-items:baseline;gap:5px;font-size:12px;white-space:nowrap}
 .ssd-candidate-title b{font-size:14px}
 .ssd-candidate-title>span,.ssd-candidate small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ssd-candidate small{font-weight:500;line-height:1.25;color:#cbd6e6}
+.ssd-candidate small{white-space:normal;word-break:keep-all;font-weight:500;line-height:1.25;color:#cbd6e6}
 .ssd-pick-state{margin-left:auto;flex:none;color:#abdfff;font-weight:700;font-size:12px}
 .ssd-pick[aria-pressed=true] .ssd-pick-state{color:var(--ssd-gold)}
 .ssd-pick:disabled .ssd-pick-state{color:#cbd6e6}
@@ -382,10 +382,15 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
   display:flex;flex-direction:column;overflow:hidden;gap:8px
 }
 #scrLoad.screen:not(.field-screen)>.sheet>h2,#scrLoad #ldOk{flex:none;margin:0}
-#scrLoad .ssd-sortie-detail{border-top:1px solid #ffffff33;padding:10px 2px;color:#e6efff;font-size:13px;line-height:1.45}
-#scrLoad .ssd-sortie-detail summary{font-weight:700;color:#ffe2a2;cursor:pointer}
-#scrLoad .ssd-sortie-detail p{margin:7px 0 10px}
-#scrLoad .ssd-sortie-detail b{color:#bcddff}
+.ssd-skill-detail{
+  margin-top:-4px;padding:9px 12px 11px;border-left:2px solid #9bdbff;
+  background:#11253c;color:#e6efff;font:500 13px/1.45 var(--ui-system-font);
+  text-align:left;word-break:keep-all;overflow-wrap:anywhere
+}
+.ssd-skill-detail b{display:block;color:#ffdf91}
+.ssd-skill-detail p{margin:3px 0 0;white-space:pre-line}
+.ssd-skill-detail p+b{margin-top:8px;color:#bcddff}
+.ssd-pick[aria-expanded=true]{border-color:#9bdbff}
 #scrResult .result-actions .row{flex-wrap:wrap}
 #scrResult .result-actions .row>.btn:not([hidden]){min-width:96px}
 #ldTabs{
@@ -1345,6 +1350,8 @@ body:has(#scrPick:not([hidden])) #zoneBanner{display:none}
 
 /* 출격 카드: 맵 특성·의뢰·안내는 같은 폭의 글 줄. 버튼과 그림만 면을 가진다 */
 #scrCard #cardMix{border:0;border-block:1px solid #d9ecff30;border-radius:0;background:#10233b;padding:7px 5px}
+#scrCard #cardBoss b,#scrCard #cardBoss span{display:block}
+#scrCard #cardBoss b{font-size:14px;color:#fff}
 #scrCard #cardBoss{font-size:13px;line-height:1.4;margin-top:0;color:#dfe9f5}
 #scrCard .card-quest{
   width:100%;max-width:none;margin:0;padding:6px 0;border:0;border-bottom:1px solid #d9ecff30;border-radius:0;background:none;
@@ -1397,7 +1404,7 @@ body:has(#scrJoin:not([hidden])) #toast{top:max(8px,env(safe-area-inset-top))}
 #joinMotionFrame:after{background:var(--product-assets-join-ui-motion-frame) center/100% 100% no-repeat}
 
 /* 짧은 글 두 줄: 첫 줄은 사실, 다음 줄은 할 일 */
-body :is(#toast,#raidBandS,#cardHero>span small,.ssd-candidate small,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.ssd-sortie-detail p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
+body :is(#toast,#raidBandS,#cardHero>span small,.ssd-candidate small,#townNewsText,#pickNext,#noticeText,#scrPet .muted,#ammoList .upg-eff,#ldAmmo small,#ldGunInfo,.ssd-ability p,.upg-cap,.hero-cap,#endNextInfo,#bkErr,.ld-list small){white-space:pre-line}
 /* 효과 목록: 한 줄에 하나, 왼쪽을 맞추고 줄 사이를 띄운다 */
 #scrNotice #noticeTitle{white-space:pre-line;text-wrap:balance}
 #scrNotice #noticeText.lines{display:grid;gap:8px;text-align:left;font-size:15px;line-height:1.45}
