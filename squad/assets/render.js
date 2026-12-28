@@ -295,8 +295,10 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
   };
   const target=side=>side<0?Math.min(rail(side),desired(side)):Math.max(rail(side),desired(side));
   const keep=prev&&Number.isFinite(out.x)&&clear(out.x,prev);
-  const [lo,hi]=prev?limits(prev):[0,viewW];
-  const edge=prev&&(prev<0?desired(prev)<lo:desired(prev)>hi);
+  // A hypothetical adjacent pill can stop fitting while the actors still
+  // have ample screen space. Only the visible formation edge itself reaching
+  // the screen padding permits a side change (unless the HUD blocks the pill).
+  const edge=prev&&(prev<0?left<=pad:right>=viewW-pad);
   if(keep&&(!edge||!fits(-prev))){
     Object.assign(out,{y});return true;
   }

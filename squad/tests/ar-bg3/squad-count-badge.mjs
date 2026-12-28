@@ -23,11 +23,13 @@ test('hold x and side when the formation moves away; switch only when the chosen
   place(out,bounds(65,110));const first={...out};
   place(out,bounds(95,140));assert.deepEqual(out,first);
   place(out,bounds(50,100));assert.deepEqual(out,first);
-  place(out,bounds(10,55));assert.equal(out.side,1);assert.equal(out.y,first.y);
+  place(out,bounds(10,55));assert.deepEqual(out,first);
+  place(out,bounds(3,48));assert.equal(out.side,1);assert.equal(out.y,first.y);
   const right={...out};
   place(out,bounds(50,55));assert.deepEqual(out,right);
   place(out,bounds(100,150));assert.deepEqual(out,right);
-  place(out,bounds(140,190));assert.equal(out.side,-1);assert.equal(out.y,first.y);
+  place(out,bounds(140,190));assert.deepEqual(out,right);
+  place(out,bounds(142,192));assert.equal(out.side,-1);assert.equal(out.y,first.y);
 });
 
 test('wide formation remains on the same row and on-screen with the recovery tag',()=>{
@@ -77,4 +79,30 @@ test('normal centre travel and formation growth cannot move the anchored badge',
   for(const [l,r] of [[12,62],[45,95],[75,125],[0,195],[5,190]])
     {place(out,bounds(l,r));assert.deepEqual(out,switched);}
   place(out,bounds(145,193));assert.equal(out.side,-1);
+});
+
+test('full-width sweeps flip only inside a six CSS px screen edge at every mobile viewport',()=>{
+  for(const width of [160,180,195]){
+    for(const bodyWidth of [30,50,80,100]){
+      const out={side:0};
+      const centre=Math.floor((width-bodyWidth)/2);
+      place(out,bounds(centre,centre+bodyWidth),{width});
+      assert.equal(out.side,-1);
+      const original={...out};
+      for(let left=centre;left>3;left--){
+        place(out,bounds(left,left+bodyWidth),{width});
+        assert.deepEqual(out,original,`width=${width} left=${left}`);
+      }
+      // Wide formations may leave no viable opposite lane; no forced flip.
+      place(out,bounds(3,3+bodyWidth),{width});
+      assert.equal(out.side,1);
+      const right={...out};
+      for(let left=4;left+bodyWidth<width-3;left++){
+        place(out,bounds(left,left+bodyWidth),{width});
+        assert.deepEqual(out,right,`width=${width} right=${left+bodyWidth}`);
+      }
+      place(out,bounds(width-3-bodyWidth,width-3),{width});
+      assert.equal(out.side,-1);
+    }
+  }
 });
