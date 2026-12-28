@@ -308,6 +308,17 @@ test('device move through the backup screen, direct and automatic defense and sh
   click('rdGo');
   assert.ok(await waitMode('play'), 'direct defense started');
   assert.equal(sq.state.mode, 'raid');
+  // Starting over from the pause goes through the preparation, where the captain and the squads can change; nothing is written.
+  const paused = rev();
+  click('btnPause');
+  await settle();
+  click('pRestart');
+  await settle();
+  assert.equal(el('scrRaid').hidden, false, 'pause restart opens the preparation');
+  assert.equal(rev(), paused);
+  assert.ok(raidDue(sq.data), 'the alarm is still there');
+  click('rdGo');
+  assert.ok(await waitMode('play'), 'direct defense started again');
   sq.auto = true;
   for (let i = 0; i < 400 && el('scrRaidRes').hidden !== false && sq.mode !== 'title'; i++) await pump(60);
   sq.auto = false;

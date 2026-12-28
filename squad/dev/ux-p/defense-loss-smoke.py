@@ -96,7 +96,18 @@ with sync_playwright() as pw:
     r0 = rev(); tap('#rrAgain'); p.wait_for_timeout(400)
     assert p.locator('#scrRaid').is_visible() and rev() == r0, 'retry writes nothing'
     pick = p.locator('.rd-lead[aria-pressed=false]').first; name = pick.inner_text(); pick.tap(); p.wait_for_timeout(400)
-    shot('5-retry-prep')
+    # upgrades during the retry: the next battle uses them
+    grades = "d.guard.units.reduce((n,u)=>n+u.grade,0)"
+    g0 = D(grades); c0 = D('d.coins')
+    p.locator('.gd-sec[data-section=units] .buy:enabled').first.tap(); p.wait_for_timeout(900)
+    if p.locator('#storyVN [data-vn=skip]').is_visible(): tap('#storyVN [data-vn=skip]'); p.wait_for_timeout(700)
+    assert D(grades) == g0 + 1 and D('d.coins') < c0, 'a squad grows between tries'
+    p.locator('#rdScroll').evaluate('e=>e.scrollTop=0'); shot('5-retry-prep')
+    # the pause menu starts over the same way
+    p.evaluate('window.dodge=true'); tap('#rdGo'); p.wait_for_function("window.__squad.mode==='play'"); p.wait_for_timeout(800)
+    if p.locator('#guideOk').is_visible(): tap('#guideOk')
+    tap('#btnPause'); p.wait_for_timeout(500); shot('5b-pause'); tap('#pRestart'); p.wait_for_timeout(500)
+    assert p.locator('#scrRaid').is_visible() and p.locator('.rd-lead').first.is_visible(), 'pause restart opens the preparation'
     b = fight(True); print('second', b, name)
     assert b['hero'] != a['hero'] and D('d.deck.lead') == lead0, 'only the defence captain changes'
     f2 = D('d.raid.fall'); assert f2['n'] == f1['n'] + 1 and D(pop) == 0, (f1, f2)

@@ -4180,7 +4180,7 @@ function pause() {
   // 승리·패배가 정해진 뒤에는 멈추지 않고 결과로 간다(승리를 잃지 않게)
   if (s && (s.phase === 'won' || s.phase === 'lost')) return;
   mode = 'pause';
-  $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
+  $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : isRaid() ? '준비 화면부터 다시' : '처음부터 다시';
   $('pSaveQuit').textContent = isRaid() ? '그만두고 마을로' : '저장하고 나가기';
   drag.clear();
   keys.left = keys.right = false;
@@ -4200,7 +4200,7 @@ function pSpMore() {
 }
 /* 일시정지의 '처음부터 다시': 첫 게이트를 지났으면 진 판으로 센다고 알리고, 3번째면 지원 받고 다시도 고를 수 있게 */
 function renderPauseRestart() {
-  if (isRaid()) { $('pHelp').hidden = true; $('pRestartNote').hidden = true; return; }   // 방어전 다시 하기는 무료
+  if (isRaid()) { $('pHelp').hidden = true; $('pRestartNote').hidden = false; $('pRestartNote').textContent = '대장을 바꾸고 분대 · 시설을 강화한 뒤 다시 막아요'; return; }   // 방어전 다시 하기는 무료
   if (isEndless()) {
     $('pHelp').hidden = true;
     const note = $('pRestartNote');
@@ -4613,7 +4613,7 @@ async function resumeOwned() {
   act({ type: 'progress.resumed' });
   // 멈춘 채로 시작 — 준비되면 계속하기
   mode = 'pause';
-  $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : '처음부터 다시';
+  $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : isRaid() ? '준비 화면부터 다시' : '처음부터 다시';
   renderPauseUnits();
   renderPauseRestart();
   void cover.during(renderer.prepareEntryArt(s),{label:'전투를 불러오는 중…',cap:BATTLE_WAIT});
@@ -5853,12 +5853,14 @@ function pressSkill() {
   skillPressed = true;
 }
 on('pResume', () => { sfx.click(); resume(); });
-/* 처음부터 다시(일시정지): 카드 없이 바로. 첫 게이트를 지난 뒤면 진 판으로 센다(3번이면 지원) — 그 전에는 공짜 */
+/* 처음부터 다시(일시정지): 카드 없이 바로. 방어전은 준비 화면부터. 첫 게이트를 지난 뒤면 진 판으로 센다(3번이면 지원) — 그 전에는 공짜 */
 function restartRun(opts = {}) {
   if(!lv||!run)return;
   if(isRaid()){
+    // 진 뒤의 재도전과 같은 길: 대장 교체와 강화를 할 수 있는 준비 화면부터 다시 한다
     ownedRunId=null;
-    raidView.restart();
+    releaseWake();
+    raidView.openSheet('units');
     return;
   }
   if(!ownsRun(run.id))return;

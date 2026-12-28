@@ -366,7 +366,7 @@ export function createRaidView(ctx) {
   /* 두 갈래의 결과를 버튼과 같은 이름으로 나눠 적는다 */
   function choices(f) {
     const box = $('rrBody'), rows = (title, items) => { const ul = el('ul'); box.append(el('h3', '', title), ul); for (const x of items) li(ul, x); };
-    rows('재도전', ['잃는 것 없음', '대장 · 분대 · 시설을 손보고 처음부터 다시']);
+    rows('재도전', ['잃는 것 없음', '대장을 바꾸고 분대 · 시설을 강화해 처음부터 다시']);
     rows('피해 감수', [`주민 ${fmt(townPop(D()))}명 중 ${fmt(f.gone)}명이 끌려감`, '보상 · 설계도 없이 밤이 끝나고 다음 레벨 출격 가능', '구하러 다녀오거나 다음 밤을 막으면 돌아옴']);
   }
   let fallen = null;   // 결과 화면이 묻고 있는 진 방어
@@ -451,5 +451,5 @@ export function createRaidView(ctx) {
   $('rrGuard').addEventListener('click', () => openSheet(due() ? 'facs' : undefined));
   $('rrTown').addEventListener('click', () => { ctx.sfx.click(); ctx.returnTown(); });
 
-  return { renderBand, openSheet, finish, restart, guide, dot: () => !!due() };
+  return { renderBand, openSheet, finish, guide, dot: () => !!due() };
 }
