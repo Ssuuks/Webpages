@@ -2,47 +2,65 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {squadCountBadge} from '../../assets/render.js';
 
-test('count is tucked beside the upper ranks with a CSS gap and full glyph/tier room', () => {
+const place=(out, bounds, opts={})=>squadCountBadge(out,bounds,
+  opts.width??195,opts.floor??396,opts.w??34,opts.h??20,opts.tier??5,opts.extra??0,2,opts.skill??null,opts.gate??null);
+const bounds=(left,right,front=332,rear=378)=>({left,right,front,rear});
+
+test('height stays fixed as ranks grow, boss camera moves, and pill/tier change',()=>{
   const out={side:0};
-  assert.equal(squadCountBadge(out,{left:65,right:124,front:332,rear:378},195,396,34,20,5,0,2,null),true);
-  assert.deepEqual(out,{x:27,y:318,side:-1});
-  assert.equal((65-(out.x+34))*2,8);
-  assert.ok(out.y+20+3 <= 396-3);
+  assert.equal(place(out,bounds(65,124)),true);
+  const first={...out};
+  assert.equal(first.side,-1);
+  for(const [f,r,w,h,tier] of [[310,360,34,22,0],[260,390,37,20,5],[180,285,41,22,5],[Infinity,-Infinity,34,20,0]]){
+    assert.equal(place(out,bounds(65,124,f,r),{w,h,tier}),true);
+    assert.equal(out.y,first.y);
+    assert.ok(out.x>=3&&out.x+w<=192);
+  }
 });
 
-test('at the left edge the count chooses right; return margin suppresses one-pixel re-flips', () => {
-  const out={side:0}, place=left=>squadCountBadge(out,{left,right:88,front:202,rear:252},160,255,34,20,0,0,2,null);
-  assert.equal(place(35),true);
-  assert.deepEqual(out,{x:92,y:188,side:1});
-  assert.equal(place(42),true);
-  assert.equal(out.side,1);
-  assert.equal(place(44),true);
-  assert.equal(out.side,-1);
-});
-
-test('keep the live skill control clear and leave space for legacy recovery tag', () => {
-  const out={side:1}, bounds={left:45,right:88,front:233,rear:248}, skill={left:178,right:314,top:420,bottom:497};
-  assert.equal(squadCountBadge(out,bounds,160,255,34,20,5,0,2,skill),true);
-  assert.equal(out.side,-1);
-  const extra=19;
-  assert.equal(squadCountBadge(out,bounds,160,255,34,20,5,extra,2,skill),false);
-  assert.equal(squadCountBadge(out,bounds,160,255,34,20,5,extra,2,null),true);
-  assert.equal(out.side,1);
-  assert.ok(out.x+34+extra <= 157);
-});
-
-test('if both sides are tight, use space below without crossing bottom HUD; signal readable original fallback otherwise', () => {
-  const out={side:0}, bounds={left:27,right:141,front:161,rear:180};
-  assert.equal(squadCountBadge(out,bounds,160,246,34,20,5,0,2,null),true);
-  assert.deepEqual(out,{x:67,y:189,side:0});
-  assert.equal(squadCountBadge(out,bounds,160,207,34,20,5,0,2,null),false);
-  assert.equal(squadCountBadge(out,{...bounds,front:Infinity},160,255,34,20,5,0,2,null),false);
-});
-
-test('selected gate label takes precedence with the original overlap fallback available', () => {
+test('hold x and side when the formation moves away; switch only when the chosen side no longer fits',()=>{
   const out={side:0};
-  const bounds={left:61,right:105,front:204,rear:246}, gate={x0:19,x1:58,y0:185,y1:219};
-  assert.equal(squadCountBadge(out,bounds,180,268,34,20,0,0,2,null,gate),true);
-  assert.equal(out.side,1);
-  assert.deepEqual(out,{x:109,y:190,side:1});
+  place(out,bounds(65,110));const first={...out};
+  place(out,bounds(95,140));assert.deepEqual(out,first);
+  place(out,bounds(50,100));assert.equal(out.side,-1);assert.ok(out.x<first.x);
+  place(out,bounds(10,55));assert.equal(out.side,1);assert.equal(out.y,first.y);
+  const right={...out};
+  place(out,bounds(50,55));assert.deepEqual(out,right);
+  place(out,bounds(100,150));assert.equal(out.side,1);
+  place(out,bounds(140,190));assert.equal(out.side,-1);assert.equal(out.y,first.y);
+});
+
+test('wide formation remains on the same row and on-screen with the recovery tag',()=>{
+  for(const width of [160,180,195]){
+    const out={side:0};
+    place(out,bounds(60,100),{width});const y=out.y;
+    for(const [left,right,extra] of [[5,width-5,0],[0,width,19],[0,width,0],[60,width-10,19]]){
+      assert.equal(place(out,bounds(left,right,200,390),{width,extra}),true);
+      assert.equal(out.y,y);
+      assert.ok(out.x-(out.side<0?extra:0)>=3);
+      assert.ok(out.x+34+(out.side>0?extra:0)<=width-3);
+    }
+  }
+});
+
+test('skill button is avoided horizontally; gate labels do not make the badge jump',()=>{
+  const out={side:0};
+  place(out,bounds(65,110));const first={...out};
+  place(out,bounds(65,110),{gate:{x0:first.x-5,x1:first.x+40,y0:first.y-10,y1:first.y+25}});
+  assert.deepEqual(out,first);
+  const skill={left:0,right:150,top:600,bottom:730};
+  assert.equal(place(out,bounds(65,110),{skill}),true);
+  assert.equal(out.y,first.y);assert.equal(out.side,1);
+  assert.ok(out.x*2>=skill.right+8);
+});
+
+test('fixed row remains inside the HUD at 320/360/390 viewport sizes and on empty formation bounds',()=>{
+  for(const [width,floor] of [[160,250],[180,285],[195,396]]){
+    const out={side:0};
+    assert.equal(place(out,bounds(Infinity,-Infinity),{width,floor,h:22}),true);
+    const y=out.y;
+    assert.ok(y>=8&&y+22+3<floor);
+    place(out,bounds(10,width-10),{width,floor,h:20});
+    assert.equal(out.y,y);
+  }
 });

@@ -264,38 +264,57 @@ export function drawMungchiTracer(ctx,x,y) {
   ctx.fillStyle='#65D8FF'; ctx.fillRect(x,y,2,6);
   ctx.fillStyle='#F4FDFF'; ctx.fillRect(x,y,2,2);
 }
-// Logical pixels. Keep the pill beside the front ranks, not ahead of them.
-// Respect the HUD and selected gate label, with hysteresis when choosing sides.
+// Screen-space count: one fixed row, independent of formation depth and boss
+// camera. Keep the previous horizontal position and side while they fit.
 export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill, gate) {
-  const gap = Math.ceil(8/cssPer), pad = Math.ceil(6/cssPer);
-  const bottom = Math.floor(floor) - pad, top = pad + tierH;
-  if (!Number.isFinite(bounds.front) || bottom - 3 - h < top) return false;
-  const y = clamp(Math.round(bounds.front - .70*h),top,bottom-h-3);
-  const l = Math.floor(bounds.left - gap - w), r = Math.ceil(bounds.right + gap);
-  const rowClear = (x, y, side, margin = 0) => {
-    const x0 = x - (side < 0 ? extra : 0), x1 = x + w + (side > 0 ? extra : 0);
-    return x0 >= pad + margin && x1 <= viewW-pad-margin &&
-      (!gate || x1+margin <= gate.x0 || x0-margin >= gate.x1 || y+h+3+margin <= gate.y0 || y-tierH-margin >= gate.y1) &&
-      (!skill || x1+gap+margin <= skill.left/cssPer || x0-gap-margin >= skill.right/cssPer ||
-       y+h+gap+3+margin <= skill.top/cssPer || y-tierH-gap-margin >= skill.bottom/cssPer);
+  if (!(cssPer>0 && viewW>0 && floor>0)) return false;
+  const gap=Math.ceil(8/cssPer), pad=Math.ceil(6/cssPer);
+  // Reserve the largest pill/tier and recovery tag even when they are absent.
+  // Its row does not bounce with countPop, tier changes or growing ranks.
+  const y=clamp(Math.round(floor*.82-11),pad+5,Math.max(pad+5,Math.floor(floor)-pad-22-Math.ceil(18/cssPer)));
+  const left=Number.isFinite(bounds.left)?bounds.left:viewW/2;
+  const right=Number.isFinite(bounds.right)?bounds.right:viewW/2;
+  const limits=side=>[pad+(side<0?extra:0),viewW-pad-w-(side>0?extra:0)];
+  const clear=(x,side)=>{
+    const [min,max]=limits(side);
+    const x0=x-(side<0?extra:0),x1=x+w+(side>0?extra:0);
+    return x>=min && x<=max && (!skill ||
+      x1+gap<=skill.left/cssPer || x0-gap>=skill.right/cssPer ||
+      y+h+gap+3<=skill.top/cssPer || y-tierH-gap>=skill.bottom/cssPer);
   };
-  const oldSide=out.side;
-  const left=rowClear(l,y,-1), right=rowClear(r,y,1);
-  const side=left && (oldSide!==1 || !right || rowClear(l,y,-1,pad)) ? -1 : right ? 1 : 0;
-  if (side) {
-    out.x=side<0?l:r; out.y=y; out.side=side;
-    return true;
+  const prev=out.side===-1||out.side===1?out.side:0;
+  const desired=side=>side<0?Math.floor(left-gap-w):Math.ceil(right+gap);
+  const candidate=side=>{
+    const x=prev===side&&Number.isFinite(out.x)
+      ? (side<0?Math.min(out.x,desired(side)):Math.max(out.x,desired(side)))
+      : desired(side);
+    return clear(x,side)?x:null;
+  };
+  const order=prev?[prev,-prev]:[-1,1];
+  for(const side of order){
+    const x=candidate(side);
+    if(x!==null){Object.assign(out,{x,y,side});return true;}
   }
-  // At tiny widths or unusually wide formations, keep the count attached below
-  // the back row if room remains, instead of obscuring it or moving into HUD.
-  const below = Math.ceil(bounds.rear + gap + tierH);
-  const center = Math.round((bounds.left+bounds.right-w)/2);
-  const x = clamp(center,pad,viewW-pad-w-extra);
-  if (below+h+3 <= bottom && rowClear(x,below,1)) {
-    out.x=x; out.y=below; out.side=0;
-    return true;
+  // Large formations can fill the viewport. Keep the count on the same row
+  // and pin it to an edge rather than jumping above/below or disappearing.
+  for(const side of order){
+    const [min,max]=limits(side);
+    if(max<min)continue;
+    const x=side<0?min:max;
+    if(clear(x,side)){Object.assign(out,{x,y,side});return true;}
   }
-  return false;
+  // Extremely narrow or obstructed view: keep the number on-screen.
+  // The skill control takes precedence if a horizontal gap is available.
+  const side=prev||-1,[min,max]=limits(side);
+  let x=clamp(prev?out.x:desired(side),min,Math.max(min,max));
+  if(skill){
+    const before=Math.floor(skill.left/cssPer-gap-w-(side>0?extra:0));
+    const after=Math.ceil(skill.right/cssPer+gap+(side<0?extra:0));
+    if(clear(before,side))x=before;
+    else if(clear(after,side))x=after;
+  }
+  Object.assign(out,{x,y,side});
+  return true;
 }
 
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
@@ -5499,7 +5518,7 @@ export function createRenderer(cvs, opt = {}) {
     }
   }
 
-  /* ---------- 분대 숫자 말풍선(분대 앞줄 옆, 가까운 게이트가 있으면 흐리게) ---------- */
+  /* ---------- 분대 숫자 말풍선(높이 고정, 좌우 유지, 게이트 근처 흐리게) ---------- */
   let countText = '', countTextN = -1;
   let skillAvoidCss=null;
   function setSkillAvoidRect(rect){skillAvoidCss=rect;dirty=true;}
@@ -5534,7 +5553,7 @@ export function createRenderer(cvs, opt = {}) {
     if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss,gateNear&&selLbl.on?selLbl:null)) {
       ({x,y,side}=badgePos);
     } else {
-      // No body row yet (join/merge) or neither side nor below fits.
+      // Invalid view geometry only; ordinary wide formations stay on the fixed row.
       // Preserve the original readable count and keep it clear of the skill control.
       badgePos.side=0;
       x=clamp(x,2,Math.max(2,BW-w-extra-2));
@@ -5547,7 +5566,7 @@ export function createRenderer(cvs, opt = {}) {
     const top = tierN ? y - 5 : y;
     // 게이트 앞에서는 살짝 흐리게, 고른 칸 숫자와 겹치면 비켜 준다.
     let target = 1;
-    if (gateNear) target = selLbl.on && selLbl.x0 < x + w && selLbl.x1 > x && selLbl.y0 < y + h + 3 && selLbl.y1 > top ? 0 : 0.66;
+    if (gateNear) target = 0.66; // Keep the number visible without chasing transient gate labels.
     pillA += (target - pillA) * Math.min(1, dt * 14);
     if (Math.abs(target - pillA) < 0.02) pillA = target;
     pill.on = true; pill.x0 = x; pill.x1 = x + w; pill.y0 = top; pill.y1 = y + h + 2;   // 안 그릴 때도 자리는 남긴다(떠오르는 숫자 기준)
