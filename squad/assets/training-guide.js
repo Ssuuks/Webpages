@@ -31,8 +31,8 @@ const hitBonus = factor => factor === 1 ? '피해 2배' : `피해 +${statFormat.
 const per10 = perSecond => Math.round(tidy(perSecond * 100)) / 10;
 // 좁은 목록에서는 같은 대상이 이어지면 이름을 한 번만 쓴다: '저격수 공격력 +13% · 속도 +15%'
 const sameTarget = texts => texts.map((t, i) => { const who = t.match(/^(\S+) 공격/)?.[1]; return who && texts[i - 1]?.startsWith(who + ' 공격') ? t.slice(who.length + 1).replace(/^공격 속도/, '속도') : t; });
-// 짤랑: 상자·철창으로 차는 몫과, 마을 방어에서 다른 충전 시간. 마을 방어 설명에는 둘 다 쓰지 않는다(상자가 없고, 충전 시간은 그 화면의 값이 이미 방어 기준이다)
-const chargeNotes = (hero, mode) => mode === 'defense' ? [] : [...(hero.chargeOnCrate ? [`상자·철창을 부수면 스킬 충전 +${hero.chargeOnCrate}%`] : []), ...(hero.defense && hero.defense.cd !== hero.cd ? [`마을 방어에서는 충전 ${hero.cd}초 대신 ${hero.defense.cd}초`] : [])];
+// 짤랑: 상자나 철창으로 차는 몫. 상자가 없는 마을 방어 설명에는 쓰지 않는다
+const chargeNotes = (hero, mode) => mode !== 'defense' && hero.chargeOnCrate ? [`상자나 철창을 부수면 스킬 충전 +${hero.chargeOnCrate}%`] : [];
 // 합류 소개도 편성 화면과 같은 레벨별 설명에 충전 시간만 덧붙인다.
 export function joinCombatNotes(id, lv, supportLv = 1) {
   const notes = trainingCombatNotes(id, lv, supportLv);

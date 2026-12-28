@@ -37,10 +37,10 @@ test('two crates make the skill ready long before 28 s, and a restored battle ke
 });
 
 test('the hero card, the training notes and the join card say how it charges', () => {
-  assert.match(HEROES.puppy.skill.text(1), /즉시 합류\n상자·철창을 부수면 스킬 충전 \+50%$/);
-  assert.match(trainingCombatNotes('puppy', 1).skill, /상자·철창을 부수면 스킬 충전 \+50% · 마을 방어에서는 충전 28초 대신 14초$/);
-  assert.match(joinCombatNotes('puppy', 1).skill, /상자·철창을 부수면 스킬 충전 \+50% · 마을 방어에서는 충전 28초 대신 14초 · 스킬 충전 28초$/);
-  assert.doesNotMatch(trainingCombatNotes('puppy', 1, 1, 'defense').skill, /상자·철창|마을 방어/);
+  assert.match(HEROES.puppy.skill.text(1), /즉시 합류\n상자나 철창을 부수면 스킬 충전 \+50%$/);
+  assert.match(trainingCombatNotes('puppy', 1).skill, /상자나 철창을 부수면 스킬 충전 \+50%$/);
+  assert.match(joinCombatNotes('puppy', 1).skill, /상자나 철창을 부수면 스킬 충전 \+50% · 스킬 충전 28초$/);
+  assert.doesNotMatch(trainingCombatNotes('puppy', 1, 1, 'defense').skill, /철창/);
   assert.equal(trainingCombatNotes('puppy', 1, 1, 'defense').cd, 14);
-  assert.doesNotMatch(trainingCombatNotes('click', 1).skill, /상자|마을 방어/);
+  assert.doesNotMatch(trainingCombatNotes('click', 1).skill, /철창/);
 });
