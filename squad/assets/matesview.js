@@ -346,7 +346,7 @@ export function createMatesView(ctx) {
       const info = stage(box, id, radioMood);
       const s = nextStep(m), left = sigLeft(m);
       const up = el('button', 'btn' + (left ? '' : ' glow'));
-      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 무한모드 전용 (준비 중)</small>`;
+      up.innerHTML = s.k === 'star' ? `<span>${s.to}성 올리기</span><small>신호 ${m.sig}/${s.cost}</small>` : `<span>공명 ${s.to} 올리기</span><small>신호 ${m.sig}/${s.cost} · 무한모드 전용</small>`;
       up.classList.add('pet-up');
       up.disabled = busy || left > 0;
       up.addEventListener('click', () => { send(ctx.roster, { type: 'raise-star', id: mate(id) }, renderRadio).then((r) => { if (!r.ok) return; const o = r.value?.outcome || {}; done(); if (radioView === id) radioMood = 'happy'; renderRadio(); afterStep(id, { k: o.kind, to: o.to, star5: !!o.star5 }); }); });

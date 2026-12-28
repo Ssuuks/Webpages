@@ -1,7 +1,8 @@
 /* 마을 소식의 글 — 인연 · 의뢰 · 파견 · 연구 · 만족도 알림을 화면 글로 바꾼다. 알림을 쌓고 보상을 주는 일은 domain/이 맡는다. */
 import { newsText as bondText } from './bond.js';
-import { newsText as questText, QUEST } from './quest.js';
+import { newsText as questText } from './quest.js';
 import { MATES } from './roster.js';
+import { RESCUE } from './town.js';
 import { labOpt, newsText as labText } from './lab.js';
 import { newsText as decoText } from './deco.js';
 import { newsText as sendText } from './send.js';
@@ -15,7 +16,7 @@ export function newsText(n) { return n && n.k === 'unlock' ? `${n.name} — ${n.
 export function newsBand(n) {
   const text = newsText(n);
   if (!text) return '';
-  if (n.k === 'quest') return `의뢰 완료\n부품 +${QUEST.parts} 노트 +1`;
+  if (n.k === 'quest') return `의뢰 완료\n노트 +1 구조 +${RESCUE.quest}`;
   if (n.k === 'bond') return `${MATES[n.id].name} 인연 ${n.lv}단계\n이야기 열림`;
   return n.k === 'joy' || n.k === 'send' ? text.split(' — ')[0] : text;
 }

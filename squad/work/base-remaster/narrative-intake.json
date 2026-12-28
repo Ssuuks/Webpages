@@ -720,14 +720,7 @@
         },
         {
           "background": "town-comms",
-          "actors": [
-            {
-              "who": "penguin",
-              "slot": "center",
-              "art": "clean:penguin",
-              "expression": "serious"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "town-comms",
@@ -828,6 +821,10 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "2": {
+          "type": "center_text",
+          "blackout": false
+        },
         "6": {
           "effects": [
             {
@@ -4199,14 +4196,7 @@
         },
         {
           "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "bcast",
-              "art": "fullbody.bcast.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
+          "actors": []
         },
         {
           "background": "town-yard-fire",
@@ -4445,6 +4435,10 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
+        "2": {
+          "type": "center_text",
+          "blackout": false
+        },
         "19": {
           "framing": "upper"
         }
@@ -8566,6 +8560,263 @@
       }
     },
     {
+      "id": "c2_unlock_endless",
+      "publish": true,
+      "source": {
+        "kind": "scenario",
+        "path": "lore/SCENARIO.md",
+        "heading": "##### UNLOCK-ENDLESS",
+        "until": "##### UNLOCK-QUESTS",
+        "regionId": "C2-P06",
+        "excludeLines": [
+          ""
+        ],
+        "fingerprint": "68d20d229d8a37dd"
+      },
+      "runtime": {
+        "title": "방송 다음에 온 대답",
+        "trigger": "event",
+        "priority": 304,
+        "condition": {
+          "kind": "all",
+          "children": [
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "trigger-event"
+              },
+              "op": "eq",
+              "value": "town-unlock"
+            },
+            {
+              "kind": "compare",
+              "metric": {
+                "kind": "ended-cycles"
+              },
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "feature-new",
+                "id": "endless"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:penguin"
+              }
+            },
+            {
+              "kind": "fact",
+              "fact": {
+                "kind": "member-owned",
+                "id": "mate:nabi"
+              }
+            }
+          ]
+        }
+      },
+      "visuals": [
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "penguin",
+              "slot": "center",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "happy"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "signature"
+            },
+            {
+              "who": "nabi",
+              "slot": "right",
+              "art": "clean:nabi",
+              "expression": "normal"
+            }
+          ]
+        }
+      ],
+      "visualDirection": "VN-I03"
+    },
+    {
       "id": "c2_unlock_quests",
       "publish": true,
       "source": {
@@ -8968,7 +9219,7 @@
         "kind": "scenario",
         "path": "lore/SCENARIO.md",
         "heading": "##### UNLOCK-MAGAZINE",
-        "until": "##### UNLOCK-QUESTS",
+        "until": "##### UNLOCK-ENDLESS",
         "regionId": "C1-P05",
         "excludeLines": [
           ""

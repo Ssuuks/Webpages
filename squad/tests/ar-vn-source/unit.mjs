@@ -17,7 +17,7 @@ test('runtime definitions match approved sources + staged visuals',()=>{
  assert.equal(buildProduct(),read('assets/catalog/narrative-product.js'));
  const defs=productNarrativeDefinitions();
  assert.equal(defs.length,manifest.entries.length);
- assert.equal(defs.length,418);
+ assert.equal(defs.length,419);
  assert.ok(manifest.entries.filter(e=>e.source.kind==='cast').every(e=>['VN-I02-user-approved-C1','user-approved-2026-12-26-bond','user-approved-2026-12-26-daily','user-approved-2026-12-27-bangul','user-approved-2026-12-27-bond-repeat','pending-user-merge-2026-12-28'].includes(e.source.approval)));
  for(const d of defs){
   assert.equal(d.namespace,'narrative-scene');
@@ -45,9 +45,9 @@ test('source edits and duplicate or misaligned stage IDs fail closed',()=>{
  const bad=structuredClone(manifest);bad.entries[0].visuals.pop();
  assert.throws(()=>makeDefinitions(bad,read,()=>36,()=>{}),/Frame\/visual count mismatch/);
 });
-test('all 418 scenes use authored VN-I03 direction data in the product catalog',()=>{
+test('all 419 scenes use authored VN-I03 direction data in the product catalog',()=>{
  const defs=productNarrativeDefinitions();
- assert.equal(manifest.entries.length,418);
+ assert.equal(manifest.entries.length,419);
  assert.ok(manifest.entries.every(e=>e.visualDirection==='VN-I03'),manifest.entries.filter(e=>e.visualDirection!=='VN-I03').map(e=>e.id).join(', '));
  for(const e of manifest.entries){
   const def=defs.find(d=>d.id==='narrative-scene:'+e.id);
@@ -70,10 +70,11 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  has('fox','그래요, 가 봐요. 틀리면 뭉치 씨 고기는 이슬이 거예요.');
  assert.ok(frames.every(f=>!(f.visual.actors??[]).some(a=>a.who==='cmd')));
  assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi','mungchi']);
- // Heard over Bangul's radio, never seen, the way C02 stages the broadcast too.
- const onRadio=defs.find(d=>d.id==='narrative-scene:c1p03_broadcast_first').data.frames.filter(f=>f.who==='bcast');
- assert.equal(onRadio.length,1);assert.deepEqual(onRadio[0].visual.actors.map(a=>a.who),['penguin']);
- for(const f of frames)if(!closedDoor.includes(f)&&!onRadio.includes(f)&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&!f.visual.cg)assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
+ // The night broadcast is a voice, never a person: mid-screen words, nobody standing there (2026-12-28 user decision).
+ const heard=[...frames,...C02_PREVIEW_REGIONS.flatMap(r=>r.scenes.flatMap(x=>x.frames))].filter(f=>f.who==='bcast');
+ assert.equal(heard.length,7);
+ for(const f of heard)assert.deepEqual([f.type,f.blackout,f.visual.actors??[]],['center_text',false,[]],f.text);
+ for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='bcast'&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&!f.visual.cg)assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
 test('scenario production notes stay out of runtime dialogue while neighboring narration remains',()=>{
  const frameText=id=>productNarrativeDefinitions().find(d=>d.id==='narrative-scene:'+id).data.frames.map(f=>f.text).join('\n');
@@ -121,7 +122,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2293);
+ assert.equal(frames.length,2305);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);

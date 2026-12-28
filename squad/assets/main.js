@@ -16,7 +16,7 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   UPGRADES, upgCost, totalStars,
-  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, capStage, finalOpen, allStars, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, ammoEventReady, ammoOpenOf,
+  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, endlessEntered, capStage, finalOpen, allStars, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, ammoEventReady, ammoOpenOf,
 } from './store.js';
 import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
@@ -42,6 +42,8 @@ import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
 import {GUIDE_TIP,SQUAD_COUNT,nextGuide} from './battle/guides.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
+/* 지금 판의 지역: 무한모드는 구간의 mapId(가상 레벨은 지역이 아니다), 나머지는 레벨 */
+const screenBiome=(s,cycle=1)=>BIOMES.find(b=>s.endless&&b.id===s.mapId)??campaignBiome(s.L||1,s.endless?1:cycle);
 const campaignTag=(L,cycle=1)=>cycle===2?c02StageTag(L):tagOf(L);
 const c02Ready=(cycle,L)=>cycle===2&&c02Playable(L);
 import {ENDLESS_DEFERRED_RELICS} from './battle/endless-loadout.js';
@@ -2007,7 +2009,8 @@ async function openEndingScreen(c) {
   const cs = capStage(data), capNow = `강화 ${upgMaxAt(cs)}단계 · 대장 Lv${heroMaxAt(cs)}`;
   $('endNextInfo').textContent = c===1 ? `다음 작전: 미러월드 (부대 · 장비 유지)\n${capNow}까지 가능` : '마을로 돌아가거나 지난 지역에 다시 출격할 수 있어요.';
   // 2회차 엔딩: 무한모드에 넷째 특수병 화염병이 합류한다(단계 해금 4단계 — store.endlessUnlocks의 flame, 끝낸 회차 2 이상)
-  $('endEndlessInfo').textContent = !endlessMapOpen() ? '원정 지도 준비 중' : c === 2 && endlessUnlocks(data, CARD.stageMax).flame ? `화염병 합류! 무한모드의 특수병 카드·철창에서 만나요 — ${UNITS.flame.line} 뭉치와 함께면 돌격 나팔 동안 불 지대가 넓어져요.`
+  $('endEndlessInfo').hidden = !endlessMapOpen();   // 아직 안 열린 것은 예고하지 않는다
+  $('endEndlessInfo').textContent = !endlessMapOpen() ? '' : c === 2 && endlessUnlocks(data, CARD.stageMax).flame ? `화염병 합류! 무한모드의 특수병 카드·철창에서 만나요 — ${UNITS.flame.line} 뭉치와 함께면 돌격 나팔 동안 불 지대가 넓어져요.`
     : c > 1 ? '무한모드: 보스마다 카드를 골라 더 멀리 가요'
     : '무한모드가 열렸어요!\n보스를 잡고 카드를 골라 더 멀리 가세요.';
   $('endNext').textContent = c===1?'2장 미러월드 시작':'마을로';
@@ -3239,8 +3242,8 @@ const testUnl = (() => {
 const endlessParam = testUnl.endless || testUnl.unl != null;
 const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null || endlessV3Test();   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
 function endlessOpen() { return (endedCycles(data) >= 1 && (data.endSeen | 0) >= 1) || endlessParam; }
-/* BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만). 펫 등 엔딩 뒤 보상은 endlessOpen 그대로 */
-function endlessMapOpen() { return endlessParam; }
+/* 무한모드 출격은 2장 엔딩 뒤 소개 장면부터(store.endlessEntered). 호출 등 1장 엔딩 뒤 보상은 endlessOpen */
+function endlessMapOpen() { return endlessEntered(data) || endlessParam; }
 function endlessBest() { const e = data.endless || {}; return { best: e.best | 0, bestN: Math.floor(Number(e.bestN) || 0), runs: e.runs | 0 }; }
 const isEndless = () => !!(run && run.mode === 'endless');
 const isRaid = () => !!(run && run.mode === 'raid');
@@ -3458,8 +3461,8 @@ function prepareEndless() {
   prevZ = s.squad.z;
   renderer.reset();
   // 첫 두 지역의 그림을 카드가 떠 있는 동안 굽는다(다음 지역은 구간이 바뀔 때마다 미리)
-  prepBiome(segInfo(1).L);
-  prepBiome(segInfo(2).L);
+  renderer.prepBiome(segInfo(1).mapId);
+  renderer.prepBiome(segInfo(2).mapId);
   setHudLevel();
   $('cardGoal').textContent = `보스마다 코인 적립 · 전멸해도 받아요`;
   cardChip(hero, pet, true);
@@ -3856,7 +3859,7 @@ function restFull() {
   const r = restInfo;
   if (!r) return null;
   const { i, R } = restRegion(r.seg);
-  return { ...r, R, head: `${R.town} 해방!`, kind: `${r.seg}구간 · ${bossNameOf(i.L, i.tag)} 격파 · 정비 보고` };
+  return { ...r, R, head: `${R.town} 해방!`, kind: `${r.seg}구간 · ${bossNameOf(i.L, i.tag, BIOMES[i.biome])} 격파 · 정비 보고` };
 }
 function renderRest() {
   const r = restFull();
@@ -4582,7 +4585,7 @@ async function resumeOwned() {
   if (endless) {
     run = { id: r.id, mode: 'endless', seed: r.seed, L: s.L, start: r.start, fire: r.fire, support: 0, hero: r.hero || null, worst: null, arenaN: 0 };
     lv = levelOfSeg();
-    prepBiome(segInfo(s.endless.seg + 1).L);
+    renderer.prepBiome(segInfo(s.endless.seg + 1).mapId);
   } else {
     lv = level;
     runCycle = r.cycle || 1;
@@ -4598,8 +4601,8 @@ async function resumeOwned() {
   tutorial = false;
   lastSaveT = s.t;
   setHudLevel();
-  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
-  prepBiome(lv.L, s.cyc, s.mode);
+  { const cyc = (run && run.cycle) || runCycle; const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid', s.endless ? s.mapId : ''); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+  if (endless) renderer.prepBiome(s.mapId); else prepBiome(lv.L, s.cyc, s.mode);
   $('bossBar').hidden = !(s.boss && !s.boss.dead);   // 무한모드: 쓰러진 보스(다음 구간·3택 1을 기다리는 중)의 빈 막대는 띄우지 않는다
   $('bossBar').classList.toggle('rage', !!(s.boss && s.boss.enraged));
   patKey = '';
@@ -4837,9 +4840,9 @@ function handleEvents(ev) {
         break;
       case 'spitHit': if (e.hit) { sfx.hurt(); vibe(30); } break;
       case 'boss':
-        sfx.bossIn((s.battleTag??tagOf(lv.L).tag) === 'super');
+        sfx.bossIn((liveBossTag(s)??tagOf(lv.L).tag) === 'super');
         bossQ = 4;
-        { const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid'); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
+        { const band = bossBand(cyc, lv.L, liveBossTag(s)??campaignTag(lv.L,cyc).tag, s.boss?.def ?? null, !!s.endless || s.mode === 'raid', s.endless ? s.mapId : ''); $('bossName').textContent = band ? band.name : bossNameOf(lv.L, tagOf(lv.L).tag); }
         setBossPats();
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;
@@ -4897,7 +4900,7 @@ function handleEvents(ev) {
         toast(segToast(e.seg), 2200);
         if (e.seg >= 2) tip('endlessSpeed', '구간마다 조금씩 빨라져요 — 게이트를 미리 골라요');
         seen(data, 'biome', BIOMES[i.biome].id);
-        prepBiome(segInfo(e.seg + 1).L);   // 다음 지역 그림은 이 구간을 달리는 동안 쉬는 틈에 굽는다
+        renderer.prepBiome(segInfo(e.seg + 1).mapId);   // 다음 지역 그림은 이 구간을 달리는 동안 쉬는 틈에 굽는다
         saveRunNow();
         updateMusic();
         break;
@@ -5519,9 +5522,9 @@ function updateMusic() {
   const inRun = mode === 'play' || mode === 'pause' || mode === 'pick' || fromRun;
   // 곡 이름: 'run:지역' · 'boss:지역:등급'(music.js tuneOf) — 지역마다 다른 달리기 곡·조, 정예·대왕 보스는 더 낮고 무겁게
   const L = mode === 'card' ? (lv ? lv.L : 1) : s ? s.L || 1 : 1;
-  const bi = Math.max(0, BIOMES.indexOf(campaignBiome(L,(s?.endless||s?.mode==='raid')&&mode!=='card'?1:runCycle)));
+  const bi = Math.max(0, BIOMES.indexOf(s?.endless && (mode !== 'card' || isEndless()) ? screenBiome(s) : campaignBiome(L,s?.mode==='raid'&&mode!=='card'?1:runCycle)));
   const bossOn = mode !== 'card' && s && s.boss && s.boss.hp > 0;
-  let want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${s?.battleTag??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
+  let want = mode === 'card' || inRun ? (bossOn ? `boss:${bi}:${(mode!=='card'&&s?liveBossTag(s):undefined)??(mode==='card'&&runCycle===2?c02StageTag(L).tag:tagOf(L).tag)}` : `run:${bi}`) : 'title';
   if (!$('scrJoin').hidden) { want = 'join'; if (music.setTempo) music.setTempo(1); }
   if (storyCue) { want = `story:${storyCue}`; if (music.setTempo) music.setTempo(1); }
   if (music.current !== want) music.play(want);
@@ -5642,7 +5645,7 @@ function updateHud() {
   $('hud').classList.toggle('boss-intro',intro);
   $('hud').classList.toggle('live-hud-paused',mode!=='play'||guideHold);
   $('hud').classList.toggle('live-hud-boss-active',!$('bossBar').hidden);
-  const region=s.raid?'':campaignBiome(s.L,s.endless?1:runCycle).name;
+  const region=s.raid?'':screenBiome(s,runCycle).name;
   if($('hudRegion').textContent!==region)$('hudRegion').textContent=region;
   updateLiveStatus(s,renderer.skillIntroActive);
   const skillKey=s.hero?`${s.hero.id}:${s.hero.lv}:${$('skillLbl').textContent}`:'';

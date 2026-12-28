@@ -54,7 +54,7 @@ test('one return plays one scene; the next one waits for the next return',async(
   assert.equal(r.ok,true);assert.deepEqual(r.scene.queue.map(x=>x.id),['narrative-scene:c1p01_town_soup']);
 });
 
-const FEATURES=['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar','magazine','quests','lab'];
+const FEATURES=['sniper','heavy','engineer','medic','scout','bell','lamp','infirmary','mg_tower','mortar','magazine','endless','quests','lab'];
 const village=({L=36,C2=1,seen=[],open=[],units=[],fac={},tips={}}={})=>{
   const d={...defaults(),maxL:L,tips};
   if(C2>1){d.maxL=116;d.endSeen=1;d.cyc={2:{maxL:C2}};}
@@ -95,7 +95,7 @@ test('a feature is new from the moment it opens until it is promoted or built',(
     assert.equal(facUnlocked(village({L:21}),id),false,id);
   }
   assert.equal(facUnlocked(village({L:21}),'barricade'),true);
-  const before=village();before.guard=null;for(const id of FEATURES.filter(x=>!['quests','lab'].includes(x)))assert.equal(featureNew(before,id),false,id+' before the guard exists');
+  const before=village();before.guard=null;for(const id of FEATURES.filter(x=>!['endless','quests','lab'].includes(x)))assert.equal(featureNew(before,id),false,id+' before the guard exists');
 });
 test('field requests stay out of sight until their scene is seen: board, sortie card, judgement and notice',async()=>{
   const {questsReady,questsOpen,QUEST}=await import('../../assets/quest.js');
@@ -118,6 +118,11 @@ test('field requests stay out of sight until their scene is seen: board, sortie 
   for(const [d,open] of [[at(2),false],[{...at(1),quest:{1:1}},false],[{...at(2),quest:{1:1}},true]]){assert.equal(labOpen(d),open);assert.equal(featureNew(d,'lab'),open);}
   assert.ok(majorNotices({...at(2,['c2_unlock_quests','c2_unlock_lab']),quest:{1:1}}).some(x=>x.id==='research'));
   assert.equal(QUEST.scene,'narrative-scene:c2_unlock_quests');
+  // Endless opens with its own scene after the chapter-two ending, one return before the requests.
+  const {endlessReady,endlessEntered}=await import('../../assets/store.js');
+  for(const [n,seen,ready,entered] of [[1,['c2_unlock_endless'],false,false],[2,[],true,false],[2,['c2_unlock_endless'],true,true]]){
+    const d=at(n,seen);assert.deepEqual([endlessReady(d),endlessEntered(d),majorNotices(d).some(x=>x.id==='endless')],[ready,entered,entered]);}
+  const first=id=>unlock.find(d=>bare(d)===id).data.priority;assert.ok(first('c2_unlock_endless')<first('c2_unlock_quests'));
 });
 test('winning the defence that opens a class makes its scene due, whatever the stage; one per return',async()=>{
   const app=await boot(), g=structuredClone(app.game());
@@ -179,7 +184,7 @@ for(const mode of ['read on return','hire or build at once'])test('sequential se
     if(L===25)assert.ok(app.view().mates?.nabi,'Nabi acquired before sniper unlock');
   }
   assert.equal(opened.get('sniper'),28);assert.equal(opened.get('heavy'),43);assert.equal(opened.get('scout'),60);assert.equal(opened.get('engineer'),22);assert.equal(opened.get('bell'),33);assert.equal(opened.get('magazine'),80);
-  assert.deepEqual([...opened.keys()].sort(),FEATURES.filter(id=>!['mg_tower','mortar','quests','lab'].includes(id)).sort());
+  assert.deepEqual([...opened.keys()].sort(),FEATURES.filter(id=>!['mg_tower','mortar','endless','quests','lab'].includes(id)).sort());
   for(const x of MAJOR_UNLOCKS.filter(x=>x.feature&&x.cycle===1))assert.equal(seen.filter(id=>id==='narrative-scene:'+x.scene).length,1,x.scene);
 });
 test('the notice follows its scene only while the thing is really available and not yet taken',()=>{

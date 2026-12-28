@@ -2,7 +2,7 @@
 // legacy state; the only commits are typed BR commands + the matching mode record.
 import {BOSS_GAP,ENDLESS,finishEndlessModePolicy,applyEndlessCratePolicy,
   segInfo,segFloor,segCoins,eggP,mutLv,spMax,pickCard,rerollCards,fxOf,petsOf,trimT,segBk} from '../core.js';
-import {biomeOf,CALL} from '../roster.js';
+import {CALL} from '../roster.js';
 import {projectCampaignStage} from './campaign-session.js';
 import {newCampaignDisplay,syncCampaignView} from './campaign-view.js';
 import {planEndlessLoadout} from './endless-loadout.js';
@@ -27,7 +27,7 @@ export const endlessAttackGrade=k=>{const tag=segInfo(k).tag;return 1/((ENDLESS.
 const bossHpOf=s=>s.endless?.growthV3&&s.endless.seg===1?s.bossHp*ENDLESS.bossFirstV3/ENDLESS.bossMul0:s.bossHp;
 /** The boss of a segment: every super segment (the sixth) is the great king, the others their region's named boss.
  *  The great king has three fights to show, so it carries ENDLESS.bossGrand times the generated HP. */
-export const endlessBossDef=seg=>{const i=segInfo(seg);return i.tag==='super'?'bboss:grand':'bboss:'+biomeOf(i.L).id;};
+export const endlessBossDef=seg=>{const i=segInfo(seg);return i.tag==='super'?'bboss:grand':'bboss:'+i.mapId;};
 const arenaOf=s=>({kind:'enterArena',boss:endlessBossDef(s.endless.seg),dz:BOSS_GAP,hp:bossHpOf(s)*(segInfo(s.endless.seg).tag==='super'?ENDLESS.bossGrand:1),speed:s.params.bossWalk});
 
 function stageOf(content,s){
@@ -173,6 +173,7 @@ export function makeEndlessProduct({content,screen,runId,checkpoint,baseFire,gro
       current.foes=[];current.props=[];current.saws=[];
     }
     Object.assign(current,copy(m.policy));
+    current.mapId=segInfo(k).mapId;   // the renderer picks road art by region, never by the stand-in level
     current.stats.bossT=m.bossT??0;current.stats.segs=copy(m.segs??[]);current.stats.luck=copy(m.luck??[0,0,0,0]);
     return current;
   };

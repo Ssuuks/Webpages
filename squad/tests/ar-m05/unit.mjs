@@ -155,7 +155,6 @@ test('M05 all 60 approved quest predicates use complete terminal facts and rejec
  }
  const a=apply(state,ctx,w,campaign(1,terminal(perfect)));
  assert.equal(a.state.quest[1],1);assert.equal(villageFacts(a.state).notes,1);
- assert.ok(a.out.steps.some(s=>s.owner==='M04'&&s.command.changes[0].delta===Q.QUEST.parts),'a finished request pays one call in parts');
  assert.deepEqual(a.out.steps.slice(0,3).map(s=>s.command.type),['init-camp','sortie-completed','quest-completed']);
  assert.equal(must(reduceVillage(a.state,ctx,campaign(1,{}),port(w))).outcome.questEarned,false);
  assert.equal(must(reduceVillage(state,{...ctx,receipt:true},campaign(1,{}),port(w))).steps.length,0);

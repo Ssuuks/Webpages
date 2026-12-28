@@ -1,13 +1,13 @@
 /* 현장 의뢰 · 현장 노트(STORY.md 10.1 — 8-E1) — DOM 없는 셈.
    2장 L1~60마다 의뢰 하나(QUESTS). 조건은 실제 C02 배치(mode/c02-campaign.js)에서 이룰 수 있는 것만 — tools/c02-quest-check.mjs로 확인. 이긴 판의 끝 상태로 판정하고(questDone — 판 규칙은 읽기만), 이루면 quest[L] = 1 · 현장 노트 = 이룬 수.
-   보상: 부품 QUEST.parts(호출 1번) · 현장 노트 1 · 구조 +RESCUE.quest명(town.js가 셈) · 그 판 대장의 인연 +QUEST.bond. 비상 동안에는 게시판이 멈춘다(판정하지 않는다). */
+   보상: 현장 노트 1 · 구조 +RESCUE.quest명(town.js가 셈) · 그 판 대장의 인연 +QUEST.bond. 비상 동안에는 게시판이 멈춘다(판정하지 않는다). */
 import { raidDue } from './guard.js';
-import { MATES, BIOMES, CALL } from './roster.js';
+import { MATES, BIOMES } from './roster.js';
 import { QUEST_WHO, QUEST_TEXT, QUEST_DONE_TEXT } from './story.js';
 import { RESCUE } from './town.js';
 import { C02_REGIONS, c02RegionAt } from './c02.js';
 
-export const QUEST = { cycle: 2, bond: 2, parts: CALL.parts, scene: 'narrative-scene:c2_unlock_quests' };   // [초안]
+export const QUEST = { cycle: 2, bond: 2, scene: 'narrative-scene:c2_unlock_quests' };   // [초안]
 /** 의뢰가 마을에 붙을 때가 됐는지 본다(2장 엔딩 뒤 — 지난 판에 다시 나갈 이유, 2026-12-28 사용자 제안). 소개 장면이 이 판정을 읽는다. */
 export const questsReady = (d) => (d.endSeen | 0) >= QUEST.cycle;
 /** 게시판을 쓸 수 있는지 본다. 소개 장면을 본 뒤부터이고, 그 전에는 게시판 · 출격 카드 · 판정이 모두 없다. */
@@ -124,5 +124,5 @@ export function notesInfo(d) {
 /** 의뢰 완료 알림 한 줄의 글. */
 export function newsText(n) {
   const q = n && QUESTS[n.L];
-  return n && n.k === 'quest' && q ? `의뢰 완료 — ${(QUEST_DONE_TEXT[q.t] ?? QUEST_TEXT[q.t])(q)} · 부품 +${QUEST.parts} · 노트 +1 · 구조 +${RESCUE.quest}명` : '';
+  return n && n.k === 'quest' && q ? `의뢰 완료 — ${(QUEST_DONE_TEXT[q.t] ?? QUEST_TEXT[q.t])(q)} · 노트 +1 · 구조 +${RESCUE.quest}명` : '';
 }

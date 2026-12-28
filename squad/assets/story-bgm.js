@@ -44,7 +44,7 @@ export const PICK = {
   dawn1_2: 'sad',
   c1p01_town_soup: 'day', c1p01_town_clinic: 'day', c1p02_town_bell: 'day', c1p02_town_crater: 'day',
   c1p02_town_lamp: 'day', c1p02_town_high_place: 'day', c1p03_town_bricks: 'day', c1p03_broadcast_first: 'tense',
-  br_eutteum_discover: 'day', c1p06_ep9: 'day', c2_unlock_quests: 'day', c2_unlock_lab: 'day',
+  br_eutteum_discover: 'day', c1p06_ep9: 'day', c2_unlock_endless: 'day', c2_unlock_quests: 'day', c2_unlock_lab: 'day',
   c1_unlock_mg_tower: 'day', c1_unlock_engineer: 'day', c1_unlock_mortar: 'day', c1_unlock_medic: 'day', c1_unlock_sniper: 'day', c1_unlock_scout: 'day',
   c1p02_bingsu_before: 'tense',
   c1p02_bingsu_first: 'tense', c1p02_nabi_bingsu: 'tense', c1p02_penguin_bingsu: 'sad',

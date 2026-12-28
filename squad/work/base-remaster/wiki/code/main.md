@@ -87,7 +87,7 @@
 | `dismissTownNews` |  |  | ×: 띠에 보이는 소식 하나를 봤다고 표시한다 |
 | `endTutorial` |  |  |  |
 | `endlessBest` |  |  |  |
-| `endlessMapOpen` |  |  | BT-C: 원정 지도는 지역 · 등급(segInfo)이 1회차 115판과 아직 맞지 않아 닫아 둔다(시험 주소 ?endless=1만) |
+| `endlessMapOpen` |  |  | 무한모드 출격은 2장 엔딩 뒤 소개 장면부터(store.endlessEntered) |
 | `endlessOpen` |  |  |  |
 | `endlessScreen` |  |  |  |
 | `endlessUnlocksNow` |  |  | 이번 판에 여는 무한모드 빌드 해금 { unl, flame, relics, next }(store.endlessUnlocks — 저장에서 셈, 시험 주소가 있으면 그 값) |
@@ -312,6 +312,7 @@
 | `savedRestartCounts` |  |  |  |
 | `savedRunDisplay` |  |  |  |
 | `scr` |  |  | 조작 계산은 CSS 픽셀 기준(렌더러 버퍼 크기와 무관) |
+| `screenBiome` |  |  | 지금 판의 지역: 무한모드는 구간의 mapId(가상 레벨은 지역이 아니다), 나머지는 레벨 |
 | `seen` |  |  |  |
 | `segName` |  |  | 구간 이름: '3구간 · 무너진 도시' |
 | `segSpark` |  |  | 39.3 판 끝(무한모드): 구간마다 보스 앞 병력 곡선(작은 선 — 병력은 로그 눈금) |

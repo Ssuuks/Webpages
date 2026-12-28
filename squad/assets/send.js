@@ -42,7 +42,7 @@ export function lands(d) {
 /** 파견 칸 · 나가 있는 동료 · 보낼 수 있는 동료와 지역을 모은다. */
 export function sendInfo(d) {
   const open = sendOpen(d), landList = lands(d);
-  const why = !open ? SEND_LOCK : !landList.length ? '원정 준비 중' : '';
+  const why = !open ? SEND_LOCK : !landList.length ? '무한모드에서 이긴 지역으로 보낼 수 있어요' : '';
   const day = townDay(d), out = Array.isArray(d.send) ? d.send : [];
   const deck = deckIds(d);
   return {

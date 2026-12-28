@@ -963,7 +963,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="town-facilities" id="townMenu" hidden>
       <div class="town-facilities-head"><h2>메뉴</h2><button id="townMenuClose" type="button" aria-label="메뉴 닫기">×</button></div>
       <div id="endRow" hidden>
-        <button id="btnEndless" class="town-menu-action" type="button"><b>원정 지도</b><small id="tEndless"></small></button>
+        <button id="btnEndless" class="town-menu-action" type="button"><b>무한모드</b><small id="tEndless"></small></button>
       </div>
       <button id="btnSet" class="town-menu-action" type="button"><b>설정</b></button>
       <button id="btnLanding" class="town-menu-action" type="button"><b>타이틀로</b></button>
@@ -1119,7 +1119,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
       <div class="field-summary">
         <label for="fieldQuestProgress" id="fieldQuestCount"></label>
         <progress id="fieldQuestProgress"></progress>
-        <p>2장의 선택 목표예요. 완료하면 부품 10개(호출 1번)와 현장 노트 1개를 얻어요.</p>
+        <p>2장의 선택 목표예요. 완료하면 현장 노트 1개를 얻어요.</p>
       </div>
       <p id="fieldQuestAlert" class="field-notice" role="status" hidden>밤 행렬을 막은 뒤 이용 가능</p>
       <div id="fieldQuestRegions" class="field-regions" role="group" aria-label="의뢰 지역"></div>
@@ -1139,7 +1139,7 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
     <div class="ld-window ld-list"><div id="fieldLabBody" class="field-body ssd-scroll">
       <div class="field-summary">
         <b id="fieldLabNotes"></b>
-        <p>단계별 1개 선택 · 무한모드 전용 (준비 중)</p>
+        <p>단계별 1개 선택 · 무한모드 전용</p>
       </div>
       <ol class="field-list" id="fieldLabRows" aria-label="연구 단계"></ol>
     </div></div>
@@ -1157,10 +1157,10 @@ body:has(#guide:not([hidden])) :is(#toast, #zoneBanner) { visibility: hidden; } 
         <div><dt>한 판에서 잡은 보스</dt><dd id="fieldDawnBest"></dd></div>
         <div><dt>부순 금관의 수</dt><dd id="fieldDawnKings"></dd></div>
       </dl>
-      <p class="field-dawn-help">원정에서 지역 보스를 쓰러뜨릴 때마다 그 땅에 새벽이 와요.</p>
+      <p class="field-dawn-help">무한모드에서 지역 보스를 이길 때마다 그 땅에 새벽이 와요.</p>
       <ol class="field-dawn-grid" id="fieldDawnLands" aria-label="지역별 새벽 기록"></ol>
     </div></div>
-    <footer class="field-actions"><button type="button" class="btn primary" id="fieldDawnStart">원정 출격</button></footer>
+    <footer class="field-actions"><button type="button" class="btn primary" id="fieldDawnStart">무한모드 출격</button></footer>
   </div>
 </section>
 

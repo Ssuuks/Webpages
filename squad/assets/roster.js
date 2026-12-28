@@ -985,5 +985,5 @@ export const LORE = {
 /* 보스 이름(정예 = 지역 안 5의 배수, 대왕 = 지역 끝 — core.js levelTag의 tag) */
 export const BOSS_PREFIX = { hard: '정예', super: '대왕' };
 /** 레벨의 지역 보스 이름. 등급이 있으면 앞에 붙인다. */
-export function bossNameOf(L, tag = '') { const b = biomeOf(L).boss; return (BOSS_PREFIX[tag] ? BOSS_PREFIX[tag] + ' ' : '') + (b ? b.name : '보스'); }
+export function bossNameOf(L, tag = '', biome = biomeOf(L)) { const b = biome.boss; return (BOSS_PREFIX[tag] ? BOSS_PREFIX[tag] + ' ' : '') + (b ? b.name : '보스'); }
 export function biomeOf(L) { return BIOMES[worldOf(L) % BIOMES.length]; }   // BT-C: c1.js 지역 배치(15 · 20 · 20 · 20 · 20 · 20)

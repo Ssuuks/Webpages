@@ -466,6 +466,9 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     const presented=quiet?{...frame,who:'narr'}:frame;
     center.hidden=!centered;
     center.textContent=centered?frame.text:'';
+    // A voice heard without a body (the night broadcast): its colour marks it, and the log keeps its name.
+    const heard=centered&&frame.who!=='narr';
+    center.style.color=heard?color(frame.who)||'':'';
     center.classList.toggle('blackout',frame?.blackout??(!!frame?.text&&!frame?.emphasis));
     center.classList.toggle('impact',!!frame?.emphasis);
     root.classList.toggle('vn-centered',centered);
@@ -485,7 +488,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     playEffects();
     const scope=JSON.stringify([a?.occurrenceId,a?.sessionId]);
     if(scope!==logScope){stopAuto();logScope=scope;seen.clear();if(!log.hidden)toggleLog(false);}
-    if(frame&&shown&&!seen.has(key))seen.set(key,{name:speakerName,text:shown,accent:speaker.style.getPropertyValue('--accent'),centered,impact:centered&&frame.emphasis});
+    if(frame&&shown&&!seen.has(key))seen.set(key,{name:heard?safeName(frame.who):speakerName,text:shown,accent:speaker.style.getPropertyValue('--accent'),centered,impact:centered&&frame.emphasis});
     logButton.disabled=!seen.size||pending;
     const choices=frame?.options??[], answered=a?.recordedChoice;
     options.replaceChildren();

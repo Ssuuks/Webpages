@@ -15,7 +15,7 @@ export const MATE_LINES = {
   puppy: { call: '출장비는 외상으로 해 줄게요, 단골님~', star5: '단골님은 이제 평생 단골이에요. 할인은… 생각해 볼게요.' },
 };
 /* 처음 5성이 될 때 화면 글(STORY.md 4.5) */
-export const RES_OPEN = '공명 열림 · 원정 전용 (준비 중)';
+export const RES_OPEN = '공명 열림 · 무한모드 전용';
 
 
 /* ---------- 말하는 사람 ----------

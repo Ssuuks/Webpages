@@ -81,7 +81,10 @@ test('endless bosses are named by their segment grade, not by the stand-in level
   for(const seg of range(12)){
     const i=segInfo(seg),def=endlessBossDef(seg),screen={endless:{seg},params:{tag:i.tag}};
     assert.equal(liveBossTag(screen),i.tag);
-    const {name,line}=bossBand(1,i.L,liveBossTag(screen),def,true);
+    const {name,line}=bossBand(1,i.L,liveBossTag(screen),def,true,i.mapId);
+    // The segment name, the road, the boss and its words all come from one region.
+    assert.ok(name.endsWith(BIOMES[i.biome].boss.name)&&line===ENDLESS_LINES[i.mapId],'segment '+seg+' '+name);
+    assert.ok(def==='bboss:'+i.mapId||i.tag==='super','segment '+seg);
     assert.ok(line===''||Object.values(ENDLESS_LINES).includes(line),'segment '+seg);
     assert.equal(name.startsWith('대왕 '),i.tag==='super','segment '+seg);
     assert.equal(name.startsWith('정예 '),i.tag==='hard','segment '+seg);

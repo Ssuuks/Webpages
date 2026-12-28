@@ -273,7 +273,7 @@ export const battle = [
   // Endless great king (every sixth segment): three fights in one, changing at each third of its HP.
   duel('grand', { tier: 5, targetPriority: 75, tags: ['tank', 'melee', 'summon'] }, '대왕', 1200, 9.5, [
     { style: 'far', roles: ['rollcall', 'double', 'sweep', 'patrol'], advance: 'melee' }, { style: 'near', roles: ['split', 'volley', 'forget'], advance: 'step' }, { style: 'brawl', roles: ['charge', 'corner'] },
-  ], { look: 'desert-king' }),
+  ], { look: 'park-king' }),
   // Regional midbosses.
   // The region boss's own fight, scaled down: smaller act, slower and weaker blows, no combo.
   ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: { first: 3.5, routes: MID_ROUTES[advance] }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),

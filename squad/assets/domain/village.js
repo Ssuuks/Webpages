@@ -191,7 +191,6 @@ export function reduceVillage(state,ctx,cmd,wallet){
         if(decision.earned){
           d.quest[cmd.L]=1;
           if(cmd.lead)relation('quest-completed',{runId:cmd.runId,lead:cmd.lead,level:cmd.L});
-          money(W.parts,Q.QUEST.parts,'quest-parts',{runId:cmd.runId,level:cmd.L});
           news.push({k:'quest',L:cmd.L});
           event('QuestCompleted',{runId:cmd.runId,level:cmd.L,lead:cmd.lead});
         }
