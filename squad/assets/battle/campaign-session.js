@@ -96,7 +96,7 @@ export function projectCampaignStage(content, level, {scope='campaign',endless=f
       {shot:{per:c.step,step:1,cap:c.cap}}:{}),
   }))})).sort(byZ);
   const foes=level.foes.map(f=>{
-    const def=get(content,'bfoe','bfoe:'+(f.elite??f.kind)).id,tune=FOE_ROAD_TUNING[def];
+    const def=get(content,'bfoe','bfoe:'+(f.as??f.elite??f.kind)).id,tune=FOE_ROAD_TUNING[def];
     return {def,x:f.x,z:f.z,hp:f.hp===undefined?undefined:f.hp*(tune?.hp??1),
       speed:f.spd===undefined?undefined:f.spd*(tune?.speed??1),...(f.at===undefined?{}:{at:f.at})};
   }).sort(byZ);

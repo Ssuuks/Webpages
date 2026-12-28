@@ -34,6 +34,7 @@ export const l2 = [
   effect('officer', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.25 }, duration: S(1), group: 'officer-command', stacking: refresh }),
   effect('ice-death', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.6 }, duration: S(1.5), group: 'ice-death', stacking: refresh }),
   ab('bite', { attackType: 'l2attack:light', range: M(2.5) }, 'FOE_BASE/contact'),
+  ab('chaser-bite', { attackType: 'l2attack:light', range: M(2.5) }),
   ab('mycelium-bite', { attackType: 'l2attack:light', range: M(2.5), effects: [...direct, E('mycelium')] }),
   ab('spit', { ...point(1.2, 0.9), range: M(18), period: S(2.4), coefficient: 1.1 }),
   ab('toxic-pool', { ...event(1.5, 0.8, 5, 0.5), coefficient: 0.35 }),
@@ -196,7 +197,7 @@ const MIDS = [
   ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 }, jab: LIGHTER }, ['tank', 'melee', 'summon'], 84, 'step'],
 ];
 const NAMED_ATTACK = 1.6, KING_ATTACK = 1.9, MID_ATTACK = 1.2;
-const policy = (key, lossUnit, threat, cause) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause });
+const policy = (key, lossUnit, threat, cause, share) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause, ...(share ? { share } : {}) });
 // CD-BAL AI P0/P1 (CD-BAL-DESIGN §3.2): one shared pursuit table per behaviour class. Lateral caps stay well under the
 // squad's 16 m/s so a feint and reversal still dodges; react is the aim lag. Provisional until the same-seed comparison.
 const steer = (speed, distance, extra = {}) => ({ speed, distance, ...extra });
@@ -233,6 +234,8 @@ export const endlessAttackMul = (seg, ref, g = ENDLESS_ATTACK_GROWTH, gradeMul =
 export const battle = [
   foe('grunt', { tier: 1, targetPriority: 10, tags: ['melee'], steer: PURSUIT.walker }),
   foe('runner', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], hp: 22, speed: 6.2, moveScale: .9, r: 0.36, attack: 3, steer: PURSUIT.flanker }),
+  // 추격전 only (map-types.js CHASE): looks and moves like 질주 좀비, but a bite takes a share of the squad, so it hurts a big squad as much as a small one.
+  foe('chaser', { tier: 2, targetPriority: 34, tags: ['melee', 'fast'], label: '추격하는 질주 좀비', hp: 22, speed: 10, r: 0.36, attack: 1, steer: PURSUIT.flanker, contact: contact('chaser-bite') }),
   foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: PURSUIT.heavy }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
   foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, steer: PURSUIT.mixed, death: [deathEvent('toxic-pool', 4)] }),
@@ -277,7 +280,7 @@ export const battle = [
   // Regional midbosses.
   // The region boss's own fight, scaled down: smaller act, slower and weaker blows, no combo.
   ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: { first: 3.5, routes: MID_ROUTES[advance] }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
-  policy('bite','hit','normal','foe'), policy('mycelium-bite','hit','normal','mycelium'),
+  policy('bite','hit','normal','foe'), policy('chaser-bite','hit','normal','foe',0.15), policy('mycelium-bite','hit','normal','mycelium'),
   policy('spit','hit','normal','spit'), policy('toxic-pool','hit','normal','toxin'),
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-collateral','hit','normal','bomb'),
   policy('leap','hit','normal','leap'), policy('fire-trail','hit','normal','fire'), policy('fire-death','hit','normal','fire'),
@@ -289,7 +292,7 @@ export const battle = [
 ];
 const bind = (namespace, keys, prefix) => Object.fromEntries(keys.map(key => [namespace + ':' + key, [prefix + key]]));
 export const bindings = {
-  ...bind('foe', ['grunt','runner','brute','spit'], 'bfoe:'),
+  ...bind('foe', ['grunt','runner','chaser','brute','spit'], 'bfoe:'),
   ...bind('elite', ['toxic','split','shield','bomb','cart','leap','healer','thief','firez','mole','cannon','ice','officer','mycelium'], 'bfoe:'),
   ...bind('boss', ['desert','snow','city','forest','lava','park'], 'bboss:'),
   ...bind('kingboss', ['desert-king','snow-king','city-king','forest-king','lava-king','park-king','last-parade'], 'bboss:'),
