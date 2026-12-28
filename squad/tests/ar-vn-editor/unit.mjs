@@ -88,6 +88,7 @@ test('batch follows standard order, unions inside filters and intersects dimensi
   }
   assert.ok(c02.some(s=>s.id.endsWith(':prologue2')));
   assert.ok(c02.some(s=>s.id.endsWith(':ending2')));
+  assert.equal(c02.find(s=>s.id.endsWith(':c02p06_slot3'))?.P,6); // 첫 침식 수색 준비도 2장 끝에 놓인다
   assert.equal(c02.find(s=>s.id.endsWith(':lastline')).P,5);
   assert.throws(()=>selectBatch(items,{from:{L:5},to:{L:4}}));
   const loose=items.find(x=>x.L==null);
