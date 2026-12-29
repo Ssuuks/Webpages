@@ -144,6 +144,9 @@ with sync_playwright() as pw:
     assert p.evaluate("window.__squad.data.endSeen")==2
     expect(p.locator('#endNext')).to_have_text('마을로')
     p.locator('#endNext').tap()
+    # Fixture clears can leave unrelated unlock notices waiting for the first village visit.
+    # Acknowledge only those notices, never a story or join overlay.
+    p.add_locator_handler(p.locator('#scrNotice'), lambda: p.locator('#scrNotice button:visible').last.tap())
     p.locator('#btnTownMenu').tap()
     p.locator('#btnSet').tap()
     p.locator('#bkMake').tap()
