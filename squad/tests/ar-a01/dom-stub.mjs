@@ -22,7 +22,8 @@ function stub(name='el'){
       if(k==='getContext')return ()=>stub('ctx');
       if(k==='querySelectorAll'||k==='getElementsByTagName'||k==='getElementsByClassName')return ()=>[];
       if(k==='measureText')return ()=>({width:10});
-      if(k==='getImageData'||k==='createImageData')return ()=>({data:new Uint8ClampedArray(4*100*100),width:100,height:100});
+      if(k==='createImageData')return (width,height)=>new ImageData(width,height);
+      if(k==='getImageData')return ()=>({data:new Uint8ClampedArray(4*100*100),width:100,height:100});
       if(k==='contains')return ()=>false;
       if(k==='matches')return ()=>false;
       if(k==='closest')return (q)=>String(q).startsWith('.')?stub('closest'):null;   // ancestors by class exist; id lookups miss

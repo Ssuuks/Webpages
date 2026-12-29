@@ -31,6 +31,7 @@
 - `buildBase`
 - `buildSky`
 - `draw`
+- `expandSky`
 - `hillH`
 - `palOf`
 - `setEnv`

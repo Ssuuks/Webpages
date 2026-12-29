@@ -71,3 +71,21 @@ test('road silhouette reaches into distant fog continuously without changing leg
   assert.equal(edge(raw,1.45),edge(fresh,1.45),key);
  }
 });
+
+test('cached sky matches a fresh draw after shake, camera, scale and palette changes',()=>{
+ const ground=createGround(), view=makeView();
+ const biome=Object.values(BIOME).find(b=>b.terrainArt==='sand-pass');
+ const night={...biome,sky:biome.sky.map((color,i)=>i===0?color:'#102030')};
+ const draw=(g,b,k)=>{
+  const w=160*k,h=284*k,buf=new Uint32Array(w*h);
+  g.draw(buf,w,h,view,b,view.camX,'high',k);
+  return buf;
+ };
+ for(const k of [2,3,1,2]){
+  fitView(view,160*k,284*k,ROAD,0,lensOpt(160,284));
+  for(const [b,x,shake] of [[biome,0,0],[biome,0,3],[biome,0,-3],[biome,2,0],[night,2,0]]){
+   view.camX=x;view.shakeY=shake;
+   assert.deepEqual(draw(ground,b,k),draw(createGround(),b,k));
+  }
+ }
+});

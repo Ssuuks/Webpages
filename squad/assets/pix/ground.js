@@ -121,9 +121,26 @@ const planeU32 = (px) => { const o = new Uint32Array(px.w * px.h); for (let i = 
 export function createGround() {
   const pals = new Map();
   const envs = new Map();   // 지형(BIOME.terrainArt) → 지역 원경·중경·도로 판(AP-BT P02~P06, setEnv)
-  let envGen = 0;
   let base = null, baseKey = '';        // 하늘 그라데이션 + 해
   let sky = null, skyKey = '', skyRows = 0, skyW = 0;   // + 언덕
+
+  let scaledSky = null, skyScale = 0, basePalette = null;
+
+  // 확대된 하늘은 하나만 보관한다. 화면 흔들림은 복사 위치만 바꾼다.
+  function expandSky(width, scale) {
+    const size = width * skyRows * scale;
+    if (scaledSky?.length !== size) scaledSky = new Uint32Array(size);
+    for (let y = 0; y < skyRows; y++) {
+      const row = y * scale * width;
+      let dst = row;
+      for (let x = 0; x < skyW; x++) {
+        const color = sky[y * skyW + x];
+        for (let i = 0; i < scale; i++) scaledSky[dst++] = color;
+      }
+      for (let i = 1; i < scale; i++) scaledSky.copyWithin(row + i * width, row, row + width);
+    }
+    skyScale = scale;
+  }
 
   function palOf(b) {
     let p = pals.get(b);
@@ -411,26 +428,22 @@ export function createGround() {
     const sw = BW / pixelScale, sh = BH / pixelScale, skyHz = hz / pixelScale;
     const rows = Math.max(1, Math.min(sh, Math.ceil(skyHz)) + 4);
     const hzR = Math.round(skyHz);
-    const bk = `${sw}|${rows}|${hzR}|${b.sky[0]}|${quality}|${envGen}`;
-    if (bk !== baseKey) { buildBase(sw, rows, hzR, p, quality); baseKey = bk; skyKey = ''; }
+    const bk = `${sw}|${rows}|${hzR}|${quality}`;
+    if (bk !== baseKey || p !== basePalette) {
+      buildBase(sw, rows, hzR, p, quality);
+      basePalette = p; baseKey = bk; skyKey = '';
+    }
     const key = bk + '|' + off;
-    if (key !== skyKey) { buildSky(sw, rows, hzR, off, p); skyKey = key; }
-    if (pixelScale === 1) {
-      if (sy === 0) u32.set(sky.subarray(0, hzI * BW), 0);
-      else for (let y = 0; y < hzI; y++) {
-        const src = Math.max(0, Math.min(skyRows - 1, y - sy));
-        u32.set(sky.subarray(src * skyW, src * skyW + BW), y * BW);
-      }
-    } else {
-      let lastSrc = -1;
-      for (let y = 0; y < hzI; y++) {
-        const src = Math.max(0, Math.min(skyRows - 1, Math.floor((y - sy) / pixelScale)));
-        const row = y * BW;
-        if (src === lastSrc) { u32.copyWithin(row, row - BW, row); continue; }
-        // 원본 한 칸 = 실제 pixelScale칸(정수 배율) — 칸마다 나눗셈 없이 같은 값을 펼친다
-        for (let x = 0, i = src * skyW; x < BW; i++) { const c = sky[i], e = x + pixelScale < BW ? x + pixelScale : BW; while (x < e) u32[row + x++] = c; }
-        lastSrc = src;
-      }
+    if (key !== skyKey) {
+      buildSky(sw, rows, hzR, off, p);
+      skyKey = key; skyScale = 0;
+    }
+    if (pixelScale > 1 && skyScale !== pixelScale) expandSky(BW, pixelScale);
+    const pixels = pixelScale === 1 ? sky : scaledSky;
+    if (sy === 0) u32.set(pixels.subarray(0, hzI * BW));
+    else for (let y = 0; y < hzI; y++) {
+      const src = Math.max(0, Math.min(skyRows * pixelScale - 1, y - sy)) * BW;
+      u32.set(pixels.subarray(src, src + BW), y * BW);
     }
     const h = view.camH, sin = view.sin, cos = view.cos, F = view.F;
     const cyy = view.cy + sy;
@@ -545,11 +558,9 @@ export function createGround() {
         const fog = Math.max(0, Math.min(4, Math.round(fogK * 4)));
         const x0 = Math.max(0, R(xRL)), x1 = Math.min(BW, R(xRR)), k = tw / (2 * ROAD * s), base = ty * tw;
         let fx = (vx + (x0 + 0.5 - cx) / s + ROAD) * (tw / (2 * ROAD));   // 줄마다 한 번 — 칸 좌표는 x에 대해 1차라 더해 가기만 한다
-        let ptx = -1, color = 0;   // 가까운 줄은 한 칸이 여러 픽셀 — 칸이 바뀔 때만 색을 찾는다
         for (let x = x0; x < x1; x++, fx += k) {
-          const tx = fx < 0 ? 0 : fx >= tw ? tw - 1 : fx | 0;
-          if (tx !== ptx) { ptx = tx; color = colors[indices[base + tx] * 5 + fog] | 0; }   // Int32(작은 정수) — 불투명 색이라 상자에 담기지 않는다
-          u32[row + x] = color;
+          const tx = Math.min(tw - 1, Math.max(0, fx | 0));
+          u32[row + x] = colors[indices[base + tx] * 5 + fog];
         }
       }
       // 지역 후보의 어두운 입자만 월드 격자에 찍는다. 기존 도로색·연석·점선·안개 유지.
@@ -580,7 +591,7 @@ export function createGround() {
   /* 지역 판이 도착하면(pix/hd.js loadEnv) 그 지형 색표·하늘을 다시 만든다. null이면 예전 지형으로 */
   function setEnv(key, env) {
     if (env) envs.set(key, env); else envs.delete(key);
-    pals.clear(); envGen++;
+    pals.clear();
   }
   return { draw, setEnv, hasEnv: (key) => envs.has(key) };
 }
