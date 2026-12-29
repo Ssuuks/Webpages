@@ -889,7 +889,7 @@ location: "실제 광장/밭 안전 자리"
 cast: ["narr","bori","sprite"]
 purpose: "숲의 관찰 기록"
 conflictActionDecision: ["상황 인지","이슬의 행동","상대 반응/변화"]
-lines: [{"who":"narr","text":"이슬이 잎과 버섯을 그린 종이를 펼친다."},{"who":"bori","text":"이 동그라미는 뭐예요?"},{"who":"sprite","text":"바위! 그 옆에 버섯이 잔뜩 나."},{"who":"bori","text":"그럼 이 큰 동그라미는요?"},{"who":"sprite","text":"내 도시락 먹는 자리!"},{"who":"bori","text":"아, 관찰 장소를 두 군데로 기록할게요."},{"who":"sprite","text":"오! 연구하러 가는 소풍이네! 도시락은 보리가 싸 와!"}]
+lines: [{"who":"narr","text":"이슬이 잎과 버섯을 그린 종이를 펼쳤다."},{"who":"bori","text":"이 동그라미는 뭐예요?"},{"who":"sprite","text":"바위! 그 옆에 버섯이 잔뜩 나."},{"who":"bori","text":"그럼 이 큰 동그라미는요?"},{"who":"sprite","text":"내 도시락 먹는 자리!"},{"who":"bori","text":"아, 관찰 장소를 두 군데로 기록할게요."},{"who":"sprite","text":"오! 연구하러 가는 소풍이네! 도시락은 보리가 싸 와!"}]
 cue: "기존 초상·지문 우선; 표정/소품/공동 동작 구현 HOLD"
 estimatedReadingSeconds: 19
 skipReplay: "스킵 허용; 다시보기 읽기 전용; 지급/인연/정산 중복 없음"

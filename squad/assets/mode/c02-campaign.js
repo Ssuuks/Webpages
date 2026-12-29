@@ -19,7 +19,7 @@ export function c02StageTag(L){
   if(!p?.sourceLevel)return levelTagInfo('');
   if(p.bossId===C02_FINAL_BOSS)return levelTagInfo('super');
   const donor=levelTag(p.sourceLevel,1).tag;
-  return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
+  return levelTagInfo(p.bossId==='bboss:'+p.mapId||p.bossId==='bboss:parade'||donor==='super'?'hard':donor);
 }
 
 /** 2장은 1장 마지막 판의 걸음에서 시작해 끝까지 더 빨라진다(사용자 2026-12-29: "1.7배에서 시작해서 더 빠르거 해도 되겠다", "밸런싱 자체가 1장마지막보다 올라가야한다").

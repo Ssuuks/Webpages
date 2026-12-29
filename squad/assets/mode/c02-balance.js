@@ -29,12 +29,12 @@ const C02_FIT=Object.freeze({
   38:[580,5.87], 39:[150,4.18], 40:[475,6.83], 41:[1245,7.47], 42:[670,5.33], 43:[750,5.44], 44:[425,7.93], 45:[950,8.02], 46:[1265,7.04], 47:[785,6.12],
   49:[860,4.4], 50:[2565,7.39], 51:[845,7.26], 52:[210,3.8], 53:[570,5.91], 54:[560,7.45], 55:[665,18.2], 56:[620,6.84], 57:[845,8.28], 58:[2595,9.54],
   60:[3965,13.7], 61:[1190,10.9], 62:[800,9.63], 63:[345,7.96], 64:[345,11.3], 65:[895,5.18], 67:[3735,9.9], 68:[385,4.41], 69:[655,14.8], 70:[1265,8.65],
-  71:[2435,6.92], 72:[3885,9], 73:[880,5.74], 74:[1195,5.24], 75:[460,3.49], 76:[545,3.64], 77:[515,5.81], 79:[715,7.73], 80:[665,4.1], 81:[1395,7.74],
-  82:[230,4.03], 84:[230,4.25], 85:[180,1.11], 86:[1075,7.06], 87:[970,8.14], 88:[755,5.81], 89:[890,6.22], 90:[315,4.7],
+  71:[2435,6.92], 72:[3885,9], 73:[880,5.74], 74:[1195,5.24], 75:[460,1.35], 76:[545,3.64], 77:[515,5.81], 79:[715,7.73], 80:[665,4.1], 81:[1395,7.74],
+  82:[230,4.03], 84:[230,4.25], 85:[180,1.45], 86:[1075,7.06], 87:[970,8.14], 88:[755,5.81], 89:[890,6.22], 90:[315,4.7],
 });
 /** Blows, so that a boss costs troops when it lands one: gate-keepers grow over the chapter (each region's own weight), region bosses hit up to half
  *  again as hard as their definition. The last parade keeps its own. */
-const MID_BLOW=Object.freeze({'mid-demolition':.74,'mid-coal':.72,'mid-conductor':.92}),NAMED_BLOW=Object.freeze({desert:19.2,snow:13.2,city:16,forest:12.9,lava:16.4,park:14.9});
+const MID_BLOW=Object.freeze({'mid-demolition':.74,'mid-coal':.72,'mid-conductor':.92}),NAMED_BLOW=Object.freeze({desert:19.2,snow:13.2,city:16,forest:12.9,lava:16.4,park:14.9,parade:3.5});
 /** The gate-keepers a fully upgraded squad beat standing still, against the rise above (1): harder where dodging squads kept their wins at every growth,
  *  lighter where a dodging squad that missed half of the warnings lost. Fitted by bots, CD-BAL §3.21. */
 const BLOW=Object.freeze({27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 47:1.3, 49:.85, 51:1.3, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:1.8, 77:1.3, 79:1.3, 82:1.3, 86:1.3});

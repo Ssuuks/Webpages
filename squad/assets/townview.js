@@ -96,7 +96,9 @@ function archiveKey(def) {
   if(!Number.isFinite(L))L=cycle===1?C1_LEVELS:C02_LEVELS;
   const region=cycle===1?worldOf(Math.max(1,L)):c02RegionAt(Math.max(1,L))?.index??C02_REGIONS.length-1;
   const title=cycle===1?BIOMES[region]?.name:C02_REGIONS[region]?.title;
-  const phase=safeReturn?3:({first:-1,card:0,after:1,ending:3,event:2,followup:2}[d.trigger]??4);
+  // Both post-credits joins belong after the ending in the park archive.
+  const postEnding=['c02-ending','c01-c02-perfect'].includes(mate?.joinKind);
+  const phase=postEnding?4:safeReturn?3:({first:-1,card:0,after:1,ending:3,event:2,followup:2}[d.trigger]??4);
   return {type,cycle,L,phase,priority:d.priority,region,title};
 }
 /** 지난 이야기: 본편·마을을 장·지역·진행 기준으로 묶는다(저장/해금은 수정하지 않음). */

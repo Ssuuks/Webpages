@@ -105,7 +105,7 @@ test('그리기: 빛 효과는 고사양에서만, 파워업 빛기둥·보스 �
   assert.match(src, /for \(const g of surges\) g\.on = false;\n    for \(const c of cracks\) c\.on = false;\n    warnT = -9;/, '새 판에서 지운다');
   // 움직임 줄이기: 경고의 붉은 숨·빛살은 끈다
   assert.match(src, /if \(!reduce\) \{\n      ctx\.fillStyle = '#E8384F';/, '경고 띠의 붉은 숨');
-  assert.match(src, /\} else if \(bossDeath && !reduce\) \{/, '빛살');
+  assert.match(src, /\} else if \(bossDeath && !bossDeath\.retreat && !reduce\) \{/, '퇴각과 움직임 줄이기에는 빛살을 끈다');
 });
 
 test('서사곡: 지정한 장면과 대사 지점이 실제로 있고, 곡이 모두 있다', async () => {

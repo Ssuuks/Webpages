@@ -1,10 +1,14 @@
 // Pure C02 progression geometry. No store, engine, or roster dependency.
 import {C02_REGION_DESIGN} from './catalog/c02-regions.generated.js';
+// Story encounters replace only the boss. Donor roads and the regional finale stay intact.
+const encounters = {
+  'C02-P06': Object.freeze({5:'bboss:park',15:'bboss:parade'}),
+};
 let cursor=1;
 export const C02_REGIONS=Object.freeze(C02_REGION_DESIGN.map((region,index)=>{
   const start=cursor,end=start+region.provisionalStageCount-1;
   cursor=end+1;
-  return Object.freeze({...region,index,start,end});
+  return Object.freeze({...region,index,start,end,encounters:encounters[region.id]});
 }));
 export const C02_LEVELS=cursor-1;
 /** 2회차 레벨 번호가 속한 지역. */

@@ -6,11 +6,11 @@ import {prepareLevel} from '../../assets/core.js';
 import {bossLookOf,PARADE_BOSS} from '../../assets/pix/bosses.js';
 
 const content=await createProductBattleContent();
-const setup=bossId=>{
+const setup=(bossId,bossGap=2)=>{
   const p=structuredClone(prepareLevel(115,1));
   const level={...p,L:90,cycle:2,rows:[],foes:[],props:[],saws:[],rocks:[],mines:[],divs:[],lanes:[],pads:[],winds:[],fires:[],
     arenaZ:1,bossHp:100000,battleProfile:{bossId},params:{...p.params,bossWalk:2},tag:'hard'};
-  return createCampaignSession({content,level,runId:'parade-probe',bossGap:2,start:900,biome:'park'});
+  return createCampaignSession({content,level,runId:'parade-probe',bossGap,start:900,biome:'park'});
 };
 test('finale crosses the road and creates only short bounded nonstacking slow patches',()=>{
   const r=setup('bboss:last-parade');
@@ -21,7 +21,7 @@ test('finale crosses the road and creates only short bounded nonstacking slow pa
     if(v.boss?.x>3)wentRight=true;
     if(v.boss?.x<-3)wentLeft=true;
     if(!v.boss)continue;
-    assert.deepEqual(v.boss.patternRoles,[]);
+    assert.deepEqual(v.boss.patternRoles,['double']);
     assert.equal(bossLookOf({cyc:2,L:90,boss:v.boss},'park'),PARADE_BOSS);
     assert.ok(z.length<=6);
     if(z.length){
@@ -45,3 +45,64 @@ test('finale crosses the road and creates only short bounded nonstacking slow pa
 });
 
 import './save-owner.mjs';
+
+test('only the final sweep adds a pair of aimed strikes, each avoidable until its warning fills',()=>{
+  function observe(id,dodge){
+    const run=setup('bboss:'+id,15),warnings=new Map(),hits=[];
+    let losses=0;
+    for(let i=0;i<480;i++){
+      run.step({tx:dodge&&warnings.size===2?4:0});
+      const v=run.view();
+      for(const x of v.telegraphs)if(!warnings.has(x.judgeAt)){
+        assert.equal(x.shape,'line');
+        assert.ok(Math.abs(x.judgeAt-v.t-1.8)<1e-6);
+        warnings.set(x.judgeAt,x);
+      }
+      if(v.ledger.lost>losses)hits.push(v.t);
+      losses=v.ledger.lost;
+    }
+    return {times:[...warnings.keys()],hits};
+  }
+  assert.deepEqual(observe('parade',false).times,[]);
+  const {times,hits}=observe('last-parade',false);
+  assert.equal(times.length,2);
+  assert.ok(Math.abs(times[1]-times[0]-.6)<1e-6);
+  assert.equal(hits.length,2);
+  hits.forEach((t,i)=>assert.ok(Math.abs(t-times[i])<1e-6));
+  assert.deepEqual(observe('last-parade',true).hits,[]);
+});
+
+test('the first cart and finale use their own portrait illustrations and battle cells',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {decodePNG}=await import('../../tools/battle-hd.mjs');
+  const {BOSS_LOOKS,FESTIVAL_CART}=await import('../../assets/pix/bosses.js');
+  const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
+  const read=path=>readFileSync(new URL('../../'+path,import.meta.url));
+  const scenes=C02_PREVIEW_REGIONS.flatMap(r=>r.scenes);
+  const {problems,imageInfo}=await import('../../tools/vn-art-slots.mjs');
+  const {createHash}=await import('node:crypto');
+  const portraits={
+    v01:'00515ed3caea46fc678e09b4f5c5b545053429a0f0747e6e421984336fe5ba9d',
+    v04:'374c7634b083944da3a8a0b67ff6513f5e74ef2f2b1714ff06632d6aab86a35e',
+  };
+  for(const [owners,version] of [[['c02p06_cart','c02p06_retreat'],'v01'],[['parade'],'v04']]){
+    const cg='p06-parade-'+version;
+    assert.deepEqual(scenes.filter(s=>s.frames.some(f=>f.visual.cg===cg)).map(s=>s.id),owners);
+    const bytes=read('assets/town/story-'+cg+'.webp');
+    assert.deepEqual(problems({kind:'cg'},bytes),[]);
+    const {width,height}=imageInfo(bytes);
+    assert.equal(width*16,height*9);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),portraits[version]);
+  }
+  const at=id=>scenes.find(s=>s.id===id).frames;
+  assert.deepEqual(at('c02p06_cart').slice(0,9).map(f=>f.visual.cg),Array(9).fill('p06-parade-v01'),'the cart stays in view until its last voice');
+  assert.deepEqual(at('parade').filter(f=>f.visual.cg).map(f=>f.visual.cg),['c02-p06-last-parade',...Array(4).fill('p06-parade-v04')]);
+  const {data,w,h}=decodePNG(read('art-concepts/remaster/batches/BT-ART-07/final-boss/parade-final-v04-candidate.png'));
+  const {frames,pal}=BOSS_LOOKS[PARADE_BOSS];
+  assert.notDeepEqual(frames[0],BOSS_LOOKS[FESTIVAL_CART].frames[0]);
+  assert.equal(new Set([0,5,10,15,16].map(i=>frames[i].join(''))).size,5);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const p=(y*w+x)*4;
+    assert.equal(pal[frames[0][y][x]],data[p+3]?'#'+Buffer.from(data.slice(p,p+3)).toString('hex'):undefined);
+  }
+});

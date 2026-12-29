@@ -1,6 +1,6 @@
 """Real product finale with legal fixture clears for C01 and C02 L1–89."""
 import os
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, TimeoutError as PlaywrightTimeout
 
 base = os.getenv('VN_PRODUCT_URL','http://127.0.0.1:8073/squad/')
 with sync_playwright() as pw:
@@ -41,64 +41,118 @@ with sync_playwright() as pw:
       await drain({kind:'after',safeVillage:true},'c01-return');
       await drain({kind:'ending',cycle:1},'c01-ending');
       await owner('M01',{type:'select-cycle',cycle:2});
-      const earlyCard={15:'c02p01_roadblock',16:'c02p02_relay',26:'c02p03_approach'};
+      const earlyCard={15:'c02p01_roadblock',16:'c02p02_relay',26:'c02p03_approach',75:'c02p06_bear',85:'c02p06_cart'};
       for(let L=1;L<=89;L++){
-        if([1,15,16,26,40,41,55,56,70,71].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
+        if([1,15,16,26,40,41,55,56,70,71,75,85].includes(L))await drain({kind:'card',cycle:2,L},'card-'+L);
         if(earlyCard[L]&&!a.game().scene.history['narrative-scene:'+earlyCard[L]]?.skipped)
           throw Error('Missing authored card before sortie '+L);
         await win(2,L);
-        if([5,10,15,18,20,25,28,30,35,40,45,48,50,55,60,65,70,72,75,80,83,87].includes(L)){await drain({kind:'after',safeVillage:true},'return-'+L);await drain({kind:'event',event:'town-visit'},'town-'+L);await drain({kind:'event',event:'sortie-prep'},'prep-'+L);}
+        if([5,10,15,18,19,20,25,28,30,35,40,45,48,50,55,60,65,70,73,75,78,83,85,87].includes(L)){await drain({kind:'after',safeVillage:true},'return-'+L);await drain({kind:'event',event:'town-visit'},'town-'+L);await drain({kind:'event',event:'sortie-prep'},'prep-'+L);}
         const reaction={20:'br_eutteum_progress_c2_01',30:'br_eutteum_progress_c2_02',45:'br_eutteum_progress_c2_04',60:'br_eutteum_progress_c2_05',75:'br_eutteum_progress_c2_03',87:'c02p06_haru'}[L];
         if(reaction&&!a.game().scene.history['narrative-scene:'+reaction]?.skipped)
           throw Error('Missing regional research reaction after stage '+L);
       }
+      const {raidDue}=await import('/squad/assets/guard.js');
+      const due=raidDue(a.view());
+      if(due){
+        const {c,k}=due,runId='fixture-defense';
+        await dispatch({type:'defense.terminal',cmdId:'raid:'+runId,lineage:a.lineage,rec:{},lead:'mungchi',rolls:[.9,.1],result:{},
+          facts:{runId,kind:'defense',cycle:c,k,facilities:[],outcome:'won',breach:3,breachLimit:13}});
+      }
       for(const {token} of pendingAcquisitions(a.view()))await owner('N03',{type:'ack-acquisition',token,chooseLead:false});
       for(const id of ['start','fire']){
-        for(let n=0;n<14;n++){
+        for(let n=0;n<20;n++){
           const r=await a.dispatch({type:'owner',owner:'M02',command:{type:'raise-upgrade',id}});
           if(!r.ok)break;
         }
       }
       if(a.game().roster.members['mate:mungchi'])await owner('M02',{type:'set-lead',id:'mate:mungchi'});
-      if(!a.game().scene.history['narrative-scene:br_click_discover']?.skipped)throw Error('Missing Click NPC appearance after P01');
+      // The #762 road now needs a late-game squad. Buy levels and equip earned support through M02.
+      for(const [id,target] of [['mate:mungchi',7],['mate:nabi',5]]){
+        while(a.game().roster.members[id].level<target)await owner('M02',{type:'raise-lead',id});
+      }
+      if(!a.game().roster.deck.support.includes('mate:nabi'))await owner('M02',{type:'toggle-support',id:'mate:nabi'});
+      await owner('M02',{type:'set-ammo',mode:'campaign',id:'roster-ammo:pierce'});
+      if(!a.game().scene.history['narrative-scene:c02p01_crossing']?.skipped)throw Error('Missing Click NPC appearance after P01');
       if(a.game().roster.members['mate:eutteum'])throw Error('Eutteum the NPC must not be granted before the ending');
       if(a.game().roster.members['mate:click'])throw Error('Click must not be granted before all actual stages are cleared');
       if(!a.game().scene.history['narrative-scene:chief56'])throw Error('Missing prior finale entry scene');
     }""")
+    def capture(name):
+        if os.getenv('VN_ARTIFACT_DIR'):
+            p.wait_for_timeout(650)
+            p.screenshot(path=os.path.join(os.environ['VN_ARTIFACT_DIR'],name+'.png'))
     p.goto(base,wait_until='domcontentloaded')
     p.locator('#landingPlay').tap()
     p.wait_for_function("window.__squad?.mode==='title'",timeout=20000)
-    for _ in range(5):
-        if not p.locator('#scrNotice').is_visible():break
-        p.locator('#scrNotice button:visible').first.tap()
-        p.wait_for_timeout(250)
-    p.locator('#btnPlay').tap()
+    for _ in range(20):
+        p.wait_for_timeout(800)
+        if p.locator('#storyVN [data-vn=skip]').is_visible():p.locator('#storyVN [data-vn=skip]').tap()
+        elif p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()
+        else:
+            try:
+                p.locator('#btnPlay').tap(timeout=1000)
+                break
+            except PlaywrightTimeout:continue
+    else:raise AssertionError('Cannot start finale')
     p.wait_for_function("window.__squad?.app.game().app.sceneSession?.occurrenceId==='narrative-scene:parade'",timeout=20000)
+    p.locator('#storyVN .vn-bg').wait_for(state='visible')
+    capture('parade')
     p.locator('#storyVN [data-vn=skip]').tap()
     for _ in range(50):
         if p.evaluate("window.__squad?.mode")=='play':break
-        if p.locator('#cardGo:not(.off)').is_visible():p.locator('#cardGo').tap()
+        if p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()
+        elif p.locator('#storyVN [data-vn=skip]').is_visible():p.locator('#storyVN [data-vn=skip]').tap()
+        elif p.locator('#cardGo:not(.off)').is_visible():p.locator('#cardGo').evaluate('button=>button.click()')
         p.wait_for_timeout(200)
     assert p.evaluate("window.__squad.mode==='play'")
     active=p.evaluate("window.__squad.app.active().payload.state.battle.config.mode")
     assert active['cycle']==2 and active['level']==90 and active['arena']['boss']=='bboss:last-parade',active
     p.evaluate('window.__squad.auto=true')
-    seen_slow=False
+    seen_slow=seen_pair=False
     for _ in range(520):
+        if p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()
         if p.locator('#guideOk').is_visible():p.locator('#guideOk').tap()
         if p.locator('#scrResult').is_visible():break
+        if not seen_slow and p.evaluate('window.__squad.state.bossCorrosion?.length>0'):capture('battle')
+        if not seen_pair and p.evaluate("window.__squad.state.newTelegraphs?.filter(t=>t.source==='boss').length>=2"):
+            seen_pair=True
+            if os.getenv('VN_ARTIFACT_DIR'):p.screenshot(path=os.path.join(os.environ['VN_ARTIFACT_DIR'],'double.png'))
         seen_slow=seen_slow or p.evaluate('window.__squad.state.bossCorrosion?.length>0')
         p.wait_for_timeout(210)
+    assert seen_pair,p.evaluate('({phase:window.__squad.state.phase,n:window.__squad.state.squad.n,slow:!!window.__squad.state.bossCorrosion?.length})')
     assert seen_slow,p.evaluate('({mode:window.__squad.mode,phase:window.__squad.state.phase,b:window.__squad.state.boss,n:window.__squad.state.squad.n})')
     result=p.evaluate("({phase:window.__squad.state.phase,p:window.__squad.data.cyc[2],n:window.__squad.state.squad.n})")
     assert result['phase']=='won' and result['p']['maxL']==91,result
     p.locator('#resPrimary').tap()
     p.wait_for_function("window.__squad?.app.game().app.sceneSession?.occurrenceId==='narrative-scene:ending2'",timeout=20000)
+    p.locator('#storyVN .vn-bg').wait_for(state='visible')
+    capture('ending2')
     p.locator('#storyVN [data-vn=skip]').tap()
+    order=[]
+    for _ in range(45):
+        p.wait_for_timeout(500)
+        if p.locator('#storyVN [data-vn=skip]').is_visible():
+            order.append(p.evaluate("window.__squad.app.game().app.sceneSession.occurrenceId.split(':')[1]"))
+            capture(order[-1])
+            p.locator('#storyVN [data-vn=skip]').tap()
+        elif p.locator('#joinSkip').is_visible():p.locator('#joinSkip').tap()
+        elif p.locator('#joinConfirm').is_visible():
+            order.append('card-'+p.locator('#scrJoin').get_attribute('data-id'))
+            capture(order[-1])
+            p.locator('#joinConfirm').tap()
+        elif p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()
+        elif 'card-eutteum' in order and (result['p']['stars']['90']!=3 or 'card-click' in order):break
+    print(order)
+    assert order.index('c2_unlock_endless')<order.index('br_eutteum_join')<order.index('card-eutteum'),order
+    if result['p']['stars']['90']==3:assert order.index('br_click_join')<order.index('card-click'),order
     expect(p.locator('#scrEnding')).to_be_visible(timeout=20000)
     assert p.evaluate("window.__squad.data.endSeen")==2
     expect(p.locator('#endNext')).to_have_text('마을로')
     p.locator('#endNext').tap()
+    # Fixture clears can leave unrelated unlock notices waiting for the first village visit.
+    # Acknowledge only those notices, never a story or join overlay.
+    p.add_locator_handler(p.locator('#scrNotice'), lambda: p.locator('#scrNotice button:visible').last.tap())
     p.locator('#btnTownMenu').tap()
     p.locator('#btnSet').tap()
     p.locator('#bkMake').tap()

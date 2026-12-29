@@ -16,7 +16,7 @@ import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
-import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
+import { FESTIVAL_CART, PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
@@ -2759,6 +2759,9 @@ export function createRenderer(cvs, opt = {}) {
           burst(e.x,2.6,e.z-.8,lowFx()?8:26,bfx().dust,6.5,5.5,.8);
           crackAt(e.x,e.z-.4,3.2);shake(.62);screenFlash(.14,'255,240,205');
           break;
+        case 'bossRetreat':
+          bossDeath = { t0: time, retreat: true };
+          break;
         case 'bossDead':
           bossDeath = { t0: time, x: e.x, z: e.z, n: 0 };
           fx('glow', e.x, 3, e.z - 0.5, 0.5, { col: '#FFFFFF', r: 7 });
@@ -4650,7 +4653,7 @@ export function createRenderer(cvs, opt = {}) {
     const skin = skinOf(base, curBid), bs = atlas.has(skin) ? skin : base;
     const candidate = previewBodyOf(b?.def);
     const body = candidate?.sheet || (mid ? bs : bossBody(s, bs));
-    return { mid, bs, candidate, body, parade: body === PARADE_BOSS, px: candidate ? null : pixelReady(pixelGrid?.bosses[bossArtId(b)]) };
+    return { mid, bs, candidate, body, parade: body === PARADE_BOSS || body === FESTIVAL_CART, px: candidate ? null : pixelReady(pixelGrid?.bosses[bossArtId(b)]) };
   }
   function previewBossPose(s,b,roles) {
     const P = FR.boss;
@@ -4706,7 +4709,9 @@ export function createRenderer(cvs, opt = {}) {
     if (bossDeath) {
       const t = time - bossDeath.t0;
       if (t > 1.15) return;
-      if (t < 0.8 && (f60 & 2)) x += 0.12;
+      if (bossDeath.retreat) {
+        if (!reduce) z += 36 * t * t;
+      } else if (t < 0.8 && (f60 & 2)) x += 0.12;
     }
     if (!project(view, x, 0, z)) return;
     const interrupt = b.chargeInterrupt ?? b.push ?? (b.dash && !b.dash.go ? {need:b.dash.need,damage:b.dash.hp0-b.hp} : null);
@@ -4747,7 +4752,7 @@ export function createRenderer(cvs, opt = {}) {
         glow(px, P.y, 3.6 * P.s, 1.2 * P.s, '#FF7A45', 0.45 + 0.15 * pu);
         if (!lowFx()) for (let k = beats(10); k > 0; k--) part(b.x + (Math.random() - 0.5) * 5.5, 0.1, z + (Math.random() - 0.5) * 1.5, (Math.random() - 0.5) * 0.5, 2 + Math.random() * 2.5, 0, 0.9, k & 1 ? '#FFB347' : '#FF5A3C', 1, -0.6);
       }
-    } else if (bossDeath && !reduce) {
+    } else if (bossDeath && !bossDeath.retreat && !reduce) {
       // 쓰러지는 중: 몸에서 빛살이 뻗어 나온다(길어지고 천천히 돈다), 마지막 터짐 직전에 가장 밝다
       const t = time - bossDeath.t0, k = Math.min(1, t / 1.0);
       rays(px, py - 3 * P.s, 10, 1.2 * P.s, (2.5 + 9 * k) * P.s, time * 0.9, '#FFF4B0', 0.35 + 0.5 * k);
@@ -4757,9 +4762,9 @@ export function createRenderer(cvs, opt = {}) {
       : candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
     // 피격: 흰 실루엣을 반투명(72%)으로 덧칠, 0.34초에 한 번. 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
-    const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.hp / b.max, dt0) : fr;
+    const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.def === 'bboss:parade' ? 1 : b.hp / b.max, dt0) : fr;
     if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
-    const white = b.hp > 0 ? flashBoss.on(b.decoy ? -1000 - b.id : -1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
+    const white = b.hp > 0 ? flashBoss.on(b.decoy ? -1000 - b.id : -1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && !bossDeath.retreat && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
     // A loaded HD3 boss keeps its identity in every state. Until authored
     // action poses arrive, use planted/held frames and collapse the same
@@ -4767,7 +4772,7 @@ export function createRenderer(cvs, opt = {}) {
     notePixel(pxBoss);
     const heldBoss = fr>=4 || !walking || b.slam;
     const duelPose = duelFrame(s, b);
-    const nativeBossFrame = b.hp<=0 ? 0 : duelPose !== null && !chargePose ? duelPose : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
+    const nativeBossFrame = bossDeath?.retreat && !reduce ? ((dt0*12)|0)&7 : b.hp<=0 ? 0 : duelPose !== null && !chargePose ? duelPose : chargePose?.travelling ? ((s.t*20)|0)&7 : chargePose ? 0 : b.dash?.go ? ((s.t*16)|0)&7
       : heldBoss ? (fr===5?4:fr===4?2:0) : ((s.t*8)|0)&7;
     const bossSource=pxBoss?hdSrc.get(pxBoss):null;
     // Do not normalize native art against legacy sheets or ink height. Preserve pose and planted feet.
@@ -4776,7 +4781,7 @@ export function createRenderer(cvs, opt = {}) {
     const nativeBossScale = b.rest === undefined ? 1 : Math.max(clamp(P.s / 17, 1, 1.9), bossNearScale(s.squad.z - view.camZ, z - view.camZ));
     const footOffset = bossSource?.inkBottom?.[nativeBossFrame] ?? 0;
     const nativeBossY = py - footOffset*nativeBossScale;
-    const collapse = !reduce&&b.hp<=0&&bossDeath ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
+    const collapse = !reduce&&b.hp<=0&&bossDeath&&!bossDeath.retreat ? Math.max(.36,1-Math.max(0,(dt0-.16)/.85)*.64) : (chargePose?.squash ?? 1);
     // Animate the held body around the same foot anchor; the hit/attack pose is unchanged.
     const breath=bossIdleBreath(s.t,b,{active:s.phase==='run'||s.phase==='arena',reduced:reduce,charge:!!chargePose});
     const scaleY=collapse*(1+breath), scaleX=1-breath*.45;
@@ -4830,7 +4835,7 @@ export function createRenderer(cvs, opt = {}) {
     // 분노: 머리에서 김(초당 12번, 화면 주사율과 상관없이)
     if (b.enraged && b.hp > 0) for (let k = beats(12); k > 0; k--) part(b.x + (Math.random() - 0.5) * 2.5, 6.2, z, (Math.random() - 0.5) * 0.6, 1.5, 0, 0.7, bfx().steam.c, 1, -1, bfx().steam.spr);
     // 쓰러지는 중: 연기 연쇄 + 코인 비
-    if (bossDeath) {
+    if (bossDeath && !bossDeath.retreat) {
       const t = time - bossDeath.t0;
       const want2 = Math.floor(t / 0.11);
       while (bossDeath.n < Math.min(9, want2)) {

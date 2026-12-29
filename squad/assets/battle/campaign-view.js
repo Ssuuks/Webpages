@@ -243,10 +243,12 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
     if(liveStep)for(const shot of screen.spits)if(shot.shell&&!oldCannon.has(shot.id)&&Number.isFinite(shot.sx))ev.push({t:'foeCannonFire',x:shot.sx,z:shot.sz});
     if(liveStep)for(const g of screen.folk??[])if(g.state==='join'&&g.tick===oldTick)ev.push({t:'folkJoin',n:g.n,x:g.x,z:g.z});
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
-    // A boss defeat always gets the existing victory burst, including named encounters.
-    // The story can still bring the same character back; this event only drives presentation.
-    if(oldPhase==='arena'&&p.phase==='won'&&p.cause==='boss'&&screen.boss?.dead)
-      ev.push({t:'bossDead',x:screen.boss.x,z:screen.boss.z});
+    // Winning the chase leaves the bear and the first cart intact for their next appearance.
+    if(oldPhase==='arena'&&p.phase==='won'&&p.cause==='boss'&&screen.boss?.dead){
+      const retreat=screen.cyc===2 && !screen.endless && screen.mode!=='raid' &&
+        ['bboss:park','bboss:parade'].includes(screen.boss.def);
+      ev.push({t:retreat?'bossRetreat':'bossDead',x:screen.boss.x,z:screen.boss.z});
+    }
     if(oldPhase!=='lost'&&p.phase==='lost')ev.push({t:'lose'});
     if(foeHits)ev.push({t:'foeHit',n:foeHits});
     if(p.boss&&!p.boss.down)for(const t of p.telegraphs)if(t.source==='boss'){

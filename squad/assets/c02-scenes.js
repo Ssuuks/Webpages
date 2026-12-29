@@ -29,6 +29,8 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
       // village, until the next stage is cleared.
       const rules=endless
         ?[eq('trigger-event',ENDLESS_PREP),clear(L)]
+        :scene.joins&&scene.after==='ending2'
+        ?[eq('trigger-event','join:'+scene.joins),{kind:'fact',fact:{kind:'member-owned',id:'mate:'+scene.joins}}]
         :scene.joins
         ?[{kind:'any',children:[eq('trigger-event','join:'+scene.joins),{kind:'all',children:[eq('trigger-event',TOWN_VISIT),
           {kind:'fact',fact:{kind:'member-owned',id:'mate:'+scene.joins}},clear(L),{...clear(L+1),op:'lt'}]}]}]
@@ -37,7 +39,10 @@ export function c02NarrativeDefinitions(regions=C02_PREVIEW_REGIONS){
         :[eq('trigger-cycle',2),card?eq('trigger-level',L):clear(L)];
       const batch=region.id+':'+trigger+':'+L;
       // Town talk belongs to its region: once the region is over it no longer queues up.
-      if(scene.optional)rules.push({...clear(end),op:'lt'});
+      if(scene.optional) {
+        const cutoff=region.scenes.find(s=>s.phase==='preBoss'&&s.afterStage>scene.afterStage&&s.id==='c02p06_cart');
+        rules.push({...clear(cutoff?start+cutoff.afterStage-2:end),op:'lt'});
+      }
       const previous=scene.after;
       if(previous&&batches.get(previous)!==batch)rules.push({kind:'fact',fact:{kind:'scene-seen',id:vnId(previous)}});
       batches.set(scene.id,batch);

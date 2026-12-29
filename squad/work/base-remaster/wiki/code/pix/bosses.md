@@ -18,11 +18,13 @@
 | `box` |  |  |  |
 | `canvas` |  |  | 붓: 팔레트 글자 격자에 그린다 ---------------- F(도형, 색) = 새 부분(바깥 1px 테두리 K + 채우기) |
 | `cap` |  |  | 굵은 선(끝이 둥근 막대): 굵기 r0 → r1 |
+| `cartFrames` |  |  |  |
 | `cityCrown` |  |  |  |
 | `club` |  |  | 도깨비 방망이: 손잡이 끝(ax, ay) → 머리(bx, by) |
 | `cut` |  |  |  |
 | `eliteCrown` |  |  |  |
 | `ell` |  |  | 도형: { x0, y0, x1, y1, in(x, y) } — 픽셀 가운데(x + 0.5)로 판단(raster.js ell과 같다) |
+| `finalCart` |  |  | V04 is a single authored cell |
 | `foreman` |  |  |  |
 | `furCap` |  |  | 털 팔(굵은 막대 + 바깥 가장자리 지그재그 털): 어깨(ax, ay) → 손(bx, by), sd = 바깥쪽 |
 | `fuzz` |  |  | 털 공: 둘레에 뾰족한 털 n개(길이 len), ph = 털 위상(걷기마다 조금씩 돌려 털이 살랑인다) |
@@ -70,4 +72,5 @@
 | `BOSS_SKIN` | 공개 |  | 지역 → 보스 시트(art.js SKIN(bid).boss) |
 | `BOSS_TIER` | 공개 |  | 등급(core.js levelTag: hard = 5의 배수, super = 10의 배수) |
 | `BOSS_W` | 공개 |  |  |
+| `FESTIVAL_CART` | 공개 |  |  |
 | `PARADE_BOSS` | 공개 |  |  |

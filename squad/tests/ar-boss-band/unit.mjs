@@ -1,4 +1,5 @@
 // The boss entrance band must show the boss that stands on the road: same art choice, its own words, its own grade.
+import {bossLookOf,BOSS_LOOKS,PARADE_BOSS,FESTIVAL_CART} from '../../assets/pix/bosses.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -26,9 +27,14 @@ const ENDLESS_LINES={desert:'내 방망이 맛 좀 볼래?',snow:'교대가 올 
 
 test('every boss that can appear has the dot art the band and the road share',()=>{
   const {bosses}=createNativePixelGrid();
-  assert.equal(shown.size,20);
+  assert.equal(shown.size,21);
   for(const def of shown){
-    if(def===C02_FINAL_BOSS)continue;   // its only art is the parade sheet, used by both
+    if(def===C02_FINAL_BOSS || def==='bboss:parade'){
+      const sheet=bossLookOf({cyc:2,bossId:def},'park');
+      assert.equal(sheet,def===C02_FINAL_BOSS?PARADE_BOSS:FESTIVAL_CART);
+      assert.ok(BOSS_LOOKS[sheet].frames.length>=5);
+      continue;
+    }
     const {look}=content.battle.require('bboss',def).data;
     const id=bossArtId({def,look});
     assert.ok(bosses[id],`${def}: no art registered for ${id}`);
@@ -69,6 +75,7 @@ test('both chapters share the shouted entrance line; endless and raids keep the 
   for(const L of range(C02_LEVELS)){
     const def=c02StageAt(L).bossId,band=bossBand(2,L,'',def);
     if(isMidBossDef(def))assert.deepEqual([band.title,band.line],['지역 수문장',''],'C02 L'+L);
+    else if(def==='bboss:parade')assert.deepEqual([band.name,band.line],['퍼레이드 차','']);
     else if(def!==C02_FINAL_BOSS){
       const {boss}=BIOMES.find(b=>'bboss:'+b.id===def);
       assert.deepEqual([band.name,band.line],[boss.name,boss.shout??boss.line],'C02 L'+L);

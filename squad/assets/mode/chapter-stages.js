@@ -25,7 +25,7 @@ export function chapterStageCandidates(region,chapterOffset=0,{finaleBossId}={})
   return Object.freeze(Array.from({length:n},(_,i)=>{
     const last=i===n-1,finale=last&&isFinale,blocked=finale&&!finaleBossId;
     return Object.freeze({id:region.id+':'+(i+1),chapterLevel:chapterOffset+i+1,local:i+1,mapId:region.mapId,
-      sourceLevel:blocked?null:finale?levels.at(-1):last?named:roadDonors[i],bossId:blocked?null:finale?finaleBossId:last?'bboss:'+region.mapId:mid,
+      sourceLevel:blocked?null:finale?levels.at(-1):last?named:roadDonors[i],bossId:blocked?null:finale?finaleBossId:last?'bboss:'+region.mapId:region.encounters?.[i+1]??mid,
       status:blocked?'blocked':'candidate'});
   }));
 }

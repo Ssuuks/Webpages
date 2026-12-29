@@ -920,7 +920,7 @@ location: "광장 board 또는 talk2; 실제 도착 가능한 안전한 지상 �
 cast: ["nabi","penguin"]
 purpose: "나비의 자발적 관심을 희귀한 관계 보상으로 표현; 귀찮음/잠 개그 반복 금지"
 conflictActionDecision: ["해당 실제 조건 또는 생활 상황 확인","방울이 반응","다음 행동 또는 관계의 의미 표현"]
-lines: [{"who":"narr","text":"방울이 나비가 앉은 자리의 담요를 개어 옆에 놓고 일어난다."},{"who":"nabi","text":"…방울."},{"who":"penguin","text":"네?"},{"who":"nabi","text":"오늘 뭐 있었어?"},{"who":"narr","text":"방울이 놀라 나비를 바라본다."},{"who":"penguin","text":"언니가 먼저 물어봤어요!"},{"who":"nabi","text":"…안 들려줄 거야?"},{"who":"penguin","text":"들려 드리죠! 잠깐만요, 어디부터 얘기하지?"}]
+lines: [{"who":"narr","text":"방울이 나비 옆의 담요를 개어 놓고 일어났다."},{"who":"nabi","text":"…방울."},{"who":"penguin","text":"네?"},{"who":"nabi","text":"오늘 뭐 있었어?"},{"who":"narr","text":"방울이 눈을 크게 떴다."},{"who":"penguin","text":"언니가 먼저 물어봤어요!"},{"who":"nabi","text":"…안 들려줄 거야?"},{"who":"penguin","text":"들려 드리죠! 잠깐만요, 어디부터 얘기하지?"}]
 cue: "기존 초상 및 지문 우선; 신규 동작·소품은 UX 후보"
 estimatedReadingSeconds: 13
 skipReplay: "선택 표시·스킵; 다시보기 읽기 전용 후보. 소유/보상/인연/저장/진행 변경 없음"

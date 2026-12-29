@@ -1659,6 +1659,7 @@ function continueSceneRoute(fallback) {
     if(presentedSceneRouteId===id)presentedSceneRouteId=null;
     // A quick continuation must not launch until the authored route is durably acknowledged.
     if(directCard){fallback();return;}
+    if(route.kind==='ending-ack' && route.cycle===2) finishChapterTwo();
     // A hub is the boot fallback. Finish its saved marker before entering
     // another story (for example, an ending after the result screen).
     if(route.kind==='hub'){
@@ -1822,6 +1823,9 @@ function setJoinDetails(show, focus = true) {
 function openJoin(id, {storyReady=false} = {}) {
   const el = $('scrJoin'), receipt = BR.pendingAcquisitions(data).find(x => x.id === id);
   if (!receipt || !el.hidden || !HEROES[id]) return false;
+  // Both receipts can be waiting together. Finish the search introduction before either join scene.
+  if (!storyReady && (id === 'eutteum' || id === 'click') && !endlessEntered(data) &&
+      story.playWhere({kind:'event', event:TOWN_UNLOCK, only:'narrative-scene:c2_unlock_endless'}, () => openJoin(id))) return true;
   // Mungchi's clip belongs to the authored VN, not the receipt UI.
   // The ordinary card continues to own acknowledgement.
   if (!storyReady &&
@@ -2001,6 +2005,19 @@ async function openEndingScreen(c) {
   const endingResult = await act({ type: 'campaign.ending', cycle: c });
   if (mode !== 'ending') return false;
   if (firstEnding && endingResult.ok) townTalked = false;   // 엔딩을 보고 돌아가는 것도 귀환이다(앱을 다시 켜서 본 엔딩 포함)
+  // A routed ending must release its persisted marker before the next story can be queued.
+  if (c === 2 && endingResult.ok) {
+    if (!app.game().app.sceneRoute) finishChapterTwo();
+  } else showEndingSummary(c, firstEnding && endingResult.ok);
+  return endingResult.ok;
+}
+function finishChapterTwo() {
+  const receipt = newlyEarned().find(id => id === 'eutteum' || id === 'click');
+  if (receipt && openJoin(receipt)) { joinAfter = finishChapterTwo; return; }
+  showEndingSummary(2, true);
+}
+function showEndingSummary(c, rewarded) {
+  mode = 'ending';
   $('endTitle').textContent = c > 1 ? `${cycName(c)} 완료!` : '작전 완료!';
   $('endLine').textContent = c > 1 ? `마지막 퍼레이드를 마치고 마을로 돌아왔어요.` : '대왕 곰곰이를 물리치고 여섯 지역을 모두 되찾았어요!';
   const st = data.stats;
@@ -2010,8 +2027,8 @@ async function openEndingScreen(c) {
     ['잡은 보스', `${st.bossKills | 0}`],
     ['최대 병력', `${fmtN(Math.floor(st.maxN) || 0)}명`],
   ];
-  if(c===1 && firstEnding && endingResult.ok)lines.push(['새 탄종 열림','관통탄 · 으뜸의 선물']);
-  if(c===2 && firstEnding && endingResult.ok){
+  if(c===1 && rewarded)lines.push(['새 탄종 열림','관통탄 · 으뜸의 선물']);
+  if(c===2 && rewarded){
     if(ownedHero('eutteum') && canSup(data,'eutteum'))lines.push(['으뜸 합류','대장 · 지원']);
     if(ownedHero('click'))lines.push(['딸깍 · 전 판 ★★★','대장']);
   }
@@ -2031,7 +2048,6 @@ async function openEndingScreen(c) {
   show('scrEnding');
   armHistory();
   sfx.win();
-  return endingResult.ok;
 }
 /* 엔딩을 아직 못 본 끝낸 회차가 있으면(예전에 L60을 넘긴 저장, 결과 화면에서 바로 나간 판) 첫 화면에서 한 번 보여 준다 */
 function pendingEnding() {
@@ -2630,7 +2646,9 @@ function fillCard(L) {
   $('cardNew').textContent = cardNews(runCycle===1?c01News(L):'') || TAG_LINE[tg.tag] || (!hasTags() && L % 5 === 0 ? '강한 보스가 기다려요' : '');
   const newUnit = runCycle===1?UNIT_IDS.find((k) => UNITS[k].unlock === L):null;
   const bb = b.boss;
-  const band = bb ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null;
+  const hiddenCart = runCycle === 2 && ['bboss:parade','bboss:last-parade'].includes(c02StageAt(L)?.bossId)
+    && !data.story?.seen?.includes('narrative-scene:c02p06_cart');
+  const band = bb && !hiddenCart ? bossBand(runCycle, L, tg.tag, runCycle===2 ? c02StageAt(L).bossId : null) : null;
   const boss = $('cardBoss');
   boss.replaceChildren();
   if (band) {
@@ -4911,6 +4929,10 @@ function handleEvents(ev) {
       case 'field': sfx.power(1); vibe(25); toast('야전 병원 · 치료된 병사가 손실을 막았어요 (구간마다 한 번)', 1800); break;   // 24절 치료 + 의무병
       case 'bossPhase': setBossPats(); toast(`대왕이 ${josa(e.fresh.map((k) => patName(k)).join(' · '), '을', '를')} 꺼내요`, 1400); break;   // 대왕 문턱(23.4): 새 패턴 아이콘이 밝아진다
       case 'enrage': $('bossBar').classList.add('rage'); sfx.enrage(); vibe([30, 40, 30, 40, 60]); if (music) music.setMood(1, true); break;
+      case 'bossRetreat':
+        sfx.win(); vibe(40);
+        if (music) music.setMood(0.3, false);
+        break;
       case 'bossDead':
         // 격파: 연쇄 폭발 → 큰 폭발 → 팡파르(sfx.bossDead, 3초 남짓). 보스 곡은 그동안 낮췄다가, 무한모드는 다음 구간 곡으로·캠페인은 결과 화면 곡으로 넘어간다
         sfx.bossDead(); vibe([40, 60, 80, 60, 160]); slow(0.25, 1200);
@@ -5809,7 +5831,7 @@ on('cycPrev', () => { sfx.click(); levelsCycle--; renderLevels(); $('mapScroll')
 on('cycNext', () => { sfx.click(); levelsCycle++; renderLevels(); $('mapScroll').scrollTop=0; });
 on('btnEndless', () => { if (!modalOpen() && endlessMapOpen()) fieldView.openDawn(); });
 on('pickReroll', () => rerollPick());
-on('endNext', () => { sfx.click(); mode='title'; if(endingCycle===1)startCycle(2);else goTitle(true); });
+on('endNext', () => { sfx.click(); mode='title'; if(endingCycle===1)startCycle(2);else { townTalked=true; unlockOwed=false; goTitle(true); } });
 on('endEndless', () => { sfx.click(); mode = 'title'; goTitle(); tryEndless(); });
 on('endMenu', () => { sfx.click(); goTitle(); });
 on('infoOk', () => { sfx.click(); closeInfo(); });

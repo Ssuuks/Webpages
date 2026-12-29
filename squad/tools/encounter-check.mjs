@@ -51,14 +51,14 @@ export function roadThreatX(v,desired){
   for(let x=-4.5;x<=4.5;x+=.5)if(score(x)<score(best))best=x;
   return best;
 }
-export function runEncounter(game,L,{chapter=2,gear='high',team='plain',hero='mungchi',seed=1,weapon='rifle',dodgeLeap=false,dodgeGimmicks=false,level=game.level(L,chapter)}={}){
+export function runEncounter(game,L,{chapter=2,gear='high',team='plain',hero='mungchi',seed=1,weapon='rifle',dodgeLeap=false,dodgeGimmicks=false,hold=null,level=game.level(L,chapter)}={}){
   const {core}=game,{start,fire,lv}=typeof gear==='string'?GEAR[gear]:gear,{ammo,supports,unit}=typeof team==='string'?TEAMS[team](hero):team,par=core.parFor(level),goals=core.starGoals(par,level),duel=arenaBot({react:.5,miss:.25,seed});
   const s=game.create({content:game.content,level,runId:'encounter:'+L,biome:level.mapId??game.biomeOf(L).id,bossGap:core.BOSS_GAP,star3Troops:goals.three,start,fire,weapon,growthV3:game.growthV3Stage(L,chapter),spitLead:true,troopPromotion:true,
     hero:{id:hero,lv,charge:35},supports:supports.map(id=>({id,lv:Math.max(1,lv-2)})),...(ammo?{ammo:[{id:ammo}]}:{}),traceFoes:true});
   let tx=0,arena=0,from=0,grown=0,empty=0,hush=0,run=0,fight=0,near=0,touch=0,passed=0,acts=0,casts=0,targets=0;const hurt={},boss={},dist=[],roadDamage={};
   while(!s.result()&&s.view().tick<60*220){
     const v=s.view(),duelNow=v.phase==='arena',z=v.squad.z;
-    if(duelNow){if(!from){arena=v.n;from=v.tick;grown=v.growth?.bonusPct??0;Object.assign(roadDamage,s.checkpoint().battle.stats.damage);}tx=duel(v);}
+    if(duelNow){if(!from){arena=v.n;from=v.tick;grown=v.growth?.bonusPct??0;Object.assign(roadDamage,s.checkpoint().battle.stats.damage);}tx=hold??duel(v);}
     else{
       if(v.tick%15===0)tx=roadX(level,v,unit);
       if(dodgeLeap){

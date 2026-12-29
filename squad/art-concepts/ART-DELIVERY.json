@@ -46421,6 +46421,14 @@
       "source": "delivery:ap-vn.bg.p06-entrance.8ac69f2cf915"
     },
     {
+      "id": "product.assets.town.story-p06-parade-v01",
+      "source": "current:assets/town/story-p06-parade-v01.webp"
+    },
+    {
+      "id": "product.assets.town.story-p06-parade-v04",
+      "source": "current:assets/town/story-p06-parade-v04.webp"
+    },
+    {
       "id": "product.assets.town.story-p06-plaza",
       "source": "delivery:ap-vn.bg.p06-plaza.0165fe8a7aaf"
     },

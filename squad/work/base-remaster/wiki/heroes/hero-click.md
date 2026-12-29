@@ -55,8 +55,8 @@ hd3_status: "제품 HD3 등록"
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
 - [C02-P01](../objects/phases/c02-p01.md) (3장면) · `c02p01_crossing` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P04](../objects/phases/c02-p04.md) (1장면) · `br_click_pair_puppy_01` · [원고](../../cast/click.md)
-- [C02-P05](../objects/phases/c02-p05.md) (2장면) · `c02p05_depart` · [원고](../../../../lore/SCENARIO.md)
-- [C02-P06](../objects/phases/c02-p06.md) (4장면) · `chief56` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P05](../objects/phases/c02-p05.md) (1장면) · `c02p05_depart` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P06](../objects/phases/c02-p06.md) (5장면) · `br_click_pair_penguin_01` · [원고](../../cast/click.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 

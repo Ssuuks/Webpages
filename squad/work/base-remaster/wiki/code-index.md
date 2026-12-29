@@ -207,6 +207,7 @@
 - [heroines.js](code/pix/heroines.md) — 영웅 세 명(미소녀) — 뒷모습 16×20 시트와 얼굴 30×30
 - [matrix.js](code/pix/matrix.md) — Decode a fixed-size, preoutlined palette matrix once into the existing HD atlas source
 - [obstacles.js](code/pix/obstacles.md) — 무한모드 2단계 장애물 도트(단계 해금 기획서 4절): 폭발 드럼통(선 통 · 굴러오는 누운 통) · 낙석 바위 · 지뢰 · 방패 정예의 방패
+- [parade-v04.js](code/pix/parade-v04.md) — BT-ART-07/final-boss/parade-final-v04-candidate.png, lossless 108×104 atlas grid
 - [pets.js](code/pix/pets.md) — 펫 도트(ENDGAME.md 6절): 지역마다 한 마리, 여섯 마리
 - [raster.js](code/pix/raster.md) — 도트 래스터 — DOM 없는 색 격자
 - [townprops.js](code/pix/townprops.md) — 마을 소품 도트(단계 1.6) — DOM 없는 래스터(색은 '#rrggbb'만)

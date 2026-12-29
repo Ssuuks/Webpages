@@ -1,4 +1,4 @@
-import {c02RegionAt} from './c02.js';
+import {C02_FINAL_BOSS,c02RegionAt} from './c02.js';
 /* 이야기 셈(STORY.md 3.4 · 6.4 · 9 · 10.4 — PLAN.md 단계 2). DOM 없이 셈만 — 글은 story.js, 화면은 storyview.js.
    장면이 '지금 나올 차례인가'는 저장에서 셈한다(본 장면 story.seen에 없고, 때가 지났으면 차례). 그래서 탭을 닫아도 다음 기회에 이어서 나온다.
    주민 명부는 저장한 것이 '그 레벨을 처음 깬 대장'(roll) 하나뿐이고 이름 · 곳 · 침식 단계 · 깨운 길 · 맡은 일 · 한 줄은 시드(회차 · 레벨)로 셈한다 — 같은 저장에서 늘 같다.
@@ -48,10 +48,11 @@ export function bossBand(cycle, L, tag = '', def = null, outsideCampaign = false
   if(cycle===2&&!outsideCampaign){
     const region=c02RegionAt(L);
     if(!region)return null;
-    const id=def??(L===region.end?'bboss:'+region.mapId:c1BossDef(levelAt(BIOMES.findIndex(b=>b.id===region.mapId),1),1));
+    const id=def??region.encounters?.[L-region.start+1]??(L===region.end?(region.mapId==='park'?C02_FINAL_BOSS:'bboss:'+region.mapId):c1BossDef(levelAt(BIOMES.findIndex(b=>b.id===region.mapId),1),1));
     const mid=midBossLabel(id);
     if(mid)return {name:mid,kind:'중간보스',title:'지역 수문장',line:''};
-    if(L===region.end&&region.mapId==='park')return {name:'마지막 퍼레이드 차',title:'놀이공원의 마지막 행렬',line:'마지막 퍼레이드가 시작됩니다~'};
+    if(id==='bboss:parade')return {name:'퍼레이드 차',title:'놀이공원의 꽃수레',line:''};
+    if(id===C02_FINAL_BOSS)return {name:'마지막 퍼레이드 차',title:'놀이공원의 마지막 행렬',line:'……잠시만 기다려 주십시오.'};
     const boss=BIOMES.find(b=>b.id===region.mapId)?.boss;
     return boss?{...boss,line:campaignLine(boss)}:null;
   }

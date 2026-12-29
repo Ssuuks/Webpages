@@ -10,7 +10,7 @@
 - 30세 여성(사고 당시 27세), 운영형, 매표소·기념품 가게 직원, 뭉치 옛 동료, C1-P06 NPC 발견만, C1 종료 이후 마을 정착·꾸미기 상점 후보, C2 전투 지급(정확한 앵커 미정). 갈색 웨이브 양갈래·분홍 리본·버건디 모자/유니폼·크림 재킷, 동전 지갑과 입장권, 밝은 SD 실루엣. 사용자가 지정한 현 그림을 유지. 가족/배우자 신설 없음. 본편에서의 반응·반복 장치·페어는 문서 끝 [본편 캐릭터성·코미디 운용](#본편-캐릭터성코미디-운용-2026-12-20-사용자-방향) 절을 따른다.
 - 해요체, 단골님(뭉치에게는 옛 동료 반말 허용). 동전 세기의 순수한 즐거움, 무엇이든 가격을 매기는 버릇, 능숙한 흥정·물자 분류·고객 기억, 자신의 보물을 끔찍하게 아낀다. 영리하고 실무에 유능하다. 웃음의 종류는 기본 환한 웃음/돈 앞의 반짝임/의미심장한 웃음/드문 무표정. 무조건 웃거나 질투만 하지 않는다.
 - 초반 돈 60/집착 40, 후반 반대의 연기 가이드(실제 수치 아님). 인연1 청구서→2 동전 이름→3 매출 대신 방문 횟수→4 돈보다 사람의 귀환이 중요하다는 진심 어린 성장→5 일기·사진·기념품 수집의 반전. 돈을 좋아하는 성격과 보급 실무는 유지하되 개인적인 셈의 대상만 바뀐다. 직접적인 독점/소유권 선언보다 정상적인 말과 과도한 수집의 불일치로 광기를 암시한다. 인연4는 감동, 인연5는 평소의 환한 미소와 밝은 분위기 유지. 실제 감시·촬영·기록 기능·폭력·자유 박탈·거래 강요 없음. 지휘관의 나이·성별·연애 확정 금지. 기존 우정/신뢰 계약 유지.
-- 편집자용 사실: 3년 전 축제 마지막 날의 표를 팔았고 손님 얼굴의 기억 일부가 남아 있다. 끝난 영업을 계속하는 행동은 침식된 현실 인식이며 돈에 대한 애정 자체는 본래 성격이다. C1에서는 돈 아닌 물건을 돈이라고 부르거나 괴생물체도 손님인 듯 말하는 짧은 대사로 코미디와 위화감을 동시에 남긴다. C1 종료 무렵 현실 인식 회복을 짧게 보여 주되 본래 수전노·수집벽·집착은 유지한다. 괴생물체의 지성·언어·경제 체계나 침식의 진상을 새로 확정하지 않는다. 정식 상점은 아직 열지 않고 계산에 능숙한 모습과 어긋난 현실 인식을 대비시키되 희생자·사고를 웃음 소재로 삼지 않는다. C2의 마지막 표 고백 및 기존 인연 원문·가드는 유지한다. 침식을 정신질환 진단·악의·거래 기능/능력치 페널티로 설명하지 않는다. 판매가 사고 원인이라는 죄책감/고의 은폐/신규 희생자/부채/가족 없음. 3년 전 사고 및 최초 침식→사고 이후 초기 증상→1년 전 폐쇄→반년 전 대침식→현재; 개인이 모든 인과를 안다고 가정하지 않는다. confession 이전 하루 이름/약속/얼굴 금지. ending1 뒤 마지막 표 고백, prologue2 방송 인지, lastline/tape5/chief56 및 두 엔딩 보존. 기억을 배웅하는 메인은 총괄 소유.
+- 편집자용 사실: 3년 전 축제 마지막 날의 표를 팔았고 손님 얼굴의 기억 일부가 남아 있다. 끝난 영업을 계속하는 행동은 침식된 현실 인식이며 돈에 대한 애정 자체는 본래 성격이다. C1에서는 돈 아닌 물건을 돈이라고 부르거나 괴생물체도 손님인 듯 말하는 짧은 대사로 코미디와 위화감을 동시에 남긴다. C1 종료 무렵 현실 인식 회복을 짧게 보여 주되 본래 수전노·수집벽·집착은 유지한다. 괴생물체의 지성·언어·경제 체계나 침식의 진상을 새로 확정하지 않는다. 정식 상점은 아직 열지 않고 계산에 능숙한 모습과 어긋난 현실 인식을 대비시키되 희생자·사고를 웃음 소재로 삼지 않는다. C2의 마지막 표 고백 및 기존 인연 원문·가드는 유지한다. 침식을 정신질환 진단·악의·거래 기능/능력치 페널티로 설명하지 않는다. 판매가 사고 원인이라는 죄책감/고의 은폐/신규 희생자/부채/가족 없음. 3년 전 사고 및 최초 침식→사고 이후 초기 증상→1년 전 폐쇄→반년 전 대침식→현재; 개인이 모든 인과를 안다고 가정하지 않는다. confession 이전 하루 이름/약속/얼굴 금지. ending1 뒤 마지막 표 고백, prologue2 방송 인지, deulkkak/tape5/chief56 및 두 엔딩 보존. 기억을 배웅하는 메인은 총괄 소유.
 - 차별성: 방울은 사람/소식 자체가 즐거우나 짤랑은 거래와 자신이 아끼는 대상에 선택적으로 열중. 보리는 지식/생물에, 짤랑은 소유물에 광적. 쪽지의 기록은 공적인 절차/회의, 짤랑은 개인 취향과 장사. 뭉치는 책임/용기, 모루는 승부/힘, 나비는 고요한 동행, 이슬은 자연/가족, 영차는 현장/털털함. 이들의 포옹·가족·지정석/따라가기·과도한 회의·자기희생을 그대로 반복하지 않는다. 승인 원고 8개 직접 수정 금지.
 
 ### 레퍼런스 연구 (2026-12-09, 공식/설문/팬 반응/창작 해석 구분)
@@ -213,7 +213,7 @@ owner: "puppy"
 status: "proposed"
 runtimeMapping: "BOND_LINES.puppy[3] 기존 위치/need 유지; 확장·compact·원문 중 한 형태"
 event: "bond_04"
-condition: "joined(puppy) AND syncBond 순서 p>=60 AND seen(lastline)"
+condition: "joined(puppy) AND syncBond 순서 p>=60 AND seen(deulkkak)"
 requiredJoins: ["puppy"]
 requiredSeen: ["ending1"]
 cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
@@ -1167,14 +1167,14 @@ canonRefs: ["CANON.md","TIMELINE.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_puppy_progress_07"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P04","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "puppy"
 status: "proposed"
 runtimeMapping: "신규 선택 반응 HOLD"
 event: "progress"
-condition: "joined(puppy) AND seen(lastline) AND 선택 반응/실제 현장 가능·비경보"
+condition: "joined(puppy) AND seen(deulkkak) AND 선택 반응/실제 현장 가능·비경보"
 requiredJoins: ["puppy"]
-requiredSeen: ["lastline"]
+requiredSeen: ["deulkkak"]
 cycleLStars: "기존 C2 maxL>63·실제 소유, 명시된 공개/회차 조건 유지"
 location: "광장/초상"
 cast: ["puppy"]

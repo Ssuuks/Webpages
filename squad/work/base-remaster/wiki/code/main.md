@@ -108,6 +108,7 @@
 | `fillResDmg` |  |  |  |
 | `finSum` |  |  | 최종 강화(57.7) 셋의 합 — 출격 카드 칩 '최종 +N' |
 | `finish` |  |  | 판 기록(P02): 확정된 정산의 run 사실을 앱 서비스가 커밋 뒤에 진단 기록으로 남긴다 |
+| `finishChapterTwo` |  |  |  |
 | `finishEndless` |  |  |  |
 | `finishNow` |  |  |  |
 | `finishRaid` |  |  | 방어전 · 복구전 종료(S04): 종료 사실을 보관함에 먼저 남기고 defense.terminal 한 번으로 확정 — 판내 파손과 영구 침식은 M03이 가른다 |
@@ -340,6 +341,7 @@
 | `showCampaignResult` |  |  |  |
 | `showDrop` |  |  |  |
 | `showEndgameNote` |  |  | 엔드게임이 생긴 것을 기존 플레이어(아직 엔딩 전)에게 한 번 알린다 |
+| `showEndingSummary` |  |  |  |
 | `showGuide` |  |  |  |
 | `showHudCoins` |  |  |  |
 | `showPairScene` |  |  |  |

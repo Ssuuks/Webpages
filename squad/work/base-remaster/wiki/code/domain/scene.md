@@ -20,7 +20,10 @@ N01: occurrence queue and active scene checkpoint candidate
 | `entry` |  |  |  |
 | `frames` |  |  |  |
 | `narrativeSceneId` | 공개 |  | 카탈로그 장면이 옛 장면을 대신하면 옛 ID를, 새 장면이면 자기 ID를 쓴다 |
+| `oldPark` |  |  | The retired city scene identifies saves from before the park encounters |
 | `openPast` |  |  |  |
+| `parkCatchup` |  |  | An old save may already be on the second encounter's card |
+| `parkLevel` |  |  |  |
 | `pending` |  |  |  |
 | `pendingRoute` |  |  |  |
 | `policy` |  |  |  |
