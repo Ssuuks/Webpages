@@ -1876,6 +1876,12 @@ export function createRenderer(cvs, opt = {}) {
   for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
   const fxs = [];
   for (let i = 0; i < 72; i++) fxs.push({ on: false });
+  // 짧은 연타는 부호별로 합산한다. 같은 자리에 여러 숫자를 겹쳐 띄우지 않는다.
+  const lostTroops = {n:0, at:-1}, returnedTroops = {n:0, at:-1};
+  function addTroopsLabel(label,n) {
+    if(time-label.at >= .5){label.n=0;label.at=time;}
+    label.n+=n;
+  }
   const floats = [];
   for (let i = 0; i < 18; i++) floats.push({ on: false });
   /* 역전(SIM 9): 빨간 게이트가 파랑으로 뒤집힌 칸 — 칸이 하얗게 번쩍이고(FLIP_FLASH초) 위에 '역전!'이 튀어 올랐다 사라진다(FLIP_T초) */
@@ -2087,6 +2093,7 @@ export function createRenderer(cvs, opt = {}) {
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
     for (const f of fxs) f.on = false;
+    lostTroops.at=returnedTroops.at=-1;
     for (const f of floats) f.on = false;
     for (const f of flies) f.on = false;
     for (const t of tracers) t.on = false;
@@ -2498,13 +2505,14 @@ export function createRenderer(cvs, opt = {}) {
           countTint = 1;
           if (e.why === 'crate') float(e.x, 2.4, e.z, '+' + e.n, '#DDF3FF', { icon: 'men', out: PANEL.good.out });
           break;
+        case 'recovered': addTroopsLabel(returnedTroops,e.n); break;
         case 'loss': {
           countTint = -1;
           // 붉은 기는 눈에 띄는 손실에만, 0.4초에 한 번(작은 손실이 이어져도 부대가 계속 빨갛지 않게)
           if (e.n >= Math.max(2, q.n * 0.02) && time - hurtAt > 0.4) { hurtAt = time; hurtSeed = (hurtSeed + 3) % 11; }
           // 못 부순 상자·철창에 부딪혀 잃은 병사: 상자 자리에 병사 아이콘과 '-n'(F4 — 무엇 때문에 잃었는지 보이게)
           if (e.cause === 'crate') float(e.x, 2.3, e.z, '-' + e.n, '#FFC2B3', { icon: 'men', out: PANEL.bad.out, life: 1.2 });
-          else if (e.cause !== 'gate' && e.n >= 2) float(q.x + (Math.random() < 0.5 ? -1 : 1) * (R + 0.4), 1.6, q.z, '-' + e.n, '#FFC2B3', { out: PANEL.bad.out, life: 0.8, vz: q.vz });
+          else if (e.cause !== 'gate') addTroopsLabel(lostTroops,e.n);
           if (e.n >= Math.max(5, q.n * 0.08)) shake(0.18);
           // 쓰러진 병사: 연기 + 철모가 튀어 오른다 — 다음 그리기에서 빠진 그림 자리에(빠진 그림이 없으면 몇 군데)
           pendingLoss += e.n;
@@ -3334,7 +3342,7 @@ export function createRenderer(cvs, opt = {}) {
   /* ---------- 게이트 ---------- */
   // Keep the two imminent readable rows above projectile VFX (nearest last).
   let foregroundGate=null,nextForegroundGate=null;
-  const gateLabels=[];
+  const gateLabels=[], wallLabels=[];
   function drawRow(s, row) {
     const q = s.squad;
     const dz = row.z - q.z;
@@ -3823,8 +3831,10 @@ export function createRenderer(cvs, opt = {}) {
     }
     const mx = (face.ax + face.bx) / 2;
     const t = hideNum(s, p) ? '?' : String(Math.max(1, Math.ceil(p.hp)));
-    const big = h > 14 && font.measure(t, 'big') <= w - 2;
-    if (big || font.measure(t, 'small') <= w) font.draw(ctx, t, mx, face.ay - h * 0.22 - 1, { size: big ? 'big' : 'small' });
+    // 탄과 불꽃이 숫자를 덮지 않게 게이트와 같은 단계에서 그린다.
+    const size = h > 14 && font.measure(t, 'big') <= w - 2 ? 'big' : 'small';
+    const width = font.measure(t, size);
+    if (width <= w - 2) wallLabels.push({t, size, x:mx, y:face.ay-h*.42, width, a});
     if (p.key === true) keyMark(mx, top.ty, w, crateIcon(p.reward, false));
     ctx.globalAlpha = 1;
   }
@@ -6866,6 +6876,24 @@ export function createRenderer(cvs, opt = {}) {
     }
     nLive = j;
   }
+  function drawTroopChanges(qx,q,R) {
+    if(time-lostTroops.at>=.8 && time-returnedTroops.at>=.8)return;
+    if(!project(view,qx,1.8,q.z))return;
+    const gap=Math.max(4,(R+.4)*P.s);
+    for(const label of [lostTroops,returnedTroops]){
+      const age=time-label.at;
+      if(age>=.8)continue;
+      const loss=label===lostTroops, t=(loss?'-':'+')+shortN(label.n);
+      const half=font.measure(t,'big')/2;
+      const x=clamp(P.x+(loss?-1:1)*Math.max(gap,half+2),half+1,BW-half-1);
+      let y=P.y-age*10;
+      if(pill.on&&x+half>=pill.x0&&x-half<=pill.x1)y=Math.min(y,pill.y0-7);
+      for(const l of wallLabels)if(Math.abs(x-l.x)<half+l.width/2+1&&Math.abs(y-l.y)<11)y=l.y-11;
+      ctx.globalAlpha=age>.65?.6:1;
+      font.draw(ctx,t,x,y,{size:'big',fill:loss?'#FFC2B3':'#C9F5B8',out:loss?PANEL.bad.out:'#1E5A2E'});
+    }
+    ctx.globalAlpha=1;
+  }
   function drawFloats(dt, show) {
     for (const f of floats) {
       if (!f.on) continue;
@@ -7495,7 +7523,7 @@ export function createRenderer(cvs, opt = {}) {
     nItems = 0;
     if (s.mode !== 'raid') scenery(bio);
     const zMax = view.camZ + view.zFar;
-    foregroundGate=nextForegroundGate=null;gateLabels.length=0;
+    foregroundGate=nextForegroundGate=null;gateLabels.length=0;wallLabels.length=0;
     for (const row of s.rows) if (!row.done && row.z < zMax) {
       push(row.z,1,row);
       if(row.z>q.z){
@@ -7622,10 +7650,15 @@ export function createRenderer(cvs, opt = {}) {
     }
     drawParts(rdt);
     if (hitboxOn) drawHitbox(s, qx, lag);
+    for(const l of wallLabels){
+      ctx.globalAlpha=l.a;
+      font.draw(ctx,l.t,l.x,l.y,{size:l.size});
+    }
     for(const l of gateLabels){ctx.globalAlpha=l.a;cellLabel(l.c,l.st,l.mx,l.my,l.pw,l.ph,l.sel);}
     ctx.globalAlpha=1;
     for (const l of folkLabels.splice(0)) drawIconText('men', l.text, l.x, l.y, '#DDF3FF', PANEL.good.out);
     drawCount(s, rdt, qx);
+    if(!cardOn&&s.t>0&&q.n>0)drawTroopChanges(qx,q,R);
     drawFloats(rdt, !cardOn && s.t > 0);   // 게이트 숫자는 말풍선 위에(R3·V4), 출발 전에는 안 그린다(V6)
     drawFlips(rdt, !cardOn);
     if (bio.weather) drawWeather(bio.weather, rdt);

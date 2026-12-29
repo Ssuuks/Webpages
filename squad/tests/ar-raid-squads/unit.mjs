@@ -73,7 +73,12 @@ test('정찰조 조명탄은 길 위의 적을 정한 시간 동안 느리게 �
 });
 
 test('특수병을 데려가는 분대의 피해와 되살린 병사도 결과에 실제 수로 적힌다',()=>{
-  const {s,r}=play({k:8,c:2,units:[{cls:'sniper',grade:2},{cls:'heavy',grade:2},{cls:'medic',grade:2}]});
+  let displayed=0;
+  const {s,r}=play({k:8,c:2,units:[{cls:'sniper',grade:2},{cls:'heavy',grade:2},{cls:'medic',grade:2}]},screen=>{
+    for(const e of screen.ev)if(e.t==='recovered')displayed+=e.n;
+    assert.equal(displayed,screen.stats.healed,'매 틱 실제로 복귀한 수만 한 번씩 표시');
+  });
+  assert.equal(displayed,r.troops.healed);
   const by=Object.fromEntries(crewResultStats(s).map(x=>[x.cls,x]));
   assert.ok(by.sniper.damage>0&&by.heavy.damage>0);
   assert.ok(by.sniper.share>0&&by.sniper.share+by.heavy.share<1);
