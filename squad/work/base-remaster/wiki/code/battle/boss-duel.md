@@ -28,6 +28,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `comboStep` |  |  |  |
 | `comboUpdate` | 공개 |  | 연속 공격의 다음 동작을 제때 내고, 모두 끝나면 빈틈을 연다 |
 | `counterFlash` |  |  |  |
+| `crackIce` |  |  | The first crack stays open until the wave ends |
 | `createDuel` | 공개 |  | bodies: the size of the bodies this fight's scenes bring, instead of the definition's (an encounter option… |
 | `dealt` |  |  | Damage dealt so far to foes and bosses, from the run's own ledger |
 | `duelView` | 공개 |  | Read-only facts for the screen: what the boss is doing and what the player can do about it |
@@ -37,8 +38,8 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `holdsStill` | 공개 |  | A warning drawn from the boss's own spot keeps it standing there; a quick throw (a circle on the ground)… |
 | `inBrawl` | 공개 |  | 근접전 보스가 부대와 맞붙은 거리까지 왔는지 본다 |
 | `laneStrike` | 공개 |  | 예고선 하나의 판정을 전투 엔진에 넘길 공격 정보로 만든다 |
-| `linkCoils` |  |  | The first electrode stays charged until the wave ends |
 | `mixOnly` | 공개 |  | Which patterns may start while an act runs: only 'mix' basics, one at a time, with a breather |
+| `nextWallRow` | 공개 |  | R8 uses the same spawn and contact path as a single wall |
 | `noteMix` | 공개 |  | 분신 · 물결 중에 기존 공격을 냈다면 다음 기존 공격까지 간격을 둔다 |
 | `noteStop` | 공개 |  | An attack started at a stop of the route counts toward that stop |
 | `openRest` | 공개 |  | 보스가 쉬며 더 아프게 맞는 빈틈을 연다 |
@@ -56,8 +57,9 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `stopOf` |  |  | advance: the boss leaves its line, attacks from middle and close distance, walks back |
 | `styleMove` | 공개 |  | Movement of a styled boss that is neither acting nor warning |
 | `troopScale` | 공개 |  | 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음) |
-| `valveCounter` | 공개 |  | Resolve the valve against the same locked point and squad width as the quick throw |
+| `ventCounter` | 공개 |  | Resolve the vent against the same locked point and squad width as the quick throw |
 | `verifyDuel` | 공개 |  | checkpoint |
+| `wallGap` |  |  |  |
 
 ## 값
 

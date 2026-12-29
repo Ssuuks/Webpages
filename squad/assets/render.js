@@ -3806,6 +3806,8 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = OUT;
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
     }
+    // The rapid demolition rows are read by their opening, not as damage targets.
+    if (s.boss?.counter?.kind==='barrage' && String(p.id).startsWith('duel:')) { ctx.globalAlpha=1; return; }
     const mx = (face.ax + face.bx) / 2;
     const t = hideNum(s, p) ? '?' : String(Math.max(1, Math.ceil(p.hp)));
     const big = h > 14 && font.measure(t, 'big') <= w - 2;
@@ -4675,6 +4677,10 @@ export function createRenderer(cvs, opt = {}) {
     if (b.rest > 0) return 6;
     if (b.air !== null) return 3;
     const { windup, blow } = bossActFrames(b.def);
+    if (b.counter?.kind === 'barrage') {
+      if (b.counter.progress < .18) return blow;
+      if (b.counter.next !== null && b.counter.progress > .7) return windup;
+    }
     if (b.swing !== null) return b.swing > 0.95 ? blow : b.swing < 0.5 ? windup : 0;
     if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss' && !t.quick)) return windup;
     const toss = b.decoy ? null : (s.newTelegraphs ?? []).find((t) => t.quick), at = toss && teleSeen.get(teleKey(toss));   // 던지기: 들고, 뿌리고, 바로 다시 걷는다
@@ -6568,26 +6574,64 @@ export function createRenderer(cvs, opt = {}) {
       ctx.restore();
     };
     ctx.save();
-    if (c.kind==='coils') {
+    if (c.kind==='barrage') {
+      // The chevrons stay in the current opening until the wall has passed.
+      ctx.fillStyle='#77FFCA33';
+      groundQuad(c.x-1.48,c.x+1.48,z-1,z+13);
+      for (let i=0;i<3;i++) {
+        const at=z+4+i*1.25;
+        ctx.fillStyle=reduce||i===2-Math.floor(c.progress*3)?'#C0FFE0':'#5DE8BE';
+        for (const side of [-1,1]) for(let j=0;j<5;j++) {
+          const x=c.x+side*j*.16;
+          groundQuad(x-.10,x+.10,at-j*.13,at-j*.13+.34);
+        }
+      }
+    } else if (c.kind==='exhausted') {
+      ctx.strokeStyle=gold;ctx.lineWidth=2;
+      if(traceBattleGroundCircle(ctx,view,s.boss.x,s.boss.z,2.5))ctx.stroke();
+    } else if (c.kind==='ice') {
+      ctx.fillStyle='#A2EEFF38';
+      groundQuad(-ROAD,ROAD,z-1.7,s.boss.z);
       for (const side of [-1,1]) {
         const x=side*c.x, on=side===c.side, color=on?mint:ice;
-        ctx.fillStyle=on?'#57FFAC55':'#42C6FA44';
+        ctx.fillStyle=on?'#164770CC':'#6FDFFF88';
         groundQuad(Math.min(x,side*ROAD),Math.max(x,side*ROAD),z-1.7,z+3.5);
-        ctx.fillStyle=color;groundQuad(x-.05,x+.05,z-1.7,z+3.5);
-        stamp(x,color,on?[0,1,3,134,204,120,48,0]:[6,12,24,62,124,24,48,96]);
+        // The fault runs back under the sentry ranks, widening where the squad stepped.
+        ctx.beginPath();
+        for(let i=0;i<=20;i++){
+          const dx=x*(1-i/23)+.32*Math.sin(i*9.8);
+          if(project(view,dx,.04,z+(s.boss.z-z)*i/20))ctx.lineTo(P.x,P.y);
+        }
+        ctx.strokeStyle='#245989';ctx.lineWidth=on?4:2;ctx.stroke();
+        ctx.strokeStyle='#DEFAFF';ctx.lineWidth=1;ctx.stroke();
+        stamp(x,color,on?[0,1,3,134,204,120,48,0]:[153,90,60,255,255,60,90,153]);
       }
-    } else if (c.kind==='mirror') {
-      const color=c.aligned?mint:'#E7A3FF';
-      ctx.fillStyle=c.aligned?'#52FFBC66':'#BF64FF55';
-      groundQuad(c.x-.42,c.x+.42,z+3.4,s.boss.z);
-      ctx.fillStyle=color;groundQuad(c.x-.07,c.x+.07,z+3.4,s.boss.z);
-      stamp(c.x,color,[24,36,66,153,153,66,36,24],c.progress);
-    } else if (c.kind==='valve') {
-      ctx.fillStyle='#50D9FF55';groundQuad(c.x-.65,c.x+.65,z-.7,z+3.4);
-      ctx.fillStyle=ice;groundQuad(c.x-.75,c.x+.75,z-.12,z+.12);
-      stamp(c.x,c.aimed?gold:ice,[24,24,60,60,126,126,126,60]);
+    } else if (c.kind==='spores') {
+      const color=c.aligned?mint:'#F1B1FF';
+      ctx.fillStyle=c.aligned?'#52FFBC44':'#BF64FF33';
+      groundQuad(c.x-.56,c.x+.56,z+3.4,s.boss.z);
+      const drift=reduce?0:s.t*.65;
+      for(let i=0;i<24;i++){
+        const k=(i/24+drift)%1;
+        if(!project(view,c.x+.38*Math.sin(i*13+k*9),.18+.16*Math.sin(i),z+3.4+(s.boss.z-z-3.4)*k))continue;
+        const size=Math.max(1,Math.round(P.s*(i%3?.12:.23)));
+        ctx.fillStyle=i%3?color:'#FFFAE6';ctx.fillRect(Math.round(P.x)-size/2,Math.round(P.y),size,size);
+      }
+      stamp(c.x,color,[60,126,219,255,126,24,24,60],c.progress);
+    } else if (c.kind==='vent') {
+      // The second burning drum leaves a steaming fissure in its lane.
+      for(let i=0;i<9;i++){
+        const x=c.x+.16*Math.sin(5*i),a=z-1+i*.55;
+        ctx.fillStyle='#45182A';groundQuad(x-.53,x+.53,a,a+.7);
+        ctx.fillStyle=c.aimed?gold:'#FF793C';groundQuad(x-.24,x+.24,a,a+.62);
+        const r=(i/9+(reduce?0:s.t*.8))%1;
+        if(project(view,x+.24*Math.sin(i*7),r*1.6,a)){
+          ctx.fillStyle='#FFF3CAAA';ctx.fillRect(Math.round(P.x),Math.round(P.y),3,3);
+        }
+      }
+      stamp(c.x,c.aimed?gold:'#FFB068',[68,34,68,34,68,0,255,126]);
     } else {
-      const color=c.kind==='steam'?ice:c.kind==='shock'?gold:mint;
+      const color=c.kind==='steam'?ice:c.kind==='shatter'?gold:mint;
       const r=reduce?1.8:1+(1-c.left/.8)*2;
       ctx.strokeStyle=color;ctx.lineWidth=2;ctx.globalAlpha=Math.min(1,c.left*3);
       if(traceBattleGroundCircle(ctx,view,s.boss.x,s.boss.z,r))ctx.stroke();

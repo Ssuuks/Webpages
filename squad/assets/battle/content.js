@@ -274,10 +274,10 @@ function semanticBoss(b, ctx) {
     if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.close || p.size || p.quick !== undefined)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
     if (p.quick !== undefined && (p.kind || p.repeat || p.close || p.mix)) fail('patterns.' + i + '.quick', 'COMBINATION', 'a quick throw is a plain strike the boss adds by itself');
     if (p.rematch) {
-      const { escort, swapAt, twin } = p.rematch;
-      if ([escort, swapAt, twin].filter(Boolean).length !== 1 || (escort && !(p.line && p.rest)) ||
-          (!!swapAt !== !!p.rematch.mirror) || (swapAt && p.scene !== 'split') || (twin && !(p.scene === 'throw' && p.recoil)))
-        fail('patterns.' + i + '.rematch', 'COMBINATION', 'expected one rematch for a wave, split or recoil throw');
+      const { escort, swapAt, twin, barrage } = p.rematch;
+      if ([escort, swapAt, twin, barrage].filter(Boolean).length !== 1 || (escort && !(p.line && p.rest)) ||
+          (barrage && p.scene !== 'wall') || (!!swapAt !== !!p.rematch.spores) || (swapAt && p.scene !== 'split') || (twin && !(p.scene === 'throw' && p.recoil)))
+        fail('patterns.' + i + '.rematch', 'COMBINATION', 'expected one rematch for a wave, split, wall or recoil throw');
     }
     if (p.scene && p.kind !== 'summon') fail('patterns.' + i + '.scene', 'RANGE', 'only a summon pattern has a scene');
     if ((p.scene || p.size) && !p.size) fail('patterns.' + i + '.size', 'REQUIRED', 'a scene sizes its bodies');
@@ -347,9 +347,11 @@ export const battleContracts = Object.freeze({
         first: opt(num({ min: 0, max: 60 })), mix: opt(bool), close: opt(bool), quick: opt(num({ min: 0, max: 10 })), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
         scene: opt(enm(SUMMON_SCENES)), size: opt(sizeRule), weak: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: num({ min: 0.0001, max: 1 }) })), life: opt(num({ min: 1, max: 30 })), find: opt(sizeRule),
         rematch: opt(obj({ cycle: num({ count: true, min: 1 }), level: num({ count: true, min: 1 }),
-          escort: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: pos(1), lead: pos(6), coilX: num({ min: 2, max: EDGE }) })),
-          swapAt: opt(num({ min: 0.1, max: 0.9 })), mirror: opt(obj({ radius: pos(2), seconds: pos(5) })),
-          twin: opt(obj({ lead: pos(6), share: pos(1), valveShare: pos(1), first: sizeRule })) })),
+          barrage: opt(obj({ gaps: arr(num({ count: true, min: 0, max: 2 }), 3, 8), beat: num({ min: 1.2, max: 3 }),
+            speed: num({ min: 10, max: 14 }), distance: num({ min: 14, max: 18 }), rest: restRule })),
+          escort: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: pos(1), lead: pos(6), crackX: num({ min: 2, max: EDGE }) })),
+          swapAt: opt(num({ min: 0.1, max: 0.9 })), spores: opt(obj({ radius: pos(2), seconds: pos(5) })),
+          twin: opt(obj({ lead: pos(6), share: pos(1), ventShare: pos(1), first: sizeRule })) })),
         recoil: opt(obj({ ability: str, share: num({ min: 0.0001, max: 1 }), within: pos(40) })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
         // line (summon only): `rows` rows `dz` apart, each leaving `gaps` slots empty (drawn at resolution).

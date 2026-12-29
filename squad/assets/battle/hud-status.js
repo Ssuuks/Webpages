@@ -284,17 +284,22 @@ const TACTICS={
   swapped:['split','바뀐 본체를 쏴라'],
   twin:['throw','두 통을 쏴서 터뜨려라'],
 };
-const COUNTER_SUCCESS={shock:'방전! 보초 해제',reveal:'본체 발견!',steam:'냉각 폭발! 반격 성공'};
+const COUNTER_SUCCESS={shatter:'얼음판 붕괴!',reveal:'본체 발견!',steam:'증기 폭발!'};
 function counterHint(c, tactic){
-  if(c?.kind==='coils')return ['snowball',c.side===0?'양끝 전극을 밟아라':c.side<0?'오른쪽 전극으로!':'왼쪽 전극으로!'];
-  if(c?.kind==='mirror')return ['split',c.aligned?'거울 광선 유지!':tactic==='swapped'?'교대! 새 본체를 비춰라':'반대로 움직여 본체를 비춰라'];
-  if(c?.kind==='valve')return ['throw',c.aimed?'밸브에서 벗어나라!':'물방울로 투척을 유도하라'];
+  if(c?.kind==='barrage'){
+    const lane=x=>x<0?'왼쪽':x>0?'오른쪽':'가운데';
+    return ['wall','철거 '+c.row+'/'+c.total+'  '+lane(c.x)+(c.next===null?' · 마지막!':' → '+lane(c.next))];
+  }
+  if(c?.kind==='ice')return ['snowball',c.side===0?'양쪽 금 간 얼음을 밟아라':c.side<0?'오른쪽 얼음도 깨라!':'왼쪽 얼음도 깨라!'];
+  if(c?.kind==='spores')return ['split',c.aligned?'포자가 붙었다! 유지!':tactic==='swapped'?'교대! 본체에 포자를 붙여라':'반대로 흐르는 포자를 맞혀라'];
+  if(c?.kind==='vent')return ['throw',c.aimed?'증기 틈에서 빠져나와!':'증기 틈으로 불을 유도하라'];
 }
 export function bossHudModel(s){
   const b=s?.boss;if(s?.phase!=='arena'||!b||b.dead||b.hp<=0)return [];
   const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
   // Read the authoritative telegraph progress; HP outside its window is irrelevant.
   // A duel boss names what to do now: the exposed window, the push-back, or the running act.
+  if(b.counter?.kind==='exhausted')return [{key:'act',label:'탈진! 집중 사격 '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
   const success=COUNTER_SUCCESS[b.counter?.kind];
   if(success)out.push({key:'act',label:success,icon:'star',state:'stun'});
   if(success&&b.rest>0)return out;

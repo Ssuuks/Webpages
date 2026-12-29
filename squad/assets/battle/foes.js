@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { valveCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { nextWallRow, ventCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 /** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -541,7 +541,14 @@ export function bossUpdate(ctx) {
  *  front (event path). Returns { results, payloads }. */
 export function resolvePatterns(ctx) {
   const b = ctx.st.foes.boss, results = [], payloads = [];
-  if (!b || !b.tele.length) return { results, payloads };
+  if (!b || b.down) return { results, payloads };
+  if (b.duel?.wave?.row !== undefined) {
+    const e = ctx.l2.body(b.l2);
+    if (e?.alive) payloads.push(...nextWallRow(ctx,b,e,ctx.def(b.def)));
+    if (payloads.length) results.push({ pat: b.duel.wave.pat, ok: true });
+    return { results, payloads };
+  }
+  if (!b.tele.length) return { results, payloads };
   const due = b.tele.filter(x => x.at <= ctx.st.clock.t + 1e-9);
   b.tele = b.tele.filter(x => !due.includes(x));
   const e = ctx.l2.body(b.l2);
@@ -567,7 +574,7 @@ export function resolvePatterns(ctx) {
         b.duel.wave = { pat: x.pat, at: ctx.st.clock.t };
         const escort = rematchFor(ctx.cfg.mode, p)?.escort;
         if (escort) {
-          b.duel.wave.coil = 0;
+          b.duel.wave.crackSide = 0;
           payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: ctx.st.squad.x, z: x.oz - d.depth - 1 - escort.lead,
             foe: escort.foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label,
             body: { hp: sized(ctx, b, e.maxHp, escort) / (ctx.encounterHpScale ?? 1), attack: ctx.def(escort.foe).attack * b.duel.k } });
@@ -578,8 +585,8 @@ export function resolvePatterns(ctx) {
     }
     const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z });
     results.push({ ...r, pat: x.pat });
-    if (r.ok && x.quick && b.duel?.valve) {
-      const counter = valveCounter(ctx, b, e, d, x);
+    if (r.ok && x.quick && b.duel?.vent) {
+      const counter = ventCounter(ctx, b, e, d, x);
       if (counter) payloads.push(counter);
     }
     if (x.kind === 'charge' && r.ok) {

@@ -409,7 +409,7 @@ function rematch(L,{troops=120,hp=20000,cycle=2}={}){
 }
 
 test('2장 지역 보스는 같은 보스의 1장 전투와 다른 첫 기술과 대응 안내를 보여 준다',()=>{
-  for(const [L,tactic,label] of [[25,'escort','전극'],[40,'swap','반대로'],[55,'twin','물방울']]){
+  for(const [L,tactic,label] of [[25,'escort','얼음'],[40,'swap','반대로'],[55,'twin','증기']]){
     for(const cycle of [1,2]){
       const s=rematch(L,{cycle});
       for(let i=0;i<240&&!s.view().foes.length;i++)s.step({tx:0});
@@ -504,17 +504,17 @@ function counterRun(L, steer, done) {
 }
 const success=kind=>({after})=>after.boss?.duel.counter?.kind===kind;
 
-test('빙수의 전극은 한쪽에 머물면 충전만 되고 반대편에 닿아야 보초와 눈덩이를 걷어낸다',()=>{
-  const run=counterRun(25,c=>c.side===0?-4:4,success('shock'));
+test('빙수의 얼음판은 한쪽에 머물면 금만 가고 반대편에 닿아야 보초와 눈덩이를 걷어낸다',()=>{
+  const run=counterRun(25,c=>c.side===0?-4:4,success('shatter'));
   assert.ok(run.some(({c,after})=>c.side===-1&&after.foes.length>0));
   const hit=run.at(-1);
-  assert.ok(success('shock')(hit)&&hit.before.foes.length>0);
+  assert.ok(success('shatter')(hit)&&hit.before.foes.length>0);
   assert.equal(hit.after.foes.length,0);
   assert.ok(hit.after.boss.duel.rest>0);
   assert.equal(hit.before.kills,hit.after.kills);
 });
 
-test('반대로 움직이는 거울 광선은 조준을 놓쳐도 채운 만큼 남고 분신을 해제한다',()=>{
+test('반대로 움직이는 포자 줄기는 조준을 놓쳐도 채운 만큼 남고 분신을 해제한다',()=>{
   let pause=0;
   const run=counterRun(40,(c,v)=>{
     assert.equal(c.x,-v.squad.x);
@@ -526,7 +526,7 @@ test('반대로 움직이는 거울 광선은 조준을 놓쳐도 채운 만큼 
   assert.equal(run.at(-1).after.foes.length,0);
 });
 
-test('화르륵의 투척을 밸브에 유도하고 피해야 반격한다',()=>{
+test('화르륵의 투척을 증기 틈에 유도하고 피해야 반격한다',()=>{
   for(const dodge of [true,false]){
     const run=counterRun(55,c=>dodge&&c.aimed?-c.x:c.x,
       ({c,after})=>c.aimed&&!after.boss.duel.counter?.aimed);
@@ -536,4 +536,59 @@ test('화르륵의 투척을 밸브에 유도하고 피해야 반격한다',()=>
     assert.equal(hit.cues.some(c=>c.kind==='loss'&&c.cause==='boss'),!dodge);
     if(dodge)assert.ok(hit.before.boss.hp-hit.after.boss.hp>=1000);
   }
+});
+
+test('와장창은 다섯 박자에 한 칸씩 길을 바꾸고 마지막 벽이 지난 뒤 3.5초간 탈진한다',()=>{
+  const s=rematch(70,{troops:900,hp:900000}),beats=[],gaps=[];
+  let restHp,restTicks=0,restored,loss=0;
+  for(let i=0;i<1000&&!s.result();i++){
+    const v=s.view(),c=v.boss?.duel.counter;
+    if(c?.kind==='barrage'){
+      assert.equal(v.telegraphs.filter(t=>t.source==='boss').length,0);
+      if(c.row!==gaps.length){
+        gaps.push(c.x);
+        const slabs=v.foes.filter(f=>f.def==='bfoe:wall'&&f.z>v.squad.z);
+        assert.equal(slabs.length,2);
+        assert.deepEqual(LANES.filter(x=>!slabs.some(f=>f.x===x)),[c.x]);
+        if(c.row===3){
+          const cp=clone(s.checkpoint());
+          restored=restoreCampaignSession({content,checkpoint:cp});
+          cp.battle.foes.boss.duel.wave.row=6;
+          assert.throws(()=>restoreCampaignSession({content,checkpoint:cp}));
+        }
+      }
+    }else if(c?.kind==='exhausted'){
+      if(!restTicks)restHp=v.boss.hp;
+      restTicks++;
+      assert.ok(v.boss.duel.rest>0);
+      assert.ok(v.foes.every(f=>f.z<v.squad.z-2.3));
+      assert.equal(v.telegraphs.filter(t=>t.source==='boss').length,0);
+    }else if(restTicks)break;
+    const input={tx:c?.kind==='barrage'?c.x:v.boss?.x??0};
+    s.step(input);restored?.step(input);
+    for(const cue of s.cues()){
+      if(cue.kind==='pattern'&&cue.ok&&v.boss.patternRoles[cue.pat]==='wall')beats.push(i);
+      if(cue.kind==='loss')loss+=cue.amount;
+    }
+  }
+  assert.equal(loss,0);
+  assert.deepEqual(beats.map(t=>t-beats[0]),[0,84,168,252,336]);
+  assert.deepEqual(gaps,[gaps[0],0,-gaps[0],0,gaps[0]]);
+  assert.equal(restTicks,210);
+  assert.ok(restHp>s.view().boss.hp);
+  assert.deepEqual(clone(restored.checkpoint()),clone(s.checkpoint()));
+});
+
+test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1장의 금 간 벽은 그대로 남는다',()=>{
+  const s=rematch(70,{troops:900,hp:900000});
+  let lost=0;
+  for(let i=0;i<460&&!s.result();i++){
+    s.step({tx:0});
+    for(const cue of s.cues())if(cue.kind==='loss'&&cue.cause==='foe')lost+=cue.amount;
+  }
+  assert.ok(lost>0);
+  const original=rematch(70,{cycle:1});
+  for(let i=0;i<240&&!original.view().foes.length;i++)original.step({tx:0});
+  assert.ok(original.view().foes.some(f=>f.def==='bfoe:wall-weak'));
+  assert.equal(original.view().boss.duel.counter,undefined);
 });
