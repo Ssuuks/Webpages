@@ -19,7 +19,7 @@
 | 작전본부 · 왼쪽 상단 | V2 낮 → V3·V4 낮 | br_cat_bond_03 · hq / c02p06_slot2, c2_unlock_dispatch, c02p06_slot3, c02p05_depart · hq | **office**. 이른 회의에는 컨테이너 본부와 종이 배식표. 후기에는 현행 현대식 회의실. |
 | 본부 통신 별실 | V2~V4 실내 | br_penguin_daily_10·14·15·16·20 · comms | 흐린 작은 창과 무전기 유지. 마을 방송 부스와 구분. |
 | 정비고 · 서비스 도로 | V2 낮 → V3·V4 낮 | c1p05_ep3, c1p05_ep3_l15, br_newt_bond_02 · workshop / br_eutteum_progress_c2_05 · workshop | **garage**. 비어 있던 창고의 첫 작업대. 후기에는 전용 차량 정비고 외관 재사용. |
-| 광장 · 벤치와 불자리 | V2 복구 후~V4 낮·밤 | br_mungchi_bond_02 · plaza-open, br_bori_bond_05 · plaza-bench, c02p03_kong · plaza / confession, c02p06_haru · campfire / chief56 · plaza | 전구를 쓸 수 있는 시기. 인연 CG 앞뒤 시점 보존. 추모비는 아직 없다. |
+| 광장 · 벤치와 불자리 | V2 복구 후~V4 낮·밤 | br_mungchi_bond_02 · plaza-open, br_bori_bond_05 · plaza-bench, c02p03_kong · plaza / confession, c02p06_haru / chief56 · campfire | 전구를 쓸 수 있는 시기. 인연 CG 앞뒤 시점 보존. 추모비는 아직 없다. |
 | 주거 · 약초 테라스 | V2~V4 실내·낮 | br_mungchi_bond_05, br_fox_bond_02 · dorm / br_cat_bond_04, br_sprite_daily_01 · herb | 공동 숙소의 흐린 창과 정원 재사용. 설산으로 이식하지 않는다. |
 | 공동 식당 · 방송 부스 | V3~V4 낮·밤 | c02p01_meal · dining / br_click_pair_penguin_01 · broadcast | 급식 장면과 주민 방송을 분리. 딸깍 정착 전 방송실 선공개 금지. |
 | 시장 · 굽이 | V3~V4 낮 | c02p04_half, c02p05_guest · market | L43의 쇳조각 거래부터 기존 거래대. |

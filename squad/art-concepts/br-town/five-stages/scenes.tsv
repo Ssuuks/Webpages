@@ -52,6 +52,7 @@ town-campfire	br_sprite_daily_05	1
 town-campfire	br_sprite_daily_07	1
 town-campfire	br_sprite_daily_20	1
 town-campfire	c02p06_haru	1-7
+town-campfire	chief56	1-12
 town-campfire	confession	1-24
 town-comms	br_penguin_daily_10	1
 town-comms	br_penguin_daily_14	1
@@ -185,7 +186,7 @@ town-market	br_puppy_daily_21	1
 town-market	br_puppy_daily_22	1
 town-market	c02p04_half	1-4
 town-market	c02p05_guest	1-3
-town-memorial	ending2	42
+town-memorial	ending2	43
 town-night	br_mungchi_bond_03	1-18
 town-night	br_mungchi_bond_04	1-21
 town-night	br_newt_bond_03	1-6
@@ -329,7 +330,7 @@ town-plaza	br_sprite_pair_bori_01	1-7
 town-plaza	c02p01_return	6
 town-plaza	c02p02_relay	1-3
 town-plaza	c02p03_kong	1-4
-town-plaza	c02p04_evidence	14-25
+town-plaza	c02p04_evidence	15-26
 town-plaza	c02p06_bite	1-5
 town-plaza	c02p06_late	1-4
 town-plaza	c1_unlock_engineer	1-10
@@ -341,9 +342,8 @@ town-plaza	c1_unlock_scout	1-12
 town-plaza	c1_unlock_sniper	1-11
 town-plaza	c1p04_scout_after	1-8
 town-plaza	c1p06_ep1	1-16
-town-plaza	chief56	1-11
 town-plaza	join_puppy	1-6
-town-plaza	parade	1-12
+town-plaza	parade	1-13
 town-plaza	prologue2	1-12
 town-plaza	raid_form	24
 town-plaza-bench	br_bori_bond_05	1-12
