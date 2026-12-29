@@ -1,0 +1,67 @@
+{
+  "status": "CANDIDATE",
+  "tool": "ImageGen",
+  "conversion": "ImageMagick resize 900x1600^ center extent 900x1600 WebP quality 93",
+  "records": [
+    {
+      "scene": "br_newt_bond_02",
+      "reference": {
+        "path": "../../../../assets/town/story-newt-bond02.webp",
+        "sha256": "caa42a12412f894f8743961dffe6083526d5ecc7b9e879ce1d8a16db28c88696",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 500348
+      },
+      "original": {
+        "path": "02.png",
+        "sha256": "b266f969c857cf10619f9f3aa099dbd44226be092468ecc87ef46dc451e4f82e",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2560219
+      },
+      "preview": {
+        "path": "02.webp",
+        "sha256": "fca23b66240ab9be359a8b0fadebc835c64994dff03df3035fa56e03ecfe6bda",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 368844
+      }
+    },
+    {
+      "scene": "br_newt_bond_04",
+      "reference": {
+        "path": "../../../../assets/town/story-newt-bond04.webp",
+        "sha256": "dedaf923fe2e663a5c44236bbfcb210e05906ada9d6c96cc5fb5ea40b8461083",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 432570
+      },
+      "original": {
+        "path": "04.png",
+        "sha256": "f40a6d6f4d1974440f41e1ef41edc38224d205a3a1a43a82a5ade78c4d337386",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2584734
+      },
+      "preview": {
+        "path": "04.webp",
+        "sha256": "a39cd0409046afffee3a7017b761cb206024c0565858fa34a7575591a291dea5",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 361314
+      }
+    }
+  ]
+}
