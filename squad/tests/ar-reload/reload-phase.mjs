@@ -52,7 +52,8 @@ if (phase === 'first') {
   out.after = snap();
   // Finish the scene the way a player does (skip), then the session must be closed in the save.
   for (let i = 0; i < 40 && storyOpen(); i++) { tapStory(true); await settle(150); }
-  await settle(300);
+  // The saved session closes before the asynchronous first sortie finishes loading.
+  for (let i = 0; i < 40 && sq.mode !== 'play'; i++) await settle(120);
   out.closed = snap();
 }
 out.errors = errors;
