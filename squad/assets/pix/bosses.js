@@ -1295,46 +1295,151 @@ function paradeCart(stage, pose) {
 
 const PARADE_POSES = ['roll0', 'roll1', 'windup', 'impact', 'roar'];
 const PARADE_FRAME = [0, 1, 0, 1, 2, 3, 4, 4, 2, 3];
-// V04 is a single authored cell. Keep its native palette and wheel anchor.
-// Damage sheds the outer horns first, then the inner pair. The mask drops at defeat.
-function finalCart(stage, pose) {
-  if (!stage && pose === 'roll0') return cartV04;
-  const dead = stage === 3;
-  const lift = ({roll1:1, windup:-2, impact:6, roar:-1, fall:16, rest:34})[pose] || 0;
-  const blank = '.'.repeat(BOSS_W);
-  const frame = Array(BOSS_H).fill(blank);
-  // V04 source coordinates. Follow the canopy edge, keeping the curled trim.
+// V04 shares the original gilded body. Pose cells replace individual moving
+// parts on its native grid. No resampling, including during the wreck sequence.
+const FINAL_PAL = { ...cartColors, K:'#280e24', p:'#511635', r:'#96304a', R:'#db5662',
+  b:'#74302a', c:'#b35528', g:'#e68937', G:'#ffcc60', Y:'#fff3b4', W:'#fffbea' };
+const FINAL_POSES = ['idle','roll0','roll1','roll2','roll3','aim','pair','ready','first','second','finish','recoil'];
+const WRECK = ['split','drop','crash','settle','rest'];
+
+function cartStar(g,x,y,r) {
+  g.k(poly([[x,y-r],[x+2,y-2],[x+r,y],[x+2,y+2],[x,y+r],[x-2,y+2],[x-r,y],[x-2,y-2]]),'Y')
+    .k(ell(x,y,2),'W');
+}
+function cartBell(g,x,y,r,heat) {
+  // A rolled brass lip, recessed bore and a growing light inside the pipe.
+  g.F(ell(x,y,r,r-1),'c').rim(-2,-2,'b')
+    .f(ell(x,y-1,r-1,r-3),'G').rim(-1,-2,'g')
+    .f(ell(x,y,r-4,r-5),'p').rim(1,2,'b')
+    .k(ell(x,y+2,r-6,r-8),heat===3?'Y':heat?'g':'c')
+    .path([[x-r+3,y-5],[x-r+6,y-8],[x-r+10,y-9]],'Y');
+  if(heat) g.k(ell(x,y+2,heat*3,heat*2),'G');
+  if(heat>=2) cartStar(g,x,y,heat===3?r+4:r-4);
+  if(heat===3) {
+    for(const side of [-1,1]) {
+      const u=x+side*(r+3);
+      g.path([[u,y-9],[u+side*3,y-4],[u+side*4,y+3],[u+side*2,y+8]],'G');
+      cartStar(g,u,y+11,4);
+    }
+  }
+}
+
+function cartWheel(g,x,y,r,phase) {
+  // Four quarter-steps of the six swept spokes, anchored at the hub.
+  g.F(ell(x,y,r),'b').rim(-2,-2,'p').f(ell(x,y,r-3),'p');
+  for(let i=0;i<6;i++){
+    const a=i*Math.PI/3+phase*Math.PI/12;
+    const pt=(angle,d)=>[x+d*Math.cos(angle),y+d*Math.sin(angle)];
+    g.F(poly([pt(a,3),pt(a+.2,r-5),pt(a+.62,r-1),pt(a+.94,r-2),pt(a+.56,r-6),pt(a+.55,4)]),'c','b')
+      .rim(1,1,'g').path([pt(a+.26,5),pt(a+.35,r-6),pt(a+.74,r-3)],'g')
+      .k(ell(...pt(a+.72,r-3),1.5),'G');
+  }
+  g.F(ell(x,y,5),'g').rim(-1,-2,'c').f(ell(x,y,3),'r').k(ell(x-1,y-1,1.5),'G');
+}
+
+function cartDamage(g,stage) {
+  if(!stage)return;
+  // Break the outboard pipes at their sockets, then tear through the canopy.
+  for(const side of [-1,1]){
+    const point=([u,v])=>[55+side*u,v];
+    const edge=stage===1?[[30,0],[30,23],[35,22],[36,28],[54,34]]:
+      [[14,0],[14,21],[20,25],[22,21],[28,31],[30,29],[36,39],[54,42]];
+    g.clear(poly([...edge,[54,0]].map(point)));
+    const crack=(side<0?[[29,28],[24,34],[28,35],[19,40],[21,45]]:
+      [[28,30],[23,37],[26,40],[19,44],[22,47]]).map(point);
+    if(stage===2) crack.push(...[[15,51],[19,55],[12,65],[15,73]].map(point));
+    g.path(crack.map(([x,y])=>[x+side,y]),'g').path(crack)
+      .path(crack.map(([x,y])=>[x-side,y]));
+    if(stage===2){
+      g.F(poly([[24,37],[34,41],[29,44],[32,49],[23,55],[25,47],[19,45]].map(point)),'p')
+        .path([[29,42],[25,45],[27,48],[24,51]].map(point),'R');
+    }
+  }
+}
+function cartWreck(g,pose){
   const mask = ['11110001111','11111111111','01111111110','01111111110',
     '00111111100','00111111100','00111111110','01111111100',
     '01111111000','01111111000','00000111000','00000111000'];
-  for (let y=0; y<=FOOT; y++) {
-    const src = Math.round(FOOT - (FOOT-y)*(FOOT-1)/(FOOT-1-lift));
-    if (src<0) continue;
-    const row = [...cartV04[src]];
-    if (stage && src<34) {
-      for (let x=0; x<BOSS_W; x++) {
-        const keepHorn = !dead && (stage===1 ? x>=26 && x<85 : x>=46 && x<70);
-        if (!keepHorn && src<21+Math.abs(x-51)*0.26) row[x]='.';
+  const i=WRECK.indexOf(pose);
+  // The axle snaps, the two halves part and fall behind the loose wheels.
+  const [gap,dy,maskX,maskY]=[[2,3,54,37],[7,18,57,51],[12,42,63,74],[15,55,66,86],[16,61,68,90]][i];
+  for(const side of [-1,1]){
+    for(let y=22;y<=82&&y+dy<=FOOT;y++){
+      const seam=54+Math.round(3*Math.sin(y*.35));
+      for(let x=9;x<96;x++){
+        const edge=(x-seam)*side;
+        if(edge<=0 || y<24+Math.abs(x-54)*.33+3*Math.sin(x*.6))continue;
+        const ink=mask[y-31]?.[x-50]==='1' ? cartV04[y][44+x%5] : cartV04[y][x];
+        if(ink!=='.')g.px(x+side*gap,y+dy,edge<3?'K':edge===3?'g':ink);
       }
     }
-    if (dead && mask[src-31]) {
-      for (let x=0; x<11; x++) if(mask[src-31][x]==='1') row[50+x]=row[44+x%5];
-    }
-    frame[y]=row.join('');
+    // Splintered gilt trim along each torn roof.
+    const trim=[[3,30],[8,24],[11,30],[19,27],[24,35],[29,32],[32,39],[20,35],[10,37]];
+    g.F(poly(trim.map(([u,v])=>[54+side*(gap+u),v+dy])),'r').rim(1,2,'g');
+    const x=54+side*(24+gap);
+    const y=[82,77,86,90,93][i];
+    cartWheel(g,x,y,Math.min(FOOT-y,side<0?18:14),i*side);
+    if(i<4)cartStar(g,54+side*(12+i*8),[44,32,56,78][i],6-i);
   }
-  if (dead) {
-    const top=pose==='fall'?57:90;
-    mask.forEach((bits,i)=>{
-      const row=[...frame[top+i]];
-      for(let x=0; x<bits.length; x++) if(bits[x]==='1') row[59+x]=cartV04[31+i][50+x];
-      frame[top+i]=row.join('');
-    });
+  if(i>=2){
+    g.F(poly([[26,101],[33,91],[44,94],[49,85],[55,96],[77,91],[85,101]]),'p').rim(1,2,'r');
+    g.rows(33,88,cartV04.slice(64,76).map(row=>row.slice(46,67)));
   }
-  return frame;
+  // The centre trumpet comes loose behind the falling mask.
+  const bellY=[14,26,49,72,87][i];
+  g.F(poly([[50,bellY],[61,bellY],[55,bellY+14],[48,bellY+16]]),'b').rim(2,0,'g');
+  cartBell(g,57-i*4,bellY,12,0);
+  mask.forEach((row,y)=>{
+    for(let x=0;x<row.length;x++)if(row[x]==='1')g.px(maskX+x,maskY+y,cartV04[31+y][50+x]);
+  });
+  g.clear(box(0,FOOT+1,BOSS_W,2));
+  return g.out();
 }
-function cartFrames(stages, draw) {
+
+/** V04의 바퀴·리본·나팔·턱과 체력별 외피를 원본 격자에 그린다. */
+function finalCart(stage,pose) {
+  if(!stage && pose==='idle')return cartV04;
+  const g=canvas();
+  if(stage===3)return cartWreck(g,pose);
+  g.rows(0,0,cartV04);
+  cartDamage(g,stage);
+  if(pose==='idle')return g.out();
+  if(pose.startsWith('roll')){
+    const phase=Number(pose.at(-1));
+    cartWheel(g,31,81,18,phase);
+    cartWheel(g,85,87,13,phase);
+    // Ribbon tails trail the wheel, independently of the chassis.
+    const sway=[0,-5,0,5][phase];
+    g.F(poly([[54,72],[61,74],[63+sway,88],[70+sway,97],[60+sway,92],[57+sway,97]]),'r')
+      .rim(2,1,'R').path([[59,78],[61+sway,88],[66+sway,93]],'G');
+    return g.out();
+  }
+  const [left,right,jaw]={
+    aim:[1,0,2],pair:[1,1,4],ready:[2,1,5],first:[3,1,11],
+    second:[0,2,6],finish:[0,3,13],recoil:[0,0,3],
+  }[pose];
+  // Independent valves: the second bell stays armed through the first blast.
+  for(const [x,side,heat] of [[32,-1,left],[77,1,right]]){
+    if(!heat)continue;
+    const u=x+side*(heat*3),y=[0,22,18,26][heat];
+    g.F(poly([[x-5,35],[u-7,y],[u+6,y],[x+5,36]]),'c').rim(2,0,'G');
+    cartBell(g,u,y,10+heat*2,heat);
+  }
+  // Separate the illuminated upper teeth from the hinged lower jaw.
+  g.F(poly([[33,54],[47,59],[62,59],[80,51],[71,59+jaw],[55,63+jaw],[42,61+jaw]]),'K')
+    .rim(-1,-2,'r');
+  for(let i=-4;i<=4;i++){
+    const x=56+i*5,y=59-Math.floor(i*i*.39);
+    g.F(box(x-2,y,4,3),'G','b').rim(1,1,'Y');
+    if(jaw>5)g.k(box(x-1,y+jaw,3,2),'g');
+  }
+  g.F(poly([[61,46],[73,49],[65,53],[62,52]]),'G').rim(1,1,'Y');
+  if(jaw>8)cartStar(g,66,50,7);
+  return g.out();
+}
+function cartFrames(stages, draw, poses=PARADE_POSES) {
   const frames=[];
-  for(const stage of stages) for(const pose of stage===3?['fall','rest']:PARADE_POSES){
+  for(const stage of stages) for(const pose of stage===3?WRECK:poses){
     let frame;
     Object.defineProperty(frames,frames.length,{enumerable:true,get:()=>frame ||= draw(stage,pose)});
   }
@@ -1346,7 +1451,7 @@ export const BOSS_LOOKS = Object.fromEntries(Object.values(BOSS_SKIN).map((name)
   const { frames, pal, lod, detail } = BOSS_SHEETS[name];
   return [name + '_night', { frames, pal: nightPalette(pal), lod, detail }];
 }));
-BOSS_LOOKS[PARADE_BOSS] = { frames: cartFrames([0,1,2,3],finalCart), pal:cartColors, lod:[1,0.75,0.5,0.33], flash:true };
+BOSS_LOOKS[PARADE_BOSS] = { frames: cartFrames([0,1,2,3],finalCart,FINAL_POSES), pal:FINAL_PAL, lod:[1,0.75,0.5,0.33], flash:true };
 BOSS_LOOKS[FESTIVAL_CART] = { frames: cartFrames([0],paradeCart), pal: PARADE_PAL, lod: [1, 0.75, 0.5, 0.33], flash: true, detail: ['K', 'Y', 'y', 'v', 'W'] };
 
 /** 이 판의 보스가 쓰는 겉모습 이름(기본이면 빈 글자). */
@@ -1361,11 +1466,33 @@ export function bossLookOf(s, bid) {
   return '';
 }
 
-/** 마지막 퍼레이드 차의 자세와 남은 체력에 맞는 그림 번호. */
-export function paradeFrame(pose, hpRatio = 1, fallTime = 0) {
-  if (hpRatio <= 0) return PARADE_POSES.length * 3 + (fallTime < 0.35 ? 0 : 1);
-  const stage = hpRatio < 0.2 ? 2 : hpRatio <= 0.5 ? 1 : 0;
-  return stage * PARADE_POSES.length + PARADE_FRAME[pose];
+/** 첫 퍼레이드 차는 V01의 다섯 자세를 쓴다. */
+export function paradeFrame(pose) { return PARADE_FRAME[pose]; }
+
+/** 결전 수레의 두 조준선과 실제 발동 신호로 자세를 고른다. */
+export function finalParadeFrame(s,b,fallTime,reduced=false) {
+  const stride=FINAL_POSES.length;
+  if(b.hp<=0){
+    const i=reduced?WRECK.length-1:[.14,.31,.48,.66].filter(t=>fallTime>=t).length;
+    return 3*stride+i;
+  }
+  const hp=b.hp/b.max, stage=hp<.2?2:hp<=.5?1:0;
+  const frame=name=>stage*stride+FINAL_POSES.indexOf(name);
+  const pat=b.patternRoles?.indexOf('double');
+  // A single line is either the opening aim or the last 0.6s of the follow-up.
+  const warnings=(s.newTelegraphs??[]).filter(t=>t.source==='boss' && t.pat===pat && t.kind==='strike');
+  const firedUntil=s.bossPatternFired?.[pat]??-Infinity;
+  // The same pattern slot fires twice. Only the first hit leaves a pending line.
+  if(firedUntil>s.t){
+    if(warnings.length)return frame('first');
+    return frame(firedUntil-s.t>.15?'finish':'recoil');
+  }
+  if(warnings.length>1){
+    const left=Math.min(...warnings.map(t=>t.judgeAt))-s.t;
+    return frame(left<=.48?'ready':'pair');
+  }
+  if(warnings.length)return frame(warnings[0].judgeAt-s.t<=.6+1e-8?'second':'aim');
+  return stage*stride+(reduced||b.stun>0?0:1+(s.t*8|0)%4);
 }
 
 /* 등급(core.js levelTag: hard = 5의 배수, super = 10의 배수) */
