@@ -417,7 +417,7 @@ export function createGround() {
   }
 
   /* u32: 버퍼 픽셀, view: 버퍼 픽셀 기준 카메라 */
-  function draw(u32, BW, BH, view, b, camX, quality = 'high', pixelScale = 1) {
+  function draw(u32, BW, BH, view, b, camX, quality = 'high', pixelScale = 1, time = 0) {
     const p = palOf(b);
     const hz = view.horizon;
     const sy = view.shakeY | 0, sx = view.shakeX | 0;
@@ -522,6 +522,24 @@ export function createGround() {
             const e = x + step < b ? x + step : b;
             for (let i = x; i < e; i++) u32[row + i] = color;
           }
+        }
+      }
+      // World-fixed channels beyond the curb. Only the molten core flows.
+      if (b.terrainArt === 'lava' && s > 5 && span < .8) {
+        for (let side = -1; side <= 1; side += 2) {
+          const z = wz + side * 13;
+          const rock = NOISE[Math.floor(z * 5) & 4095] / 255;
+          const bend = Math.sin(z * .37 + 1.4 * Math.sin(z * .52));
+          const bank = ROAD + 2.8 + .95 * bend + .28 * Math.sin(z * 1.17) + .13 * rock;
+          const center = cx + (side * bank - vx) * s;
+          const flow = z * 1.8 + time * 3.2;
+          const width = s * (.49 + .25 * Math.sin(z * .91) + .15 * rock + .11 * Math.sin(flow));
+          const hot = center + width * .39 * Math.sin(flow * .72);
+          const core = width * (.32 + .19 * Math.sin(flow + Math.sin(z)));
+          seg(u32, row, BW, R(center-width), R(center+width), CURBB, mask);
+          seg(u32, row, BW, R(center-width*.78), R(center+width*.78), CRACK, mask);
+          seg(u32, row, BW, R(hot-core), R(hot+core), CURBA, mask);
+          if (core > width*.39) seg(u32, row, BW, R(hot-core*.4), R(hot+core*.4), LINE, mask);
         }
       }
       // 길가 자갈: 월드 칸 경계를 지나는 줄에만 짧은 점(칸에 고정)

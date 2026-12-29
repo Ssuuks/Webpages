@@ -46,7 +46,7 @@
 | `crowdPositions` |  |  |  |
 | `drawBattleAllyFire` | 공개 |  | 아군 화염병은 밝은 금·크림색 가장자리로 구별한다 |
 | `drawBattleEnemyFire` | 공개 |  | 불 좀비의 발자국과 사망 불: 실제 피해 원의 시작·종료를 그대로 표시한다 |
-| `drawBattleFireTongues` |  |  |  |
+| `drawBattleFireTongues` |  |  | Build each flame from horizontal pixel bands |
 | `drawBattleLavaFloor` | 공개 |  | Volcanic crust, crooked glowing fissures and molten pockets; the hostile lava floor never uses the same… |
 | `drawBattleToxicPool` | 공개 |  |  |
 | `drawCrateHit` | 공개 |  | Some canvas engines have no drawing filter |
@@ -169,7 +169,6 @@
 - `drawFallingRock`
 - `drawFarPilot`
 - `drawFire`
-- `drawFireSkin`
 - `drawFixedRaidLine`
 - `drawFlares`
 - `drawFlies`
