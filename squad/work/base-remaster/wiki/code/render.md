@@ -114,6 +114,7 @@
 ### `createRenderer` 안의 함수
 
 - `addMark`
+- `addTroopsLabel`
 - `appendContactShadow`
 - `arrow`
 - `arrowMark`
@@ -208,6 +209,7 @@
 - `drawSurges`
 - `drawTracers`
 - `drawTroopBoost`
+- `drawTroopChanges`
 - `drawWall`
 - `drawWarn`
 - `drawWeather`
