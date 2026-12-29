@@ -46,13 +46,41 @@ const read=(d,w,catalog)=>{
   return (type,f)=>facts(type,type==='fact'&&f?.kind==='scene-seen'&&aliases.has(f.id)?{...f,id:aliases.get(f.id)}:f);
 };
 function entry(id,where,priority=0){return {id,sceneId:id,where:copy(where),priority,recall:false};}
+// The retired city scene identifies saves from before the park encounters.
+// Reuse the authored card levels. These are archive rights, not fabricated wins or seen flags.
+const oldPark=d=>d.story.seen.includes('narrative-scene:lastline')&&d.story.seen.includes('narrative-scene:deulkkak');
+const parkPairs=[
+  ['narrative-scene:c02p06_bear','narrative-scene:c02p06_chase'],
+  ['narrative-scene:c02p06_cart','narrative-scene:c02p06_retreat'],
+];
+function parkLevel(pair,catalog){
+  return definition(pair[0],catalog)?.condition?.children?.find(c=>c.metric?.kind==='trigger-level')?.value;
+}
+// An old save may already be on the second encounter's card. Plan the missing beats
+// together, then reconcile each against real history before it may actually play.
+function parkCatchup(d,s,where,catalog){
+  const out=[];
+  if(where.kind!=='card'||where.cycle!==2||where.only||where.L!==d.cyc?.[2]?.maxL||d.endSeen>=2||!oldPark(d))return out;
+  for(const pair of parkPairs){
+    const L=parkLevel(pair,catalog);
+    if(!L||L>where.L)continue;
+    for(const id of pair){
+      const def=definition(id,catalog);
+      if(!def||s.seen.includes(id)||own(s.history,id))continue;
+      const card=def.trigger==='card';
+      if(!card&&L===where.L)continue;
+      out.push(entry(id,card?{kind:'card',cycle:2,L}:{kind:'after',cycle:2},def.priority));
+    }
+  }
+  return out;
+}
 function pending(d,s,where,catalog){
   const defs=catalogEntries(catalog), facts=read(d,where,catalog);   // one lookup for every candidate, not one per scene
-  const out=[];
+  const out=parkCatchup(d,s,where,catalog);
   for(const def of defs){
     const id=narrativeSceneId(def);
     if(where.only!==undefined&&id!==where.only)continue;   // one named scene of this event
-    if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,facts))
+    if(def.data.trigger===where.kind&&!s.seen.includes(id)&&!own(s.history,id)&&eligible(def.data.condition,facts)&&!out.some(e=>e.id===id))
       out.push(entry(id,where,def.data.priority));
   }
   // Stable source order for equal priority follows the catalog order.
@@ -69,7 +97,16 @@ function campReplayFrames(def,history){
     {who:first.who,text:selected.reply,visual,...cue}];
 }
 function frames(def,d,recall){return copy(recall?def.recallFrames??def.frames:def.frames);}
-function openPast(d,s,id,catalog){
+function openPast(d,s,id,catalog,ctx){
+  if(oldPark(d)){
+    const pair=parkPairs.find(ids=>ids.includes(id));
+    if(pair&&!own(s.history,id))return d.cyc?.[2]?.maxL>parkLevel(pair,catalog)&&!!definition(id,catalog);
+    // The old confession happened on day two. Its replacement reveals the first cart.
+    if(id==='narrative-scene:chief56'&&d.cyc?.[2]?.maxL<=parkLevel(parkPairs[1],catalog))return false;
+  }
+  const mate=id==='narrative-scene:br_eutteum_join'?'eutteum':id==='narrative-scene:br_click_join'?'click':null;
+  if(mate&&!own(s.history,id)&&d.endSeen>=2&&own(d.mates,mate)&&s.seen.includes('narrative-scene:ending2')&&
+      ctx.acquisitions?.some(r=>r.id===mate&&r.acknowledged))return !!definition(id,catalog);
   const def=definition(id,catalog);
   if(!def)return false;
   return own(s.history,id)&&!s.history[id].omitted;
@@ -80,6 +117,8 @@ function validContinuation(c,d){
 const sameWhere=(a,b)=>a.kind===b.kind&&a.cycle===b.cycle&&a.L===b.L&&a.event===b.event;
 function policy(e,def,d,currentWhere,catalog){
   if(!def)return 'omit';
+  // The earlier version already recorded chief56, so it cannot order the finale by itself.
+  if(e.id==='narrative-scene:parade'&&oldPark(d)&&!d.story.seen.includes(parkPairs[1][1]))return 'defer';
   if(def.stale){
     const stale=conditionValue(def.stale,read(d,e.where,catalog));
     if(stale===undefined)return 'defer';
@@ -132,7 +171,7 @@ export function sceneQuery(s,ctx,catalog=null){
   const visible=[];
   for(const def of others){
     const id=narrativeSceneId(def);
-    if(openPast(d,s,id,catalog))visible.push({id,title:def.data.title,seen:s.seen.includes(id),catalog:true});
+    if(openPast(d,s,id,catalog,ctx))visible.push({id,title:def.data.title,seen:s.seen.includes(id),catalog:true});
   }
   const queue=s.queue.map(e=>({id:e.id,sceneId:e.sceneId,recall:e.recall,status:queuePolicy(e,d,catalog)}));
   return frozen({firstSortie:C.firstSortie(d),recallDue:C.recallDue(d),queue,
@@ -198,7 +237,7 @@ export function reduceScene(state,ctx,cmd,catalog=null){
         const requested=s.queue.find(x=>x.id===cmd.id);
         return reject(requested&&queuePolicy(requested,d,catalog)==='defer'?'LOCKED':'STALE_OCCURRENCE');
       }
-      if(replay&&(!openPast(d,s,cmd.id,catalog)||first||pendingRoute(s)))return reject('LOCKED');
+      if(replay&&(!openPast(d,s,cmd.id,catalog,ctx)||first||pendingRoute(s)))return reject('LOCKED');
       const def=definition(cmd.id,catalog);
       if(!def)return reject('INVALID_SCENE');
       let recall=!!(e?.recall||s.history[cmd.id]?.recall);

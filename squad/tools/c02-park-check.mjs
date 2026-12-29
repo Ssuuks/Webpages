@@ -9,7 +9,7 @@ for(const L of [75,85,90]){
       const run=runEncounter(game,L,o);
       // Same road and skills, only steering changes once the boss appears.
       const held=paired||gear==='mid'?runEncounter(game,L,{...o,hold:0}):null;
-      console.log(JSON.stringify({...run,gear,held:held?.stars,heldLoss:held?.boss}));
+      console.log(JSON.stringify({...run,gear,held:held?.stars,heldLoss:held?.bossHurt}));
     }
   }
 }

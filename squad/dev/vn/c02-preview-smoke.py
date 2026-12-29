@@ -41,14 +41,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 for scene, line in [('c02p01_roadblock','우락이가 길을 막아섰다.'), ('c02p02_relay','우락이도 사람이었잖아요. 그럼 빙수도…?'), ('c02p03_approach','3년 전 놀이공원 사고 경위서')]:
                     page.goto(base + '?chapter=c02&scene=' + scene, wait_until='domcontentloaded')
                     expect(page.locator('#storyVN')).to_contain_text(line)
-                page.goto(base+'?chapter=c02&scene=lastline', wait_until='domcontentloaded')
+                page.goto(base+'?chapter=c02&scene=deulkkak', wait_until='domcontentloaded')
                 expect(page.locator('#storyVN')).to_be_visible()
-                expect(page.locator('#storyVN')).to_contain_text('모닥불 앞에 앉아 있었다')
+                expect(page.locator('#storyVN')).to_contain_text('찾았어요. 그날 실종 보고서예요.')
                 for _ in range(24):
-                    if page.locator('#storyVN').get_by_text('사진 속 사람은 나였다.', exact=True).is_visible():
+                    if page.locator('#storyVN').get_by_text('나였다.', exact=True).is_visible():
                         break
                     page.locator('#storyVN [data-vn="next"]').tap()
-                expect(page.locator('#storyVN')).to_contain_text('사진 속 사람은 나였다')
+                expect(page.locator('#storyVN')).to_contain_text('나였다')
                 page.locator('#stop').tap()
                 expect(page.locator('#storyVN')).to_be_hidden()
                 page.goto(base+'?chapter=c02&scene=parade', wait_until='domcontentloaded')
@@ -58,8 +58,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                     page.locator('#storyVN [data-vn="next"]').tap()
                 expect(page.locator('#storyVN')).to_contain_text('먼저 나가라는 말')
                 page.goto(base+'?chapter=c02&scene=ending2', wait_until='domcontentloaded')
-                expect(page.locator('#storyVN')).to_contain_text('곰곰이 탈이 수레에서 떨어졌다')
-                for text in ['늦었잖아', '출구가 열렸습니다', '41', '이제 너만 오면 돼', '주민 명부']:
+                expect(page.locator('#storyVN')).to_contain_text('차가 무너졌다.')
+                for text in ['출구가 열렸습니다', '41', '늦었잖아', '이제 너만 오면 돼', '주민 명부']:
                     for _ in range(24):
                         if page.locator('#storyVN').get_by_text(text,exact=False).first.is_visible():
                             break

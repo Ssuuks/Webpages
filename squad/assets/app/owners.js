@@ -28,7 +28,7 @@ export function rosterFactsOf(game){
 }
 /** 장면 · 인연 판정에 넘길 읽기 전용 문맥을 게임 상태에서 모은다. */
 export const narrativeCtx=(catalog,g,extra={})=>({progress:g.progress,roster:g.roster,defense:g.defense,village:g.village,
-  relationship:g.relationship,scene:g.scene,wallet:walletPort(catalog,g.wallet),receipt:false,...extra});
+  relationship:g.relationship,scene:g.scene,acquisitions:g.notice?.acquisitions,wallet:walletPort(catalog,g.wallet),receipt:false,...extra});
 /* 합류해 있고 파견 중이 아닌 동료(화면이 쓰는 짧은 ID) */
 const presentMates=g=>{const away=new Set(g.village.send.map(x=>x.id));
   return Object.keys(g.roster.members).filter(id=>id.startsWith('mate:')&&!away.has(id)).map(id=>id.slice(5));};

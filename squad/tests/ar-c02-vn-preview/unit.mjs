@@ -476,3 +476,66 @@ test('story gaps exclude star unlocks, and skipped park encounters stay cleared 
     for(const id of after)assert.equal(due('after',id),false);
   }
 });
+
+test('pre-park saves catch up on the next card and replay acknowledged joins without rewards',async()=>{
+  const {boot}=await import('../ar-a01/fixtures.mjs');
+  const {narrativeCtx}=await import('../../assets/app/owners.js');
+  const {reduceScene,sceneQuery}=await import('../../assets/domain/scene.js');
+  const app=await boot(),ns=id=>'narrative-scene:'+id;
+  const beats=['c02p06_bear','c02p06_chase','c02p06_cart','c02p06_retreat','parade'].map(ns);
+  for(const cleared of [74,75,76,84,85,86,89,90]){
+    const g=structuredClone(app.game()),L=cleared+1;
+    Object.assign(g.progress,{maxL:116,endSeen:cleared===90?2:1,cycle:2});
+    g.progress.cyc[2]={maxL:L,cur:L,stars:{},best:{},fails:{},roll:{}};
+    let active=null;
+    const ctx=()=>narrativeCtx(app.catalog,g,{internal:true,active});
+    const view=()=>sceneQuery(g.scene,ctx(),app.catalog);
+    const past=()=>view().past.map(x=>x.id);
+    const send=cmd=>{
+      const r=reduceScene(g.scene,ctx(),{sessionId:'compat',...cmd},app.catalog);
+      assert.ok(r.ok,JSON.stringify([cleared,cmd,r]));
+      g.scene=structuredClone(r.scene);active=r.active;
+      return r.continuation;
+    };
+    g.scene.seen.push(ns('deulkkak'));
+    assert.deepEqual(past().filter(id=>beats.includes(id)),[]);
+    g.scene.seen.push(ns('lastline'),ns('chief56'));
+    g.scene.history[ns('chief56')]={read:true,omitted:false};
+    assert.equal(past().includes(ns('chief56')),cleared>=85);
+    assert.deepEqual(past().filter(id=>beats.includes(id)).sort(),beats.slice(0,cleared>=85?4:cleared>=75?2:0).sort());
+    if(cleared===90){
+      g.scene.seen.push(ns('ending2'));
+      for(const mate of ['eutteum','click']){
+        const id=ns('br_'+mate+'_join');
+        g.roster.members['mate:'+mate]={level:7,star:1,resonance:0};
+        g.notice.acquisitions.push({id:mate,acknowledged:false});
+        assert.ok(!past().includes(id));
+        g.notice.acquisitions.at(-1).acknowledged=true;
+        assert.ok(past().includes(id));
+        const before=structuredClone(g);
+        send({type:'replay-scene',id});
+        send({type:'skip-scene',id,cursor:0});
+        assert.deepEqual(g,before);
+      }
+      const {pastStoryGroups}=await import('../../assets/townview.js');
+      const order=['ending2','br_eutteum_join','br_click_join'].map(ns);
+      const groups=pastStoryGroups(app.catalog,order.toReversed().map(id=>({id})));
+      assert.deepEqual(groups.story.flatMap(g=>g.entries.map(x=>x.id)),order);
+      continue;
+    }
+    const where={kind:'card',cycle:2,L},enqueue={type:'enqueue-scenes',where,continuation:where};
+    send(enqueue);
+    const played=[];
+    let route;
+    while(view().nextId){
+      const id=view().nextId;
+      played.push(id);
+      send({type:'start-scene',id});
+      route=send({type:'skip-scene',id,cursor:0});
+    }
+    assert.deepEqual(played,beats.slice(0,cleared===89?5:cleared>=85?4:cleared===84?3:cleared>=75?2:1),String(cleared));
+    assert.deepEqual(route,where);
+    send(enqueue);
+    assert.equal(view().nextId,null);
+  }
+});

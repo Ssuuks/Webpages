@@ -61,12 +61,18 @@ with sync_playwright() as pw:
       }
       for(const {token} of pendingAcquisitions(a.view()))await owner('N03',{type:'ack-acquisition',token,chooseLead:false});
       for(const id of ['start','fire']){
-        for(let n=0;n<14;n++){
+        for(let n=0;n<20;n++){
           const r=await a.dispatch({type:'owner',owner:'M02',command:{type:'raise-upgrade',id}});
           if(!r.ok)break;
         }
       }
       if(a.game().roster.members['mate:mungchi'])await owner('M02',{type:'set-lead',id:'mate:mungchi'});
+      // The #762 road now needs a late-game squad. Buy levels and equip earned support through M02.
+      for(const [id,target] of [['mate:mungchi',7],['mate:nabi',5]]){
+        while(a.game().roster.members[id].level<target)await owner('M02',{type:'raise-lead',id});
+      }
+      if(!a.game().roster.deck.support.includes('mate:nabi'))await owner('M02',{type:'toggle-support',id:'mate:nabi'});
+      await owner('M02',{type:'set-ammo',mode:'campaign',id:'roster-ammo:pierce'});
       if(!a.game().scene.history['narrative-scene:c02p01_crossing']?.skipped)throw Error('Missing Click NPC appearance after P01');
       if(a.game().roster.members['mate:eutteum'])throw Error('Eutteum the NPC must not be granted before the ending');
       if(a.game().roster.members['mate:click'])throw Error('Click must not be granted before all actual stages are cleared');
@@ -114,7 +120,7 @@ with sync_playwright() as pw:
             if os.getenv('VN_ARTIFACT_DIR'):p.screenshot(path=os.path.join(os.environ['VN_ARTIFACT_DIR'],'double.png'))
         seen_slow=seen_slow or p.evaluate('window.__squad.state.bossCorrosion?.length>0')
         p.wait_for_timeout(210)
-    assert seen_pair, "Missing consecutive strike warnings"
+    assert seen_pair,p.evaluate('({phase:window.__squad.state.phase,n:window.__squad.state.squad.n,slow:!!window.__squad.state.bossCorrosion?.length})')
     assert seen_slow,p.evaluate('({mode:window.__squad.mode,phase:window.__squad.state.phase,b:window.__squad.state.boss,n:window.__squad.state.squad.n})')
     result=p.evaluate("({phase:window.__squad.state.phase,p:window.__squad.data.cyc[2],n:window.__squad.state.squad.n})")
     assert result['phase']=='won' and result['p']['maxL']==91,result
