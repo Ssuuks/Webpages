@@ -122,7 +122,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2322);
+ assert.equal(frames.length,2329);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
