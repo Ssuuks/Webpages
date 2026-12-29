@@ -45,12 +45,11 @@ scenePresentationList(appCatalog)의 lines 안에서 background와 cg를 검사�
 
 전투 BG3·영웅 효과 단위 테스트 154개 통과. 실기에서 공격과 피격 효과를 알아보기 쉬운지, 승패 결과에 그림이 가려지지 않는지는 판정하지 않았다.
 
-## 추가 결정 · 광장 보류와 마을 성장
+## 추가 결정 · 광장 보류와 V4 발전 시안 폐기
 
-허공에 길이 생긴 광장 시안은 보류한다. 앞의 광장 전후 비교는 검토 이력으로만 남기고 43번째 줄의 V5 전환도 이번 PR에서 제외했다. 기존 제품의 대사·장면 연결·정본은 유지한다.
+광장 전환은 보류하고 V4 낮 시설 증축 시안은 폐기했다. 기존 V4 정본과 이전 무인 배경 검토 자료는 유지한다.
 
-- [V4 낮 발전안](../../art-concepts/review-773/growth.webp) · [기존](../../assets/town/home-v4-day.webp). 도로를 새로 분기하지 않고 차고 2층과 태양광 지붕, 진료소 증축, 쌍탑 감시실로 V3과 구분한다. 밤 버전은 아직 없다.
 - [대관람차 점등](../../art-concepts/review-773/wheel.webp) · dawn1_5 26~29줄 후보.
-- [영차의 차단기](../../art-concepts/review-773/breaker.webp) · c02p04_evidence 3~7줄 후보.
+- [영차의 차단기](../../art-concepts/review-773/breaker.webp) · c02p04_evidence 3~7줄 후보. 회전축부터 손잡이까지 일자형 레버로 수정했다.
 
-[생성 기록과 해시](../../art-concepts/review-773/manifest.json). 세 장 모두 미채택이며 제품에 연결하지 않았다.
+[생성 기록과 해시](../../art-concepts/review-773/manifest.json). 두 장 모두 미채택이며 제품에 연결하지 않았다.
