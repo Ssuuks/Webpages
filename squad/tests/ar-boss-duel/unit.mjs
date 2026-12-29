@@ -409,7 +409,7 @@ function rematch(L,{troops=120,hp=20000,cycle=2}={}){
 }
 
 test('2장 지역 보스는 같은 보스의 1장 전투와 다른 첫 기술과 대응 안내를 보여 준다',()=>{
-  for(const [L,tactic,label] of [[25,'escort','눈덩이'],[40,'swap','자리'],[55,'twin','두 통']]){
+  for(const [L,tactic,label] of [[25,'escort','전극'],[40,'swap','반대로'],[55,'twin','물방울']]){
     for(const cycle of [1,2]){
       const s=rematch(L,{cycle});
       for(let i=0;i<240&&!s.view().foes.length;i++)s.step({tx:0});
@@ -482,4 +482,58 @@ test('빙수의 눈덩이는 보초보다 먼저 닿고 옆으로 피하면 병�
   }
   assert.ok(incoming(false)>0);
   assert.equal(incoming(true),0);
+});
+
+function counterRun(L, steer, done) {
+  const s=rematch(L), history=[];
+  let restored;
+  for(let tick=0;tick<900&&!s.result();tick++){
+    const v=s.view(),c=v.boss?.duel.counter;
+    if(c&&!restored&&(c.side||c.progress>0||c.aimed)){
+      restored=restoreCampaignSession({content,checkpoint:clone(s.checkpoint())});
+    }
+    const input={tx:c?steer(c,v):0};
+    s.step(input);restored?.step(input);
+    if(!c)continue;
+    const after=s.view();
+    history.push({c,before:v,after,cues:s.cues()});
+    if(done(history.at(-1)))break;
+  }
+  if(restored)assert.deepEqual(clone(restored.checkpoint()),clone(s.checkpoint()));
+  return history;
+}
+const success=kind=>({after})=>after.boss?.duel.counter?.kind===kind;
+
+test('빙수의 전극은 한쪽에 머물면 충전만 되고 반대편에 닿아야 보초와 눈덩이를 걷어낸다',()=>{
+  const run=counterRun(25,c=>c.side===0?-4:4,success('shock'));
+  assert.ok(run.some(({c,after})=>c.side===-1&&after.foes.length>0));
+  const hit=run.at(-1);
+  assert.ok(success('shock')(hit)&&hit.before.foes.length>0);
+  assert.equal(hit.after.foes.length,0);
+  assert.ok(hit.after.boss.duel.rest>0);
+  assert.equal(hit.before.kills,hit.after.kills);
+});
+
+test('반대로 움직이는 거울 광선은 조준을 놓쳐도 채운 만큼 남고 분신을 해제한다',()=>{
+  let pause=0;
+  const run=counterRun(40,(c,v)=>{
+    assert.equal(c.x,-v.squad.x);
+    return c.progress>.25&&pause++<26?0:-v.boss.x;
+  },success('reveal'));
+  assert.ok(run.some(({c,after})=>c.progress>0&&!c.aligned&&c.progress===after.boss.duel.counter?.progress));
+  assert.ok(success('reveal')(run.at(-1)));
+  assert.ok(run.at(-1).after.boss.duel.rest>0);
+  assert.equal(run.at(-1).after.foes.length,0);
+});
+
+test('화르륵의 투척을 밸브에 유도하고 피해야 반격한다',()=>{
+  for(const dodge of [true,false]){
+    const run=counterRun(55,c=>dodge&&c.aimed?-c.x:c.x,
+      ({c,after})=>c.aimed&&!after.boss.duel.counter?.aimed);
+    const hit=run.at(-1);
+    assert.ok(hit.c.aimed);
+    assert.equal(success('steam')(hit),dodge);
+    assert.equal(hit.cues.some(c=>c.kind==='loss'&&c.cause==='boss'),!dodge);
+    if(dodge)assert.ok(hit.before.boss.hp-hit.after.boss.hp>=1000);
+  }
 });

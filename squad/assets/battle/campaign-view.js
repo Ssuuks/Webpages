@@ -22,7 +22,7 @@ function explosionCue(c, touch=false) {
   return null;
 }
 /** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
-const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,tactic:b.duel.tactic,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
+const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,tactic:b.duel.tactic,counter:b.duel.counter,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
 
 /** 전투 화면이 읽는 표시용 상태의 처음 값을 만든다. */
 export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){

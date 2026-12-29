@@ -6539,6 +6539,61 @@ export function createRenderer(cvs, opt = {}) {
     }
     return c;
   }
+  // Project the devices into their lanes. Draw underneath warning fills and actors.
+  function drawCounter(s) {
+    const c = s.boss?.counter;
+    if (!c || s.phase !== 'arena' || s.boss.dead) return;
+    const z = s.squad.z, ink = '#132139', ice = '#70EBFF', mint = '#6CFFBF', gold = '#FFDC69';
+    const stamp = (x, color, glyph, amount) => {
+      if (!project(view, x, 0.04, z + 3.4)) return;
+      const size = Math.max(1, Math.round(2.7 / cssPer * pixelScale) / pixelScale);
+      ctx.save();
+      ctx.translate(Math.round(P.x), Math.round(P.y));
+      ctx.scale(size, size);
+      const tile = (r, col) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(-r, 2-r, 2*r, 2*r-4);
+        ctx.fillRect(2-r, -r, 2*r-4, 2*r);
+        ctx.fillRect(1-r, 1-r, 2*r-2, 2*r-2);
+      };
+      tile(8, ink); tile(7, color); tile(6, '#1C3552');
+      ctx.fillStyle = color;
+      glyph.forEach((bits,i) => {
+        for(let j=0;j<8;j++) if(bits & (128>>j)) ctx.fillRect(j-4,i-4,1,1);
+      });
+      if (amount !== undefined) {
+        ctx.fillStyle=ink;ctx.fillRect(-10,9,20,4);
+        ctx.fillStyle=color;ctx.fillRect(-9,10,Math.round(18*amount),2);
+      }
+      ctx.restore();
+    };
+    ctx.save();
+    if (c.kind==='coils') {
+      for (const side of [-1,1]) {
+        const x=side*c.x, on=side===c.side, color=on?mint:ice;
+        ctx.fillStyle=on?'#57FFAC55':'#42C6FA44';
+        groundQuad(Math.min(x,side*ROAD),Math.max(x,side*ROAD),z-1.7,z+3.5);
+        ctx.fillStyle=color;groundQuad(x-.05,x+.05,z-1.7,z+3.5);
+        stamp(x,color,on?[0,1,3,134,204,120,48,0]:[6,12,24,62,124,24,48,96]);
+      }
+    } else if (c.kind==='mirror') {
+      const color=c.aligned?mint:'#E7A3FF';
+      ctx.fillStyle=c.aligned?'#52FFBC66':'#BF64FF55';
+      groundQuad(c.x-.42,c.x+.42,z+3.4,s.boss.z);
+      ctx.fillStyle=color;groundQuad(c.x-.07,c.x+.07,z+3.4,s.boss.z);
+      stamp(c.x,color,[24,36,66,153,153,66,36,24],c.progress);
+    } else if (c.kind==='valve') {
+      ctx.fillStyle='#50D9FF55';groundQuad(c.x-.65,c.x+.65,z-.7,z+3.4);
+      ctx.fillStyle=ice;groundQuad(c.x-.75,c.x+.75,z-.12,z+.12);
+      stamp(c.x,c.aimed?gold:ice,[24,24,60,60,126,126,126,60]);
+    } else {
+      const color=c.kind==='steam'?ice:c.kind==='shock'?gold:mint;
+      const r=reduce?1.8:1+(1-c.left/.8)*2;
+      ctx.strokeStyle=color;ctx.lineWidth=2;ctx.globalAlpha=Math.min(1,c.left*3);
+      if(traceBattleGroundCircle(ctx,view,s.boss.x,s.boss.z,r))ctx.stroke();
+    }
+    ctx.restore();
+  }
   function drawBattleTelegraphs(s) {
     const now = s.t;
     if (now < teleT) { teleSeen.clear(); teleHits.length = 0; }   // 새 판·되돌린 판
@@ -7479,6 +7534,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     selectFillers(qx);
     drawDecals(s, bio, qx, lag, R);
+    drawCounter(s);
     drawBattleTelegraphs(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
       const x=Math.round(P.x),y=Math.round(P.y),r=Math.max(1,Math.min(4,Math.round(P.s*.16)));

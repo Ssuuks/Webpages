@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { valveCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 /** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -567,6 +567,7 @@ export function resolvePatterns(ctx) {
         b.duel.wave = { pat: x.pat, at: ctx.st.clock.t };
         const escort = rematchFor(ctx.cfg.mode, p)?.escort;
         if (escort) {
+          b.duel.wave.coil = 0;
           payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: ctx.st.squad.x, z: x.oz - d.depth - 1 - escort.lead,
             foe: escort.foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label,
             body: { hp: sized(ctx, b, e.maxHp, escort) / (ctx.encounterHpScale ?? 1), attack: ctx.def(escort.foe).attack * b.duel.k } });
@@ -577,6 +578,10 @@ export function resolvePatterns(ctx) {
     }
     const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z });
     results.push({ ...r, pat: x.pat });
+    if (r.ok && x.quick && b.duel?.valve) {
+      const counter = valveCounter(ctx, b, e, d, x);
+      if (counter) payloads.push(counter);
+    }
     if (x.kind === 'charge' && r.ok) {
       const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
       const z = x.oz + x.dz * len;

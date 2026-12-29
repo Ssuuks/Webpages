@@ -184,9 +184,9 @@ const CALMER = { jab: { every: 2.6, quick: 0.8 } }, BUSIER = { jab: { every: 1.1
 const NAMED_LITE = { desert: CALMER, park: CALMER, city: BUSIER };
 // Rematches belong to the named encounter only, never to its king or the endless variant.
 const REMATCH = {
-  snow: { rollcall: { rematch: { cycle: 2, level: 25, escort: { foe: F('snowball'), secs: 0.95, share: 0.045, lead: 5 } } } },
-  forest: { split: { rematch: { cycle: 2, level: 40, swapAt: 0.5 } } },
-  lava: { throw: { rematch: { cycle: 2, level: 55, twin: { lead: 4, share: 0.06, first: { secs: 0.25, share: 0.01 } } } } },
+  snow: { rollcall: { rematch: { cycle: 2, level: 25, escort: { foe: F('snowball'), secs: 0.95, share: 0.045, lead: 5, coilX: 3.3 } } } },
+  forest: { split: { rematch: { cycle: 2, level: 40, swapAt: 0.5, mirror: { radius: 1.15, seconds: 0.85 } } } },
+  lava: { throw: { rematch: { cycle: 2, level: 55, twin: { lead: 4, share: 0.06, valveShare: 0.05, first: { secs: 0.25, share: 0.01 } } } } },
 };
 const DUELS = [
   ['desert', '우락이', 850, 8, 'brawl', ['charge', 'slam'], 'corner', ['tank', 'melee'], 85, 93],

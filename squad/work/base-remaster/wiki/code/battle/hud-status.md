@@ -14,6 +14,7 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `battleRewardNoticeModel` | 공개 |  | Committed results only: this is presentation, not a reward calculator |
 | `bossHudModel` | 공개 |  |  |
 | `centerIn` |  |  | The skill button is fixed in the same CSS coordinate space as the boss anchor |
+| `counterHint` |  |  |  |
 | `dot` |  |  |  |
 | `effectDescription` |  |  |  |
 | `growthStatusModel` | 공개 |  |  |

@@ -83,10 +83,34 @@ export function splitDamage(ctx, b, amount) {
 }
 /** A warning drawn from the boss's own spot keeps it standing there; a quick throw (a circle on the ground) does not. */
 export const holdsStill = b => b.tele.some(x => !x.quick);
+// The first electrode stays charged until the wave ends. Crossing to the other side
+// discharges both, consuming only this formation (no kills or death triggers).
+function linkCoils(ctx, b, p) {
+  const wave = b.duel.wave, fs = ctx.st.foes, escort = p.rematch.escort;
+  const x = ctx.st.squad.x;
+  if (Math.abs(x) < escort.coilX) return;
+  if (!wave.coil) wave.coil = Math.sign(x);
+  if (wave.coil === Math.sign(x)) return;
+  fs.active = fs.active.filter(f => {
+    if (f.origin !== 'summon' || (f.def !== p.foe && f.def !== escort.foe)) return true;
+    ctx.traceFoe?.('contactConsumed', f);
+    ctx.drop(f.l2);
+    return false;
+  });
+  counterFlash(ctx, b, 'shock');
+}
+
+function counterFlash(ctx, b, kind) {
+  b.duel.flash = { kind, until: ctx.st.clock.t + 0.8 };
+  ctx.cue({ kind: 'bossCounter', action: kind });
+}
+
 /** One tick of the running act. 'hold' = the boss does nothing else this tick; 'back' = it walks back to its line (only a
  *  quick throw may start); 'mix' = basics may still join. */
 export function actUpdate(ctx, b, e, d) {
   const u = b.duel, t = ctx.st.clock.t, sq = ctx.st.squad, style = bossStyle(d, b), pace = paceOf(b, e);
+  if (u.flash && t >= u.flash.until) delete u.flash;
+  if (u.wave?.coil !== undefined) linkCoils(ctx, b, d.patterns[u.wave.pat]);
   if (u.wave && t > u.wave.at + 0.2 && !ahead(ctx)) {
     const i = u.wave.pat, p = d.patterns[i];
     u.wave = null; b.pats[i] = t + p.rest.time + p.every; openRest(ctx, b, p.rest, 'clear');
@@ -102,10 +126,16 @@ export function actUpdate(ctx, b, e, d) {
     return 'hold';
   }
   if (u.split) {
-    const found = u.split.acc >= u.split.find;
+    const s = u.split, p = d.patterns[s.pat];
+    // The reflected beam moves opposite to the squad. It sees through decoys;
+    // dodging or a lane swap pauses the lock without erasing earlier progress.
+    const mirror = s.mirror !== undefined && p.rematch.mirror;
+    if (mirror && Math.abs(e.x + sq.x) <= mirror.radius) s.mirror += DT;
+    const locked = mirror && s.mirror + 1e-9 >= mirror.seconds;
+    if (locked) counterFlash(ctx, b, 'reveal');
+    const found = locked || s.acc >= s.find;
     if (found || t >= u.split.until) { endSplit(ctx, b, found); return 'hold'; }
     // Exchange lanes only between attacks. Keep the original timer and all damage toward finding the real one.
-    const s = u.split, p = d.patterns[s.pat];
     if (s.swapped === false && s.acc >= s.find * p.rematch.swapAt && !b.tele.length && !b.rep) {
       const decoy = ctx.st.foes.active.filter(f => f.def === p.foe).map(f => ctx.l2.body(f.l2))
         .filter(a => a?.alive && a.z > sq.z + LANE_CLEAR && Math.abs(a.x - e.x) >= LANE_CLEAR)
@@ -289,7 +319,7 @@ export function sceneSpawns(ctx, b, e, d, x) {
   }
   if (p.scene === 'split') {
     ctx.l2.move(b.l2, LANES[pick], e.z);
-    u.split = { pat: x.pat, until: t + p.life, ...(rematchFor(ctx.cfg.mode, p)?.swapAt ? { swapped: false } : {}), acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
+    u.split = { pat: x.pat, until: t + p.life, ...(rematchFor(ctx.cfg.mode, p)?.swapAt ? { swapped: false, mirror: 0 } : {}), acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
     return [0, 1, 2].filter(i => i !== pick).slice(0, p.count ?? 2).map(i => one(p.foe, i, 0, body(p.foe, p.size)));
   }
   if (p.scene === 'roll') {
@@ -301,9 +331,24 @@ export function sceneSpawns(ctx, b, e, d, x) {
     recoil: { pat: x.pat, damage: (twin?.share ?? p.recoil.share) * e.maxHp, within: p.recoil.within }
   } : {}) });
   if (!twin) return [drum(pick, 1.5)];
+  // One valve stays put until a successful bait. A new pair never moves a live target.
+  u.valve ??= { pat: x.pat, x: LANES[pick] };
   // The first rolls down the squad's column. The second starts farther back, on a different lane.
   return [{ ...drum(1, 1.5 + twin.lead, twin.first), x: clampX(ctx.st.squad.x) }, drum(pick, 1.5)];
 }
+// Resolve the valve against the same locked point and squad width as the quick throw.
+// The attack still lands normally. Only a clean dodge sends pressure back at the boss.
+export function valveCounter(ctx, b, e, d, x) {
+  const v = b.duel.valve, p = d.patterns[v.pat];
+  const shape = ctx.content.l2.require('l2ability', x.ability).data.shape;
+  if (Math.abs(x.x - v.x) > shape.radius.value || !closeMissed(ctx, x)) return null;
+  delete b.duel.valve;
+  counterFlash(ctx, b, 'steam');
+  const role = 'boss:' + d.label;
+  return { kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, ability: p.recoil.ability,
+    attack: p.rematch.twin.valveShare * e.maxHp, team: 'ally', role, def: b.def };
+}
+
 /** A thrown body broken near the boss hurts the boss: one ally payload on its position. */
 export function recoilPayload(ctx, f, ev) {
   const b = ctx.st.foes.boss, e = b && !b.down ? ctx.l2.body(b.l2) : null;
@@ -326,7 +371,15 @@ export function verifyDuel(need, d, boss, now, mode) {
   need(Number.isFinite(u.nextAdv) && (u.adv === null || (!!stopOf(boss.phase ? d.phases[boss.phase - 1]?.style ?? d.style : d.style, u.adv) && fin(u.adv.from) && (u.adv.at === null || fin(u.adv.at)) && Number.isInteger(u.adv.left) && u.adv.left >= 0)), at + '.adv', 'advance');
   need(u.wave === null || (pat(u.wave.pat, p => p.kind === 'summon' && !!p.rest) && fin(u.wave.at)), at + '.wave', 'wave');
   need(u.split === null || (pat(u.split.pat, p => p.scene === 'split') && ['until', 'acc', 'find', 'z'].every(k => fin(u.split[k]))), at + '.split', 'split');
+  if (u.wave) {
+    const escort = rematchFor(mode, d.patterns[u.wave.pat])?.escort;
+    need(escort ? [-1, 0, 1].includes(u.wave.coil) : u.wave.coil === undefined, at + '.wave.coil', 'electrode');
+  }
+  if (u.valve !== undefined) need(u.valve && LANES.includes(u.valve.x) && pat(u.valve.pat, p => !!rematchFor(mode, p)?.twin), at + '.valve', 'coolant valve');
+  if (u.flash !== undefined) need(u.flash && ['shock','reveal','steam'].includes(u.flash.kind) && fin(u.flash.until) && u.flash.until <= now + 0.8 + 1e-9, at + '.flash', 'counter feedback');
   if (u.split) {
+    const mirror = rematchFor(mode, d.patterns[u.split.pat])?.mirror;
+    need(mirror ? fin(u.split.mirror) && u.split.mirror >= 0 && u.split.mirror < mirror.seconds : u.split.mirror === undefined, at + '.split.mirror', 'reflected beam');
     const swap = rematchFor(mode, d.patterns[u.split.pat])?.swapAt;
     need(swap ? typeof u.split.swapped === 'boolean' : u.split.swapped === undefined, at + '.split.swapped', 'rematch swap');
   }
@@ -335,14 +388,25 @@ export function verifyDuel(need, d, boss, now, mode) {
 
 // ---------------- projection ----------------
 /** Read-only facts for the screen: what the boss is doing and what the player can do about it. */
-export function duelView(st, l2, def, b, mode) {
+export function duelView(st, l2, def, b, mode, content) {
   const u = b.duel, t = st.clock.t, d = def(b.def), role = i => d.patterns[i].role, slot = u.swingAt === null ? null : l2.slots(b.l2).find(s => s.ability === b.slots[d.clash]);
   const close = u.adv && stopOf(bossStyle(d, b), u.adv).close ? d.patterns.findIndex(p => p.close && b.slots[p.role] !== undefined) : -1;
   const escort = u.wave && rematchFor(mode, d.patterns[u.wave.pat])?.escort;
   const tactic = u.split?.swapped ? 'swapped' : u.split?.swapped === false ? 'swap' :
     escort && st.foes.active.some(f => f.def === escort.foe) ? 'escort' :
     st.foes.active.filter(f => f.recoil && rematchFor(mode, d.patterns[f.recoil.pat])?.twin).length >= 2 ? 'twin' : null;
-  return { ...(tactic ? { tactic } : {}), rest: u.rest > t ? u.rest - t : 0, act: close >= 0 ? role(close) : u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
+  let counter;
+  if (u.flash?.until > t) counter = { kind: u.flash.kind, left: u.flash.until - t };
+  else if (escort) counter = { kind: 'coils', x: escort.coilX, side: u.wave.coil };
+  else if (u.split?.mirror !== undefined) {
+    const m = d.patterns[u.split.pat].rematch.mirror;
+    counter = { kind: 'mirror', x: -st.squad.x, progress: u.split.mirror / m.seconds,
+      aligned: Math.abs(l2.body(b.l2).x + st.squad.x) <= m.radius };
+  } else if (u.valve) {
+    const aimed = b.tele.some(x => x.quick && Math.abs(x.x - u.valve.x) <= content.l2.require('l2ability', x.ability).data.shape.radius.value);
+    counter = { kind: 'valve', x: u.valve.x, aimed };
+  }
+  return { ...(counter ? { counter } : {}), ...(tactic ? { tactic } : {}), rest: u.rest > t ? u.rest - t : 0, act: close >= 0 ? role(close) : u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
     air: u.hop ? u.hop.r : null,
     swing: slot ? Math.max(u.swingAt, slot.next) - t : null, push: u.swingAt === null ? null : { damage: Math.min(b.acc, u.need), need: u.need } };
 }

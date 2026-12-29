@@ -156,6 +156,7 @@
 - `drawCage`
 - `drawCageHead`
 - `drawCount`
+- `drawCounter`
 - `drawCracks`
 - `drawCrate`
 - `drawCrewWall`

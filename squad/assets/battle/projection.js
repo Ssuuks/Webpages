@@ -130,7 +130,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
-      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null, ...(b.duel ? { look: def(b.def).look ?? null, duel: duelView(st, l2, def, b, mode) } : {}) } : null,
+      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null, ...(b.duel ? { look: def(b.def).look ?? null, duel: duelView(st, l2, def, b, mode, content) } : {}) } : null,
     ...(flameZones.length ? { flameZones } : {}),
     ...(toxicZones.length ? { toxicZones } : {}),
     ...(enemyFireZones.length ? { enemyFireZones } : {}),
