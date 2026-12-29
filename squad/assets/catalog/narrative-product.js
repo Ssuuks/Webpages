@@ -9541,7 +9541,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:c2_unlock_endless",
-    "source": "lore/SCENARIO.md:635 #11c7fa5469e2ccbf",
+    "source": "lore/SCENARIO.md:635 #bc9e17017746eb7f",
     "data": {
       "title": "방송 다음에 온 대답",
       "trigger": "event",
@@ -9689,6 +9689,27 @@ export const productNarrativeDefinitions=()=>([
           }
         },
         {
+          "who": "mungchi",
+          "text": "아직 남은 사람이 있는 거야?",
+          "visual": {
+            "background": "town-comms",
+            "actors": [
+              {
+                "who": "mungchi",
+                "slot": "left",
+                "art": "clean:mungchi",
+                "expression": "serious"
+              },
+              {
+                "who": "penguin",
+                "slot": "right",
+                "art": "clean:penguin",
+                "expression": "serious"
+              }
+            ]
+          }
+        },
+        {
           "who": "nabi",
           "text": "…어느 쪽이야?",
           "visual": {
@@ -9762,27 +9783,6 @@ export const productNarrativeDefinitions=()=>([
                 "slot": "right",
                 "art": "clean:penguin",
                 "expression": "normal"
-              }
-            ]
-          }
-        },
-        {
-          "who": "mungchi",
-          "text": "아직 남은 사람이 있는 거야?",
-          "visual": {
-            "background": "town-comms",
-            "actors": [
-              {
-                "who": "mungchi",
-                "slot": "left",
-                "art": "clean:mungchi",
-                "expression": "serious"
-              },
-              {
-                "who": "penguin",
-                "slot": "right",
-                "art": "clean:penguin",
-                "expression": "serious"
               }
             ]
           }

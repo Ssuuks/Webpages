@@ -41,7 +41,7 @@ test('P03 asks what happened to the staff; P05 proves identity; P06 remembers ow
   assert.match(text('c02p04_depart'),/20시 41분만 남았어요.*사고 난 밤 기록인지/);
   assert.match(text('c02p04_evidence'),/20시 41분이 있어요.*날짜도 사고 난 날이에요/);
   assert.equal(byId('c02p04_depart').after,'c02p03_memorial');
-  assert.match(text('c02p04_evidence'),/꽃수레에 불이 붙던.*전등이 모두 꺼졌다.*제가 쳤어요.*네가.*서류를 하나도 못 버렸구나/);
+  assert.match(text('c02p04_evidence'),/‘일시적인 전력 이상’이.*꽃수레에 불이 붙던.*전등이 모두 꺼지던.*제가 쳤어요.*네가.*서류를 하나도 못 버렸구나/);
   assert.match(text('deulkkak'),/실종 보고서.*마흔한 명.*안전요원 한 명.*사진.*하루야.*나였다.*이거 너잖아/);
   assert.ok(byId('deulkkak').frames.every(f=>f.visual.background==='p03-office'));
   assert.deepEqual(['c02p06_slot2','c02p06_bear','c02p06_chase','c02p06_cart','c02p06_retreat','chief56','parade','ending2'].map(id=>byId(id).after),['deulkkak','deulkkak','c02p06_bear','c02p06_chase','c02p06_cart','c02p06_retreat','chief56','parade']);
@@ -60,14 +60,15 @@ test('late chapter two keeps the order in which people learn things, and Haru st
   const at=id=>scenes.indexOf(byId(id)), before=id=>scenes.slice(0,at(id)).flatMap(s=>s.frames).map(f=>f.text).join(' ');
   // 숫자부대는 하루의 생사를 모른다. 엔딩 전에는 죽었다거나 못 데려온다고 단정하지 않는다.
   assert.doesNotMatch(before('ending2'),/하루[^.?!]*(죽었어|죽었다\.|못 데려|못 돌아)/);
-  assert.match(text('deulkkak'),/마흔하나까지.*회사도 몰랐던.*그래도 넌 돌아왔잖아.*그럼 하루도/);
+  assert.match(text('deulkkak'),/마흔하나까지.*회사도 몰랐던.*모른다고 적었어야죠.*그래도 넌 돌아왔잖아.*그럼 하루도/);
   const haru=byId('c02p06_haru');
   assert.deepEqual([haru.after,haru.afterStage,haru.optional],['chief56',17,true]);
   assert.match(text('c02p06_haru'),/3년 만에 왔잖아.*대답하지 못했다.*데리러 갈 거야/);
-  assert.match(text('parade'),/한 사람도 안 빼놓는다.*문 열러 왔어/);
+  assert.doesNotMatch(text('c02p06_haru'),/아무도 없었/);
+  assert.match(text('parade'),/나가라는 방송은 내가 할게.*한 사람도 안 빼놓는다.*그날도 이 방송이 나왔다.*문 열러 왔어/);
   // 두 사진을 찾는 순간에 처음 신원을 밝힌다.
   assert.doesNotMatch(before('deulkkak'),/실종 보고서|이거 너잖아|지휘관님이에요/);
-  assert.match(text('chief56'),/왜 문을 안 열어.*내가 닫으라 했어.*운영 부장이 나/);
+  assert.match(text('chief56'),/왜 문을 안 열어.*내가 닫으라 했어.*운영 부장이 나.*이름은, 내가 하나하나 부를/);
   // 도시로 떠날 때 촌장의 반응만 보인다.
   assert.match(text('c02p05_depart'),/옆 출구로 나눈댔거든.*촌장이 잠깐 고개를 들었다/);
   assert.doesNotMatch(before('chief56'),/운영 부장이 나|출구를 닫으라 한 사람도/);

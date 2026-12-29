@@ -8571,7 +8571,7 @@
         "excludeLines": [
           ""
         ],
-        "fingerprint": "11c7fa5469e2ccbf"
+        "fingerprint": "bc9e17017746eb7f"
       },
       "runtime": {
         "title": "방송 다음에 온 대답",
@@ -8710,6 +8710,23 @@
               "expression": "serious"
             },
             {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
               "who": "nabi",
               "slot": "right",
               "art": "clean:nabi",
@@ -8759,23 +8776,6 @@
               "slot": "right",
               "art": "clean:penguin",
               "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-comms",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "left",
-              "art": "clean:mungchi",
-              "expression": "serious"
-            },
-            {
-              "who": "penguin",
-              "slot": "right",
-              "art": "clean:penguin",
-              "expression": "serious"
             }
           ]
         },
