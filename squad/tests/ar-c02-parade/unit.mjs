@@ -72,17 +72,27 @@ test('only the final sweep adds a pair of aimed strikes, each avoidable until it
   assert.deepEqual(observe('last-parade',true).hits,[]);
 });
 
-test('the first cart and finale use their own approved illustrations and battle cells',async()=>{
+test('the first cart and finale use their own portrait illustrations and battle cells',async()=>{
   const {readFileSync}=await import('node:fs');
   const {decodePNG}=await import('../../tools/battle-hd.mjs');
   const {BOSS_LOOKS,FESTIVAL_CART}=await import('../../assets/pix/bosses.js');
   const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
   const read=path=>readFileSync(new URL('../../'+path,import.meta.url));
   const scenes=C02_PREVIEW_REGIONS.flatMap(r=>r.scenes);
+  const {problems,imageInfo}=await import('../../tools/vn-art-slots.mjs');
+  const {createHash}=await import('node:crypto');
+  const portraits={
+    v01:'00515ed3caea46fc678e09b4f5c5b545053429a0f0747e6e421984336fe5ba9d',
+    v04:'374c7634b083944da3a8a0b67ff6513f5e74ef2f2b1714ff06632d6aab86a35e',
+  };
   for(const [scene,version] of [['c02p06_cart','v01'],['parade','v04']]){
     const cg='p06-parade-'+version;
     assert.deepEqual(scenes.filter(s=>s.frames.some(f=>f.visual.cg===cg)).map(s=>s.id),[scene]);
-    assert.deepEqual(read('assets/town/story-'+cg+'.webp'),read('art-concepts/br-boss/parade/parade-final-boss-'+version+'.webp'));
+    const bytes=read('assets/town/story-'+cg+'.webp');
+    assert.deepEqual(problems({kind:'cg'},bytes),[]);
+    const {width,height}=imageInfo(bytes);
+    assert.equal(width*16,height*9);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),portraits[version]);
   }
   const at=id=>scenes.find(s=>s.id===id).frames;
   assert.deepEqual(at('c02p06_cart').slice(0,3).map(f=>f.visual.cg),Array(3).fill('p06-parade-v01'));
