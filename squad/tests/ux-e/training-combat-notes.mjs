@@ -138,8 +138,8 @@ test('ability descriptions use the catalog for distances, timing, recovery and d
   assert.ok(shell.includes(blast.shape.radius.value+'m'));
   assert.ok(shell.includes(blast.delivery.pulses+'회'));
   const horn=trainingCombatNotes('mungchi',1).skill;
-  assert.ok(horn.includes(get('l2effect:ally-push').op.distance.value+'m'));
-  assert.ok(horn.includes(get('l2effect:ally-stun').duration.value+'초'));
+  assert.ok(horn.includes(get('l2effect:ally-horn-push').op.distance.value+'m'));
+  assert.ok(horn.includes(get('l2effect:ally-horn-stun').duration.value+'초'));
   const heal=get('l2ability:ally-hero-bori');
   assert.ok(trainingCombatNotes('bori',1).skill.includes('×'+heal.coefficient));
   assert.match(trainingCombatNotes('cat',1).skill,/게이트/);
