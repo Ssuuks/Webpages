@@ -101,10 +101,10 @@
 | `sizesCost` |  |  |  |
 | `slotPos` | 공개 |  | 특수병 자리: 무리 맨 뒤 바로 뒤 양쪽(분대 폭 안), 셋째는 왼쪽 자리 한 줄 뒤(영웅과 안 겹치게) |
 | `splitBest` |  |  |  |
-| `squadCountBadge` | 공개 |  | Logical pixels |
+| `squadCountBadge` | 공개 |  | Screen-space count: one fixed row, independent of formation depth and boss camera |
 | `squadMarch` | 공개 |  | 표시 전용(사용자 결정 2026-12-22): 살아 있는 부대는 서 있어도 언제나 걷는다 |
 | `steady` |  |  | k명 잃어도 나누기가 일어나지 않는가(병사가 k명 넘게 있고, 장 수·채우기가 버틴다) — 합친 직후 몇 명 잃었다고 바로 되돌지 않게 (잃는 흐름에 한 명 아물었다고 합쳤다가 곧 다시 나누지… |
-| `supportEscortSlots` | 공개 |  | Rear escort slots are measured in the renderer's logical pixels, never submitted to BR |
+| `supportEscortSlots` | 공개 |  | Rear escorts share a single ordered row, moving with the formation |
 | `towards` |  |  | 구성 a → b가 한쪽으로만 바뀌는가: dir 0이면 합치기·더하기만 |
 | `traceBattleGroundCircle` |  |  | BR 바닥 위험 영역은 실제 월드 원을 투영한다 |
 | `traceBattleGroundPatch` |  |  | Irregular, deterministic interior pigment; never expands the actual hazard radius |
@@ -266,7 +266,6 @@
 - `nativeGroup`
 - `newUnit`
 - `noteBadgeActor`
-- `noteEscortObstacle`
 - `noteMemberMuzzle`
 - `notePixel`
 - `overlay`

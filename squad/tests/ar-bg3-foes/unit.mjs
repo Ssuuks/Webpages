@@ -341,3 +341,42 @@ test('lava crust and molten pockets stay inside the real projected rectangle; re
     pixels=[];drawBattleLavaFloor(ctx,view,{...zone,t:0},1,true);assert.equal(pixels.length,0);
   }
 });
+
+test('cannon warning, flight and actual impact use the same committed tile; stopping is hit, moving sideways evades',async()=>{
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const content=await createProductBattleContent();
+  const config={runId:'cannon-qa',seed:7,squad:'bsquad:main',
+    stage:{speed:8,rows:[],props:[],foes:[{def:'bfoe:cannon',x:0,z:23,hp:500000,attack:3}],window:{ahead:96,back:8}},
+    mode:{win:'boss',kind:'campaign',level:5,spitLead:true},initial:{troops:30},
+    loadout:{specials:[],facilities:[],specialCap:4}};
+  for(const evade of [false,true]){
+    const bt=createBattle({config,content}),screen=newCampaignDisplay({L:5,speed:8,rows:[]});
+    syncCampaignView(screen,bt);
+    bt.step({});syncCampaignView(screen,bt,{events:true});
+    const [shot]=bt.view().cannonFlights;
+    assert.ok(shot);assert.ok(Math.abs(shot.z-(bt.view().squad.z+8*1.2))<1e-8);
+    assert.equal(shot.radius,2);assert.equal(screen.spits.filter(s=>s.shell).length,1);
+    assert.equal(screen.ev.filter(e=>e.t==='foeCannonFire').length,1);
+    const restored=restoreBattle({checkpoint:bt.checkpoint(),content});
+    assert.deepEqual(restored.view().cannonFlights,bt.view().cannonFlights);
+    const restoredScreen=newCampaignDisplay({L:5,speed:8,rows:[]});
+    syncCampaignView(restoredScreen,restored,{events:false});
+    assert.ok(!restoredScreen.ev.some(e=>e.t==='foeCannonFire'));
+    let impact;
+    for(let i=0;i<75;i++){
+      const input=evade?{tx:4}:{};
+      bt.step(input);restored.step(input);
+      syncCampaignView(screen,bt,{events:true});
+      if(bt.view().cannonFlights.length)assert.equal(bt.view().cannonFlights[0].z,shot.z);
+      const cue=screen.ev.find(e=>e.t==='foeCannonImpact');
+      if(cue){assert.equal(impact,undefined);impact=cue;}
+      assert.equal(bt.digest(),restored.digest());
+    }
+    assert.ok(impact);assert.equal(impact.x,shot.x);assert.equal(impact.z,shot.z);
+    assert.equal(impact.hit,!evade);
+    assert.equal((bt.view().losses.cannon??0)>0,!evade);
+    assert.equal(screen.spits.filter(s=>s.shell).length,0);
+  }
+});

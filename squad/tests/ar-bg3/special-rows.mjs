@@ -42,32 +42,60 @@ test('rear hero follows the visible rear infantry row without entering the HUD',
   assert.equal(bg3RearHeroFootY(214,-Infinity,260,2),214);
 });
 
-test('rear escort places three full-size support cells around lead and skill control at narrow widths',async()=>{
+test('rear escorts keep their order and one shared rear row through movement and crowded formations',async()=>{
   const {supportEscortSlots,pickBuffer}=await import('../../assets/render.js');
-  for(const width of [320,360,390])for(const dpr of [1,2,3]){
-    const {BW,cssPer}=pickBuffer(width,640,dpr);
-    const floor=570/cssPer, foot=floor-12/cssPer;
-    const lead={left:BW/2-20,right:BW/2+2,top:foot-21,bottom:foot+2};
+  for(const [width,height] of [[320,568],[360,640],[390,844]])for(const dpr of [1,2,3]){
+    const {BW,cssPer}=pickBuffer(width,height,dpr);
+    const floor=(height-70)/cssPer,foot=floor-12/cssPer;
     const skill={left:BW-68/cssPer,right:BW,top:foot-35,bottom:floor+10};
-    for(const cx of [BW*.15,BW*.5,BW*.85]){
-      const pos=supportEscortSlots(3,cx,foot,BW,floor,cssPer,[lead,skill]);
-      assert.equal(pos.length,3,[width,dpr,cx].join('/'));
+    let previous;
+    for(let cx=BW*.05;cx<=BW*.95;cx+=1){
+      const pos=supportEscortSlots(3,cx,foot,BW,floor,cssPer,skill);
+      assert.equal(pos.length,3);
+      assert.equal(new Set(pos.map(p=>p.y)).size,1);
+      assert.equal(pos[1].x-pos[0].x,25);
+      assert.equal(pos[2].x-pos[1].x,25);
       for(const [i,p] of pos.entries()){
         assert.ok(p.x-11>=2&&p.x+11<=BW-2);
         assert.ok(p.y+2<=floor);
-        for(const r of [lead,skill,...pos.slice(0,i).map(p=>({left:p.x-11,right:p.x+11,top:p.y-21,bottom:p.y+2}))])
-          assert.ok(p.x+11<=r.left||p.x-11>=r.right||p.y-21>=r.bottom||p.y+2<=r.top);
+        assert.ok(p.x+11<=skill.left||p.x-11>=skill.right||p.y-21>=skill.bottom||p.y+2<=skill.top);
+        if(previous)assert.ok(Math.abs(p.x-previous[i].x)<=1.001,'no individual jumps');
+      }
+      previous=pos;
+    }
+    const p0=supportEscortSlots(3,BW/2,foot-10,BW,floor,cssPer,null);
+    const p1=supportEscortSlots(3,BW/2,foot-5,BW,floor,cssPer,null);
+    assert.ok(p1.every((p,i)=>p.x===p0[i].x&&p.y===p0[i].y+5));
+    const a=supportEscortSlots(3,BW*.85,foot-70,BW,floor,cssPer,skill);
+    const b=supportEscortSlots(3,BW*.85,foot,BW,floor,cssPer,skill);
+    assert.deepEqual(a.map(p=>p.x),b.map(p=>p.x),'crossing the control height cannot move the row sideways');
+  }
+  assert.deepEqual(supportEscortSlots(0,90,240,180,245,2),[]);
+});
+
+test('real skill gain/level bounds and wide rear art stay disjoint at 320/360/390', async()=>{
+  const {supportEscortSlots,pickBuffer}=await import('../../assets/render.js');
+  for(const [width,height] of [[320,568],[360,640],[390,844]])for(const dpr of [1,2,3]){
+    const {BW,cssPer}=pickBuffer(width,height,dpr);
+    const top=height*(height<=600?.61:.63)-(height<=600?38:40);
+    const bottom=top+(height<=600?76:80)+50;
+    const floor=(height-52)/cssPer;
+    for(const count of [1,2,3])for(const cell of [22,28,32]){
+      const skill={left:(width-10-180)/cssPer,right:(width-10)/cssPer,top:(top-56)/cssPer,bottom:bottom/cssPer};
+      let prev;
+      for(let x=BW*.05;x<=BW*.95;x++){
+        const slots=supportEscortSlots(count,x,floor-12/cssPer,BW,floor,cssPer,skill,cell,32,4);
+        assert.equal(slots.length,count);
+        for(const [i,p] of slots.entries()){
+          const half=cell*p.factor/2, upper=32*p.factor,lower=4*p.factor;
+          assert.ok(p.x-half>=1.999 && p.x+half<=BW-1.999);
+          assert.ok(p.y+lower<floor);
+          assert.ok(p.y-upper>=skill.bottom || p.y+lower<=skill.top ||
+            p.x+half<=skill.left || p.x-half>=skill.right, JSON.stringify({width,dpr,count,cell,p,skill}));
+          if(prev)assert.ok(Math.abs(p.x-prev[i].x)<=1.001,'group moves no faster than the formation');
+        }
+        prev=slots;
       }
     }
   }
-  // A rear specialist can block the same row as the lead and skill
-  // control. Use a second, staggered row rather than silently losing #3.
-  const dense=[{left:60,right:82,top:230,bottom:258},{left:125,right:160,top:218,bottom:270},
-    {left:31,right:50,top:225,bottom:249}];
-  for(let cx=30;cx<=129;cx++){
-    const pos=supportEscortSlots(3,cx,255,160,260,2,dense);
-    assert.equal(pos.length,3);
-    assert.ok(pos.every(p=>dense.every(r=>p.x+11<=r.left||p.x-11>=r.right||p.y-21>=r.bottom||p.y+2<=r.top)));
-  }
-  assert.deepEqual(supportEscortSlots(0,90,240,180,245,2),[]);
 });
