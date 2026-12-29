@@ -71,3 +71,28 @@ test('only the final sweep adds a pair of aimed strikes, each avoidable until it
   hits.forEach((t,i)=>assert.ok(Math.abs(t-times[i])<1e-6));
   assert.deepEqual(observe('last-parade',true).hits,[]);
 });
+
+test('the first cart and finale use their own approved illustrations and battle cells',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {decodePNG}=await import('../../tools/battle-hd.mjs');
+  const {BOSS_LOOKS,FESTIVAL_CART}=await import('../../assets/pix/bosses.js');
+  const {C02_PREVIEW_REGIONS}=await import('../../assets/catalog/c02-vn.generated.js');
+  const read=path=>readFileSync(new URL('../../'+path,import.meta.url));
+  const scenes=C02_PREVIEW_REGIONS.flatMap(r=>r.scenes);
+  for(const [scene,version] of [['c02p06_cart','v01'],['parade','v04']]){
+    const cg='p06-parade-'+version;
+    assert.deepEqual(scenes.filter(s=>s.frames.some(f=>f.visual.cg===cg)).map(s=>s.id),[scene]);
+    assert.deepEqual(read('assets/town/story-'+cg+'.webp'),read('art-concepts/br-boss/parade/parade-final-boss-'+version+'.webp'));
+  }
+  const at=id=>scenes.find(s=>s.id===id).frames;
+  assert.deepEqual(at('c02p06_cart').slice(0,3).map(f=>f.visual.cg),Array(3).fill('p06-parade-v01'));
+  assert.deepEqual(at('parade').filter(f=>f.visual.cg).map(f=>f.visual.cg),['c02-p06-last-parade',...Array(3).fill('p06-parade-v04')]);
+  const {data,w,h}=decodePNG(read('art-concepts/remaster/batches/BT-ART-07/final-boss/parade-final-v04-candidate.png'));
+  const {frames,pal}=BOSS_LOOKS[PARADE_BOSS];
+  assert.notDeepEqual(frames[0],BOSS_LOOKS[FESTIVAL_CART].frames[0]);
+  assert.equal(new Set([0,5,10,15,16].map(i=>frames[i].join(''))).size,5);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const p=(y*w+x)*4;
+    assert.equal(pal[frames[0][y][x]],data[p+3]?'#'+Buffer.from(data.slice(p,p+3)).toString('hex'):undefined);
+  }
+});

@@ -269,7 +269,7 @@ export const battle = [
   foe('snowball', { targetLabel: 'prop', tier: 2, targetPriority: 19, tags: ['obstacle'], label: '눈덩이', defense: 'building', hp: 100, r: 0.6, speed: 5, moveScale: 1, attack: 10, grow: { over: 12, r: 1.4, attack: 2.4 } }),
   ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority, , advance]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles, advance }], { lite: NAMED_LITE[key] })),
   // The retreating cart sweeps more slowly. The finale adds two aimed strikes with separate warnings.
-  boss('parade', { tier:5, targetPriority:100, tags:['tank','melee'] }, '퍼레이드 차', 1350, 3.5, [],
+  boss('parade', { tier:5, targetPriority:74, tags:['tank','melee'] }, '퍼레이드 차', 1350, 3.5, [],
     {move:{speed:1.25,approach:1.3,sweep:{edge:3.5,halfX:.45,halfZ:.72,life:1.1,slow:.78}},phases:[]}),
   boss('last-parade', { tier:5, targetPriority:100, tags:['tank','melee'] }, '마지막 퍼레이드 차', 1350, 5, ['double'],
     {move:{speed:1.5,approach:1.3,sweep:{edge:3.5,halfX:.45,halfZ:.72,life:1.35,slow:.68}},phases:[]}),

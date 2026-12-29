@@ -353,9 +353,9 @@ export const C02_VN_PLAN = {
     ])),
     // 마지막 출격 직전, 뭉치가 하루를 두고 흔들리는 밤. 엔딩을 본 저장에서 뒤늦게 나오지 않도록 지역이 끝나면 닫히는 daily로 둔다.
     afterStage(15,scene('c02p06_cart','꽃수레','preBoss','c02p06_chase','p06-entrance',[
-      f('지문: “불붙은 꽃수레가 길을 막',0,'narr'),
-      f('지문: “곰곰이가 줄에 매달려 있',0,'narr'),
-      f('차의 방송: “……잠시만 기다려 주십시',0,'bcast'),
+      f('지문: “불붙은 꽃수레가 길을 막',0,'narr',null,{cg:'p06-parade-v01'}),
+      f('지문: “곰곰이가 줄에 매달려 있',0,'narr',null,{cg:'p06-parade-v01'}),
+      f('차의 방송: “……잠시만 기다려 주십시',0,'bcast',null,{cg:'p06-parade-v01'}),
       f('방울: “밤마다 들리던 방송이에요',0,'penguin',null,show('penguin:serious')),
       f('지문: “방송 밑으로 여러 목소리',0,'narr'),
       f('목소리: “곧 열어 준댔어.',0,'bcast'),
@@ -404,9 +404,9 @@ export const C02_VN_PLAN = {
       f('나비: “……뒤는 내가 볼게. 다',0,'nabi','town-plaza',show('nabi:serious')),
       f('뭉치: “이번엔 한 사람도 안 빼',0,'mungchi','town-plaza',show('mungchi:serious')),
       f('방송: “……잠시만 기다려 주십시',0,'bcast'),
-      f('지문: “먼저 나가라는 말을 들었',0,'narr'),
-      f('지문: “그런데 내 뒤에 아직 사',0,'narr'),
-      f('지문: “그래서 남았다.',0,'narr'),
+      f('지문: “먼저 나가라는 말을 들었',0,'narr',null,{cg:'p06-parade-v04'}),
+      f('지문: “그런데 내 뒤에 아직 사',0,'narr',null,{cg:'p06-parade-v04'}),
+      f('지문: “그래서 남았다.',0,'narr',null,{cg:'p06-parade-v04'}),
       f('뭉치: “문 열러 왔어! 조금만 ',0,'mungchi',null,show('mungchi:serious')),
     ]),
     scene('ending2','폐장','ending','parade','p06-reopened',[

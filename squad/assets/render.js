@@ -16,7 +16,7 @@ import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
-import { PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
+import { FESTIVAL_CART, PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
@@ -4649,7 +4649,7 @@ export function createRenderer(cvs, opt = {}) {
     const skin = skinOf(base, curBid), bs = atlas.has(skin) ? skin : base;
     const candidate = previewBodyOf(b?.def);
     const body = candidate?.sheet || (mid ? bs : bossBody(s, bs));
-    return { mid, bs, candidate, body, parade: body === PARADE_BOSS, px: candidate ? null : pixelReady(pixelGrid?.bosses[bossArtId(b)]) };
+    return { mid, bs, candidate, body, parade: body === PARADE_BOSS || body === FESTIVAL_CART, px: candidate ? null : pixelReady(pixelGrid?.bosses[bossArtId(b)]) };
   }
   function previewBossPose(s,b,roles) {
     const P = FR.boss;

@@ -214,7 +214,7 @@ git push
 
 - **저장될 파일:** `squad/assets/town/story-c02-p06-last-parade.webp`
 - **참조:** `squad/art-concepts/br-boss/parade/parade-final-boss-v04.webp`(승인된 외형. 디자인을 새로 하지 않는다), `squad/assets/town/story-p06-entrance.webp`
-- **나오는 대사 (자동으로 연결됨):** `parade`의 "꽃수레에 매달린 곰곰이 탈이 손을 흔들었다.", "수레 쪽을 봤다."
+- **나오는 대사 (자동으로 연결됨):** `parade`의 "……잠시만 기다려 주십시오."에서 세로 CG를 보여 준다. 이어지는 지문 셋은 V04 원화다. 15판의 첫 대면에서는 V01 원화만 쓴다.
 
 **생성 요청**
 

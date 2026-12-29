@@ -1,3 +1,4 @@
+import {rows as cartV04, palette as cartColors} from './parade-v04.js';
 /* 지역 보스 6 + 정예·대왕 왕관 — 그래픽 업그레이드 2. DOM 없음, art.js를 가져오지 않는다(가져오면 순환).
    형식은 art.js 그대로: SHEETS 항목 { pal, frames, lod, flash, alts, detail }, 프레임 = 문자 격자(줄마다 108글자, '.' 투명).
    그림은 아래 작은 붓(canvas)으로 도형(타원·다각형·굵은 선)을 겹쳐 그려 격자로 뽑는다(raster.js와 같은 픽셀 규칙).
@@ -1294,27 +1295,67 @@ function paradeCart(stage, pose) {
 
 const PARADE_POSES = ['roll0', 'roll1', 'windup', 'impact', 'roar'];
 const PARADE_FRAME = [0, 1, 0, 1, 2, 3, 4, 4, 2, 3];
-const paradeFrames = [];
-for (const stage of [0, 1, 2, 3]) {
-  for (const pose of stage === 3 ? ['fall', 'rest'] : PARADE_POSES) {
-    let frame;
-    Object.defineProperty(paradeFrames, paradeFrames.length, { enumerable: true, get: () => frame ||= paradeCart(stage, pose) });
+// V04 is a single authored cell. Keep its native palette and wheel anchor.
+// Damage sheds the outer horns first, then the inner pair. The mask drops at defeat.
+function finalCart(stage, pose) {
+  if (!stage && pose === 'roll0') return cartV04;
+  const dead = stage === 3;
+  const lift = ({roll1:1, windup:-2, impact:6, roar:-1, fall:16, rest:34})[pose] || 0;
+  const blank = '.'.repeat(BOSS_W);
+  const frame = Array(BOSS_H).fill(blank);
+  // V04 source coordinates. Follow the canopy edge, keeping the curled trim.
+  const mask = ['11110001111','11111111111','01111111110','01111111110',
+    '00111111100','00111111100','00111111110','01111111100',
+    '01111111000','01111111000','00000111000','00000111000'];
+  for (let y=0; y<=FOOT; y++) {
+    const src = Math.round(FOOT - (FOOT-y)*(FOOT-1)/(FOOT-1-lift));
+    if (src<0) continue;
+    const row = [...cartV04[src]];
+    if (stage && src<34) {
+      for (let x=0; x<BOSS_W; x++) {
+        const keepHorn = !dead && (stage===1 ? x>=26 && x<85 : x>=46 && x<70);
+        if (!keepHorn && src<21+Math.abs(x-51)*0.26) row[x]='.';
+      }
+    }
+    if (dead && mask[src-31]) {
+      for (let x=0; x<11; x++) if(mask[src-31][x]==='1') row[50+x]=row[44+x%5];
+    }
+    frame[y]=row.join('');
   }
+  if (dead) {
+    const top=pose==='fall'?57:90;
+    mask.forEach((bits,i)=>{
+      const row=[...frame[top+i]];
+      for(let x=0; x<bits.length; x++) if(bits[x]==='1') row[59+x]=cartV04[31+i][50+x];
+      frame[top+i]=row.join('');
+    });
+  }
+  return frame;
 }
-
+function cartFrames(stages, draw) {
+  const frames=[];
+  for(const stage of stages) for(const pose of stage===3?['fall','rest']:PARADE_POSES){
+    let frame;
+    Object.defineProperty(frames,frames.length,{enumerable:true,get:()=>frame ||= draw(stage,pose)});
+  }
+  return frames;
+}
+export const FESTIVAL_CART = 'boss_parade_v01';
 export const PARADE_BOSS = 'boss_parade';
 export const BOSS_LOOKS = Object.fromEntries(Object.values(BOSS_SKIN).map((name) => {
   const { frames, pal, lod, detail } = BOSS_SHEETS[name];
   return [name + '_night', { frames, pal: nightPalette(pal), lod, detail }];
 }));
-BOSS_LOOKS[PARADE_BOSS] = { frames: paradeFrames, pal: PARADE_PAL, lod: [1, 0.75, 0.5, 0.33], flash: true, detail: ['K', 'Y', 'y', 'v', 'W'] };
+BOSS_LOOKS[PARADE_BOSS] = { frames: cartFrames([0,1,2,3],finalCart), pal:cartColors, lod:[1,0.75,0.5,0.33], flash:true };
+BOSS_LOOKS[FESTIVAL_CART] = { frames: cartFrames([0],paradeCart), pal: PARADE_PAL, lod: [1, 0.75, 0.5, 0.33], flash: true, detail: ['K', 'Y', 'y', 'v', 'W'] };
 
 /** 이 판의 보스가 쓰는 겉모습 이름(기본이면 빈 글자). */
 export function bossLookOf(s, bid) {
   if (s.endless) return '';
   const def=s.boss?.def??s.bossId;
   if(def==='bboss:park'&&s.cyc===2)return '';
-  if(def==='bboss:last-parade'||def==='bboss:parade')return PARADE_BOSS;
+  if(def==='bboss:parade')return FESTIVAL_CART;
+  if(def==='bboss:last-parade')return PARADE_BOSS;
   if (s.cyc === 2 && !s.mapId && s.L === 60 && s.mode !== 'raid') return PARADE_BOSS;
   if (s.cyc === 2 || (s.cyc > 2 && s.L === 60)) return BOSS_SKIN[bid] + '_night';
   return '';

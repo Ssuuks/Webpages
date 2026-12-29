@@ -122,6 +122,10 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
         if(!knownBg.has(background))throw Error('Unshipped preview background: '+background);
         const who=f.who, art=noPortrait.has(who)?null:resolvePoseArt(who);
         const visualFor=beat=>{
+          if(f.cg){
+            if(!['p06-parade-v01','p06-parade-v04'].includes(f.cg))throw Error('Unknown parade CG: '+f.cg);
+            return {background, cg:f.cg};
+          }
           const bg=beat.background??background, list=beat.actors??f.actors;
           if(!knownBg.has(bg))throw Error('Unshipped preview background: '+bg);
           if(list)return list.length?{background:bg,actors:stagedActors(list)}:{background:bg};

@@ -6606,7 +6606,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "불붙은 꽃수레가 길을 막았다.",
             "visual": {
               "background": "p06-entrance",
-              "cg": "c02-p06-last-parade"
+              "cg": "p06-parade-v01"
             }
           },
           {
@@ -6614,7 +6614,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "곰곰이가 줄에 매달려 있었다.",
             "visual": {
               "background": "p06-entrance",
-              "cg": "c02-p06-last-parade"
+              "cg": "p06-parade-v01"
             }
           },
           {
@@ -6623,7 +6623,8 @@ export const C02_PREVIEW_REGIONS = [
             "type": "center_text",
             "blackout": false,
             "visual": {
-              "background": "p06-entrance"
+              "background": "p06-entrance",
+              "cg": "p06-parade-v01"
             }
           },
           {
@@ -7271,28 +7272,32 @@ export const C02_PREVIEW_REGIONS = [
             "type": "center_text",
             "blackout": false,
             "visual": {
-              "background": "p06-entrance"
+              "background": "p06-entrance",
+              "cg": "c02-p06-last-parade"
             }
           },
           {
             "who": "narr",
             "text": "먼저 나가라는 말을 들었다.",
             "visual": {
-              "background": "p06-entrance"
+              "background": "p06-entrance",
+              "cg": "p06-parade-v04"
             }
           },
           {
             "who": "narr",
             "text": "그런데 내 뒤에 아직 사람이 있었다.",
             "visual": {
-              "background": "p06-entrance"
+              "background": "p06-entrance",
+              "cg": "p06-parade-v04"
             }
           },
           {
             "who": "narr",
             "text": "그래서 남았다.",
             "visual": {
-              "background": "p06-entrance"
+              "background": "p06-entrance",
+              "cg": "p06-parade-v04"
             }
           },
           {

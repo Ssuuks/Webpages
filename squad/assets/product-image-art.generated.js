@@ -270,6 +270,8 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.assets.town.story-p05-valley": "./assets/town/story-p05-valley.webp",
   "product.assets.town.story-p05-workshop": "./assets/town/story-p05-workshop.webp",
   "product.assets.town.story-p06-entrance": "./assets/town/story-p06-entrance.webp",
+  "product.assets.town.story-p06-parade-v01": "./assets/town/story-p06-parade-v01.webp",
+  "product.assets.town.story-p06-parade-v04": "./assets/town/story-p06-parade-v04.webp",
   "product.assets.town.story-p06-plaza": "./assets/town/story-p06-plaza.webp",
   "product.assets.town.story-p06-reopened": "./assets/town/story-p06-reopened.webp",
   "product.assets.town.story-procession": "./assets/town/story-procession.webp",

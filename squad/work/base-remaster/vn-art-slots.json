@@ -20,7 +20,7 @@
     {"no": 7, "title": "비석 앞의 이슬과 보리", "need": "추천", "kind": "cg", "key": "c02-p03-sister-memorial", "regionId": "C2-P03",
      "place": [{"scene": "c02p03_memorial", "lines": ["보리가 이슬 옆에 앉았다.", "그때 더 할 수 있는 일이 있었는지는 저도 몰라요.", "우리 가족도 여기 있어.", "……네.", "조금만 더 있다 가도 돼?"]}]},
     {"no": 8, "title": "마지막 퍼레이드 꽃수레", "need": "추천", "kind": "cg", "key": "c02-p06-last-parade", "regionId": "C2-P06",
-     "place": [{"scene": "c02p06_cart", "lines": ["불붙은 꽃수레가 길을 막았다.", "곰곰이가 줄에 매달려 있었다."]}]},
+     "place": [{"scene": "parade", "lines": ["……잠시만 기다려 주십시오."]}]},
     {"no": 9, "title": "둘만의 마지막 퍼레이드", "need": "추천", "kind": "cg", "key": "c02-p06-farewell", "regionId": "C2-P06",
      "demand": "demand.scene.c2-p06.farewell.cg.main",
      "place": [{"scene": "ending2", "lines": ["뭉치가 한 손을 번쩍 들고 빙글 돌았다.", "곰곰이도 똑같이 돌았다.", "둘만의 마지막 퍼레이드가 빈 거리를 한 바퀴 돌았다.", "고마워.", "이제 가."]}]},

@@ -90,6 +90,7 @@ with sync_playwright() as pw:
             except PlaywrightTimeout:continue
     else:raise AssertionError('Cannot start finale')
     p.wait_for_function("window.__squad?.app.game().app.sceneSession?.occurrenceId==='narrative-scene:parade'",timeout=20000)
+    p.locator('#storyVN .vn-bg').wait_for(state='visible')
     capture('parade')
     p.locator('#storyVN [data-vn=skip]').tap()
     for _ in range(50):
@@ -104,6 +105,7 @@ with sync_playwright() as pw:
     p.evaluate('window.__squad.auto=true')
     seen_slow=seen_pair=False
     for _ in range(520):
+        if p.locator('#scrNotice').is_visible():p.locator('#scrNotice button:visible').last.tap()
         if p.locator('#guideOk').is_visible():p.locator('#guideOk').tap()
         if p.locator('#scrResult').is_visible():break
         if not seen_slow and p.evaluate('window.__squad.state.bossCorrosion?.length>0'):capture('battle')
@@ -118,6 +120,7 @@ with sync_playwright() as pw:
     assert result['phase']=='won' and result['p']['maxL']==91,result
     p.locator('#resPrimary').tap()
     p.wait_for_function("window.__squad?.app.game().app.sceneSession?.occurrenceId==='narrative-scene:ending2'",timeout=20000)
+    p.locator('#storyVN .vn-bg').wait_for(state='visible')
     capture('ending2')
     p.locator('#storyVN [data-vn=skip]').tap()
     order=[]
