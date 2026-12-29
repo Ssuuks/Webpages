@@ -149,22 +149,27 @@ test('All C1 boss victory forms share one burst; wipes, non-boss wins and restor
     squad:{x:0,z:12,vx:0,pool:0,specials:[]},field:{row:0,props:[]},gates:[],foes:[],
     projectiles:[],bodies:[],telegraphs:[],facilities:[],timedMods:[],losses:{},activity:{spPk:{},kb:{}},
     ledger:{lost:0,healed:0,gained:0},rewards:[]});
-  const start=level=>{
-    const screen=newCampaignDisplay({L:level,rows:[]});
-    let view=snapshot('arena',boss(level),null,1);
-    const session={view:()=>view,result:()=>view.phase==='won'?{mode:{kind:'campaign',level,cycle:1},contributions:{byRole:{}}}:null,
+  const start=(level,cycle=1,def=c1BossDef(level))=>{
+    const screen=newCampaignDisplay({L:level,cycle,rows:[]});
+    let view=snapshot('arena',{...boss(level),def},null,1);
+    const session={view:()=>view,result:()=>view.phase==='won'?{mode:{kind:'campaign',level,cycle},contributions:{byRole:{}}}:null,
       cues:()=>[],settlementFacts:()=>null};
     syncCampaignView(screen,session);
     return (next,events=true)=>{
       view=next;
       syncCampaignView(screen,session,{events});
-      return screen.ev.filter(e=>e.t==='bossDead');
+      return screen.ev.filter(e=>e.t==='bossDead'||e.t==='bossRetreat');
     };
   };
   for(let level=1;level<=115;level++) {
     const step=start(level), terminal=snapshot('won',null,'boss');
     assert.deepEqual(step(terminal),[{t:'bossDead',x:-1,z:32}],`L${level}`);
     assert.deepEqual(step(terminal),[]);
+  }
+  for(const [L,def,t] of [[75,'park','bossRetreat'],[85,'parade','bossRetreat'],[90,'last-parade','bossDead']]){
+    const step=start(L,2,'bboss:'+def);
+    assert.deepEqual(step(snapshot('won',null,'boss')),[{t,x:-1,z:32}]);
+    assert.deepEqual(step(snapshot('won',null,'boss')),[]);
   }
   assert.deepEqual(start(5)(snapshot('lost',{...boss(5),hp:0,down:true},'wipe')),[]);
   assert.deepEqual(start(5)(snapshot('won',null,'distance')),[]);

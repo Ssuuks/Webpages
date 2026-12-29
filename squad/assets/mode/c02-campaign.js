@@ -17,7 +17,7 @@ export function c02StageTag(L){
   if(!p?.sourceLevel)return levelTagInfo('');
   if(p.bossId===C02_FINAL_BOSS)return levelTagInfo('super');
   const donor=levelTag(p.sourceLevel,1).tag;
-  return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
+  return levelTagInfo(p.bossId==='bboss:'+p.mapId||p.bossId==='bboss:parade'||donor==='super'?'hard':donor);
 }
 
 /** 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다. */

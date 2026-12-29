@@ -8571,7 +8571,7 @@
         "excludeLines": [
           ""
         ],
-        "fingerprint": "98c89a665de6caaf"
+        "fingerprint": "11c7fa5469e2ccbf"
       },
       "runtime": {
         "title": "방송 다음에 온 대답",
@@ -8759,6 +8759,23 @@
               "slot": "right",
               "art": "clean:penguin",
               "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "serious"
             }
           ]
         },
@@ -36195,7 +36212,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/cat.md",
         "regionId": "C1-P03",
-        "fingerprint": "eac5364f741f58c6",
+        "fingerprint": "c944f2e167e08f31",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -36233,7 +36250,7 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "narrative-scene:deulkkak"
+                "id": "narrative-scene:c02p04_evidence"
               }
             }
           ]
@@ -44646,7 +44663,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/puppy.md",
         "regionId": "C1-P06",
-        "fingerprint": "ca012e1bb6394184",
+        "fingerprint": "af5f4b353ac408f6",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
@@ -44684,7 +44701,7 @@
               "kind": "fact",
               "fact": {
                 "kind": "scene-seen",
-                "id": "narrative-scene:lastline"
+                "id": "narrative-scene:deulkkak"
               }
             }
           ]

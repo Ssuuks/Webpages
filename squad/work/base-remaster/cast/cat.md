@@ -211,7 +211,7 @@ owner: "cat"
 status: "proposed"
 runtimeMapping: "BOND_LINES.cat[2] 기존 위치; p=30/s=3; 확장 또는 compact 하나만"
 event: "bond_03"
-condition: "joined(cat) AND 기존 syncBond 순서 p>=30 AND seen(deulkkak)"
+condition: "joined(cat) AND 기존 syncBond 순서 p>=30 AND seen(c02p04_evidence)"
 requiredJoins: ["cat"]
 requiredSeen: ["dawn1_3"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
@@ -1086,14 +1086,14 @@ canonRefs: ["CANON.md","WRITING-GUIDE.md","assets/story.js"]
 
 ```yaml
 sceneID: "br_cat_progress_07"
-placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"lastline","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
+placement: {"state":"draft","kind":"progress","role":"OPTIONAL_PROGRESS_REACTION","review":"anchor_review_only","anchor":"deulkkak","phaseFloorCandidate":"C2-P05","notes":["Existing timing/expiry/retrospective applies; never replay stale current-tense reactions."],"flowCandidate":"R"}
 owner: "cat"
 status: "proposed"
 runtimeMapping: "신규 진행 반응 후보; 메인 SCENES 변경 없음"
 event: "progress_07"
-condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(lastline)"
+condition: "joined(cat) AND 현장 가능 AND NOT alarm AND isSeen(deulkkak)"
 requiredJoins: ["cat"]
-requiredSeen: ["lastline"]
+requiredSeen: ["deulkkak"]
 cycleLStars: "전체 회차; 기존 소유/진행 조건 유지"
 location: "광장 board/board2 또는 실제 안전한 지상 자리"
 cast: ["cat"]
@@ -1559,7 +1559,7 @@ canonRefs: ["SCENARIO.md","assets/story.js"]
 - 방울 소유 br_penguin_pair_cat_01: 공개 점심 항목 오해, 쪽지의 깍듯한 설명과 항목 보완이 자연스럽다. PASS(쪽지 관점); 사적 엿보기 원문은 채택 제외.
 - 방울 소유 br_penguin_pair_cat_02: 날짜·핵심 정보를 먼저 전달하는 공지 개선, 쪽지가 방울의 전달 능력을 인정하는 장면. PASS(쪽지 관점), 둘 다 합류·현장·공동 station 조건. 원고 수정/중복 없음.
 - 영차 cat 소유 교류 2개(신규 1, 원문 1); 영차 작가 검수 HOLD. tape5 전 사고 인과 금지. 이슬 소유 차/메모 교류는 기존 PAIR_LINES의 차와 메모 의미 보존; 이슬 작가 검수 HOLD, 중복 원고 없음.
-- 와장창·안전모·운영 무전·chief56/두 엔딩은 총괄 소유. deulkkak 전 운영 무전 정체, lastline 전 지휘관 정체, tape5 전 점검 지연 전체 인과 금지. 인연4/5·camp3 need dawn1_3 유지, 고백을 이동한 인연3에도 동일 공개 가드 추가 후보. 인연3 자체 설명으로 선행 사건 세부 기억 불필요; 알고 있던 인원의 수/점검 지연 구체 정보 추가 금지.
+- 와장창·안전모·운영 무전·chief56/두 엔딩은 총괄 소유. deulkkak 전 운영 무전 정체, deulkkak 전 지휘관 정체, tape5 전 점검 지연 전체 인과 금지. 인연4/5·camp3 need dawn1_3 유지, 고백을 이동한 인연3에도 동일 공개 가드 추가 후보. 인연3 자체 설명으로 선행 사건 세부 기억 불필요; 알고 있던 인원의 수/점검 지연 구체 정보 추가 금지.
 - 원문 보존: join_cat 핵심 반응, 호출, 5성, 영차 기존 pair, FIRE_LINES, 기존 온천(개방 확인), 캠프 질문/답/순서/big. 교정: WIN 무손실 단정, BOND 각 단계, 공개 게시판/일상, CAMP 응답. 신규: 발견/정착, 인연 확장, 코미디 생활/진행/결과 후보. 폐기: 업무 능력 자체를 실패 개그로 만드는 안, 모든 인연을 휴식으로 만드는 안, 사적 메모 엿보기.
 - 회의를 만드는 회의: 회의체 구성 자체가 실제 목적이므로 단순히 결론 없는 회의를 반복하는 인물은 아님. 놀이에서만 과잉 기획을 코미디로 쓰고 실제 위기에서 절차가 구조를 방해하는 모습 금지. 마을 행정부는 여러 주민이 자발적으로 운영을 돕는 생활상/대사 설정이며, 행정부 회의의 사전 준비가 성공했음을 전투 카드·실제 결과에서 강조. 정식 건물/고정 인원/새 직책/스탯 효과 없음. 정착 장면 미열람에도 행정부 언급 자체가 운영 모임임을 이해할 수 있어야 함. 실제 피해 감소/게이트 개선/시설 강화는 각각의 실제 결과 조건 확인 또는 중립 문구로 대체. 후속 개편 작업판 X-E7(제안) 참조.
 - BR4 통합: 확장/compact 중 하나, 같은 종이비행기/배식/소풍/회의 개그 연속 노출 방지. 인연2/5 수첩의 회수, 인연3/5 회의의 의미 변화, 4의 소풍·비행기 병합을 우선. 인연1과 일상/전투/FIRE_LINES 등 다른 블록 유지. 개인 소품/표정/공동 컷은 BR5/7/10 UX·엔진 HOLD; 실물 재화/신규 시설/일정 기능 아님. 기존 인연·점수·정산·보상·세계관·버전 유지.

@@ -237,3 +237,18 @@ test('a stage keeps only its best star record: at most three, and replays add on
   assert.deepEqual(play(2,500),[3,3,6]);
   assert.deepEqual(play(1,500,1),[3,3,9],'chapter one keeps its own record');
 });
+
+test('park story encounters use their own identity without turning the retreat into a finale',async()=>{
+  const {bossBand}=await import('../../assets/chronicle.js');
+  const {bossLookOf,PARADE_BOSS}=await import('../../assets/pix/bosses.js');
+  for(let L=71;L<=90;L++){
+    const stage=prepareC02CampaignLevel(L);
+    const [id,label]=({75:['park','곰곰이'],85:['parade','퍼레이드 차'],90:['last-parade','마지막 퍼레이드 차']})[L]??['mid-conductor','악단 지휘자'];
+    assert.equal(stage.bossId,'bboss:'+id);
+    assert.equal(bossBand(2,L,stage.tag,stage.bossId).name,label);
+    assert.equal(bossBand(2,L).name,label);
+    assert.equal(bossLookOf({cyc:2,L,bossId:stage.bossId},'park')===PARADE_BOSS,L===85||L===90);
+    if(L===75||L===85)assert.equal(stage.tag,'hard');
+  }
+  assert.equal(bossBand(2,90,'','bboss:park').name,'곰곰이');
+});

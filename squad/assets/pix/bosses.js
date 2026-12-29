@@ -1312,7 +1312,9 @@ BOSS_LOOKS[PARADE_BOSS] = { frames: paradeFrames, pal: PARADE_PAL, lod: [1, 0.75
 /** 이 판의 보스가 쓰는 겉모습 이름(기본이면 빈 글자). */
 export function bossLookOf(s, bid) {
   if (s.endless) return '';
-  if(s.boss?.def==='bboss:last-parade'||s.bossId==='bboss:last-parade')return PARADE_BOSS;
+  const def=s.boss?.def??s.bossId;
+  if(def==='bboss:park'&&s.cyc===2)return '';
+  if(def==='bboss:last-parade'||def==='bboss:parade')return PARADE_BOSS;
   if (s.cyc === 2 && !s.mapId && s.L === 60 && s.mode !== 'raid') return PARADE_BOSS;
   if (s.cyc === 2 || (s.cyc > 2 && s.L === 60)) return BOSS_SKIN[bid] + '_night';
   return '';

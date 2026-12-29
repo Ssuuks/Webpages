@@ -195,6 +195,8 @@ G02는 도로/아레나의 자기 배치 정책에서 후보 인수. S1의 배�
 | bboss:forest | T5 | 88 | tank, ranged, summon |
 | bboss:lava | T5 | 91 | tank, area, ranged |
 | bboss:park | T5 | 90 | tank, melee, summon |
+| bboss:parade (공원 첫 대면, 이동 둔화) | T5 | 100 | tank, melee |
+| bboss:last-parade (공원 결전, 이동 둔화와 연속 공격) | T5 | 100 | tank, melee |
 | bboss:grand (무한모드 대왕) | T5 | 75 | tank, melee, summon |
 | bboss:mid-lost-giant | T4 | 77 | tank, melee |
 | bboss:mid-yeti | T4 | 78 | tank, area, summon |

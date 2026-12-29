@@ -10,7 +10,7 @@ import {productNarrativeDefinitions} from '../assets/catalog/narrative-product.j
 import {applySlots} from './lib/vn-art-slots.mjs';
 
 const SOURCE='lore/SCENARIO.md';
-const castOwners=new Set(['puppy','click','eutteum','cat']);
+const castOwners=new Set(['penguin','sprite','puppy','click','eutteum','cat']);
 const castSpeakerAliases=Object.freeze({moru:'fox'});
 const ROOT=new URL('../',import.meta.url);
 const OUTPUT=new URL('assets/catalog/c02-vn.generated.js',ROOT);
@@ -103,7 +103,7 @@ export function compileC02Preview({plan=C02_VN_PLAN,lines=sourceLines}={}) {
     const scenes=r.scenes.map(s=>{
       if(!/^[a-z][a-z0-9_]*$/.test(s.id)||!s.title||!validPhase.has(s.phase)||prior.has(s.id)||
         (prior.size===0?s.after!==null:!prior.has(s.after)))throw Error('Invalid C02 preview scene: '+s.id);
-      if(s.afterStage!==undefined&&(s.phase!=='safeReturn'||!Number.isSafeInteger(s.afterStage)||s.afterStage<1||s.afterStage>r.provisionalStageCount))
+      if(s.afterStage!==undefined&&(!['safeReturn','preBoss','postClear'].includes(s.phase)||!Number.isSafeInteger(s.afterStage)||s.afterStage<1||s.afterStage>r.provisionalStageCount))
         throw Error('Invalid C02 scene stage: '+s.id);
       if((s.optional||s.opens)&&!s.afterStage||prior.get(s.after)?.optional||prior.get(s.after)?.opens)throw Error('Invalid optional C02 scene: '+s.id);
       if(s.joins&&(!Object.hasOwn(WHO,s.joins)||noPortrait.has(s.joins)||s.phase!=='safeReturn'||!s.afterStage))throw Error('Invalid C02 join scene: '+s.id);

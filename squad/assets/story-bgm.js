@@ -77,11 +77,12 @@ export const PICK = {
   c02p04_depart: 'day', br_eutteum_progress_c2_04: 'day',
   br_click_pair_puppy_01: 'day', c02p04_half: 'day', c02p06_slot3: 'day', c02p04_watch: 'day', c02p04_shutdown: 'tense', c02p04_evidence: 'sad',
   c02p05_depart: 'tense', br_eutteum_progress_c2_05: 'day', c02p05_hq_approach: 'day',
-  deulkkak: 'sad', c02p05_records: 'tense', lastline: 'sad',
+  deulkkak: 'sad', c02p06_bear: 'tense', c02p06_chase: 'day', c02p06_cart: 'tense', c02p06_retreat: 'sad',
+  br_penguin_pair_nabi_02: 'day', br_sprite_pair_bori_01: 'day', br_eutteum_join: 'day', br_click_join: 'day',
   c02p05_guest: 'day', c02p06_bite: 'day', c02p06_late: 'day',
   chief56: 'sad', br_eutteum_progress_c2_03: 'day', br_click_pair_penguin_01: 'day', c02p06_haru: 'sad',
   parade: 'resolve',
-  ending2: [['', 'resolve'], ['하루야. 손님 다', 'sad']],
+  ending2: [['', 'resolve'], ['곰곰이는 문으로 가지 않았다.', 'sad']],
 };
 
 export const sceneKey = (id) => String(id || '').replace(/^narrative-scene:/, '');

@@ -24,6 +24,7 @@
 | [길 잃은 거인](encounters/bboss-mid-lost-giant.md) | 중간 보스 | bboss:mid-lost-giant | 4 | HD3 등록 |
 | [균사 거인](encounters/bboss-mid-mycelium.md) | 중간 보스 | bboss:mid-mycelium | 4 | HD3 등록 |
 | [설인](encounters/bboss-mid-yeti.md) | 중간 보스 | bboss:mid-yeti | 4 | HD3 등록 |
+| [퍼레이드 차](encounters/bboss-parade.md) | 네임드 보스 | bboss:parade | 5 | HD3 등록 없음 |
 | [곰곰이](encounters/bboss-park.md) | 네임드 보스 | bboss:park | 5 | HD3 등록 |
 | [곰곰이](encounters/bboss-park-king.md) | 진보스 | bboss:park-king | 5 | HD3 등록 |
 | [빙수](encounters/bboss-snow.md) | 네임드 보스 | bboss:snow | 5 | HD3 등록 |
