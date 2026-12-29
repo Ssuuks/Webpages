@@ -121,7 +121,7 @@
 | BG10-STREET | [`story-town-lit.webp`](../../assets/town/story-town-lit.webp) | `town-lit` 키를 쓰는 11장면(`dawn1_5`, `ending1` 등) | 연결 |
 | BG10-SOUP | [`story-town-soup.webp`](../../assets/town/story-town-soup.webp) | `c1p01_town_soup`, `br_p03_city_entry` | 연결 |
 | BG10-SITE | [`story-town-first-site.webp`](../../assets/town/story-town-first-site.webp) | `p01_settlement` | 연결 |
-| BG10-MEM | [`story-town-memorial.webp`](../../assets/town/story-town-memorial.webp) | `ending2`의 이전 광장 | 정본 보존, V5로 전환 |
+| BG10-MEM | [`story-town-memorial.webp`](../../assets/town/story-town-memorial.webp) | `ending2`의 추모비를 광장으로 옮긴 부분 | 연결 |
 
 ## BG11 제품 연결 (2026-12-26 사용자 지시, v2.146.2)
 
@@ -148,7 +148,7 @@
 | `town-watch` | `c1p02_town_high_place` |
 | `town-campfire` | `chief56`, `c02p06_haru`(밤 광장) |
 | `town-night` | `br_penguin_bond_03`, `br_penguin_bond_05`, `br_newt_bond_03`(마을 잔치인데 협곡 배경이던 것을 고침) |
-| `town-memorial` | 이전 광장 보존. 현재는 V5 `town-square` |
+| `town-memorial` | `ending2`의 추모비를 광장으로 옮긴 뒤 |
 
 - 으뜸의 탄약 장면은 연구소가 생기기(`c02p05_research`) 전이라 연구 별실을 쓰지 않는다.
 - 원고는 `c1p05_ep3`의 "빈 천막에"만 "빈 창고에"로 바꿨다. `br_p03_city_entry`에서 촌장이 천막을 말하는 대사는 집을 지으러 가는 이유이므로 둔다.
@@ -228,7 +228,7 @@ v2.149.5의 [인연 삽화 57장과 정착 장면](../../art-concepts/bond-cg/RE
 | `town-office` | V2 낮 | `br_cat_bond_03` |
 | `town-garage` | V2 낮 | `c1p05_ep3`, `c1p05_ep3_l15`, `br_newt_bond_02` |
 | `town-gate` | V4 낮 | `c02p04_watch` |
-| `town-square` | V5 낮 | `ending2`에서 추모비를 옮기는 줄부터 주민 명부까지 5줄 |
+| `town-square` | V5 낮 | `ending2`에서 추모비를 옮긴 다음 줄부터 |
 
 ![적용 전후 1](../../art-concepts/br-town/five-stages/boards/applied-story-1.webp)
 

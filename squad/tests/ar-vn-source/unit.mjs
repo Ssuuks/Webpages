@@ -528,7 +528,7 @@ test('마을 배경은 그 장면 때의 발전 단계를 따른다',()=>{
  assert.deepEqual(used('c1p02_ep0',0,14),['town-camp-soup']);
  assert.deepEqual(used('br_p05_volcano_entry'),['town-lit','town-lane-outage']);   // 전등이 꺼진 다음 줄부터 어둡다
  assert.deepEqual(used('c1p02_town_crater'),['town-training']);   // 과녁이 사라진 장면이라 과녁이 그려진 빈터를 쓰지 않는다
- assert.deepEqual(used('ending2',42,47),['town-square']);
+ assert.deepEqual(used('ending2',42,47),['town-memorial','town-square']);
 });
 
 test('power return and P06 restore the established lit village backdrop',()=>{

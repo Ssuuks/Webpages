@@ -8220,7 +8220,7 @@ export const C02_PREVIEW_REGIONS = [
               }
             ],
             "visual": {
-              "background": "town-square"
+              "background": "town-memorial"
             }
           },
           {

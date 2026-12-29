@@ -1,0 +1,127 @@
+{
+  "status": "CANDIDATE",
+  "tool": "ImageGen",
+  "root": "squad",
+  "records": [
+    {
+      "id": "growth",
+      "target": "V4 day",
+      "refs": [
+        {
+          "path": "assets/town/home-v4-day.webp",
+          "size": [
+            664,
+            1182
+          ],
+          "bytes": 401174,
+          "sha256": "a8f9a863460300e9e362499b95aaf77a926dc8ea6caf1fdc6f6f1ecd9b8bfb9c"
+        }
+      ],
+      "prompt": "Edit this exact 9:16 painted game background for a MORE DEVELOPED V4 fortified hillside settlement. Lock camera, topography, and every single road pixel and footprint to the reference. Absolutely no new roads or walkways. Preserve every bend of the existing S-road fully resting on solid land, retaining walls along both sides, grounded at every point. Keep sky, distant valley and Ferris wheel, cherry branches, all wing star insignia, identical style. Show advancement ONLY by upgrading the existing buildings on their existing foundations: prominent second story glass-fronted logistics office with blue solar panel roof above the same central motor garage, better equipped existing clinic with small attached upper dispensary, upgraded existing twin gate towers with enclosed glazed observation galleries and blue steel roof caps, stronger existing masonry and reinforced gate jambs. Keep the gate OPEN. Keep fenced vegetable gardens and training ground. No floating structures. Remove ALL tiny human figures from training, gate, yard and workshops. No people, no text, no UI.",
+      "png": {
+        "path": "art-concepts/review-773/growth.png",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 3337762,
+        "sha256": "12f9398845a643ff40dc58c168ee92be2729fea0a943f99c8b6154505a8d1689"
+      },
+      "webp": {
+        "path": "art-concepts/review-773/growth.webp",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 638968,
+        "sha256": "6e16c81444fd6520705ac00d96dc58b3c54af0b2857467daff820c14565534f4"
+      }
+    },
+    {
+      "id": "wheel",
+      "target": "dawn1_5 26-29",
+      "refs": [
+        {
+          "path": "assets/town/story-town-lit.webp",
+          "size": [
+            941,
+            1672
+          ],
+          "bytes": 431506,
+          "sha256": "70094c6207d10b2ccf7abca6b462f9bf5469af1e23f416c4371023cef52fc03e"
+        },
+        {
+          "path": "assets/town/home-v2-power-night.webp",
+          "size": [
+            781,
+            1006
+          ],
+          "bytes": 297424,
+          "sha256": "4aab258bc8f1a7359176ae10879c467ea139abbb4776493be184bd67c833a4dd"
+        }
+      ],
+      "prompt": "Create one new full-bleed 9:16 portrait VN CG in exactly the reference painted Korean game style. Emotional reveal from INSIDE hillside village at blue night looking out past a warmly glowing little wooden eatery on left edge, cherry blossoms top left, earth lane and wooden stockade overlooking the dark valley. Central visual focus a perfectly legible distant Ferris wheel across the valley slightly right of center, center 39 percent down frame, width 39% of picture, rising clearly against layered blue mountain silhouettes. Electricity just returning: brilliant warm golden bulbs along only HALF the circular rim, other half dark but visible with gondolas. Delicate starlight. Depth, restrained wistful beauty. Lower quarter natural continuation of moonlit dirt lane. No humans, no words, no UI, no paved streets or fortress.",
+      "png": {
+        "path": "art-concepts/review-773/wheel.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2713134,
+        "sha256": "c3c714872052974484fc10db324e9ce922e18c3bf8412ebb1b21e847b25de0e0"
+      },
+      "webp": {
+        "path": "art-concepts/review-773/wheel.webp",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 453392,
+        "sha256": "cd057a8dd5e3abcd9f4ad36e539004f509b57a9944f0c12ea2ea8f85f41efa84"
+      }
+    },
+    {
+      "id": "breaker",
+      "target": "c02p04_evidence 3-7",
+      "refs": [
+        {
+          "path": "art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 1142517,
+          "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72"
+        },
+        {
+          "path": "assets/town/story-p05-control.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 347862,
+          "sha256": "f5a7078837c02cdae68d597dc44ef34baaef26e58dd3e2972b0ecce2bf4e0382"
+        }
+      ],
+      "prompt": "New full-bleed 9:16 portrait Korean game VN CG. Preserve exactly this adult female mechanic face, orange curls, physique, goggles, hard hat, clothes, toolbelt, gloves and detailed painted style, wrench stowed on belt. In reference industrial control room. Dramatic medium shot at slight angle: she has just pulled down a large industrial circuit breaker lever, now fully DOWN. Mechanic on left, face in upper third, eyes on the lever, solemn resolved expression with a small exhale of relief. Her right black gloved hand grips the horizontal insulated handle on the lowered end of the lever, aligned wrist and bent elbow, other arm relaxed by side, anatomically natural. Large lever pivot bolted to vertical panel on right, hand and handle clearly readable at center above bottom third. Residual amber instrument glow and cool blue shadows, dying orange rim light. Lower quarter continues machinery and tool belt. No text, UI, sparks or other people.",
+      "png": {
+        "path": "art-concepts/review-773/breaker.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2720421,
+        "sha256": "624cee6edc470284ed399e7b3563e7f1ee6fbe9e2fa0a202721b8998cbc416c1"
+      },
+      "webp": {
+        "path": "art-concepts/review-773/breaker.webp",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 481898,
+        "sha256": "587a5a33f8634578873ca8cf59f67504d07a48f087582598210a06522575b935"
+      }
+    }
+  ]
+}
