@@ -50,6 +50,6 @@ scenePresentationList(appCatalog)의 lines 안에서 background와 cg를 검사�
 광장 전환은 보류하고 V4 낮 시설 증축 시안은 폐기했다. 기존 V4 정본과 이전 무인 배경 검토 자료는 유지한다.
 
 - [대관람차 점등](../../art-concepts/review-773/wheel.webp) · dawn1_5 26~29줄 후보.
-- [영차의 차단기](../../art-concepts/review-773/breaker.webp) · c02p04_evidence 3~7줄 후보. 회전축부터 손잡이까지 일자형 레버로 수정했다.
+- [영차의 차단기](../../art-concepts/review-773/breaker.webp) · c02p04_evidence 3~7줄 후보. 수평 바 전체가 세로 홈을 따라 내려가는 슬라이드형 차단기로 수정했다.
 
 [생성 기록과 해시](../../art-concepts/review-773/manifest.json). 두 장 모두 미채택이며 제품에 연결하지 않았다.

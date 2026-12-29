@@ -69,15 +69,15 @@
           "sha256": "f5a7078837c02cdae68d597dc44ef34baaef26e58dd3e2972b0ecce2bf4e0382"
         }
       ],
-      "prompt": "Precisely edit only the switch lever in this 9:16 portrait illustration. Remove the existing elbow-shaped two-piece crank completely. Replace with ONE SINGLE PERFECTLY STRAIGHT diagonal metal rod pointing from the circular pivot on the right wall DOWN AND TO THE LEFT directly to the woman's gripping gloved fist. Imagine a ruler connecting the round pivot center at (89% width,48% height) to fist (46% width,69% height). Entire lever lies exactly along this one ruler line, with NO elbow, bend, joint, perpendicular section or horizontal section. The burgundy leather wrap covers the lower-left end of that SAME straight shaft, follows the exact same diagonal axis through her closed glove and projects a tiny bit beyond the fist. Adjust grip angle naturally. Keep everything else exactly identical: face, expression, figure, pose, costume, helmet, lighting, background and framing. No text.",
+      "prompt": "Edit the industrial switch mechanism ONLY. A sliding breaker, with a single perfectly HORIZONTAL straight bar exactly parallel to the bottom edge of the image, like a horizontal minus sign. ZERO slope in screen space. Remove the diagonal lever and remove the round pivot completely. EXTEND the vertical wall slot down and move the wall attachment DOWN to exactly the same height as her gripping hand at 68% of image height. At the very bottom of this long vertical guide rail is a square sliding carriage. From this carriage a rigid red cylindrical handle extends perfectly horizontally LEFT through her gloved fist. The left tip at x=37%, center of her grip x=45%, right attachment x=88% are all EXACTLY at y=68%. She just slid this perfectly level bar vertically down the slot. No diagonal components, no rotating parts, no arrows. Keep the 9:16 illustration, character, hand position, costume, face and expression, background and light exactly the same.",
       "png": {
         "path": "art-concepts/review-773/breaker.png",
         "size": [
           941,
           1671
         ],
-        "bytes": 2505229,
-        "sha256": "553993cfa578af8078f16f3a7b3bbacc6a14d4d045a0ecf9111326a07ff1d876"
+        "bytes": 2461392,
+        "sha256": "23445db144165719ad28352b7e5bffd3e9b38da6e2964e193c700f6da171c735"
       },
       "webp": {
         "path": "art-concepts/review-773/breaker.webp",
@@ -85,18 +85,18 @@
           900,
           1600
         ],
-        "bytes": 408580,
-        "sha256": "5417b6e7795ea74071564807ad990955b991d8485db5d30c4e5948a66e0998eb"
+        "bytes": 398552,
+        "sha256": "d80738ff49e744230199547f0ee51190eb0c3065e848618f842453413ea3ef46"
       },
       "source": {
         "path": "art-concepts/review-773/breaker.png",
         "size": [
           941,
-          1672
+          1671
         ],
-        "bytes": 2720421,
-        "sha256": "624cee6edc470284ed399e7b3563e7f1ee6fbe9e2fa0a202721b8998cbc416c1",
-        "commit": "38da0c282258e467d322f04f358c3215ea5ca597"
+        "bytes": 2505229,
+        "sha256": "553993cfa578af8078f16f3a7b3bbacc6a14d4d045a0ecf9111326a07ff1d876",
+        "commit": "4dd41e8f8a3b831639ff9dcbd119d6b041bccea1"
       }
     }
   ]
