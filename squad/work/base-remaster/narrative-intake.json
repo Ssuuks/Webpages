@@ -8571,7 +8571,7 @@
         "excludeLines": [
           ""
         ],
-        "fingerprint": "bc9e17017746eb7f"
+        "fingerprint": "1b48025c187c5e2a"
       },
       "runtime": {
         "title": "방송 다음에 온 대답",
@@ -8770,6 +8770,125 @@
               "slot": "left",
               "art": "clean:mungchi",
               "expression": "serious"
+            },
+            {
+              "who": "penguin",
+              "slot": "right",
+              "art": "clean:penguin",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "eutteum",
+              "slot": "right",
+              "art": "clean:eutteum",
+              "expression": "signature"
+            }
+          ]
+        },
+        {
+          "background": "town-comms",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "happy"
             },
             {
               "who": "penguin",
