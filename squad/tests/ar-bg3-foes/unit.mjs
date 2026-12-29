@@ -338,6 +338,10 @@ test('lava crust and molten pockets stay inside the real projected rectangle; re
     }
     const first=JSON.stringify(pixels);pixels=[];drawBattleLavaFloor(ctx,view,zone,1.8,true);assert.equal(JSON.stringify(pixels),first);
     pixels=[];drawBattleLavaFloor(ctx,view,zone,1.8,false);assert.notEqual(JSON.stringify(pixels),first);
+    const geometry=()=>pixels.map(p=>p.slice(0,4));
+    const flowing=geometry();
+    pixels=[];drawBattleLavaFloor(ctx,view,zone,2.2,false);
+    assert.notDeepEqual(geometry(),flowing,'the crust moves even ignoring color and opacity');
     pixels=[];drawBattleLavaFloor(ctx,view,{...zone,t:0},1,true);assert.equal(pixels.length,0);
   }
 });
