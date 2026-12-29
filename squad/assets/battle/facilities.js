@@ -133,6 +133,7 @@ export function restoreTick(ctx, gain) {
       const boss = ctx.st.foes.boss, at = boss && !boss.down ? ctx.l2.body(boss.l2, true) : null;
       if (at?.alive && at.z <= f.z + WALL_BOSS + 1) continue;
       f.state = 'READY'; f.dur = f.durMax; f.broke = null; f.next = null; f.c.acts++;
+      if (f.wear !== undefined) f.wear = 0;  // a fresh barricade has no accumulated fractional wear
       out.push({ kind: 'facilityRebuild', index: rf.list.indexOf(f) });
       continue;
     }
@@ -188,8 +189,9 @@ export const roadWalls = ctx => ctx.cfg.mode.breach ? ctx.st.raidFac.list.filter
 /** One tick of the foes at a barricade: `power` = their attack a second. The part below one point waits in `wear`. */
 export function tearWall(ctx, f, power, x) {
   if (f.state !== 'READY' || !(power > 0)) return;
-  const wear = (f.wear ?? 0) + power * DT, take = Math.min(f.dur, Math.floor(wear + 1e-9));
-  f.wear = wear - Math.floor(wear + 1e-9);
+  const wear = (f.wear ?? 0) + power * DT, whole = Math.floor(wear + 1e-9), take = Math.min(f.dur, whole);
+  // The epsilon prevents a missed whole point, but must never create a negative remainder.
+  f.wear = Math.max(0, wear - whole);
   if (!take) return;
   f.dur -= take; f.c.absorbed += take;
   ctx.cue({ kind: 'facilityAbsorb', index: ctx.st.raidFac.list.indexOf(f), n: take, x });

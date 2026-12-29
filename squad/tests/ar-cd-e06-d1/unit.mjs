@@ -68,6 +68,22 @@ test('D1 wall: leaping and burrowing foes pass it, and a save in the middle of t
  while(!(entry(b).wear>0))b.step({dir:0});
  const r=restoreBattle({content:c,checkpoint:structuredClone(b.checkpoint())});run(b,120);run(r,120);assert.equal(r.digest(),b.digest());
 });
+test('D1 every integral wall-wear boundary remains a valid engine checkpoint',()=>{
+ for(const foe of ['brute','cart','healer','firez']){
+  const b=make([f('barricade',{z:7.5,durability:1000})],[{...row(4.4,12,foe),hp:100000}],{},LINE);
+  let absorbed=0, checked=0;
+  for(let i=0;i<600&&!b.result();i++){
+   b.step({dir:0});
+   const e=entry(b);assert.ok(e.wear===undefined||e.wear>=0&&e.wear<1,foe+' '+i+' '+e.wear);
+   if(e.c.absorbed!==absorbed){absorbed=e.c.absorbed;checked++;
+    const r=restoreBattle({content:c,checkpoint:structuredClone(b.checkpoint())});
+    assert.equal(r.digest(),b.digest(),foe+' '+i);
+   }
+   if(checked>=4)break;
+  }
+  assert.ok(checked>=4,foe+' did not tear the wall');
+ }
+});
 for(const id of ['bell','infirmary'])test('D1 '+id+' returns actual eligible losses and never grants fresh troops',()=>{
  const b=make([f(id,{x:-4,level:3}),f('tower',{x:0,z:-5})],[row(0,2,'brute')]);
  run(b,250);assert.ok(entry(b).c.healed>0,JSON.stringify([entry(b),b.state().squad]));
