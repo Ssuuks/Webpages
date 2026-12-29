@@ -13,6 +13,7 @@ CD-E04/E05-C BD — raid/defence facilities (CD-E03 §7.5, E03-C): 8 kinds from 
 | `absorbLoss` | 공개 |  | BS loss stage 4 (§7.1): a contact unit's whole soldiers k first meet READY barricades, the ones that can be… |
 | `attackOf` |  |  |  |
 | `baseAttack` |  |  | Base attack: the floor, or perTroop x squad start N when that is larger (same start the 'troops' durability… |
+| `bossAtWalls` | 공개 |  | A boss walks through a barricade |
 | `breakFac` |  |  |  |
 | `createRaidFac` | 공개 |  | 방어전 시설 목록과 표적 표시의 빈 상태를 만든다 |
 | `credit` | 공개 |  | Damage credit of a facility source (registry record of the damage event's source) |
@@ -24,10 +25,12 @@ CD-E04/E05-C BD — raid/defence facilities (CD-E03 §7.5, E03-C): 8 kinds from 
 | `queueFacilities` | 공개 |  | 이번 틱에 쏘거나 보급할 방어시설과 그 표적을 정한다 |
 | `restoreTick` | 공개 |  | R5 after the BS periodic heal: restore facilities return eligible losses through the BS gain path |
 | `resultOf` | 공개 |  | 전투가 끝난 뒤 시설별 레벨 · 내구도 · 활동 기록을 돌려준다 |
+| `roadWalls` | 공개 |  | Defence line battles: READY barricades stand across the road, and a foe that walks up to one stops there… |
 | `runFacilities` | 공개 |  | R6b (first in the allied order): activations; a mark is set on an accepted marking shot; supply advances… |
 | `setActive` | 공개 |  | Command 'facility {index, active}': READY INACTIVE (a broken facility stays broken) |
 | `spawnBody` |  |  |  |
 | `spawnFacilities` | 공개 |  | Creation: one record per loadout entry {def, x, z, level?, active?} |
+| `tearWall` | 공개 |  | One tick of the foes at a barricade: 'power' = their attack a second |
 
 ## 값
 

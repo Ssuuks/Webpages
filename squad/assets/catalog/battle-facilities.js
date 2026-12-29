@@ -26,6 +26,8 @@ export const MORTAR_FLIGHT = 1.25;
 export const SQUAD_FLARE = Object.freeze({ every: 10, flight: 0.6, r: 6, slow: 0.55, secs: Object.freeze([3, 4, 5]) });
 /** 공병조 바리케이드: 부서진 뒤 다시 세우기까지(초). */
 export const SQUAD_WALL_REBUILD = 8;
+/** 바리케이드가 길을 막고 버티는 양(1단계). 앞줄에 선 적이 1초마다 자기 공격력만큼 깎는다(졸개 3 · 무리 좀비 1 · 거구 8). 병력과 상관없다. */
+export const WALL_HP = Object.freeze({ town: 120, squad: 50 });
 const FLARES = SQUAD_FLARE.secs.map((secs, i) => ({ key: 'squad-flare-' + (i + 1), secs }));
 export const l2 = [
   ...FLARES.flatMap(({ key, secs }) => [
@@ -44,9 +46,9 @@ const fac = (key, label, attack, behavior, extra = {}) => def('bfacility', key, 
 });
 export const battle = [
   // 분대가 전투 동안만 놓는 것(마을 시설이 아니다): 공병조 바리케이드 · 정찰조 조명탄
-  def('bfacility','squad-wall',{label:'공병조',attack:1,behavior:{kind:'barricade',rebuild:SQUAD_WALL_REBUILD},dur:{value:0.02,per:'troops'}}),
+  def('bfacility','squad-wall',{label:'공병조',attack:1,behavior:{kind:'barricade',rebuild:SQUAD_WALL_REBUILD},dur:{value:WALL_HP.squad,per:'flat'}}),
   ...FLARES.map(({key})=>def('bfacility',key,{label:'정찰조',attack:1,behavior:{kind:'attack'},ability:A(key),select:'densest'})),
-  fac('barricade','목책',1,{kind:'barricade'},{dur:{value:0.18,per:'troops'}}),
+  fac('barricade','목책',1,{kind:'barricade'},{dur:{value:WALL_HP.town,per:'flat'}}),
   fac('tower','감시탑',4,{kind:'attack',mark:4},{ability:A('tower'),select:'nearest',breach:true,perTroop:TROOP_POWER.tower}),
   fac('lamp','조명등',1,{kind:'attack'},{ability:A('lamp'),breach:true}),
   fac('bell','종탑',1,{kind:'restore',below:0.55,frac:0.12},{breach:true}),

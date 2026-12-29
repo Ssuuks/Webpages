@@ -52,7 +52,7 @@ export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_S
   for (const u of Array.isArray(opt.units) ? opt.units : []) if (u && typeof u === 'object') best[u.cls] = Math.max(best[u.cls] || 0, whole(u.grade, 1, RAID.spLv.length));
   for (const cls of Object.keys(RAID_SP)) if (best[cls] && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: RAID_SP[cls], cd: 0.6, lv: Math.min(spLvMax(s), RAID.spLv[best[cls] - 1]) });
   s.raid.crew = best;   // 함께 나간 분대와 등급(결과 화면의 활약)
-  if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
+  if (best.engineer) s.raid.wall = RAID.wall * best.engineer;
   if (opt.fixedFront === true) initRaidFront(s,lv,{raidRow,raidK,dps,breach:RAID.breach,folk:opt.call?{...RAID.folk,reach:RAID.folk.call}:RAID.folk});
   if (Array.isArray(opt.facilities) && opt.facilities.length) s.raid.facilities=resolveFacilityLayout(opt.facilities);
   return s;
@@ -78,6 +78,21 @@ export function planFolk(folk,{start,k,bossAt,spawnZ}) {
   }));
 }
 
+/* 무리 좀비로 나누는 보통 적과, 나뉜 몸이 벌려 서는 폭 · 뒤따르는 간격(초). */
+const MOB = Object.freeze({ grunt: 'mob', runner: 'mob-runner' }), MOB_STEP = 1.1, MOB_LATE = 0.16;
+/** 보통 적 하나를 crowd명의 약한 무리 좀비로 나눈다. 체력의 합은 그대로고, 정예 · 거구 · 독침병은 나누지 않는다. */
+export function spreadBodies(foes, crowd, nextId) {
+  let owed = 0;
+  return foes.flatMap((f) => {
+    if (crowd <= 1 || f.elite || f.as || !MOB[f.kind]) return [{ foe: f, late: 0 }];
+    owed += crowd;
+    const n = Math.max(1, Math.floor(owed)), side = f.id % 2 ? 1 : -1;
+    owed -= n;
+    return Array.from({ length: n }, (_, i) => ({ late: i * MOB_LATE,
+      foe: { ...f, id: i ? nextId() : f.id, as: MOB[f.kind], hp: f.hp / n, x: clamp(f.x + side * (i % 2 ? 1 : -1) * Math.ceil(i / 2) * MOB_STEP, -4.4, 4.4) } }));
+  });
+}
+
 function initRaidFront(s,lv,{raidRow,raidK,dps,folk,breach}) {
   const first = Math.min(...lv.foes.map(f => f.z)), last = Math.max(...lv.foes.map(f => f.z));
   const bossAt = s.arenaZ / s.speed;
@@ -90,15 +105,15 @@ function initRaidFront(s,lv,{raidRow,raidK,dps,folk,breach}) {
   const scale = refD * (12 + 18 * p) / Math.max(1, raw) * tune.wave;
   s.bossHp = Math.max(30, Math.round(s.bossHp * refD * (6 + 2 * p) / lv.bossHp * tune.boss));
   s.bossRef = ref.n;
-  const pending = s.foes.map((f) => {
-    const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11);
+  const pending = spreadBodies(s.foes, tune.crowd || 1, () => s.nextId++).map(({ foe: f, late }) => {
+    const at = 0.5 + (f.z - first) / Math.max(1, last - first) * (bossAt - 11) + late;
     const hp = Math.max(1, Math.round(f.hp * scale));
     const foe = { ...f, hp, max: hp, z: RAID_FRONT.spawnZ, awake: true, spd: f.kind === 'spit' ? 4 : f.spd + 2 };
     // Gate thieves have no gate to steal from; retain the enemy as a normal advancing grunt.
     if (foe.elite === 'thief') { delete foe.elite; delete foe.row; delete foe.ci; foe.spd = FOE_BASE.grunt.spd + 2; }
     return { at, foe };
   }).sort((a, b) => a.at - b.at || a.foe.id - b.foe.id);
-  s.raid.front = { bite: tune.bite || 1, pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, passed: RAID_FRONT.passed,
+  s.raid.front = { bite: tune.bite || 1, blow: tune.blow, pending, bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ, lineZ: RAID_FRONT.lineZ, passed: RAID_FRONT.passed,
     breachLimit: breachLimit(breach, pending.length),
     folkRule: folk, folk: planFolk(folk, { start: s.squad.n, k: raidK(s.raid.k), bossAt: s.arenaZ / s.speed, spawnZ: RAID_FRONT.spawnZ }) };
   s.squad.z = 0;

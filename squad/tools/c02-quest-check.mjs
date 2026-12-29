@@ -21,11 +21,15 @@ const SEEK={
   specialKills:{prop:isUnitBox,cell:c=>c.op==='unit'},
   healed:{prop:isBox},
   walls:{prop:p=>['wall','door','shutter'].includes(p.kind)},
+  loss:{saws:true},
 };
 const seekOf=q=>SEEK[q.key??q.t];
 
 function steer(level,view,seek){
   const {x,z}=view.squad;
+  // A saw swings over one half of the road: a player asked for no saw damage takes the other half.
+  const saw=seek?.saws?level.saws.filter(o=>o.z>z-2&&o.z<z+13).sort((a,b)=>a.z-b.z)[0]:null;
+  if(saw)return saw.x>0?-2.6:2.6;
   if(seek){
     const targets=[
       ...(seek.cell?level.rows.filter(r=>r.z-z>(seek.until??-1)&&r.z-z<26).flatMap(r=>r.cells.filter(seek.cell).map(c=>({z:r.z,x:mid(c)}))):[]),

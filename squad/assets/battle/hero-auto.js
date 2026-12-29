@@ -1,8 +1,9 @@
 // Player opt-in timing only. The BR owns readiness, actual aim, effects and charge.
 // These heuristics consume observations supplied by BA; they do not change any kit or save.
 const POLICY = Object.freeze({
-  // A gate or an obstacle ahead: the horn is needed before the squad stalls there, not after contact.
-  'bhero:mungchi': v => v.cone() || v.engaged(14) || v.bossEngaged() || v.gateAhead(25) || v.propAhead(25),
+  // The shock wave must meet somebody: with foes in sight the horn waits until they are within its reach.
+  // On an empty road it still blows for a gate or an obstacle ahead, before the squad stalls there.
+  'bhero:mungchi': v => v.cone() || (v.defense && v.engaged(14)) || v.bossEngaged() || (!v.engaged(40) && (v.gateAhead(25) || v.propAhead(25))),
   'bhero:fox': v => v.cone(),
   // "현재 병력의 8% 이상": the integer threshold is the ceiling (3 of 40 is 7.5%, not enough).
   'bhero:bori': v => v.room > 0 && v.pool >= Math.max(1, Math.ceil(v.n * .08)),

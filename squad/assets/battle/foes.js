@@ -30,6 +30,7 @@ export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
   const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}), ...(d.grow ? { grow: { z, attack: instance.attack ?? d.attack } } : {}) };
+  if (d.death?.some(x => x.hpShare)) rec.kin = instance.hp ?? d.hp;
   ctx.st.foes.active.push(rec);
   return rec;
 }
@@ -73,6 +74,7 @@ export function verifyFoeExtras(need, ctx, f, e, d) {
     need(Math.abs(f.grow.z - e.z) <= w.ahead + w.back, at + '.grow.z', 'roll start near the body');
     need(e.r >= d.r - 1e-9 && e.r <= d.grow.r + 1e-9, at + '.grow', 'size between start and full');
   }
+  need(f.kin === undefined ? !d.death?.some(x => x.hpShare) : Number.isFinite(f.kin) && f.kin > 0 && f.kin <= MAX_MAGNITUDE, at + '.kin', 'HP its children share');
   need(f.past === undefined || f.past === true && ctx.cfg.mode.breach !== undefined, at + '.past', 'crossed a defence line');
   if (f.recoil === undefined) return;
   const boss = ctx.st.foes.boss, p = boss && only(f.recoil, 'damage,pat,within') ? ctx.def(boss.def).patterns[f.recoil.pat] : null;
@@ -145,15 +147,21 @@ function walkRate(ctx, e, d, dist, mates) {
   return 1;
 }
 
+/** Road (m) before a gate that stays free of warnings, for picking a cell. */
+const GATE_ROOM = 8;
+/** At a barricade (m): how far off its line the first rank stands, how deep the crowd behind it queues, and the room of one body in it. */
+const WALL_GAP = 0.3, WALL_QUEUE = 7, WALL_RANK = 0.9;
 /** R4 movement intent. walk: -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
  *  Optional bounded lateral pursuit is data-driven, only while ordinarily walking ahead of the squad.
  *  charge: at `trigger` distance the direction is fixed (telegraph) for `warn`, then a dash of `length` along it.
- *  leap: the landing point (squad position) is fixed at the telegraph start; after `warn` the foe lands there (place)
+ *  leap: the landing point (forward travel only, no lateral tracking) is fixed at the telegraph start; after `warn` the foe lands there (place)
  *  and fires its self ability; a foe that cannot move when the warn ends loses the leap.
  *  burrow: S8 'building' while underground (still hittable), the original class back on emerge (+ optional ability).
  *  evade: every `every` s a sidestep of dx to a side drawn from the ai stream. windAt(z): lateral push (BF data). */
-export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
+export function moveFoes(ctx, windAt = () => 0, pursuit = true, forwardSpeed = 0, walls = [], tear = () => {}) {
   const t = ctx.st.clock.t, sq = ctx.st.squad, mul = moveMul(ctx), out = [];
+  // mode.gateClear: a leap or a burrow is not aimed while the squad would still be told to step aside at the next gate, where it picks a cell.
+  const gate = ctx.cfg?.mode.gateClear ? ctx.stage.rows[ctx.st.field.row] : undefined, choosing = gate && gate.z > sq.z ? gate.z - GATE_ROOM : Infinity;
   // pursuit: false/true or the mode's lateral scale (config.mode.pursuit); 0 keeps every foe on its authored lane.
   const scale = pursuit === true ? 1 : pursuit === false ? 0 : pursuit;
   // One position snapshot per tick for escort/spread reads, so the order of the active list never changes a result.
@@ -191,6 +199,10 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
           f.mv = null;
           ctx.l2.setDefense(f.l2, d.defense);
           if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'emerge', ok: r.ok, reason: r.reason }); }
+        } else if (Number.isFinite(m.z)) {
+          z += (m.z-z)*Math.min(1,DT/(m.at-t));
+          ctx.l2.move(f.l2,m.x,z);
+          continue;
         } else if (canMove) z -= e.moveSpeed * mul * DT;
       }
       x = clampX(x + windAt(z) * DT);
@@ -199,11 +211,17 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
     }
     if (d.beat && beatAt(d.beat, t).halt) continue;
     const dist = Math.hypot(sq.x - e.x, sq.z - e.z);
-    if (mv && mv.kind !== 'walk' && !f.used && dist <= mv.trigger && canMove) {
+    if (mv && mv.kind !== 'walk' && !f.used && dist <= mv.trigger && canMove && !(mv.kind !== 'charge' && sq.z + forwardSpeed * (mv.warn ?? mv.time) > choosing)) {
       f.used = true;
       if (mv.kind === 'charge') { const l = dist || 1; f.mv = { k: 'charge', ph: 'warn', at: t + mv.warn, x: e.x, z: e.z, dx: (sq.x - e.x) / l, dz: (sq.z - e.z) / l, left: mv.length }; }
-      else if (mv.kind === 'leap') f.mv = { k: 'leap', at: t + mv.warn, x: sq.x, z: sq.z };
-      else { f.mv = { k: 'burrow', at: t + mv.time }; ctx.l2.setDefense(f.l2, 'building'); }
+      else if (mv.kind === 'leap') f.mv = { k: 'leap', at: t + mv.warn, x: sq.x, z: sq.z + forwardSpeed * mv.warn };
+      else {
+        // A moving squad crosses the original trigger point during the warning.
+        // Commit to the digger's lane. No lateral retargeting once it goes under.
+        const landing = forwardSpeed>0 ? {x:e.x,z:sq.z+forwardSpeed*mv.time} : {};
+        f.mv = { k:'burrow', at:t+mv.time, ...landing };
+        ctx.l2.setDefense(f.l2, 'building');
+      }
       out.push({ kind: 'foeAct', act: mv.kind, ok: true });
       continue;
     }
@@ -214,6 +232,15 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
       z -= e.moveSpeed * mul * DT * (chase ? walkRate(ctx, e, d, dist, social) : 1);
       if (d.seek && !chase) x += Math.sign(sq.x - x) * Math.min(Math.abs(sq.x - x), d.seek * e.moveSpeed / (d.speed * (d.moveScale ?? 1)) * DT);
       if (chase) x = steerX(ctx, e, d, z, mul * scale, social, f.id);
+      if (walls.length && f.origin !== 'summon') {
+        // The nearest barricade it has not passed: the first rank tears at it, the others wait behind. Leaps and burrows go over and under.
+        const wall = walls.reduce((a, w) => e.z >= w.z + e.r - 1e-6 && (!a || w.z > a.z) ? w : a, null);
+        if (wall) {
+          const stop = wall.z + e.r + WALL_GAP;
+          if (z <= stop) { z = Math.min(e.z, stop); tear(wall, d.attack, x); }
+          else if (e.z <= stop + WALL_QUEUE && snapshot().some(m => m.id !== f.id && m.z < e.z && e.z - m.z < WALL_RANK && Math.abs(m.x - x) < WALL_RANK * .7)) z = e.z;
+        }
+      }
     }
     if (d.evade && t + 1e-9 >= f.ev) { f.ev = t + d.evade.every; x += (rand(ctx.st.rng.ai) < 0.5 ? -1 : 1) * d.evade.dx; }
     x = clampX(x + windAt(z) * DT);
@@ -230,7 +257,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true) {
 export function detectContacts(ctx, R) {
   const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, out = [];
   for (const f of ctx.st.foes.active) {
-    if (f.bit) continue;
+    if (f.bit || f.mv?.k==='burrow') continue;
     const e = ctx.l2.body(f.l2);
     if (!e || !e.alive) continue;
     if (touches(e.x - sq.x, e.z - sq.z, hx, hz, e.r, e.r)) {
@@ -283,7 +310,7 @@ export function onKill(ctx, ev, killerRole) {
   fs.active = fs.active.filter(x => x !== f);
   const d = ctx.def(f.def), base = { epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, role: 'foe:' + d.label, def: f.def, creditRole: killerRole };
   const payloads = (d.death ?? []).map(x => x.kind === 'spawn'
-    ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread }
+    ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread, ...(f.kin ? { body: { hp: Math.max(ctx.def(x.foe).hp, f.kin * x.hpShare) } } : {}) }
     : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
   const back = recoilPayload(ctx, f, ev);
   if (back) payloads.push({ ...back, creditRole: killerRole });

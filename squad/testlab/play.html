@@ -1,0 +1,56 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><base href="../"><title>시험판 · 2장 골라 하기</title>
+<style id="playCss">
+#storeChip{font-size:0!important}#storeChip::after{content:"시험판 · 저장 안 됨";font-size:12px}
+#playPick{max-width:420px;margin:auto;padding:20px 16px 40px;font:16px/1.5 system-ui,sans-serif;color:#edf3fa}
+#playPick h1{font-size:20px;margin:0 0 4px}#playPick h2{font-size:15px;margin:20px 0 8px}#playPick p{margin:0;color:#a9b6c6;font-size:14px}
+#playPick .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#playPick a,#playPick button,#playPick select,#playPick input{min-height:48px;width:100%;box-sizing:border-box;border:1px solid #42536a;border-radius:8px;background:#22303f;color:#edf3fa;font:inherit;display:grid;place-items:center;text-decoration:none;text-align:center}
+#playPick a{background:#2f6bd8;border-color:#2f6bd8;font-weight:600}
+#playPick [aria-pressed=true]{border:2px solid #ffd45c}
+#playBack{position:fixed;z-index:9999;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));min-height:44px;padding:0 14px;display:grid;place-items:center;border-radius:8px;background:#22303f;color:#edf3fa;font:14px system-ui,sans-serif;text-decoration:none}
+#playBack[hidden]{display:none}
+</style>
+<script type="importmap">
+{"scopes":{"./assets/main.js":{"./assets/app/product.js":"./testlab/play.js"}}}
+</script></head><body style="background:#151d28;margin:0">
+<script type="module">
+if(!HTMLScriptElement.supports?.('importmap'))throw Error('최신 브라우저에서 열어 주세요.');
+const {pick,GEARS,HEROES}=await import('./testlab/play.js');
+const at=v=>location.pathname+'?'+new URLSearchParams(v),want=pick(location.search);
+if(!want.stage&&!want.night){
+  const el=(t,p={},...kids)=>{const e=Object.assign(document.createElement(t),p);e.append(...kids);return e;};
+  const now={gear:want.gear,hero:want.hero},root=el('main',{id:'playPick'});
+  const q=new URLSearchParams(location.search),told=q.get('done')?`${Number(q.get('at'))}번째 밤: ${q.get('done')==='won'?'막았어요. 남은 병력 '+Number(q.get('left'))+'명':'막지 못했어요'}`:'';
+  const draw=()=>root.replaceChildren(
+    ...(told?[el('h1',{textContent:told})]:[]),
+    el('h1',{textContent:'2장 시험판'}),el('p',{textContent:'원래 저장은 바뀌지 않아요. 새로고침하면 처음부터예요.'}),
+    el('h2',{textContent:'강화'}),el('div',{className:'row'},...Object.entries(GEARS).map(([id,g])=>{const b=el('button',{type:'button',textContent:g.name,onclick(){now.gear=id;draw();}});b.setAttribute('aria-pressed',now.gear===id);return b;})),
+    el('h2',{textContent:'대장'}),el('div',{className:'row'},...HEROES.map(({id,name})=>{const b=el('button',{type:'button',textContent:name,onclick(){now.hero=id;draw();}});b.setAttribute('aria-pressed',now.hero===id);return b;})),
+    el('h2',{textContent:'공격전'}),el('div',{className:'row'},...[10,11,12,58,65,72].map(stage=>el('a',{href:at({...now,stage}),textContent:'레벨 '+stage}))),
+    el('h2',{textContent:'다른 레벨 (1~90)'}),el('form',{className:'row',onsubmit(e){e.preventDefault();location.href=at({...now,stage:this.stage.value});}},el('input',{name:'stage',type:'number',min:1,max:90,value:20,ariaLabel:'레벨'}),el('button',{textContent:'시작'})),
+    el('h2',{textContent:'방어전'}),el('div',{className:'row'},...[1,2,3,5,8,12].map(night=>el('a',{href:at({...now,night}),textContent:night+'번째 밤'}))));
+  draw();document.body.append(root);
+}else{
+  const page=new DOMParser().parseFromString(await(await fetch('./index.html')).text(),'text/html');
+  document.head.append(...page.head.querySelectorAll('meta,style,link[rel=stylesheet]'));
+  document.head.append(document.getElementById('playCss'));
+  document.body.removeAttribute('style');document.body.replaceChildren(...page.body.children);
+  const back=Object.assign(document.createElement('a'),{id:'playBack',href:at({gear:want.gear,hero:want.hero}),textContent:'다른 판 고르기',hidden:true});document.body.append(back);
+  await import('./assets/main.js');
+  const lab=window.__squad;
+  while(lab.mode!=='landing')await new Promise(r=>setTimeout(r,50));
+  // A night here belongs to no save, so its result is told on the picking page instead of the town.
+  let last=null;
+  setInterval(()=>{
+    back.hidden=lab.mode==='play';
+    if(lab.state?.raid&&['won','lost'].includes(lab.state.phase))last={done:lab.state.phase,left:Math.max(0,lab.state.squad.n)};
+    if(want.night&&last&&lab.mode==='title')location.replace(at({gear:want.gear,hero:want.hero,at:want.night,...last}));
+  },200);
+  if(want.stage)lab.startLevel(want.stage,{quick:true,cycle:2});
+  else{
+    const core=await import('./assets/core.js'),row=core.raidRow(2,want.night),ids=['barricade','tower','bell','lamp','infirmary','magazine',...(want.night>=3?['mg_tower']:[]),...(want.night>=9?['mortar']:[])];
+    const st=core.newRaid({k:want.night,c:2,n:row.n,gun:row.gun,armor:row.armor,units:row.units,lead:{id:want.hero,lv:GEARS[want.gear].lv},fixedFront:true,facilities:ids.map(id=>({id,level:2,active:true}))});
+    lab.startRaid(core.buildRaid(want.night,2),st,{c:2,k:want.night,n:st.squad.n,name:want.night+'번째 밤'});
+  }
+}
+</script></body></html>

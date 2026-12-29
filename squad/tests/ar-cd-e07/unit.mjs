@@ -117,7 +117,7 @@ test('E07 B4: actual fixed-front and repair plans execute in BR, keeping permane
   assert.equal(b.checkpoint,undefined,'fixed raid is not resumable in product');
   assert.equal(b.view().facilities.length,8);
   assert.equal(b.view().facilities.find(f=>f.def==='bfacility:mortar').state,'INACTIVE');
-  assert.equal(b.view().facilities.find(f=>f.def==='bfacility:barricade').durMax,28);
+  assert.equal(b.view().facilities.find(f=>f.def==='bfacility:barricade').durMax,156);   // 120 × 1.3(2단계), 병력과 상관없다
   assert.equal(b.view().foes.length,0);
   let emptyBodyFire=false;
   for(let i=0;i<140&&!b.result();i++){

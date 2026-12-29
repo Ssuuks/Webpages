@@ -40,6 +40,8 @@ test('quests that were impossible on the C02 map are earned in a won product bat
   const content=await createProductBattleContent();
   const seek={
     8:{prop:isBox},42:{cell:c=>c.op==='add'&&c.v<0,until:5},
+    // Roads carry more saws since CD-BAL §3.28; steering to the free half still ends with no saw damage.
+    9:{saws:true},34:{saws:true},57:{saws:true},
   };
   for(const [L,s] of Object.entries(seek))assert.deepEqual(playQuest(+L,content,s),{won:true,done:true},'L'+L);
 });

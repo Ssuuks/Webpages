@@ -24,18 +24,28 @@ const TRAIT_TYPE=Object.freeze({T0:'basic',T1:'swarm',T5:'elite',T2:'rough',T3:'
  *  a stage with its own scene or without walls and traps brings its own line. */
 export function stageTypeText(definition){
   const own=MAP_TYPES[definition.mapType];
-  if(own)return {name:definition.mapName??own.name,line:definition.mapLine??own.line,fits:definition.mapFits??own.fits};
+  if(own)return {name:own.name,line:definition.mapLine??own.line,fits:definition.mapFits??own.fits};
   const {primary,secondary}=definition.encounterMix;
   const names=[primary,secondary].filter(Boolean).map(t=>MAP_TYPES[TRAIT_TYPE[t.id]]?.name??t.label);
-  return {name:definition.mapName??[...new Set(names)].join(' · '),line:definition.mapLine??'',fits:definition.mapFits??null};
+  return {name:[...new Set(names)].join(' · '),line:'',fits:null};
 }
 
-/** Metrics count the approach only, not the arena, the selected lane or expected bot behavior. */
-export function encounterMix(level) {
+// Where each trait starts to stand out ([none, full] of its metric). Every chapter 2 road carries hordes, traps and special leads
+// (CD-BAL §3.27), so with chapter 1's marks all 90 stages read the same: there a trait counts only above the chapter's usual amount.
+const MARKS=Object.freeze({
+  1:Object.freeze({foes:[7,14],windows:[1,5],hazards:[.16,.56],elites:[.08,.27]}),
+  2:Object.freeze({foes:[12,24],windows:[2,7],hazards:[.6,1.15],elites:[.68,.97]}),
+});
+const hordeBody=f=>String(f.as??'').startsWith('mob');
+
+/** Metrics count the approach only, not the arena, the selected lane or expected bot behavior. `cycle` picks the chapter's marks;
+ *  the plain horde bodies every chapter 2 road shares are left out of them. */
+export function encounterMix(level,cycle=1) {
+  const mark=MARKS[cycle];
   const end=level.arenaZ;
   if (!Number.isFinite(end)||end<=0) throw new TypeError('Campaign route requires its arena boundary');
   const road=x=>Number.isFinite(x?.z)&&x.z>=0&&x.z<end;
-  const foes=(level.foes??[]).filter(road);
+  const foes=(level.foes??[]).filter(f=>road(f)&&!hordeBody(f));
   const elites=foes.filter(f=>f.elite);
   const hp=rows=>rows.reduce((a,f)=>a+lengthOf(f.hp),0);
   const per100=n=>100*n/end;
@@ -78,11 +88,11 @@ export function encounterMix(level) {
   const abundant=Math.max(specialSupplyScore,reinforcementScore);
   const scarcity=m.metres<450?0:Math.min(1-ramp(m.specialSupplyPer100m,0,.28),1-ramp(m.reinforcementsPer100m,.42,1.08));
   const scores={
-    T1: Math.max(ramp(m.foesPer100m,7,14),.85*ramp(m.denseWindows,1,5)),
+    T1: Math.max(ramp(m.foesPer100m,...mark.foes),.85*ramp(m.denseWindows,...mark.windows)),
     T2: ramp(m.metres,500,660),
-    T3: ramp(m.hazardsPer100m,.16,.56),
+    T3: ramp(m.hazardsPer100m,...mark.hazards),
     T4: Math.max(abundant,scarcity),
-    T5: m.eliteFoes<2?0:ramp(m.eliteHpShare,.08,.27),
+    T5: m.eliteFoes<2?0:ramp(m.eliteHpShare,...mark.elites),
   };
   const t4=scarcity>abundant?{label:'병력·상자 적음',direction:'scarce'}:
     {label:specialSupplyScore>=reinforcementScore?'특수병 보급 많음':'얻는 병력 많음',direction:'abundant'};
@@ -98,5 +108,5 @@ export function prepareCampaignStageDefinition(L,cycle=1) {
   if(cycle!==1&&cycle!==2)throw new RangeError('Scouting supports C01/C02 only');
   if(!Number.isSafeInteger(L)||L<1||(cycle===1&&L>C1_LEVELS))throw new RangeError('Unknown campaign stage: '+L);
   const level=cycle===2?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
-  return Object.freeze({...level,encounterMix:encounterMix(level)});
+  return Object.freeze({...level,encounterMix:encounterMix(level,cycle)});
 }
