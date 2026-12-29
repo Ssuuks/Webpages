@@ -35,7 +35,9 @@ export const REGION_HORDES=Object.freeze({
 });
 // These inherited routes already have heavy pressure before their boss.
  // Keep one ambush wave, rather than stacking the same burst on every cycle.
-const SINGLE_AMBUSH=new Set([12,61]);
+const SINGLE_AMBUSH=new Set([12,18,42,61,62,67,72,89]);
+// These have their own saws, rocks or fires all along, and a squad with few upgrades lost its last way through when more came on top.
+const OWN_TRAPS=new Set([42,61,87]),DENSE=new Set([61,87]); // DENSE: lighter leads as well, so that the low-growth path stays
 const REGION_TRAPS={
   'C02-P01':['mine','rock','wind'],
   'C02-P02':['rock','wind','mine'],
@@ -80,8 +82,7 @@ function occupied(level){
 // 원래 있던 장애물과 게이트를 피해 무리 사이에 한 구간씩 놓는다.
 // 각 후보는 길의 절반 또는 지뢰 틈으로 통과할 수 있다. 바람은 다른 위험물 전에 끝난다.
 function regionTraps(level,turn){
-  // L87 already has five saws and several distinct special types; do not layer new hazards.
-  if(level.L===87)return level;
+  if(OWN_TRAPS.has(level.L))return level;
   const order=REGION_TRAPS[level.stageId.slice(0,7)],g=seeded(level.seed^0x731a);
   const open=Math.min(...level.rows.map(r=>r.z)),limit=level.tag==='rest'||SINGLE_AMBUSH.has(level.L)?1:2;
   const out={...level};
@@ -112,7 +113,7 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
   // A small squad needs its few guns to raise the first gates: nothing stands before the first row.
   const open=Math.min(...level.rows.map(r=>r.z));
   const pass=PASS[level.stageId];
-  const dense=level.L===87; // already a hazard-heavy route with an existing winning low-growth path
+  const dense=DENSE.has(level.L);
   if(dense)kinds=['rush','split','crowd','guard','blast'];
   const pressure=pass?1:level.tag==='rest'?.32:level.tag==='hard'?.58:.68;
   const saws=[...level.saws??[]];

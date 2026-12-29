@@ -117,12 +117,11 @@ test('방어전: the boss and the captain do their part',async()=>{
 });
 test('stages the first version took away are won again',async()=>{
   const game=await loadGame(),content=await createProductBattleContent();
-  for(const [L,gear,hero] of [[22,'low','mungchi'],[42,'low','penguin'],[61,'low','mungchi'],[87,'low','fox']])assert.ok(runEncounter(game,L,{gear,hero,dodgeGimmicks:true}).won,`L${L} ${gear} ${hero}`);
+  // 예고를 무시하고 걷는 봇으로도 이겨야 한다. 회피를 켜서 통과시키지 않는다(독립 검증 2026-12-29).
+  for(const [L,gear,hero] of [[22,'low','mungchi'],[42,'low','penguin'],[61,'low','mungchi'],[87,'low','fox'],[13,'mid','mungchi'],[13,'high','mungchi']])assert.ok(runEncounter(game,L,{gear,hero}).won,`L${L} ${gear} ${hero}`);
   // APPROVED-DIFF 2026-12-28: this bot never steers away from a saw and now loses L61 with 뭉치; one that dodges wins it.
   assert.ok(runEncounter(game,61,{gear:'high',hero:'mungchi'}).won);
-  // L63 now has an actual cannon threat. The greedy trial ignores visible shell warnings;
-  // preserve the winning route using the same high upgrade and Bangul with an explicit dodge.
-  assert.ok(runEncounter(game,63,{gear:'high',hero:'penguin',dodgeGimmicks:true}).won,'L63 penguin visible warning');
+  assert.ok(runEncounter(game,63,{gear:'high',hero:'penguin'}).won,'L63 penguin');
   for(const [L,hero] of [[45,'mungchi'],[76,'mungchi']]){
     const t=await runTrial({stageId:L,policy:'greedy',loadout:{start:52,fire:20,hero:{id:hero,lv:7,charge:35},weapon:'rifle',experimental:true},growthV3:true,traceFoes:false,restoreTick:0},content,prepareC02CampaignLevel(L),{campaignChapter:2,skillTiming:'contextual'});
     assert.equal(t.outcome,'won',`L${L} ${hero}`);
@@ -266,4 +265,45 @@ test('2장 L47: 잠복 예고를 보고 늦게 들어가면 출현 피해, 반�
     assert.ok(warn&&emerge,'real L47');losses.push(loss);
   }
   assert.ok(losses[0]>0);assert.equal(losses[1],0);
+});
+
+// ---- 닿으면 실제로 아픈가 (사용자 2026-12-29: 승률보다 요소마다 효과가 있는지 먼저) ----
+const lone=(def,troops,{hp=1e6,...stage}={})=>({runId:'lone:'+def,seed:7,squad:'bsquad:main',stage:{speed:8,rows:[],props:[],foes:def?[{def:'bfoe:'+def,x:0,z:26,hp}]:[],window:{ahead:96,back:14},...stage},
+  mode:{win:'boss',kind:'campaign',level:5,spitLead:true,growthV3:105},initial:{troops},loadout:{specials:[],facilities:[],specialCap:4}});
+const walk=(bt,ticks=480,tx=0)=>{const loss={};let side=0;for(let i=0;i<ticks&&!bt.result();i++){bt.step({tx});side=Math.max(side,Math.abs(bt.view().squad.x-tx));for(const c of bt.cues())if(c.kind==='loss')loss[c.cause]=(loss[c.cause]??0)+c.amount;}return {loss,side,bt};};
+test('적의 공격은 큰 부대에도 아프다: 600명에게 닿으면 병력의 몫을 잃고 작은 부대의 피해는 그대로다',async()=>{
+  const {createBattle}=await import('../../assets/battle/runtime.js'),content=await createProductBattleContent();
+  const hit=(def,n,cause)=>walk(createBattle({content,config:lone(def,n)})).loss[cause]??0;
+  for(const [def,cause,small,big] of [['cannon','cannon',[1,3],[22,26]],['leap','leap',[6,6],[28,32]],['mole','mole',[6,6],[34,38]],['spit','spit',[2,2],[10,26]],['brute','foe',[8,8],[23,25]],['grunt','foe',[3,3],[8,10]],['mycelium','mycelium',[11,11],[30,45]],['cart','prop',[4,4],[17,19]]]){
+    const a=hit(def,50,cause),b=hit(def,600,cause);
+    assert.ok(a>=small[0]&&a<=small[1],`${def} 50명 ${a}`);assert.ok(b>=big[0]&&b<=big[1],`${def} 600명 ${b}`);
+  }
+});
+test('옆바람: 손가락을 가만히 두면 1m 넘게 밀리고, 반대로 끌면 버틴다',async()=>{
+  const {createBattle}=await import('../../assets/battle/runtime.js'),content=await createProductBattleContent();
+  const blown=lean=>{const bt=createBattle({content,config:lone(null,300,{winds:[{z0:20,z1:36,vx:3}]})});while(bt.view().squad.z<32){bt.step({tx:bt.view().squad.z>20?lean:0});}return bt.view().squad.x;};
+  assert.ok(blown(0)>1.2&&blown(0)<1.7,String(blown(0)));assert.ok(Math.abs(blown(-1.45))<.1,String(blown(-1.45)));
+});
+test('분열 좀비의 새끼는 어미 체력의 4분의 1로 나온다',async()=>{
+  const {createBattle}=await import('../../assets/battle/runtime.js'),content=await createProductBattleContent();
+  const bt=createBattle({content,config:lone('split',300,{hp:400})}),born=bt.view().foes[0].maxHp;let kids=[];
+  for(let i=0;i<240&&!kids.length;i++){bt.step({tx:0});kids=bt.view().foes.filter(f=>f.def==='bfoe:runner');}
+  assert.equal(kids.length,2);assert.ok(kids.every(k=>Math.abs(k.maxHp-born/4)<1e-6),JSON.stringify(kids[0]));
+});
+test('뭉치의 충격파는 길에 적이 보이면 닿을 때까지 기다렸다가 나간다',async()=>{
+  const g=await loadGame(),G=GEAR.high;let casts=0,met=0;
+  for(const L of [5,30,50,70]){
+    const level=g.level(L,2),s=g.create({content:g.content,level,runId:'horn:'+L,biome:level.mapId,bossGap:g.core.BOSS_GAP,star3Troops:g.core.starGoals(g.core.parFor(level),level).three,start:G.start,fire:G.fire,weapon:'rifle',growthV3:g.growthV3Stage(L,2),spitLead:true,troopPromotion:true,hero:{id:'mungchi',lv:G.lv,charge:35},traceFoes:true});
+    let tx=0;
+    while(!s.result()&&s.view().phase!=='arena'&&s.view().tick<12000){
+      const v=s.view();if(v.tick%15===0)tx=roadX(level,v,'medic');s.step({tx,autoSkill:true});const cues=s.cues();
+      if(cues.some(c=>c.kind==='allied'&&c.what==='skill'&&c.source==='hero'&&c.ok)){const ahead=v.foes.filter(f=>f.z>v.squad.z&&f.z<v.squad.z+40);if(!ahead.length)continue;casts++;if(ahead.some(f=>f.z<v.squad.z+20))met++;}
+    }
+  }
+  assert.ok(casts>=3&&met===casts,`${met}/${casts}`);   // was 1 in 20
+});
+test('출격 카드의 길 유형: 2장이 한 가지로 읽히지 않는다',async()=>{
+  const {prepareCampaignStageDefinition,stageTypeText}=await import('../../assets/mode/campaign-stage-definition.js');
+  const names=new Map();for(let L=1;L<=90;L++){const n=stageTypeText(prepareCampaignStageDefinition(L,2)).name;names.set(n,(names.get(n)??0)+1);}
+  assert.ok(names.size>=8);assert.ok(Math.max(...names.values())<=30,JSON.stringify([...names]));
 });

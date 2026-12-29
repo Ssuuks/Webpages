@@ -107,7 +107,7 @@ test('C split death spawns two runners (not contact), drum shot and direct conta
   assert.ok(kind(csSplit,'kill').some(c=>c.role==='squad'));
   assert.ok(kind(csSplit,'event').some(c=>c.what==='spawn'&&c.n===2));
   const fast= C.battle.require('bfoe','bfoe:split').data;
-  assert.deepEqual(fast.death.map(x=>({...x})),[{kind:'spawn',foe:'bfoe:runner',count:2,spread:1}]);
+  assert.deepEqual(fast.death.map(x=>({...x})),[{kind:'spawn',foe:'bfoe:runner',count:2,spread:1,hpShare:.25}]); // APPROVED-DIFF 2026-12-29 (user: 효과가 없으면 그거부터 고친다): the two inherit a quarter of its HP.
   const drum=C.battle.require('bprop','bprop:drum').data;
   assert.notEqual(drum.contact.ability,drum.death.ability);
   const a=make({props:[{z:0.5,x:0,def:'bprop:drum'}]});

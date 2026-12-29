@@ -51,3 +51,4 @@ CD-E04/E05-A BS — squad troops N, movement, radius/shape, loss/gain/heal pipel
 | --- | --- | --- | --- |
 | `EVADE_DRAWS` | 공개 |  | Evade draws per soldier up to this unit size; larger units use the expected value with a carry (old block… |
 | `STOP` | 공개 |  | Release brake (m/s²) for the keyboard hold: the pre-AR product's value (B01 moveLateral) |
+| `WIND_LEAN` | 공개 |  | Seconds of wind a dragged squad stands downwind of the finger: 3 m/s = 1.2 m |

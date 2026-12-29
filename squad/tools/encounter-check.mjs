@@ -31,9 +31,11 @@ export async function loadGame(root=path.join(path.dirname(fileURLToPath(import.
   return {core,biomeOf,growthV3Stage,create:session.createCampaignSession,content:await createProductBattleContent(),level:(L,c)=>c===2?c2.prepareC02CampaignLevel(L):c1.prepareC01CampaignLevel(L)};
 }
 // B3. 정수 병력에 10%를 더한 뒤 올림한다. 100 * 1.1 같은 부동소수점 오차를 피한다.
-export function campaignDifficulty(par,arrive,stars){
+// goals(별 기준 병력)를 주면 보스 직전 별 줄도 잰다: ★1 구간의 끝 +10%가 최소, ★3 기준 +10%가 높은 성장·좋은 조합의 줄.
+export function campaignDifficulty(par,arrive,stars,goals){
   const arrivalTarget=Math.ceil(par*11/10);
-  return {par,arrivalTarget,arrivalMet:arrive>=arrivalTarget,success:stars>=1};
+  const line=n=>Math.ceil(n*11/10),one=goals&&line(goals.two),three=goals&&line(goals.three);
+  return {par,arrivalTarget,arrivalMet:arrive>=arrivalTarget,success:stars>=1,...(goals?{oneTarget:one,oneMet:arrive>=one,threeTarget:three,threeMet:arrive>=three}:{})};
 }
 /** React only to visible upcoming road warnings; no future positions or hidden state. */
 export function roadThreatX(v,desired){
@@ -84,7 +86,7 @@ export function runEncounter(game,L,{chapter=2,gear='high',team='plain',hero='mu
   for(const k in share)share[k]=Math.round(100*share[k]/Math.max(1,all));
   const last=!won&&(Object.entries(from?boss:hurt).sort((a,b)=>b[1]-a[1])[0]?.[0]??result?.cause??'timeout');
   const stars=core.starsFor(par,v.n,won,level);
-  return {L,chapter,...(dodgeLeap?{dodgeLeap}:{}),...(dodgeGimmicks?{dodgeGimmicks}:{}),gear:typeof gear==='string'?gear:'custom',team:typeof team==='string'?team:'custom',hero,seed,won,stars,...campaignDifficulty(par,arena,stars),growth:grown,arrive:arena,left:v.n,
+  return {L,chapter,...(dodgeLeap?{dodgeLeap}:{}),...(dodgeGimmicks?{dodgeGimmicks}:{}),gear:typeof gear==='string'?gear:'custom',team:typeof team==='string'?team:'custom',hero,seed,won,stars,...campaignDifficulty(par,arena,stars,goals),growth:grown,arrive:arena,left:v.n,
     road:r1((from||v.tick)/60),empty:r1(empty/60),hush:r1(hush/60),fight:r1(fight/60),near:r1(near/60),kills:dist.length,touch,passed,acts,dist:r1(median(dist)),hurt,bossS:from?r1((v.tick-from)/60):null,bossHurt:Object.values(boss).reduce((a,b)=>a+b,0),share,skill:[casts,casts?r1(targets/casts):0],...(last?{fail:(from?'boss:':'road:')+last}:{})};
 }
 export const levelsOf=text=>text.split(',').flatMap(x=>{const [a,b=a]=x.split('-').map(Number);return Array.from({length:b-a+1},(_,i)=>a+i);});

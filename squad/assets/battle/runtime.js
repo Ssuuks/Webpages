@@ -505,9 +505,10 @@ function runtime(cfg, content, st0, l20, ports) {
         if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; polAb = ev.ab; }
         else { pol = rp; polAb = rootAb; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
       }
-      if (pol?.share) key = 'p:' + polAb;
+      const once = pol?.share && !pol.each;
+      if (once) key = 'p:' + polAb;
       const u = units.get(key);
-      if (u) u.amount = pol?.share ? Math.max(u.amount, ev.amount) : u.amount + ev.amount;
+      if (u) u.amount = once ? Math.max(u.amount, ev.amount) : u.amount + ev.amount;
       else units.set(key, { ...(pol?.share ? { share: pol.share } : {}), unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
@@ -655,7 +656,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // R2 squad: move (pads scale the forward speed; a held defence front stops it), wind and dividers (BF), R once per
     // tick, shape only when it changes (S1), companions follow.
     const fwd = c.phase === 'arena' || st.mode.front?.hold ? 0 : ctx.stage.speed * BF.forwardMul(ctx);
-    BS.moveSquad(sq, input, fwd, BE.bossGroundSpeed(ctx));
+    BS.moveSquad(sq, input, fwd, BE.bossGroundSpeed(ctx), BF.windAt(ctx, sq.z));
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     if (fwd > 0 && sq.z > st.growth.highZ) st.growth.highZ = sq.z;
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);

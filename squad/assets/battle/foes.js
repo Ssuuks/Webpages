@@ -30,6 +30,7 @@ export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
   const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}), ...(d.grow ? { grow: { z, attack: instance.attack ?? d.attack } } : {}) };
+  if (d.death?.some(x => x.hpShare)) rec.kin = instance.hp ?? d.hp;
   ctx.st.foes.active.push(rec);
   return rec;
 }
@@ -73,6 +74,7 @@ export function verifyFoeExtras(need, ctx, f, e, d) {
     need(Math.abs(f.grow.z - e.z) <= w.ahead + w.back, at + '.grow.z', 'roll start near the body');
     need(e.r >= d.r - 1e-9 && e.r <= d.grow.r + 1e-9, at + '.grow', 'size between start and full');
   }
+  need(f.kin === undefined ? !d.death?.some(x => x.hpShare) : Number.isFinite(f.kin) && f.kin > 0 && f.kin <= MAX_MAGNITUDE, at + '.kin', 'HP its children share');
   need(f.past === undefined || f.past === true && ctx.cfg.mode.breach !== undefined, at + '.past', 'crossed a defence line');
   if (f.recoil === undefined) return;
   const boss = ctx.st.foes.boss, p = boss && only(f.recoil, 'damage,pat,within') ? ctx.def(boss.def).patterns[f.recoil.pat] : null;
@@ -293,7 +295,7 @@ export function onKill(ctx, ev, killerRole) {
   fs.active = fs.active.filter(x => x !== f);
   const d = ctx.def(f.def), base = { epoch: ctx.st.clock.epoch, x: ev.x, z: ev.z, role: 'foe:' + d.label, def: f.def, creditRole: killerRole };
   const payloads = (d.death ?? []).map(x => x.kind === 'spawn'
-    ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread }
+    ? { kind: 'spawn', ...base, foe: x.foe, count: x.count, spread: x.spread, ...(f.kin ? { body: { hp: Math.max(ctx.def(x.foe).hp, f.kin * x.hpShare) } } : {}) }
     : { kind: 'event', ...base, team: x.team ?? 'enemy', ability: x.ability, attack: x.attack });
   const back = recoilPayload(ctx, f, ev);
   if (back) payloads.push({ ...back, creditRole: killerRole });

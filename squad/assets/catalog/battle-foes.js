@@ -31,10 +31,12 @@ const event = (radius, delay = 0, pulses = 1, interval = 0) => ({
 const friendly = { filter: 'friendly', targetLabels: ['foe'] };
 export const l2 = [
   effect('mycelium', { op: { kind: 'hp', mode: 'damage', basis: 'attack', factor: 0.2 }, duration: S(3), interval: S(0.5), group: 'mycelium-contact', stacking: refresh }),
+  effect('mend', { op: { kind: 'hp', mode: 'heal', basis: 'maxHp', factor: 0.04 } }),
   effect('officer', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 1.25 }, duration: S(1), group: 'officer-command', stacking: refresh }),
   effect('ice-death', { op: { kind: 'stat', stat: 'moveSpeed', multiplier: 0.6 }, duration: S(1.5), group: 'ice-death', stacking: refresh }),
   ab('bite', { attackType: 'l2attack:light', range: M(2.5) }, 'FOE_BASE/contact'),
   ab('mob-bite', { attackType: 'l2attack:light', range: M(2.5) }),
+  ab('brute-bite', { attackType: 'l2attack:light', range: M(2.5) }),
   ab('mycelium-bite', { attackType: 'l2attack:light', range: M(2.5), effects: [...direct, E('mycelium')] }),
   ab('spit', { ...point(1.2, 0.9), range: M(18), period: S(2.4), coefficient: 1.1 }),
   ab('toxic-pool', { ...event(1.5, 0.8, 5, 0.5), coefficient: 0.35 }),
@@ -42,7 +44,9 @@ export const l2 = [
   ab('bomb-dodge-hostile', { ...event(2.2), coefficient: 0.8 }),
   ab('bomb-collateral', { ...event(2.2), targetLabels: ['foe','boss','prop'], coefficient: 1.5 }),
   ab('leap', { ...event(1.2), coefficient: 1.2 }),
-  ab('heal', { attackType: undefined, ...event(3), ...friendly, coefficient: 0.5, period: S(0.8), effects: ['l2effect:mend'] }),
+  // 5% of the largest HP a second. A flat 2 HP a pulse healed nothing on a road of 100-400 HP bodies; the 15% of the old endless rule
+  // left a whole night of the wall standing (1-10).
+  ab('heal', { attackType: undefined, ...event(3), ...friendly, coefficient: 0.5, period: S(0.8), effects: [E('mend')] }),
   ab('fire-trail', { ...event(0.8, 0.1, 4, 0.5), period: S(0.8), coefficient: 0.25 }),
   ab('fire-death', { ...event(1.2, 0.2, 5, 0.5), coefficient: 0.35 }),
   ab('emerge', { ...event(1.2), coefficient: 1.2 }),
@@ -198,7 +202,7 @@ const MIDS = [
   ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 }, jab: LIGHTER }, ['tank', 'melee', 'summon'], 84, 'step'],
 ];
 const NAMED_ATTACK = 1.6, KING_ATTACK = 1.9, MID_ATTACK = 1.2;
-const policy = (key, lossUnit, threat, cause, share) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause, ...(share ? { share } : {}) });
+const policy = (key, lossUnit, threat, cause, share, each) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause, ...(share ? { share } : {}), ...(each ? { each } : {}) });
 // CD-BAL AI P0/P1 (CD-BAL-DESIGN §3.2): one shared pursuit table per behaviour class. Lateral caps stay well under the
 // squad's 16 m/s so a feint and reversal still dodges; react is the aim lag. Provisional until the same-seed comparison.
 const steer = (speed, distance, extra = {}) => ({ speed, distance, ...extra });
@@ -241,10 +245,10 @@ export const battle = [
   // 무리 좀비 (CD-BAL §3.27): the thin bodies of a horde. One bite costs a small share of the squad, so a leak hurts a squad of 900 and does not end one of 30.
   foe('mob', { tier: 1, targetPriority: 8, tags: ['melee'], label: '무리 좀비', hp: 12, attack: 1, steer: PURSUIT.walker, contact: contact('mob-bite') }),
   foe('mob-runner', { tier: 1, targetPriority: 22, tags: ['melee', 'fast'], label: '무리 질주 좀비', hp: 9, speed: 6.2, moveScale: .9, r: 0.36, attack: 1, steer: PURSUIT.flanker, contact: contact('mob-bite') }),
-  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: PURSUIT.heavy }),
+  foe('brute', { tier: 3, targetPriority: 76, tags: ['melee', 'tank'], defense: 'large', hp: 90, speed: 1.6, r: 0.95, attack: 8, steer: PURSUIT.heavy, contact: contact('brute-bite') }),
   foe('spit', { tier: 2, targetPriority: 60, tags: ['ranged', 'area'], speed: 0, r: 0.5, hp: 24, attack: 4, abilities: [A('spit')] }),
   foe('toxic', { tier: 2, targetPriority: 37, tags: ['melee', 'area'], hp: 35, steer: PURSUIT.mixed, death: [deathEvent('toxic-pool', 4)] }),
-  foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, steer: PURSUIT.mixed, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1 }] }),
+  foe('split', { tier: 2, targetPriority: 42, tags: ['melee', 'summon'], hp: 45, steer: PURSUIT.mixed, death: [{ kind: 'spawn', foe: F('runner'), count: 2, spread: 1, hpShare: 0.25 }] }),
   foe('shield', { tier: 3, targetPriority: 66, tags: ['melee', 'tank'], defense: 'shield', hp: 55, speed: 2.4, steer: PURSUIT.front }),
   foe('bomb', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], hp: 45, speed: 3.5, r: 0.55, steer: PURSUIT.hunter, contact: contact('bite', blast('bomb')), death: bombDeath }),
   foe('bomb-dodge', { tier: 2, targetPriority: 83, tags: ['fast', 'explosive'], label: 'bomb', hp: 45, speed: 3.5, r: 0.55, steer: PURSUIT.dodger, contact: contact('bite', [contactEvent('bomb-dodge-hostile', 4, 'enemy'), contactEvent('bomb-collateral', 6, 'ally')]), death: bombDeath }),
@@ -286,11 +290,13 @@ export const battle = [
   // Regional midbosses.
   // The region boss's own fight, scaled down: smaller act, slower and weaker blows, no combo.
   ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: { first: 3.5, routes: MID_ROUTES[advance] }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
-  policy('bite','hit','normal','foe'), policy('mob-bite','hit','normal','foe',0.015), policy('mycelium-bite','hit','normal','mycelium'),
-  policy('spit','hit','normal','spit'), policy('toxic-pool','hit','normal','toxin'),
+  // A hit costs a share of the squad, like a trap does (battle-field.js), or its own attack when that is more: the same warning
+  // means the same at 50 troops and at 800. Flat attacks took 1-6 of 600 (2026-12-29, CD-BAL §3.29).
+  policy('bite','hit','normal','foe',0.015,true), policy('mob-bite','hit','normal','foe',0.015), policy('brute-bite','hit','normal','foe',0.04,true), policy('mycelium-bite','hit','normal','mycelium',0.01,true),
+  policy('spit','hit','normal','spit',0.02), policy('toxic-pool','hit','normal','toxin',0.03),
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-dodge-hostile','hit','normal','bomb',0.08), policy('bomb-collateral','hit','normal','bomb'),
-  policy('leap','hit','normal','leap'), policy('fire-trail','hit','normal','fire'), policy('fire-death','hit','normal','fire'),
-  policy('emerge','hit','normal','mole'), policy('cannon','hit','normal','cannon'),
+  policy('leap','hit','normal','leap',0.05), policy('fire-trail','hit','normal','fire',0.015), policy('fire-death','hit','normal','fire',0.02),
+  policy('emerge','hit','normal','mole',0.06), policy('cannon','hit','normal','cannon',0.04),
   policy('clash','hit','normal','boss-clash'), policy('slam','activation','heavy','boss'), policy('volley','hit','normal','boss'),
   policy('charge','hit','normal','boss'), policy('wide','activation','heavy','boss'), policy('double','activation','heavy','boss'),
   policy('firespray','hit','normal','fire'),

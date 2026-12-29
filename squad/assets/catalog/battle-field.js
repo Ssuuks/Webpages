@@ -35,7 +35,7 @@ const drumDeath = { kind: 'explode', ability: drumExplosion[0].ability, attack: 
 const trigger = (key, dist, warn, attack) => ({ ability: A(key), dist, warn, attack, team: 'enemy' });
 const zone = (key, attack, every) => d('bzone', key, { label: key, ability: A(key), attack, every });
 // Traps cost a share of the squad (RULES.md: saw 8%, boulder 10%, mine row 8%, fire about 20% a second), so they mean the same at 40 and at 800.
-const policy = (key, cause, share) => d('bpolicy', 'field-' + key, { ability: A(key), lossUnit: 'hit', threat: 'normal', cause, ...(share ? { share } : {}) });
+const policy = (key, cause, share, each) => d('bpolicy', 'field-' + key, { ability: A(key), lossUnit: 'hit', threat: 'normal', cause, ...(share ? { share } : {}), ...(each ? { each } : {}) });
 export const battle = [
   prop('wall', { targetPriority: 58, hp: 120, halfX: 1.6, contact: contact() }),
   prop('door', { targetPriority: 56, hp: 90, halfX: 1.4, contact: contact() }),
@@ -53,7 +53,7 @@ export const battle = [
   prop('lucky-blank', { targetPriority: 3, hp: 20, halfX: 0.4, reward: { kind: 'lose', n: 3 } }),
   prop('lucky-empty', { targetPriority: 1, hp: 20, halfX: 0.4, reward: { kind: 'none' } }),
   zone('fire', 2, 0.2), zone('poison', 2, 0.5),
-  policy('crash','prop'), policy('drum-shot','drum'), policy('drum-near','drum'), policy('saw','saw',0.08), policy('rock','rock',0.1),
+  policy('crash','prop',0.03,true), policy('drum-shot','drum'), policy('drum-near','drum'), policy('saw','saw',0.08), policy('rock','rock',0.1),
   policy('mine','mine',0.08), policy('fire','fire',0.04), policy('drum-touch','drum',0.08), policy('poison','toxin'),
 ];
 // wind is a typed StageSpec band, not a catalog definition. G supplies coordinates.
