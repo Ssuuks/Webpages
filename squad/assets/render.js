@@ -16,7 +16,7 @@ import { HEROES, PETS, biomeOf, bossNameOf, OBSTACLES, unitVal, FOG_X } from './
 import {isMidBossDef} from './c1.js';
 import { gateAlts } from './insight.js';
 import { BIOME, HERO_ART, UNIT_ART, CAPTIVE_ART, OUT, WORLD_H, SHEETS, ICONS, PAL, skinOf, FOE_BURST, BOSS_SKIN, BOSS_FX, BOSS_TIER, BIOME_ONLY, BIOME_GROUP, biomeSheets } from './pix/art.js';
-import { FESTIVAL_CART, PARADE_BOSS, bossLookOf, paradeFrame } from './pix/bosses.js';
+import { FESTIVAL_CART, PARADE_BOSS, bossLookOf, finalParadeFrame, paradeFrame } from './pix/bosses.js';
 import { createAtlas, createBiomeCache, pickStep, mkCanvas, rasterCanvas, sourceRaster, combatIconRaster } from './pix/atlas.js';
 import { createHDSource } from './pix/hd.js';
 import { createFont, opText, compactTexts, shortN } from './pix/font.js';
@@ -4787,7 +4787,7 @@ export function createRenderer(cvs, opt = {}) {
       : candidate && !mid ? previewBossPose(s,b,candidate.roles) : bossFrame(s,b);
     // 피격: 흰 실루엣을 반투명(72%)으로 덧칠, 0.34초에 한 번. 쓰러질 때의 두 번 번쩍임도 움직임 줄이기면 끈다(T10)
     const dt0 = bossDeath ? time - bossDeath.t0 : 9;
-    const spriteFrame = mid ? (fr < 4 ? fr : 1) : parade ? paradeFrame(fr, b.def === 'bboss:parade' ? 1 : b.hp / b.max, dt0) : fr;
+    const spriteFrame = mid ? (fr < 4 ? fr : 1) : body === PARADE_BOSS ? finalParadeFrame(s,b,dt0,reduce) : parade ? paradeFrame(fr) : fr;
     if (opt.bg3Pilot && candidate) previewBossFrame = {def:b.def,sheet:body,frame:spriteFrame};
     const white = b.hp > 0 ? flashBoss.on(b.decoy ? -1000 - b.id : -1, b.hitT, s.t, time, reduce) : !reduce && !!bossDeath && !bossDeath.retreat && (dt0 < 0.05 || (dt0 > 0.4 && dt0 < 0.45));
     const scale = projectedScale(want);
@@ -7113,7 +7113,7 @@ export function createRenderer(cvs, opt = {}) {
     const art = bossArt(s, bossCut.boss), right = slide + BW - 6 - Math.round(50 / (cssPer || 1));   // 일시정지 버튼(오른쪽 위, 띠에 걸친다)의 왼쪽
     if (!art.px) {
       const pose = art.mid ? 1 : FR.boss.roar[((time * 8) | 0) & 1];
-      const fr = atlas.get(art.body, art.parade ? paradeFrame(pose) : pose, 3);
+      const fr = atlas.get(art.body, art.body === PARADE_BOSS ? 0 : art.parade ? paradeFrame(pose) : pose, 3);
       const bx = right - fr.w, by = y0 + hh - 3 - fr.h;
       ctx.drawImage(fr.img, fr.sx, fr.sy, fr.w, fr.h, bx, Math.max(y0 + 1, by), fr.w, fr.h);
     }
