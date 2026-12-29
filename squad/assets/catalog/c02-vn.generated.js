@@ -557,7 +557,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "mungchi",
-            "text": "응. 근데 거긴 침식이 훨씬 심해.",
+            "text": "응. 근데 거긴 우리가 알던 모래 고개랑 좀 달라.",
             "visual": {
               "background": "p06-plaza",
               "actors": [
@@ -6134,7 +6134,7 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "penguin",
-            "text": "공원 쪽은 침식이 훨씬 심해요. 이번엔 셋이 가요!",
+            "text": "공원 쪽은 더 위험해요. 이번엔 셋이 가요!",
             "visual": {
               "background": "town-hq",
               "actors": [
@@ -8005,7 +8005,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "곰곰이는 침식 속으로 빨려 들어갔다.",
+            "text": "곰곰이가 보랏빛 속으로 빨려 들어갔다.",
             "effects": [
               {
                 "type": "fade",
@@ -8315,7 +8315,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "eutteum",
-            "text": "다음에 침식으로 들어갈 땐 나도 데려가.",
+            "text": "다음에 저 안으로 들어갈 땐 나도 데려가.",
             "visual": {
               "background": "town-plaza",
               "actors": [

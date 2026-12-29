@@ -79,7 +79,7 @@ test('late chapter two keeps the order in which people learn things, and Haru st
   assert.match(text('parade'),/그래서 남았다/);
   // 차를 부수기 전에는 목소리만 들린다.
   assert.doesNotMatch(before('ending2'),/줄지어 서 있었다|마음만 남아|차 안은 비어/);
-  assert.match(text('ending2'),/아무도 나오지 않았다.*목소리는 들렸는데.*마음만 남아.*작은 빛.*곰곰이는 문으로 가지 않았다.*침식 속으로/);
+  assert.match(text('ending2'),/아무도 나오지 않았다.*목소리는 들렸는데.*마음만 남아.*작은 빛.*곰곰이는 문으로 가지 않았다.*곰곰이가 보랏빛 속으로 빨려 들어갔다/);
   assert.doesNotMatch(scenes.flatMap(s=>s.frames).map(f=>f.text).join(' '),/영혼|성불|묶여 있|마흔한 장|표, 한 장도/);
 });
 
@@ -116,7 +116,7 @@ test('Click hears her voice at the crack and returns after L1, before any rescue
   assert.match(text('c02p01_crossing'),/내 목소린데.*누가 틀고.*난 여기 있는데/);
   const first=byId('c02p01_return'),settle=byId('br_click_settle');
   assert.equal(first.after,'c02p01_crossing');assert.equal(first.afterStage,1);
-  assert.match(text(first.id),/마을로 같이 가자.*뭐가 있었어.*모래 고개.*침식이 훨씬 심해.*마을로 돌아왔다/);
+  assert.match(text(first.id),/마을로 같이 가자.*뭐가 있었어.*모래 고개.*우리가 알던 모래 고개랑 좀 달라.*마을로 돌아왔다/);
   assert.doesNotMatch(text(first.id),/사람|우락|기사님/);
   assert.equal(settle.after,first.id);assert.equal(settle.afterStage,10);
   assert.match(text(settle.id),/여기 완전 살기 좋다.*빵을 반으로 나눴다/);
