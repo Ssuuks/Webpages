@@ -28,30 +28,31 @@ const crewLog=log=>s=>{for(const e of s.ev)if(e.t.startsWith('crew'))log.push({a
 
 test('공병조 바리케이드는 부서져도 정한 시간 뒤에 다시 서서 또 막는다',()=>{
   const log=[];
-  // APPROVED-DIFF(CD-BAL §3.28): 열째 밤은 이제 벽이 한 번만 부서져, 두 번 넘게 부서지는 열두째 밤으로 본다. 규칙은 같다.
-  const {s,r,facts}=play({k:12,c:2,units:U('engineer',3)},crewLog(log));
+  // APPROVED-DIFF 2026-12-29: 병사 수가 아니라 정한 양을 버티므로, 작은 수비대로 벽이 두 번 부서지는 열째 밤을 본다. 다시 세우는 규칙은 같다.
+  const {s,r,facts}=play({k:10,c:2,size:.7,units:U('engineer',1)},crewLog(log));
   const only=t=>log.filter(e=>e.t===t),broke=only('crewBreak'),built=only('crewBuild');
   assert.ok(broke.length>=2&&built.length>=1,JSON.stringify({broke:broke.length,built:built.length}));
   built.forEach((e,i)=>assert.ok(Math.abs(e.at-broke[i].at-SQUAD_WALL_REBUILD)<.05,'부서진 뒤 정한 시간'));
   const saved=only('crewBlock').reduce((a,e)=>a+e.n,0),gear=s.crewGear.find(g=>g.cls==='engineer');
   assert.equal(saved,gear.contribution.absorbed,'화면에 적은 수 = 실제로 막은 수');
-  assert.ok(saved>s.raid.wall,'한 번 세운 것보다 많이 막았다');
+  assert.ok(only('crewBlock').some(e=>e.at>built[0].at),'다시 선 것도 막았다');
   assert.deepEqual(facts.townFacilities,[],'마을 시설이 아니다');
   assert.equal(facts.runOnlyFacilities.length,1);
-  assert.deepEqual(crewResultStats(s),[{cls:'engineer',grade:3,saved,rebuilt:built.length}]);
+  assert.deepEqual(crewResultStats(s),[{cls:'engineer',grade:1,saved,rebuilt:built.length}]);
   assert.equal(r.facilities.length,1);
 });
 
-test('마을 바리케이드가 있어도 다시 세울 수 있는 공병조 것이 먼저 막는다',()=>{
+// APPROVED-DIFF 2026-12-29: 바리케이드가 길을 막으므로 앞에 선 마을 것이 먼저 버티고, 공병조 것은 뒤에서 둘째 줄이 된다.
+test('마을 바리케이드가 앞에서 먼저 막고, 부서지면 공병조 것이 뒤에서 막는다',()=>{
   const log=[],first={};
   play({k:10,c:2,units:U('engineer',1),facilities:[{id:'barricade',level:1,active:true}]},s=>{
     crewLog(log)(s);
     const town=s.raid.facilities[0],crew=s.crewGear[0];
+    assert.ok(town.z>crew.z);
     if(first.at===undefined&&(town.contribution.absorbed>0||crew.contribution.absorbed>0)){first.at=s.t;first.crew=crew.contribution.absorbed;first.town=town.contribution.absorbed;}
+    if(first.second===undefined&&crew.contribution.absorbed>0)first.second=town.state;
   });
-  assert.ok(first.crew>0);
-  assert.ok(first.town===0||first.crew>=2,'공병조 것이 다 닳은 뒤에만 마을 것이 막는다');
-  assert.ok(log.some(e=>e.t==='crewBreak'));
+  assert.ok(first.town>0&&first.crew===0);assert.equal(first.second,'BROKEN');
 });
 
 test('정찰조 조명탄은 길 위의 적을 정한 시간 동안 느리게 하고, 등급이 오르면 더 오래 간다',()=>{

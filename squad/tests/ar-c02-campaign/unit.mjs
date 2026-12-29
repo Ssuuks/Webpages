@@ -41,15 +41,19 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       const scaled=own;
       // APPROVED-DIFF 2026-12-28 (user: 적 병력을 늘려 쓸어버리는 쾌감, CD-BAL §3.27): hordes are added behind the donor's ids, and its plain walkers keep 60% of their HP. APPROVED-DIFF 2026-12-28 (user): 추격전 is gone.
       const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&(f.kind==='grunt'||f.kind==='runner')?{...f,hp:Math.max(1,Math.round(f.hp*600)/1000),max:Math.max(1,Math.round(f.max*600)/1000)}:f;
+      // APPROVED-DIFF 2026-12-29 (user: 표준강화에서도 적의 체력이 너무 약하다): the donor's own road foes stand as long as the horde next to them (HP only goes up),
+      // and its plain walkers bite like horde bodies. Bodies, places, kinds and pace stay the donor's.
+      const lifted=(got,was)=>{for(const w of was){const f=got.find(x=>x.id===w.id);if(f&&f.z<level.arenaZ)assert.ok(f.hp>=w.hp-1e-9&&f.hp===f.max,`L${L} ${f.id}`);}};
+      const same=(got,was)=>{lifted(got,was);const road=f=>{const {hp,max,as,...rest}=f;return f.z<level.arenaZ?{...rest,...(as&&!as.startsWith('mob')?{as}:{})}:f;};assert.deepEqual(got.map(road),was.map(road));};
       const kept=level.foes.filter(f=>f.id<donor.nextId);
-      if(!plan)assert.deepEqual(kept,scaled.map(thin));
+      if(!plan)same(kept,scaled.map(thin));
       else{
         for(const id of changedIds){
           const original=scaled.find(f=>f.id===id),replacement=level.foes.find(f=>f.id===id);
           assert.equal(replacement.elite,plan.to);assert.equal(replacement.spd,spd(plan.speed));
-          assert.equal(replacement.hp,original.hp);assert.equal(replacement.max,original.max);
+          assert.ok(replacement.hp>=original.hp&&replacement.max===replacement.hp);
         }
-        assert.deepEqual(kept.filter(f=>!changedIds.has(f.id)),scaled.filter(f=>!changedIds.has(f.id)).map(thin));
+        same(kept.filter(f=>!changedIds.has(f.id)),scaled.filter(f=>!changedIds.has(f.id)).map(thin));
       }
       assert.deepEqual(level.rows,donor.rows);
     }

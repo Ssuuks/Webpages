@@ -442,7 +442,7 @@ export function createRaidView(ctx) {
 
   /* ---------- 방어전 결과 ---------- */
   const crewText = (c) => c.cls === 'medic' ? (c.healed ? `병사 ${c.healed}명 되살림` : '되살린 병사 없음')
-    : c.cls === 'engineer' ? (c.saved ? `병사 ${c.saved}명 지킴${c.rebuilt ? ` · 바리케이드 ${c.rebuilt}번 다시 세움` : ''}` : '바리케이드에 부딪친 적 없음')
+    : c.cls === 'engineer' ? (c.saved ? `피해 ${fmt(c.saved)} 막음${c.rebuilt ? ` · 바리케이드 ${c.rebuilt}번 다시 세움` : ''}` : '바리케이드에 부딪친 적 없음')
       : c.cls === 'scout' ? `조명탄 ${c.flares}번 · 보스 체력 −${Math.round(RAID.flare * c.grade * 100)}%`
         : `피해 ${fmt(Math.round(c.damage))} (전체의 ${Math.round(c.share * 100)}%)`;
   function finish(s, run, res) {

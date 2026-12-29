@@ -2041,7 +2041,7 @@ export function createRenderer(cvs, opt = {}) {
   function setHudTarget(x, y) { hudCss = x == null ? null : { x, y }; }
 
   let raidGate = 0, raidEntry = null, raidAtlas = null, raidSky = null, paintedGates = null;
-  let flares = [], crewDrawn = 0;
+  let flares = [], crewDrawn = 0, wallFx = new Map();
   let raidFacilities = {}, raidFacilityDrawn = [], facilityFx=[], facilityEvents=0, facilityStates=[], facilityOwnedDrawn=[], facilityEventTypes={};
   function setRaidGate(tier, facilities = {}) {
     raidGate = clamp(tier | 0, 0, 3);
@@ -2067,7 +2067,7 @@ export function createRenderer(cvs, opt = {}) {
     bossHudAnchor=null;
     vfxBinding?.reset();heroVfx.reset();spMarks.length=0;spHealed=null;bg3Anchors.clear();bodyFrontMuzzles.length=0;bodyTracerOrigins.clear();launchOrigins.clear();bossDamageAnchor=null;
     raidEntry = null;
-    flares = []; crewDrawn = 0; raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
+    flares = []; crewDrawn = 0; wallFx.clear(); raidFacilities = {}; raidFacilityDrawn = []; facilityFx=[]; facilityEvents=0; facilityStates=[]; facilityOwnedDrawn=[]; facilityEventTypes={};
     for (const p of parts) p.on = false;
     nFree = 0; nLive = 0; spawnBudget = SPAWN_CAP;
     for (let i = MAX_PARTS - 1; i >= 0; i--) pFree[nFree++] = i;
@@ -2834,10 +2834,14 @@ export function createRenderer(cvs, opt = {}) {
           break;
         }
         // 분대가 한 일(방어전)
-        case 'crewBlock':
-          float(e.x, 1.9, e.z, `${e.n}명 막음`, '#BFF3D2', { life: 1, rise: 0.8, nativeLabel: true });
-          burst(e.x, 0.8, e.z, 8, ['#C89551', '#8A5B2E', '#F1D8A0'], 3, 3);
+        case 'crewBlock': case 'wallHit': {   // 적이 바리케이드를 뜯는 동안 조각이 튀고, 가끔 한 번 적는다(남은 양은 막대가 보인다)
+          const key = e.t, last = wallFx.get(key) ?? { chip: -9, text: -9 };
+          if (s.t < last.chip) last.chip = last.text = -9;   // 새 판
+          if (s.t - last.chip >= 0.2) { last.chip = s.t; burst(e.x, 0.8, e.z, 4, ['#C89551', '#8A5B2E', '#F1D8A0'], 3, 3); }
+          if (s.t - last.text >= 2.5) { last.text = s.t; float(e.x, 1.9, e.z, '길 막는 중', '#BFF3D2', { life: 1, rise: 0.8, nativeLabel: true }); }
+          wallFx.set(key, last);
           break;
+        }
         case 'crewBreak':
           float(e.x, 2.8, e.z, '바리케이드 부서짐', '#FFB4A8', { life: 1.2, rise: 0.4, nativeLabel: true });
           for (const dx of [-3, 0, 3]) burst(e.x + dx, 0.8, e.z, 10, ['#C89551', '#8A5B2E', '#F1D8A0'], 4, 4);

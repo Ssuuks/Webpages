@@ -292,7 +292,7 @@ export const battle = [
   ...MIDS.map(([key, label, hp, attack, style, roles, lite, tags, priority, advance]) => duel(key, { tier: 4, targetPriority: priority, tags }, label, hp, attack * MID_ATTACK, [{ style, roles, advance }], { advance: { first: 3.5, routes: MID_ROUTES[advance] }, gap: 2.6, stagger: { ...STAGGER, damage: hp * 0.15 }, lite: { ...MID_BASICS, ...lite } })),
   // A hit costs a share of the squad, like a trap does (battle-field.js), or its own attack when that is more: the same warning
   // means the same at 50 troops and at 800. Flat attacks took 1-6 of 600 (2026-12-29, CD-BAL §3.29).
-  policy('bite','hit','normal','foe',0.015,true), policy('mob-bite','hit','normal','foe',0.015), policy('brute-bite','hit','normal','foe',0.04,true), policy('mycelium-bite','hit','normal','mycelium',0.01,true),
+  policy('bite','hit','normal','foe',0.015,true), policy('mob-bite','hit','normal','foe',.005), policy('brute-bite','hit','normal','foe',0.04,true), policy('mycelium-bite','hit','normal','mycelium',0.01,true),
   policy('spit','hit','normal','spit',0.02), policy('toxic-pool','hit','normal','toxin',0.03),
   policy('bomb-hostile','hit','normal','bomb'), policy('bomb-dodge-hostile','hit','normal','bomb',0.08), policy('bomb-collateral','hit','normal','bomb'),
   policy('leap','hit','normal','leap',0.05), policy('fire-trail','hit','normal','fire',0.015), policy('fire-death','hit','normal','fire',0.02),

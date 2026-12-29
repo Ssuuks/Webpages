@@ -26,7 +26,7 @@ export function c02StageTag(L){
  *  빌린 길은 1장 첫 판의 걸음이었다. 모든 종류에 같은 배수를 쓰고 판마다 따로 두지 않는다. 부대의 전진도 1장 끝과 같다. */
 const PACE_RISE=.5,onward=level=>{
   const pace=C01_END_MOVE.pace+PACE_RISE*(level.L-1)/(C02_LEVELS-1);
-  return {...level,speed:Math.max(level.speed,C01_END_MOVE.speed),pursuit:C01_END_MOVE.pursuit,foes:level.foes.map(f=>f.spd>0?{...f,spd:Math.round(f.spd*pace*1000)/1000}:f)};
+  return {...level,gateClear:true,speed:Math.max(level.speed,C01_END_MOVE.speed),pursuit:C01_END_MOVE.pursuit,foes:level.foes.map(f=>f.spd>0?{...f,spd:Math.round(f.spd*pace*1000)/1000}:f)};
 };
 /** 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다. */
 export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){

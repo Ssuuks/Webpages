@@ -256,6 +256,7 @@ function admitConfig(c, content) {
     bad('config.mode.growthV3', 'chapter 1–2 campaign or endless with fixed stage reference required');
   if (m.spitLead !== undefined && (m.spitLead!==true || !['campaign','endless'].includes(m.kind)))
     bad('config.mode.spitLead','new campaign and endless only');
+  if (m.gateClear !== undefined && (m.gateClear!==true || m.kind!=='campaign')) bad('config.mode.gateClear','campaign only');
   if (m.growthV3 !== undefined && l.hero) {
     const kit = kitForMode(defOf(content,l.hero,'bhero'),l.kitMode);
     if (!kit.basic || kitActions(kit).some(a => a.kind === 'l2Activate' && a.ability === kit.basic.ability))
@@ -727,9 +728,10 @@ function runtime(cfg, content, st0, l20, ports) {
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
     BE.spawnWindow(ctx);
     const forwardSpeed = cfg.mode.spitLead ? Math.max(0, (sq.z - prevZ) / DT) : 0;
-    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.pursuit ?? 1, forwardSpeed)) cues.push(k);
+    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.pursuit ?? 1, forwardSpeed, BD.roadWalls(ctx), (f, power, x) => BD.tearWall(ctx, f, power, x))) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
+    if (cfg.mode.breach) BD.bossAtWalls(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
     // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
     // targets); no resource spent.
@@ -1353,6 +1355,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const d = defOf(content, f.def, 'bfacility'), k = d.behavior?.kind ?? 'attack';
       need(['READY', 'INACTIVE', 'BROKEN'].includes(f.state), 'raidFac.state', 'state');
       int(f.durMax, 0, Number.MAX_SAFE_INTEGER, 'raidFac.durMax'); int(f.dur, 0, f.durMax, 'raidFac.dur');
+      need(f.wear === undefined || Number.isFinite(f.wear) && f.wear >= 0 && f.wear < 1, 'raidFac.wear', 'part of a point');
       need((f.durMax > 0) === !!d.dur, 'raidFac.durMax', 'durability iff the facility has dur');
       need(f.state !== 'BROKEN' || (f.dur === 0 && f.broke && Number.isFinite(f.broke.t)), 'raidFac.broke', 'broken record');
       need(f.state === 'BROKEN' || f.broke === null, 'raidFac.broke', 'broke only when BROKEN');

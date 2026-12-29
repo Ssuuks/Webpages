@@ -43,12 +43,12 @@ export const REGION_MIX=Object.freeze({
   'C02-P05':['cart','firez','brute','shield'],
   'C02-P06':['split','ice','cart','toxic'],
 });
-const MIXED=.3,PUDDLE=Object.freeze({toxic:2,firez:2}); // PUDDLE: at most this many in a horde of those that leave something burning on the road
+const MIXED=.16,PUDDLE=Object.freeze({toxic:2,firez:2,brute:1}); // PUDDLE: at most this many in a horde of those that leave something burning on the road, and one brute, which alone holds a gate
 // These inherited routes already have heavy pressure before their boss.
 // Keep one ambush wave, rather than stacking the same burst on every cycle.
 const SINGLE_AMBUSH=new Set([12,18,42,61,62,67,72,89]);
 // These have their own saws, rocks or fires all along, and a squad with few upgrades lost its last way through when more came on top.
-const OWN_TRAPS=new Set([42,55,61,87]),DENSE=new Set([61,87]); // DENSE: lighter leads as well, so that the low-growth path stays
+const OWN_TRAPS=new Set([42,55,61,87,62]),DENSE=new Set([61,87]); // DENSE: lighter leads as well, so that the low-growth path stays
 const REGION_TRAPS={
   'C02-P01':['mine','rock','wind'],
   'C02-P02':['rock','wind','mine'],
@@ -77,9 +77,10 @@ const HALF=4.2,ACROSS=8,ROW_GAP=1.5,NEAR=14,CLEAR=6,q=v=>Math.round(v*1000)/1000
 
 /** 게이트 앞을 막는 무리(사용자 2026-12-29: "적들이 게이트 앞에 있어야하는데 앞에서 물리치고 게이트 강화하고"). Each gate row has a horde in
  *  front of it, `back` m short of the row; nobody stands in the first `after` m behind a row, where the gate hides a horde until the squad is through.
- *  Between two rows there is one about every `every` m, `apart` m from the next. HP starts at `ease` of its full weight and rises along the road. `hold` = times the HP on the first and the last stage of the chapter: a horde that dies out of sight guards nothing, and the chapter keeps rising. `size` = its share of the bodies an even spread would have; `runners` more of it are 질주병;
+ *  Between two rows there is one about every `every` m, `apart` m from the next. HP starts at `ease` of its full weight and rises along the road. `hold` = times the HP on the first and the last stage of the chapter, `special` and `lead` = times that for a special and for the one in front, `grown` = how it follows the size of the squad
+ *  (사용자 2026-12-29: "표준강화에서도 적의 체력이 너무 약하다 그래도 몇초는 맞아줘야하는데"): at 표준 a special stands .3-.8 s under fire and the hard ones over one, where all dropped at the first bullets. The squad and a horde close 24 m in 1.6 s, so no body can stand longer than that. `size` = its share of the bodies an even spread would have; `runners` more of it are 질주병;
  *  `fewer` = levels whose own foes or traps already press hard have this share of the bodies, each as strong as anywhere else. */
-const GUARD=Object.freeze({back:10.5,after:22,every:34,apart:8,open:36,size:1.65,runners:.15,loose:2.4,hold:Object.freeze([1.3,1.5]),ease:.5,share:Object.freeze({1:1.32,2:0.72,5:1.5,6:1.1,9:1.4,10:1.5,11:0.8,14:1.9,15:1.1,16:1.5,17:1.4,18:0.75,20:1.5,21:0.85,22:1.6,23:0.38,24:1.28,25:1.9,26:1.2,29:0.6,30:1.44,31:0.7,32:1.44,33:1.27,34:0.72,35:1.5,36:1.55,37:1.2,38:1.2,39:1.18,40:1.73,42:0.82,44:0.6,45:1.2,47:0.8,49:0.96,51:0.85,52:0.59,53:0.88,54:0.67,55:0.5,57:1.2,58:0.82,60:1.5,61:1.7,62:0.42,64:1.2,65:1.5,67:0.8,68:0.55,69:1.94,70:1.9,72:0.7,73:0.7,74:0.6,77:1.03,79:0.47,80:1.25,81:1.44,82:0.72,84:1.02,85:1.3,86:1.44,87:0.7,88:0.57,89:1.3,90:1.5})});
+const GUARD=Object.freeze({grown:.25,lead:3.6,special:4.4,back:10.5,after:22,every:34,apart:8,open:36,size:1,runners:.15,loose:2.4,hold:Object.freeze([1.8,1.8]),ease:.5,share:Object.freeze({1:1.44,2:0.59,5:2.4,6:0.84,9:1.68,10:1.9,11:0.85,12:0.52,14:1.62,15:1.2,16:1.22,17:0.52,18:0.48,20:2.14,21:0.5,22:1.12,23:0.43,24:0.75,25:1.25,26:1.24,27:0.75,29:0.3,30:1.07,31:0.68,32:1.41,33:0.85,34:0.58,35:0.75,36:1.23,37:1.09,38:1.27,40:0.82,41:1.16,42:1.02,43:1.19,44:0.61,45:1.43,46:0.81,47:0.92,49:0.79,50:0.67,51:0.52,52:0.43,53:0.59,54:0.67,55:0.96,56:1.92,57:1.07,58:0.5,60:0.77,61:0.43,62:0.44,63:0.59,64:0.3,65:1.34,67:0.58,68:0.28,69:0.95,70:0.46,71:0.55,72:0.53,73:0.71,74:0.71,75:1.01,76:0.65,77:0.84,79:0.31,80:1.12,81:0.97,82:0.42,84:1.28,85:1.26,86:1.46,87:0.8,88:1.05,89:0.74,90:2.04})});
 /** Where the hordes stand: the end of each, and how far back it may reach. */
 function guardPosts(level){
   const rows=[...new Set(level.rows.map(r=>r.z))].filter(z=>z<level.arenaZ).sort((a,b)=>a-b),posts=[];
@@ -144,9 +145,9 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
   if(dense)kinds=['rush','split','crowd','guard','blast'];
   const pressure=pass?1:level.tag==='rest'?.32:level.tag==='hard'?.58:.68;
   const saws=[...level.saws??[]],blocked=occupied({...level,rows:[]});
-  let traps;
+  let traps;const bodies=[];
   let id=level.nextId,end=0,ambushes=0;
-  const hold=(GUARD.hold[0]+(GUARD.hold[1]-GUARD.hold[0])*(level.L-1)/89),part=GUARD.share[level.L]??1;
+  const hold=(level.par/400)**GUARD.grown*(GUARD.hold[0]+(GUARD.hold[1]-GUARD.hold[0])*(level.L-1)/89),part=GUARD.share[level.L]??1;
   const guard=guardPosts(level),shift=guard[0].first?1:0,last=guard.length-1,even=(slots+1)/(guard.length-shift); // even: size and HP of a horde do not depend on how many there are
   for(let p=0;p<=last;p++){
     const i=p-shift,first=i<0,at=guard[p].end,n=troops(at),beat=first?pace.beat[0]:p===last?Math.max(...pace.beat):pace.beat[i%pace.beat.length],kind0=first?HORDE_KINDS.crowd:HORDE_KINDS[kinds[(i+turn)%kinds.length]];
@@ -194,8 +195,8 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
     const each=part*hold*even*n*SQUAD.fire*pace.secs*beat*(GUARD.ease+(1-GUARD.ease)*z/level.arenaZ)*(count/want)/list.reduce((a,k)=>a+MAP_FOES[k].toughness,0),per=Math.ceil(count/Math.ceil(count/wide));
     list.forEach((key,j)=>{
       const f=MAP_FOES[key],row=Math.floor(j/per),m=Math.min(per,count-row*per);
-      const front=!dense&&j<leads;
-      const weight=front?Math.max(each,n*LEAD_HP[key]*pressure):each;
+      const front=!dense&&j<leads;if(!j)bodies.push([z,each/scale]);
+      const weight=front?Math.max(each*GUARD.lead,n*LEAD_HP[key]*pressure*GUARD.lead):f.elite?each*GUARD.special:each;
       const hp=most(weight*f.toughness*(j<leads?kind.tough??1:1)/scale);
       // 선두가 첫 줄 왼쪽에 몰리지 않게 길 양쪽으로 펼친다. 방패가 하나면 중앙에 둔다.
       const x=front?(leads===1?0:-3.6+7.2*j/(leads-1))
@@ -204,7 +205,13 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
         seed:Math.floor(g()*1000),r:f.r,spd:f.spd,home:.9,homeDist:24});
     });
   }
-  const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&MOB[f.kind]?{...f,hp:most(f.hp*SOFT),max:most(f.max*SOFT)}:f;
+  // The donor's own road foes stand up as long as the horde nearest to them does, and its walkers bite like horde bodies.
+  const near=z=>bodies.reduce((a,b)=>!a||Math.abs(b[0]-z)<Math.abs(a[0]-z)?b:a,null)?.[1]??0;
+  const thin=f=>{
+    if(f.z>=level.arenaZ||f.as)return f;
+    const key=f.elite??f.kind,hp=most(Math.max(f.hp*(MOB[key]?SOFT:1),near(f.z)*(MAP_FOES[key]?.toughness??1)));
+    return {...f,...(MOB[key]?{as:MOB[key]}:{}),hp,max:hp};
+  };
   const filled={...level,...traps,saws,nextId:id,foes:[...level.foes.map(thin),...added].sort((a,b)=>a.z-b.z||a.id-b.id)};
   return pass?filled:regionTraps(filled,turn);
 }

@@ -26,7 +26,7 @@ export const DEF = {
 };
 /* 방어 시설(열리는 차례) — 설계도 id와 같다. direct = 화면에 적는 하는 일 */
 export const FACS = [
-  { id: 'barricade', name: '바리케이드', direct: '충돌 손실을 대신 받아요 (부서지면 그 판은 멈춤)' },
+  { id: 'barricade', name: '바리케이드', direct: '길을 막아, 부서질 때까지 적을 세워요' },
   { id: 'tower', name: '감시탑', direct: '적을 표시하고 멀리 쏴요. 자동 방어가 열려요' },
   { id: 'bell', name: '종탑', direct: '위험할 때 잃은 병력 일부가 돌아와요 (1번)' },
   { id: 'lamp', name: '조명등', direct: '불빛 안의 적이 느려져요' },

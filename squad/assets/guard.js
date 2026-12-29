@@ -33,7 +33,7 @@ export const LOSS = { base: 0.05, breach: 0.05, cap: 0.2, back: 2 };
 export const CLASSES = [
   { id: 'sniper', name: '저격조', sp: '저격수', k: 2, good: ['brute', 'elite'], what: '저격수가 멀리서 거구부터 쏴요' },
   { id: 'heavy', name: '중화기조', sp: '로켓병', k: 4, good: ['rush', 'split', 'horde'], what: '로켓병이 몰려오는 적을 한꺼번에 터뜨려요' },
-  { id: 'engineer', name: '공병조', sp: '', k: 1, afterL: 22, good: ['drill', 'horde'], what: '바리케이드로 충돌 손실을 먼저 받고, 부서지면 다시 세워요' },
+  { id: 'engineer', name: '공병조', sp: '', k: 1, afterL: 22, good: ['drill', 'horde'], what: '바리케이드로 길을 막고, 부서지면 다시 세워요' },
   { id: 'medic', name: '의무조', sp: '의무병', k: 5, good: ['toxic'], what: '의무병이 전투 손실을 되살려요' },
   { id: 'scout', name: '정찰조', sp: '', k: 6, good: ['ambush', 'elite', 'king'], what: '조명탄으로 몰려오는 적을 느리게 하고 보스 체력을 깎아요' },
 ];

@@ -339,7 +339,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
         if(g){
           const at={cls:g.cls,x:g.x,z:g.z};
           if(c.kind==='facilityAbsorb'){
-            const last=ev.find(e=>e.t==='crewBlock'&&e.cls===g.cls);   // 같은 틱에 여럿이 부딪치면 한 번에 적는다
+            const last=ev.find(e=>e.t==='crewBlock'&&e.cls===g.cls);   // 같은 틱에 여럿이 뜯으면 한 번에 적는다
             if(last)last.n+=c.n;else ev.push({t:'crewBlock',...at,x:c.x??g.x,n:c.n});
           }else if(c.kind==='facilityBreak')ev.push({t:'crewBreak',...at});
           else if(c.kind==='facilityRebuild')ev.push({t:'crewBuild',...at});
@@ -347,7 +347,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
           continue;
         }
         const f=screen.raid.facilities?.[i];if(!f)continue;
-        if(c.kind==='facilityAbsorb'||c.kind==='facilityRebuild')continue;
+        if(c.kind==='facilityAbsorb'){if(!ev.some(e=>e.t==='wallHit'))ev.push({t:'wallHit',x:c.x??f.x,z:f.z});continue;}
+        if(c.kind==='facilityRebuild')continue;
         const at={id:f.id,x:f.x,z:f.z},aim=Number.isFinite(c.x)?{hitX:c.x,hitZ:c.z}:null;
         if(c.kind==='facilityBreak')ev.push({t:'fac_break',...at});
         else if(c.kind==='facilityHeal')ev.push({t:f.id==='bell'?'fac_reserve':'fac_stabilize',...at,n:c.n});

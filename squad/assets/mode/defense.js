@@ -52,7 +52,7 @@ export function prepareRaidScreen(opt,{buildRaid,newGame,raid:RAID,raidSp:RAID_S
   for (const u of Array.isArray(opt.units) ? opt.units : []) if (u && typeof u === 'object') best[u.cls] = Math.max(best[u.cls] || 0, whole(u.grade, 1, RAID.spLv.length));
   for (const cls of Object.keys(RAID_SP)) if (best[cls] && s.squad.sp.length < SP_MAX) s.squad.sp.push({ id: s.nextId++, k: RAID_SP[cls], cd: 0.6, lv: Math.min(spLvMax(s), RAID.spLv[best[cls] - 1]) });
   s.raid.crew = best;   // 함께 나간 분대와 등급(결과 화면의 활약)
-  if (best.engineer) s.raid.wall = Math.max(2, Math.round(n * RAID.wall * best.engineer));
+  if (best.engineer) s.raid.wall = RAID.wall * best.engineer;
   if (opt.fixedFront === true) initRaidFront(s,lv,{raidRow,raidK,dps,breach:RAID.breach,folk:opt.call?{...RAID.folk,reach:RAID.folk.call}:RAID.folk});
   if (Array.isArray(opt.facilities) && opt.facilities.length) s.raid.facilities=resolveFacilityLayout(opt.facilities);
   return s;
