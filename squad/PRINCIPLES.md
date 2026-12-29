@@ -83,6 +83,7 @@
 | D5 | 현장 의뢰는 2장 엔딩 뒤에 연다. 이미 깬 판을 다시 하게 하는 장치다 | 검사(소개 장면 전에는 숨김만): [ar-village-talk](tests/ar-village-talk/unit.mjs) “field requests stay out of sight until their scene is seen” |
 | D6 | 인연은 지역을 깨서가 아니라 많이 대화하고 많이 써야 열린다. 지원으로 나가도 1점. 이야기 조건은 스포일러가 될 때만 더한다 | 검사: [ar-n01-n03](tests/ar-n01-n03/unit.mjs) “bond pace: thresholds, talk weight, support point” · [ar-n01-n03](tests/ar-n01-n03/unit.mjs) “bond spoiler gates” |
 | D7 | 마을은 이야기 사건에 맞춰 커진다. 발전소를 얻으면 전기가 들어오는 식이다 | 검사(커지는 시점만): [ar-product-rules](tests/ar-product-rules/rules.mjs) “마을은 L45 · 1장 엔딩” |
+| D8 | 인연은 전투에 합류한 동료와만 쌓는다. 마을에 와 있는 것만으로는 열리지 않는다 | 검사: [ar-n01-n03](tests/ar-n01-n03/unit.mjs) “D8: settlement alone never opens daily talk or bonds” |
 
 ## 서사
 

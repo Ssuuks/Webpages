@@ -198,6 +198,7 @@
 | `openMajor` |  |  |  |
 | `openPet` |  |  | 파견 소식을 보러 왔으면 파견 탭을 먼저 연다 |
 | `openPick` |  |  | 카드를 띄운다('offer' 이벤트, 또는 이어하기·일시정지 뒤 아직 떠 있는 카드) |
+| `openPrep` |  |  |  |
 | `openSaveSlot` |  |  |  |
 | `openSocial` |  |  | back: 편성에서 왔으면 뒤로가 편성(고르던 칸 그대로)으로 간다 |
 | `openTownNews` |  |  | 알림 띠를 누르면 알림함을 연다 |

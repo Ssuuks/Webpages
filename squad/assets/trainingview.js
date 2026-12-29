@@ -1,5 +1,5 @@
 /* SSD7 훈련소(#613 3단계): 마을에서 연 훈련소 탭(부대 현황 · 동료 편성 · 부대 강화)의 표시 계층.
-   상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · set-support · buy-slot, 강화 구매)과
+   상태는 읽기만 하고, 바꾸는 일은 기존 명령(M02 raise-lead · set-lead · set-support, 강화 구매)과
    기존 화면 이동(openBuilding)으로만 한다. 새 저장 · 규칙 · 라우터 없음. 바깥 글자는 textContent로만 넣는다. */
 import { disposeMotion } from './settlementart.js';
 import { keepTogether } from './text-lines.js';
@@ -359,13 +359,7 @@ export function createTrainingView(ctx) {
     box.append(fixed);
     const lower = scrollBody(box);
     lower.append(choices);
-    const nextSlot = ctx.petOpen() && n < ctx.PET_SLOTS.length ? ctx.PET_SLOTS[n] : 0;
-    if (nextSlot) {
-      const list = el('div', 'ssd-list');
-      list.append(row({ lead: icon('crew'), title: '지원 칸 열기', desc: `지원 칸 ${n} → ${n + 1}`, right: price(nextSlot), disabled: d.coins < nextSlot,
-      onClick: () => { if (d.coins < nextSlot) { ctx.sfx.deny(); return; } act({ type: 'buy-slot' }); } }));
-      lower.append(list);
-    }
+    if (n < ctx.PET_TEAM_MAX) lower.append(el('p', 'muted', n ? '다음 지원 칸은 2장 이야기를 더 진행하면 열려요' : '2장 첫 출격을 준비하면 지원 칸이 열려요'));
   }
 
   /* 부대 강화: 공방 그림, 항목 아이콘 · 단계 · 오른쪽 가격(구매는 기존 buyUpgrade) */

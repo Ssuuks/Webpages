@@ -141,16 +141,17 @@ test('actual settlement owner unlocks the next C02 level, pays once and never sk
     assert.equal(result.ok,true);
     assert.equal(result.progress.cyc[2].maxL,L+1);
     assert.equal(planCampaignSettlement(result.progress,facts,{receipt:true}).already,true);
-    if(L===10)assert.equal(chapterUnlocks(result.progress).slots,2);
+    // Slot 2 follows the city, slot 3 waits for ending acknowledgement.
+    assert.equal(chapterUnlocks(result.progress).slots,L<70?0:2);
     if(L===44)assert.equal(ammoOpenOf(result.progress,'acid'),false);
     if(L===45)assert.equal(ammoOpenOf(result.progress,'acid'),true);
-    if(L===50)assert.equal(chapterUnlocks(result.progress).slots,3);
     assert.deepEqual(chapterUnlocks(result.progress).ammo,L>=45?['acid']:[]);
     p=result.progress;
   }
   assert.equal(levelValid(p,2,91),false);
   assert.equal(p.cyc[2].maxL,91);
   assert.equal(planEnding(p,2).ok,true);
+  assert.equal(chapterUnlocks(planEnding(p,2).progress).slots,3);
   // Dispatch only goes to regions beaten in endless, so no chapter-two stage opens it.
   assert.equal(sendOpen(p),false);assert.equal(sendOpen({...p,endless:{best:1}}),true);
 });

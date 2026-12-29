@@ -231,11 +231,10 @@ test('대포·땅굴·도약·독침 예고는 전진 부대에 맞고 옆으로
       let bt=createBattle({content,config:{runId:'gimmick:'+def,seed:7,squad:'bsquad:main',stage:{speed:8,rows:[],props:[],foes:[{def:'bfoe:'+def,x:0,z,hp:5000,attack:10}],window:{ahead:96,back:4}},mode:{win:'boss',kind:'campaign',level:5,spitLead:true,growthV3:30},initial:{troops:52},loadout:{specials:[],facilities:[],specialCap:4}}});
       let first=null,tx=0,loss=0,restored=false;
       for(let i=0;i<220&&!bt.result();i++){
-        const v=bt.view();const warning=[...v.telegraphs.filter(t=>['leap','burrow'].includes(t.kind)),...v.spitFlights].sort((a,b)=>a.at-b.at)[0];
+        const v=bt.view();const warning=[...v.telegraphs.filter(t=>['leap','burrow'].includes(t.kind)),...v.spitFlights,...v.cannonFlights].sort((a,b)=>a.at-b.at)[0];
         if(warning){
           first??=warning;
           if(warning.at===first.at){assert.equal(warning.x,first.x);assert.equal(warning.z,first.z);}
-          if(def==='cannon')assert.equal(warning.shell,true);
           if(!restored){bt=restoreBattle({content,checkpoint:bt.checkpoint()});restored=true;}
           if(dodge)tx=warning.x>=0?-5:5;
         }

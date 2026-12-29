@@ -7,12 +7,6 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
-        "id": "slot2",
-        "label": "지원 2칸",
-        "status": "pending",
-        "afterStage": 10
-      },
-      {
         "id": "mg-tower",
         "label": "기관총탑",
         "status": "pending"
@@ -74,12 +68,6 @@ export const C02_REGION_DESIGN = [
         "afterStage": 5
       },
       {
-        "id": "slot3",
-        "label": "지원 3칸",
-        "status": "pending",
-        "afterStage": 10
-      },
-      {
         "id": "flame-trial",
         "label": "화염병 체험",
         "status": "pending"
@@ -98,6 +86,11 @@ export const C02_REGION_DESIGN = [
     "provisionalStageCount": 15,
     "rewardCandidates": [
       {
+        "id": "slot2",
+        "label": "지원 2칸",
+        "status": "pending"
+      },
+      {
         "id": "burst",
         "label": "작렬탄",
         "status": "pending",
@@ -112,6 +105,11 @@ export const C02_REGION_DESIGN = [
     "mapId": "park",
     "provisionalStageCount": 20,
     "rewardCandidates": [
+      {
+        "id": "slot3",
+        "label": "지원 3칸",
+        "status": "pending"
+      },
       {
         "id": "shock",
         "label": "전격탄",

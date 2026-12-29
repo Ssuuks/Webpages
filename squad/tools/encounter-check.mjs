@@ -37,7 +37,7 @@ export function campaignDifficulty(par,arrive,stars){
 }
 /** React only to visible upcoming road warnings; no future positions or hidden state. */
 export function roadThreatX(v,desired){
-  const warnings=[...(v.spitFlights??[]),...(v.telegraphs??[]).filter(t=>t.source==='foe'&&['leap','burrow'].includes(t.kind))]
+  const warnings=[...(v.spitFlights??[]),...(v.cannonFlights??[]),...(v.telegraphs??[]).filter(t=>t.source==='foe'&&['leap','burrow'].includes(t.kind))]
     .filter(t=>t.at>v.t&&t.at-v.t<=1.4);
   if(!warnings.length)return desired;
   const half=Math.min(1.8,v.squad.radius??1);

@@ -105,14 +105,18 @@ test('mode toggle uses committed settings command, ignores repeat while pending,
  assert.match(source,/on\('skillMode', e => \{e\.stopPropagation\(\);toggleSkillMode\(\);\}\);/);assert.match(source,/on\('skillBtn', \(\) => pressSkill\(\)\);/);assert.match(source,/e\.target===\$\('skillMode'\).*Space/);
 });
 
-test('renderer reserves the portrait, independent mode toggle and only the visible gain label',()=>{
+test('renderer reserves visible skill controls for the badge and full optional label space for escorts',()=>{
  const box=(left,top,right,bottom)=>({left,top,right,bottom});let reserved,shown=false;
  const gain={getClientRects:()=>shown?[box(220,390,312,408)]:[],getBoundingClientRect:()=>{assert.ok(shown,'hidden label must never enter the avoidance rectangle');return box(220,390,312,408)}};
  const el={skillBtn:{hidden:false,getBoundingClientRect:()=>box(230,300,310,380),querySelectorAll:()=>[gain]},skillMode:{hidden:false,getClientRects:()=>[box(230,244,310,292)],getBoundingClientRect:()=>box(230,244,310,292)},hudHero:{hidden:false,getBoundingClientRect:()=>{assert.fail('fixed top-right information is not part of the nearby skill avoidance rect')}}};
  const g=vm.createContext({$:id=>el[id],cvs:{getBoundingClientRect:()=>box(0,0,320,568)},renderer:{setSkillAvoidRect:r=>reserved=r}});
  vm.runInContext(slice('function syncSkillAvoidRect()','function syncFormationHudTop()'),g);
  g.syncSkillAvoidRect();assert.equal(reserved.top,244);assert.equal(reserved.bottom,380);assert.equal(reserved.left,230);assert.equal(reserved.right,310);
+ // Rear escorts reserve the maximum optional gain width and level-badge depth
+ // without moving the count badge before those labels become visible.
+ assert.equal(reserved.escortLeft,130);assert.equal(reserved.escortTop,244);assert.equal(reserved.escortRight,310);assert.equal(reserved.escortBottom,430);
  shown=true;g.syncSkillAvoidRect();assert.equal(reserved.top,244);assert.equal(reserved.bottom,408);assert.equal(reserved.left,220);assert.equal(reserved.right,312);
+ assert.equal(reserved.escortLeft,130);assert.equal(reserved.escortTop,244);assert.equal(reserved.escortRight,312);assert.equal(reserved.escortBottom,430);
  el.skillBtn.hidden=true;g.syncSkillAvoidRect();assert.equal(reserved,null);
  assert.match(html,/<div class="hud-side hud-side-r"><div id="hudHero" hidden>/);
  assert.match(readFileSync(new URL('../../assets/battle/hud-status.css',import.meta.url),'utf8'),/#skillBtn #skillLbl:not\(\.has-gain\)\{display:none!important\}/);

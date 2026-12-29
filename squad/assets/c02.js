@@ -35,7 +35,7 @@ export const c02AmmoEvent=id=>{
 /** 2회차 진행도로 이 탄종이 열렸는지 본다. */
 export const c02AmmoUnlocked=(id,maxLevel)=>rosterAmmo.has(id)&&c02RewardUnlocked(id,maxLevel);
 /** 2회차 진행도로 열린 지원 칸 · 무한모드 단계 · 탄종을 모은다. */
-export function c02WorldUnlocks(maxLevel){
+export function c02WorldUnlocks(maxLevel,endSeen=0){
   const out={slots:0,unl:0,ammo:[]};
   for(const r of C02_REGIONS){
     for(const reward of r.rewardCandidates??[]){
@@ -43,9 +43,13 @@ export function c02WorldUnlocks(maxLevel){
       const {id}=reward;
       if(rosterAmmo.has(id)&&!reward.scene)out.ammo.push(id);
       if(id==='slot2')out.slots=Math.max(out.slots,2);
-      if(id==='slot3')out.slots=Math.max(out.slots,3);
+      if(id==='slot3'&&endSeen>=2)out.slots=Math.max(out.slots,3);
       if(id==='relics')out.unl=Math.max(out.unl,3);
     }
   }
   return out;
 }
+
+// 파견과 호출은 첫 수색 보스 승리부터. 호출 시점은 여기서만 정한다.
+export const dispatchReady = d => (d.endless?.best | 0) > 0;
+export const callOpen = d => dispatchReady(d);

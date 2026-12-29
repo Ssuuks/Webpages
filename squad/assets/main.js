@@ -16,7 +16,7 @@ import { sfx, unlock, setSoundOn, suspend, whenAudio } from './audio.js';
 import { createMusic } from './music.js';
 import {
   UPGRADES, upgCost, totalStars,
-  prog, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, endlessEntered, capStage, finalOpen, allStars, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, ammoEventReady, ammoOpenOf,
+  prog, callOpen, endedCycles, maxCycle, campaignReach, upgLv, heroLvOf, cycleStars, CYCLE_LEVELS, cycLevels, endlessUnlocks, endlessEntered, capStage, finalOpen, allStars, upgMaxAt, heroMaxAt, finLv, finOpenFor, learnedOf, ammoEventReady, ammoOpenOf,
 } from './store.js';
 import { loadRaidOutbox, stageRaidOutbox as saveRaidOutbox, clearRaidOutbox } from './save.js';   // 방어전 종료 사실 보관함(정본 아님 · 재시도용)
 import { bootProductApp, createMarks, storageModeOf, STORAGE_CODES, ISOLATED_PROFILE, FRESH_SAVE_SLOT, saveSlotStorage, createSaveSlotSelection } from './app/product.js';
@@ -34,7 +34,7 @@ import {mountLiveStatus,mountRecovery,mountBossStatus,patIcon,battleRewardNotice
 import {createRaidSession} from './battle/raid-session.js';
 import {campaignLaunchOptions} from './mode/campaign.js';
 import {prepareCampaignStageDefinition,stageTypeText} from './mode/campaign-stage-definition.js';
-import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK,SORTIE_PREP} from './c02-scenes.js';
+import {TOWN_VISIT,TOWN_TALK,TOWN_UNLOCK,SORTIE_PREP,ENDLESS_PREP} from './c02-scenes.js';
 import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from './c02.js';
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 import {C02_GEAR} from './mode/c02-balance.js';
@@ -114,7 +114,7 @@ import { josa, cardNews, keepTogether, effectLines, packLines, fillLines, summar
 import { C1_LEVELS, worldOf, localOf, worldSize, worldEnd, isWorldStart, settledBy, firstSettlementComplete, P01_END, ammoUnlockRegion } from './c1.js';
 import { createTelemetry, summarizeTelemetry } from './domain/telemetry.js';
 import { HEROES, HERO_IDS, LEAD_IDS, SUP_IDS, MATES, CALL, UNITS, UNIT_IDS, CAPS, FIN, FINALS, finCost, SP_LV_MAX, heroCost, biomeOf, bossNameOf, BIOMES, LORE, PETS, AMMO, AMMO_IDS, ammoText, AMMO_IDS2,
-  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, PET_SLOTS, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, oneDecimal, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
+  FX_LV_SOFT, FX_SLOTS, COMBOS, RELICS, RELIC_IDS, MUTATIONS, MUT_IDS, BUILD, RARITY, RELIC_TRIBE, SP_EVO, SP_EVO2, awk, ENH, comboText, unitVal, fx2Val, GUNS, GUN_IDS, gunText, oneDecimal, lvShow, GUN_EVO_TEXT, SUPPLY, SUPPLY_IDS } from './roster.js';
 import {
   tagOf, hasTags, mulText, TAG_FIRE, bossEtaOf, bossClash, supportSize, restartCounts, gateAlts, rowOrdinal, nearMiss, diffParts
 } from './insight.js';
@@ -860,7 +860,7 @@ function renderTitle() {
   }
   $('storeChip').hidden = storageMode() === 'ok';
   $('storeChip').textContent = storageMode() === 'full' ? '저장 공간이 가득 찼어요' : '저장 꺼짐 · 눌러서 확인';
-  // 무한모드·무전탑(펫): 엔딩 뒤(또는 시험용 주소 ?endless=1)에 열린다
+  // 침식 수색은 작전본부에서 연다
   $('endRow').hidden = true; // 원정은 작전본부 내부 탭으로만 진입
   raidView.renderBand();   // 밤 행렬 비상(raidview.js — 단계 5)
   townView.render(data, townFlags(), townAlerts());   // 마을: 건물 · 주민 수 · 마을 단계 · 새 일 점(town.js · townview.js)
@@ -926,7 +926,7 @@ function startAttract() {
 }
 
 /* ---------- 마을(town.js · townview.js) — 건물은 지금 화면을 그대로 연다 ---------- */
-const townFlags = () => ({ settled: !presettled(), ammoOpen: campaignAmmoIds().some(id => ammoOpenOf(data, id)), endlessMapOpen: endlessMapOpen(), petOpen: endlessOpen(), newHero: newlyEarned().length > 0,
+const townFlags = () => ({ settled: !presettled(), ammoOpen: campaignAmmoIds().some(id => ammoOpenOf(data, id)), endlessMapOpen: endlessMapOpen(), newHero: newlyEarned().length > 0,
   guardOpen: !!data.guard, guardDot: raidView.dot(data) });
 /* 열렸지만 아직 안 본 인연 이야기. 소식은 볼 때까지 남기고, 점은 지금 볼 수 있을 때만 찍는다(눌러도 안 열리는 점을 만들지 않는다). */
 const bondWaiting = (id, lv) => { const e = bondEpisode(id, lv); return !!e?.lines?.length && !data.story?.seen?.includes(e.sceneId); };
@@ -1026,7 +1026,7 @@ let heroTab = 'hero';
 function openHero(tab = 'hero', id = data.deck.lead, slot) { const reopening=mode!=='hero'; sfx.click(); mode = 'hero'; heroTab = tab; heroPickFromCard = false; matesView.setView(id); trainingView.setView(id, slot); renderHero(); show('scrHero'); if(reopening){const screen=$('scrHero');for(const pane of screen.querySelectorAll('.sheet,.ssd-scroll'))pane.scrollTop=0;} armHistory(); }
 function openUpg(only = '') { if (presettled()) { sfx.deny(); toast('첫 마을 정착 필요'); return; } sfx.click(); mode = 'upg'; upgOnly = only; renderUpg(); show('scrUpg'); armHistory(); }
 // 파견 소식을 보러 왔으면 파견 탭을 먼저 연다
-function openPet(tab = '') { sfx.click(); mode = 'pet'; matesView.setRadioTab(tab || (BR.newsRows(data).some((x) => x.news.k === 'send') ? 'send' : 'call')); renderPet(); show('scrPet'); armHistory(); }
+function openPet(tab = '') { if (!callOpen(data)) return; sfx.click(); mode = 'pet'; matesView.setRadioTab(tab || (BR.newsRows(data).some((x) => x.news.k === 'send') ? 'send' : 'call')); renderPet(); show('scrPet'); armHistory(); }
 /* BT-C: 첫 정착(P01 L15) 전에는 마을이 없다 — 레벨 선택 · 영웅 편성만 연다(꾸미기 · 시설 · 수비대 등은 정착 뒤) */
 function presettled() { return topCycle() <= 1 && !firstVillageUnlocked(); }
 const PRESETTLE_OPENS = ['levels', 'hero'];
@@ -1210,7 +1210,7 @@ function openBuilding(b) {
   if (b.opens === 'levels') openLevels();
   else if (b.opens === 'hero') openHero('hero', b.mate || data.deck.lead);
   else if (b.opens === 'status') openHero('status');
-  else if (b.opens === 'pet') openPet(b.panel);
+  else if (b.opens === 'pet') void storyFirst('dispatch').then(() => openPet(b.panel));
   else if (b.opens === 'guard') raidView.openSheet(b.panel);
   else if (b.opens === 'quests') fieldView.openBoard();
   else if (b.opens === 'lab') fieldView.openLab();
@@ -1333,7 +1333,7 @@ function showBondScene(id,lv) {
 const matesView = createMatesView({
   data: () => data, roster: (c) => ownerAct('M02', c), village: (c) => ownerAct('M05', c), seed: randomSeed, sfx, vibe, toast, notice, faceEl: townFaceEl, formationFaceEl, growthOf: (id) => heroGrowthForPlayer(id, endlessMapOpen()), petFaceEl: (id, sc) => petFaceEl(id, sc), renderTitle, heroLimit, nextCapText, lvName, eul, compact, ga,
   paintBust: (img, id, mood) => paintBust(img, id, mood, stillHero),
-  petOpen: () => petOpen(), endlessOpen: endlessMapOpen, pickingForCard: () => heroPickFromCard,
+  callOpen: () => callOpen(data), petOpen: () => petOpen(), endlessOpen: endlessMapOpen, pickingForCard: () => heroPickFromCard,
   pickForCard: () => { if (!heroPickFromCard) return false; heroPickFromCard = false; backToCard(); return true; },
   bondEpisode,
   showBondEpisode: showBondScene,
@@ -1341,7 +1341,7 @@ const matesView = createMatesView({
 // SSD7 훈련소 표시 계층: 같은 상태를 읽고 기존 명령(M02 · 강화 구매)과 openBuilding만 쓴다
 const trainingView = createTrainingView({
   data: () => data, roster: (c) => ownerAct('M02', c), sfx, toast, ko: (n) => Number(n).toLocaleString('ko'),
-  HEROES, MATES, MATE_IDS: TRAIN_MATE_IDS, PET_SLOTS, UPGRADES,
+  HEROES, MATES, MATE_IDS: TRAIN_MATE_IDS, PET_TEAM_MAX, UPGRADES,
   heroLv: (d, id) => heroLvOf(d, id), heroCost, canLead: mateCanLead, canSup, isAway: mateAway, joined: mateJoined,
   heroLimit, petOpen: () => petOpen(), slots: () => (petOpen() ? data.pets.slots : 0),
   faceEl: formationFaceEl, paintBust: (img, id) => paintBust(img, id, 'serious', stillHero), growthOf: (id) => heroGrowthForPlayer(id, endlessMapOpen()),
@@ -1712,7 +1712,11 @@ function offerPrep() {
     refreshCard();   // 방금 열린 탄종을 카드의 정비 칸에 반영한다
     offerPrep();
   })) return;
-  showUnlocks(BR.prepNotices(data), refreshCard, (row) => openLoad(row.section));
+  showUnlocks(BR.prepNotices(data), refreshCard, openPrep);
+}
+function openPrep(row) {
+  if (row.section === 'cardUpg') $('cardUpg').click();
+  else openLoad(row.section);
 }
 function offerMajorNotices(after = null) {
   if (modalOpen() || presettled() || app.readOnly) return false;
@@ -3264,7 +3268,7 @@ const testUnl = (() => {
 const endlessParam = testUnl.endless || testUnl.unl != null;
 const testRun = () => testUnl.unl != null || testUnl.relics != null || testUnl.hold != null || endlessV3Test();   // 시험 옵션으로 연 판(알림 기록을 올리지 않는다)
 function endlessOpen() { return (endedCycles(data) >= 1 && (data.endSeen | 0) >= 1) || endlessParam; }
-/* 무한모드 출격은 2장 엔딩 뒤 소개 장면부터(store.endlessEntered). 호출 등 1장 엔딩 뒤 보상은 endlessOpen */
+/* 무한모드 출격은 2장 엔딩 뒤 소개 장면부터(store.endlessEntered). 1장 엔딩 뒤 지원은 endlessOpen */
 function endlessMapOpen() { return endlessEntered(data) || endlessParam; }
 function endlessBest() { const e = data.endless || {}; return { best: e.best | 0, bestN: Math.floor(Number(e.bestN) || 0), runs: e.runs | 0 }; }
 const isEndless = () => !!(run && run.mode === 'endless');
@@ -3446,6 +3450,13 @@ function startEndless(opts = {}) {
     if (token !== startToken || mode !== 'card') return;
     prepareEndless();
     revealField();
+    const where = { kind: 'event', event: ENDLESS_PREP };
+    if (!app.readOnly && (story.hasDue(where) || BR.prepNotices(data,true).length)) {
+      $('cardGo').classList.remove('off');
+      const offer = () => showUnlocks(BR.prepNotices(data,true), refreshCard, openPrep);
+      if (!story.playWhere(where, offer)) offer();
+      return;
+    }
     const wait = Math.max(0, 2200 - (performance.now() - t0));
     setTimeout(() => { if (token === startToken && mode === 'card') begin(0); }, wait);
   }, 30);
@@ -5733,8 +5744,14 @@ function syncSkillAvoidRect() {
   const r=button.getBoundingClientRect(),c=cvs.getBoundingClientRect();
   const toggle=$('skillMode');
   const labels=[...button.querySelectorAll('#skillLbl,.live-hud-level-effect:not([hidden]),.live-hud-leader-lv:not([hidden])'),...(!toggle.hidden?[toggle]:[])].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect());
-  renderer.setSkillAvoidRect({left:Math.min(r.left,...labels.map(x=>x.left))-c.left,top:Math.min(r.top,...labels.map(x=>x.top))-c.top,
-    right:Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom:Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top});
+  const left=Math.min(r.left,...labels.map(x=>x.left))-c.left,top=Math.min(r.top,...labels.map(x=>x.top))-c.top;
+  const right=Math.max(r.right,...labels.map(x=>x.right))-c.left,bottom=Math.max(r.bottom,...labels.map(x=>x.bottom))-c.top;
+  // Reserve the widest optional gain label and both level badges for rear
+  // escorts throughout the fight, even if the text is temporarily hidden.
+  renderer.setSkillAvoidRect({left,top,right,bottom,
+    escortLeft:Math.min(left,r.right-c.left-Math.min(180,Math.max(0,c.right-c.left-24))),
+    escortTop:Math.min(top,r.top-c.top-56),escortRight:right,
+    escortBottom:Math.max(bottom,r.bottom-c.top+50)});
 }
 function syncFormationHudTop() {
   const panel = document.querySelector('#hud .hud-bottom');
@@ -5978,6 +5995,7 @@ on('resReplay', () => {
 on('resHelp', () => afterStory(() => tryStart(resultView.L, { support: Number($('resHelp').dataset.n) || 0, holdCard: true, cycle: runCycle })));
 on('cardUpg', () => {
   if(mode!=='card'||$('cardUpg').hidden||presettled()||!run) return;
+  for (const x of BR.prepNews(data)) if (x.section === 'cardUpg') markTip('new:' + x.id);
   sfx.click();startToken++;mode='upg';upgOnly='';$('upgBack').dataset.back='card';renderUpg();show('scrUpg');armHistory();
 });
 on('resMenu', () => {

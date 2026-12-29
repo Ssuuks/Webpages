@@ -103,6 +103,7 @@ export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n)
 /** 전투 엔진의 최신 상태를 화면용 상태에 옮긴다. */
 export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[]}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
+  const oldCannon=new Map((screen.spits??[]).filter(s=>s.shell).map(s=>[s.id,s]));
   const oldSp=q.sp, oldBoss=screen.boss, oldBullets=screen.bullets, oldTelegraphs=screen.newTelegraphs, oldProps=screen.props;
   // The runtime's terminal cause is the generic 'wipe'. Keep the specific
   // last loss/gate cue across the frozen result-animation ticks.
@@ -171,10 +172,13 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   }
   for(const o of scene)if(DUEL_WALLS.has(tail(o.def)))screen.props.push({id:'duel:'+o.id,kind:'wall',x0:o.x-1.62,x1:o.x+1.62,
     hp:o.hp,max:tail(o.def)==='wall-weak'?Math.max(o.maxHp,o.hp)*5:o.maxHp,z:o.z,alive:true,hitT:hitOf.get(o.id).hitT});   // the weak wall arrives cracked
-  screen.spits=(p.spitFlights??[]).map(shot=>({...shot,sx:shot.ox,sz:shot.oz,
+  screen.spits=[...(p.spitFlights??[]),...(p.cannonFlights??[]).map(shot=>{
+    const prior=liveStep?oldCannon.get(shot.id):null;
+    return {...shot,shell:true,ox:prior?.sx??shot.ox,oz:prior?.sz??shot.oz};
+  })].map(shot=>({...shot,sx:shot.ox,sz:shot.oz,
     T:shot.at-shot.launchAt,t:shot.at-p.t,r:shot.radius,brSpit:true}));
   const spitByFoe=new Map();
-  for(const shot of screen.spits)if(shot.sourceId!=null)spitByFoe.set(shot.sourceId,shot);
+  for(const shot of screen.spits)if(!shot.shell&&shot.sourceId!=null)spitByFoe.set(shot.sourceId,shot);
   for(const foe of screen.foes)if(foe.kind==='spit'&&spitByFoe.has(foe.id))
     foe.spitAge=Math.max(0,p.t-spitByFoe.get(foe.id).launchAt);
   screen.battleHostileShots=[];screen.bullets=[];
@@ -236,6 +240,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   const end=session.result();
   const ev=[...gateEv];
   if(events){
+    if(liveStep)for(const shot of screen.spits)if(shot.shell&&!oldCannon.has(shot.id)&&Number.isFinite(shot.sx))ev.push({t:'foeCannonFire',x:shot.sx,z:shot.sz});
     if(liveStep)for(const g of screen.folk??[])if(g.state==='join'&&g.tick===oldTick)ev.push({t:'folkJoin',n:g.n,x:g.x,z:g.z});
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});
     // A boss defeat always gets the existing victory burst, including named encounters.
@@ -324,7 +329,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       } else if(c.kind==='loss'&&c.amount){
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
-      } else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
+      } else if(c.kind==='foeCannonImpact'&&liveStep)ev.push({...c,t:'foeCannonImpact'});
+      else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
       else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
       else if(c.kind==='heroSkillVfx')ev.push({...c,t:'heroSkillVfx'});
       else if(liveStep&&screen.raid&&(['facilityHeal','facilityBreak','facilityAbsorb','facilityRebuild'].includes(c.kind)||(c.kind==='allied'&&c.what==='facility'&&c.ok))){

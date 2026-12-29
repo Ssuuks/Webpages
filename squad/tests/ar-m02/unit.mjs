@@ -21,6 +21,7 @@ const owned=(f=late)=>doIt(createRoster(),f,{type:'join-progress'}).roster;
 const value=(w,id)=>w.balances[id];
 // Who the radio can really call: forty ten-call batches through the shipped plan and reducer, seeds fixed.
 const called=(roster,f=late,c=catalog)=>{
+  f={...f,endless:{best:1}}; // Pool tests run with the radio unlocked.
   const n={};
   for(let seed=1;seed<=40;seed++){
     const w=wallet({[parts]:100},c),plan=prepareSummon(c,roster,f,port(w,c),{cmdId:'pool-'+seed,count:10,seed,revision:0});
@@ -70,6 +71,12 @@ test('five-star boundary opens resonance, exact signal costs stay in Wallet',()=
   assert.equal(value(w,'currency:signal:mungchi'),2);
   assert.equal(growthQuery(catalog,s,late,m).advancement.price,12);
 });
+test('first ending permits support but no summon, plan or parts pack before the first search boss',()=>{
+  const f={...late,endSeen:1,endless:{best:0}},s=owned(),w=wallet({[parts]:100,[coin]:10000});
+  assert.equal(doIt(s,f,mk('toggle-support',fox)).ok,true);
+  for(const type of ['buy-pack','summon'])assert.equal(doIt(s,f,{type},w).code,'LOCKED');
+  assert.throws(()=>prepareSummon(catalog,s,f,port(w),{cmdId:'locked',count:1,seed:7,revision:0}),/unavailable/);
+});
 test('summon buckets, batch truncation, radio threshold, no reroll on failed-commit replay',()=>{
   const defs=['mungchi','fox','bori','penguin','nabi','cat','sprite','newt'].map(k=>'mate:'+k); // Puppy enters the pool once she has joined in C02.
   const n=called(owned());assert.deepEqual(Object.keys(n).sort(),[...defs].sort());
@@ -114,17 +121,19 @@ test('pack day limit resets and Wallet overflow rolls back both owner slices',()
   assert.deepEqual(doIt(s,late,{type:'buy-pack'},full),{ok:false,code:'OVERFLOW'});
   assert.equal(value(full,coin),600);
 });
-test('deck ownership, dispatch, capacity, removal, switching leader, free unlock and purchase',()=>{
+test('deck ownership, dispatch, capacity, removal, switching leader, story unlocks and rejected purchase',()=>{
   let s=owned();s=must(doIt(s,late,mk('set-lead',m))).roster;
   assert.equal(doIt(s,late,mk('toggle-support',m)).code,'ALREADY_LEADING');
   assert.equal(doIt(s,{...late,away:[fox]},mk('toggle-support',fox)).code,'AWAY');
   s=must(doIt(s,late,mk('toggle-support',fox))).roster;
   assert.equal(doIt(s,late,mk('toggle-support',b)).code,'FULL');
-  const f={...late,cycle2MaxLevel:16};
-  assert.equal(supportSlotCount(catalog,s,f),2);
-  const a=must(doIt(s,f,{type:'buy-slot'},wallet({[coin]:8000})));
-  assert.equal(a.roster.ownedSlots,3);assert.equal(value(a.wallet,coin),0);
-  s=must(doIt(a.roster,f,mk('set-lead',fox))).roster;
+  // Story progression replaces both coin purchases. L90 alone is not ending acknowledgement.
+  const f={...late,cycle2MaxLevel:71,endSeen:1};
+  for(const [max,endSeen,count] of [[70,1,1],[71,1,2],[91,1,2],[91,2,3]])
+    assert.equal(supportSlotCount(catalog,s,{...f,cycle2MaxLevel:max,endSeen}),count);
+  assert.equal(doIt(s,f,{type:'buy-slot'},wallet({[coin]:8000})).ok,false);
+  assert.equal(supportSlotCount(catalog,{...s,ownedSlots:3},f),3);
+  s=must(doIt(s,f,mk('set-lead',fox))).roster;
   assert.deepEqual(s.deck.support,[]);
   assert.equal(doIt(s,f,mk('set-lead','mate:missing')).code,'UNOWNED');
 });
@@ -294,14 +303,14 @@ test('support slots replace only the target and preserve gaps across reload and 
   }
 });
 
-test('Jjallang joins at the C02 L15 clear, the scene she joins in, and never earlier by radio or signal',()=>{
+test('Jjallang joins at the C02 L63 clear, the scene she joins in, and never earlier by radio or signal',()=>{
   const id='mate:puppy',join=(s,f)=>must(doIt(s,f,{type:'join-progress'}));
-  const c1=facts({maxLevel:116,endedCycles:1,stars:345,cycle2MaxLevel:15});
+  const c1=facts({maxLevel:116,endedCycles:1,stars:345,cycle2MaxLevel:63});
   const before=join(createRoster(),c1).roster;
   assert.equal(before.members[id],undefined);
   assert.equal(called(before,c1)[id],undefined);
   assert.equal(doIt(before,c1,{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
-  const after=join(before,{...c1,cycle2MaxLevel:16});
+  const after=join(before,{...c1,cycle2MaxLevel:64});
   assert.deepEqual(after.outcome,[id]);
   assert.ok(called(after.roster,c1)[id]>0);
   // A save that already owns her keeps her.
@@ -319,7 +328,7 @@ test('C02 ownership gates: ending acknowledgement for Eutteum; every C01/C02 boa
   let s=reward(createRoster()).roster;
   assert.equal(s.members[e],undefined);
   assert.equal(s.members[c],undefined);
-  assert.equal(Object.keys(called(s,f())).length,9); // puppy joined at C02 L15
+  assert.equal(Object.keys(called(s,f())).length,9); // puppy joined at C02 L63
   for(const id of [e,c]) {
     assert.equal(doIt(s,f(),{type:'grant-resolved',source:'dispatch',signals:[{id,count:1}]}).code,'INVALID_GRANT');
     assert.equal(doIt(s,f(),mk('give-pick',id),wallet({[pick]:25})).code,'UNOWNED');

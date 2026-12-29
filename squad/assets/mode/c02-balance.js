@@ -49,8 +49,8 @@ export const C02_MAP_TYPES=Object.freeze({
   'C02-P01:4':{type:'rough',seed:101,bossSecs:19,mix:{grunt:7,runner:2,bomb:2},pieces:{traps:['rock','saw','mine','fire','roll']},vars:{waves:7,troops:190,tough:150,crowd:10}},
   'C02-P01:7':{type:'swarm',seed:101,bossSecs:23,mix:{grunt:12,runner:6,split:2,bomb:1},pieces:{traps:['mine','wind']},vars:{waves:9,crowd:24,traps:2,troops:190,tough:240}},
   'C02-P01:8':{type:'elite',seed:101,bossSecs:18,mix:{brute:4,shield:5,leap:1},pieces:{traps:['rock','mine']},vars:{waves:7,traps:2,troops:190,tough:270,boxes:1}},
-  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,mix:{cannon:17,spit:16,bomb:15},pieces:{traps:['saw','rock']},vars:{waves:8,traps:2,troops:190,tough:240,boxes:1}},
-  // 보급로: one per later region, for 짤랑 (she joins after L15). Stages whose quest is two crates, or free of road pieces.
+  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,mix:{cannon:17,spit:16,bomb:15},pieces:{traps:['saw','rock']},vars:{waves:8,traps:2,troops:230,tough:240,boxes:1}},
+  // 보급로: one per later region, 짤랑 joins after L63, so earlier stages cannot assume her. Stages whose quest is two crates, or free of road pieces.
   'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,mix:{grunt:6,runner:2,ice:2,brute:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:300}},
   'C02-P03:3':{type:'supply',seed:102,bossSecs:33.2,mix:{grunt:6,runner:1,split:2,mycelium:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:305}},
   'C02-P04:8':{type:'supply',seed:103,bossSecs:30,mix:{grunt:6,runner:2,firez:1,brute:1},vars:{crowd:11,waves:7,traps:2,troops:190,tough:235}},

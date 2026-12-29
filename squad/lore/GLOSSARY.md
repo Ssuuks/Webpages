@@ -198,5 +198,5 @@
 | 딸깍 · 으뜸 · 촌장 · 하루 | 동료 및 핵심 인물 | [인물 원본 지도](CHARACTERS.md) |
 | 모루 · 방울 · 쪽지 · 이슬 · 영차 · 짤랑 | 고개 길의 동료 | [인물 원본 지도](CHARACTERS.md) |
 | 우락이 · 빙수 · 와장창 · 뽀글이 · 화르륵 · 곰곰이 | 터줏대감(화면 이름 그대로) | [보스 원본](../work/base-remaster/bosses/README.md) |
-| 밤 방송 · 마지막 퍼레이드 차 | 끝나지 않는 퍼레이드의 목소리 · 최초 핵에 얽힌 기억과 희망의 외피 | [퍼레이드 원본](../work/base-remaster/world-rules/last-parade.md) |
+| 밤 방송 · 마지막 퍼레이드 차 | 끝나지 않는 퍼레이드의 목소리 · 그날 죽은 사람들의 혼이 얽힌 침식의 근원 | [퍼레이드 원본](../work/base-remaster/world-rules/last-parade.md) |
 | 확실 경비 | 이야기에만 남은 경비 용역의 이름. 화면에는 없다 | [제품 계약](../STORY.md) |

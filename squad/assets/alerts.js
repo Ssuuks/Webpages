@@ -3,7 +3,7 @@
    점은 화면에 들어갔다고 꺼지지 않고, 그 일을 마치면 이 셈에서 빠져 저절로 꺼진다.
    kind: event = 주요 소식(둥근 점) · growth = 레벨업·강화처럼 재화로 할 수 있는 일(초록 화살표). 둘이 겹치면 event가 보인다. */
 import { heroCost, finCost, LEAD_IDS, CALL, STAR_MAX, STAR_SIG, resCost } from './roster.js';
-import { capStage, upgLv, upgMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
+import { callOpen, capStage, upgLv, upgMaxAt, upgCost, finOpenFor, finLv, heroLvOf } from './store.js';
 import { upgState, heroLimitOf } from './town.js';
 import { canLead } from './mates.js';
 import { campInfo } from './bond.js';
@@ -33,7 +33,7 @@ export function villageAlerts(d, flags = {}) {
   if (flags.guardOpen && flags.guardDot) out.push(alert('event', 'operations', 'guard'));
   if (flags.guardOpen && canStrengthen(d)) out.push(alert('growth', 'operations', 'guard'));
   for (const kind of new Set(newsRows(d).map((x) => x.news.k))) if (NEWS_PATH[kind]) out.push(alert('event', ...NEWS_PATH[kind]));
-  if (flags.petOpen && canCall(d)) out.push(alert('growth', 'operations', 'pet'));
+  if (callOpen(d) && canCall(d)) out.push(alert('growth', 'operations', 'pet'));
   if (flags.newHero) out.push(alert('event', 'training', 'hero'));
   if (labInfo(d).rows.some((r) => r.can && !r.pick)) out.push(alert('event', 'training', 'lab'));
   if (camp.due) out.push(alert('event', 'social', 'daily', camp.id, 'talk', 'camp'));
@@ -45,7 +45,7 @@ export function villageAlerts(d, flags = {}) {
 /** 출격 준비의 알림: 강화 버튼과 출격 정비 창. rows는 새로 열린 것(br.prepNews)이다. */
 export function prepAlerts(d, rows = []) {
   const out = ['start', 'fire', 'coin'].filter((id) => canUpgrade(d, id)).map((id) => alert('growth', 'upgrade', id));
-  for (const x of rows) out.push(alert('event', 'loadout', x.section, x.id));
+  for (const x of rows) out.push(x.section === 'cardUpg' ? alert('event', 'upgrade', x.id) : alert('event', 'loadout', x.section, x.id));
   return out;
 }
 

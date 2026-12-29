@@ -134,11 +134,14 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     ...(flameZones.length ? { flameZones } : {}),
     ...(toxicZones.length ? { toxicZones } : {}),
     ...(enemyFireZones.length ? { enemyFireZones } : {}),
-    spitFlights:['l2ability:c-spit','l2ability:c-cannon'].flatMap(ability=>l2.pendingFixedImpacts(ability).map(p=>({
-      ...p,...(ability==='l2ability:c-cannon'?{shell:true}:{}),
-      radius:len(content.l2.require('l2ability',ability).data.shape.radius),
+    spitFlights:l2.pendingFixedImpacts('l2ability:c-spit').map(p=>({
+      ...p, radius:len(content.l2.require('l2ability','l2ability:c-spit').data.shape.radius),
       sourceId:(st.registry[p.src]??st.tombstones[p.src])?.id??null,
-    }))),
+    })),
+    cannonFlights:l2.pendingFixedImpacts('l2ability:c-cannon').map(p=>({
+      ...p, radius:len(content.l2.require('l2ability','l2ability:c-cannon').data.shape.radius),
+      sourceId:(st.registry[p.src]??st.tombstones[p.src])?.id??null,
+    })),
     projectiles:l2.projectiles().map(p=>{
       const src=st.registry[p.src]??st.tombstones[p.src];
       const team=byId.get(p.src)?.team??(['foe','boss','prop','zone'].includes(src?.kind)?'enemy':'ally');

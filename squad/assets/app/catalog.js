@@ -92,3 +92,13 @@ export const PRE_SUPPORT_V3_IDENTITY=Object.freeze({
   rulesVersion:1,catalogHash:'b06e61be',
   catalogDigest:'5c69e00ac0ad41879c8bc52b0b824a651bdc53443c61acdf7c47f2480f881a91',
 });
+
+// Removing slot prices changes the catalog, but earned and paid slots stay in ownedSlots.
+export const PRE_STORY_SLOTS_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'74c07c75',
+  catalogDigest:'bad59f926c19ec11801ecf78c48803c4d0dc7b2840c099fd6a7d43db65d4cf98',
+});
+export const PRE_CITY_JOIN_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'9c9bf3a3',
+  catalogDigest:'b66ba697106dfcefb94de6eb4a3a22822fee1ba9920bcd27b7474288218c5c56',
+});

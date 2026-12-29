@@ -128,7 +128,7 @@ test('field requests stay out of sight until their scene is seen: board, sortie 
   for(const [best,open] of [[0,false],[1,true]]){
     const d={...at(2,['c2_unlock_endless','c2_unlock_dispatch']),endless:{best}};
     assert.equal(featureNew(d,'dispatch'),open);assert.equal(majorNotices(d).some(x=>x.id==='dispatch'),open);
-    assert.equal(villageGroups(d,{settled:true,petOpen:true})[0].tabs.find(x=>x.id==='pet').name,open?'호출·파견':'호출');}
+    assert.equal(villageGroups(d,{settled:true})[0].tabs.find(x=>x.id==='pet')?.name,open?'호출·파견':undefined);}
 });
 test('winning the defence that opens a class makes its scene due, whatever the stage; one per return',async()=>{
   const app=await boot(), g=structuredClone(app.game());

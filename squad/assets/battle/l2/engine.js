@@ -913,15 +913,14 @@ function runtime(catalog, plans, state) {
     }
   }
   function autoFire(lead) {
+    const leads=Array.isArray(lead)?new Map(lead.map(l=>[l.ability,l])):null;
     for (const e of state.entities) {
       if (!e.alive || !e.slots.length) continue;
       for (const slot of e.slots) {
         if (!e.alive || !slot.auto || slot.next > state.t + EPS || firedNow(e, slot.ab)) continue;
         const st = stats(e);
         if (!st.canAttack) break;
-        const p = plan(slot.ab);
-        const prediction = Array.isArray(lead) ? lead.find(l => l.ability === p.id) : lead;
-        const aim = autoAim(e, p, prediction);
+        const p = plan(slot.ab), aim = autoAim(e, p, leads?leads.get(p.id):lead);
         if (!aim || saturated(e, p)) continue;
         activate(e, p, aim, 0, slot.rd, slot.atk);
         markFired(e, slot.ab);

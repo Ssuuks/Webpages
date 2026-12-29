@@ -116,7 +116,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 
 | 화면에서 읽는 것 | 실제 런타임 → 표시 | 언제 보이나 / 검증 |
 | --- | --- | --- |
-| **현재 병력** · Canvas 숫자판 | [투영의 `n`](../../../assets/battle/projection.js) → [`syncCampaignView`](../../../assets/battle/campaign-view.js)의 `squad.n` → [숫자판 배치](../../../assets/render.js). 같은 값에 부대 그림의 실제 좌우·앞·뒤 경계를 붙인다. | 본대 옆 우선, 여유 없으면 아래 또는 기존 자리. 스킬 DOM과 게이트 숫자를 피한다. 게이트에 가까우면 희미해질 수 있다. [숫자판 배치 단위](../../../tests/ar-bg3/squad-count-badge.mjs). |
+| **현재 병력** · Canvas 숫자판 | [투영의 `n`](../../../assets/battle/projection.js) → [`syncCampaignView`](../../../assets/battle/campaign-view.js)의 `squad.n` → [숫자판 배치](../../../assets/render.js). 같은 값에 부대 그림의 실제 좌우·앞·뒤 경계를 붙인다. | 전투 화면의 한 고정 높이에서 기존 가로 위치를 유지한다. 해당 쪽이 화면 끝에 닿고 반대편에 공간이 있을 때만 좌우를 바꾼다. 양쪽 모두 좁으면 기존 위치·화면 가장자리를 유지하며 스킬 DOM은 피한다. 게이트 근처에는 숫자를 지우지 않고 희미하게 표시한다. [숫자판 배치 단위](../../../tests/ar-bg3/squad-count-badge.mjs). |
 | **되살릴 병력·자동 회복 속도** · 부대 숫자 밑 DOM | [`runtime.view`](../../../assets/battle/runtime.js)의 주기 회복 계산 + 분대 `pool` → [보기 투영 · `buildView`](../../../assets/battle/projection.js) → [`recoveryHudModel`](../../../assets/battle/hud-status.js). 자리는 렌더러가 그 프레임에 그린 숫자판 앵커(`countHudAnchor`)를 따른다. | `run/arena/offer`에서 사용. 자동 회복률은 엔진이 `run/arena`에 넘기고, 잔여 풀이 없으면 줄 전체를 숨긴다. 실제 자동 회복률이 양수일 때만 초당 회복 속도를 표시한다. 제품은 [`setLiveHud(true)`](../../../assets/main.js)로 구형 Canvas 잔여 회복 뱃지를 중복 표시하지 않는다. |
 | **일시 강화·남은 시간** · 왼쪽 위 DOM | [`timedMods`](../../../assets/battle/projection.js) → [대상 이름·시간 모델 · `hudStatusModel`](../../../assets/battle/hud-status.js). 모드 ID·대상 및 초를 읽되 영구 효과, 만료 효과나 등록되지 않은 효과는 표시하지 않는다. | 실제 스킬 컷인 동안 좌우 위 칸과 무기·특수병 줄만 가리고 최신 값은 계속 갱신한다. 진행 바와 보스 체력은 별도다. [회복·효과·컷인 회귀](../../../tests/ar-bg3/unit.mjs). |
 | **진행률·보스 체력** · 상단 DOM / **예고·발동·저지** · 보스 옆 DOM | [진행률·HP · `updateHud`](../../../assets/main.js)는 진행 계산/보스 `hp/max`를 읽는다. 보스 옆은 [전투 보기에서 보스 상태 · `syncCampaignView`](../../../assets/battle/campaign-view.js) → [Canvas에서 산출한 CSS 앵커](../../../assets/render.js) → [보스 패턴 DOM · `bossHudModel`](../../../assets/battle/hud-status.js). | 예고·발동·경직·저지는 HP 자체가 아니라 패턴 상태와 실제 저지 누적치를 읽는다. 보스 옆은 살아 있는 아레나 보스·유효한 앵커·상태가 있어야 표시하며 등장 컷인 때 숨긴다. 상단 패턴은 [별도 DOM · `bossPatternUiKey`](../../../assets/main.js). [보스 표시 시험](../../../tests/ar-bg3-boss/unit.mjs)과 [실시간 패턴 시험](../../../tests/ar-bg3/unit.mjs). |
@@ -175,7 +175,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 | 중화기조 | 마을 수비대의 중화기조를 고용해 방어전에 투입한다. | 방울(L30) 합류 → 로켓병 철창(L31) 이후 네 번째 밤 행렬(L43 승리 뒤) 방어 성공(실패하면 다음 경보). 기존 보유자는 유지. | 작전본부 → 수비대 |
 | 자동 방어 | 플레이어가 습격 브리핑에서 자동 방어를 골라 직접 조작 없이 방어 결과를 정산한다. | 미처리 행렬과 가동 중인 감시탑 필요. 기본 감시탑 지급은 C1 L24 승리 뒤. 고급 공격 시설은 C02 L15·L70 승리 뒤. | 습격 브리핑 |
 | 위임 방어 | 플레이어가 습격 브리핑에서 비용을 내고 방어를 맡긴 뒤 결과를 받는다. | 미처리 행렬이 있고 1회차 엔딩 이후. | 습격 브리핑 |
-| 동료 호출 | 플레이어가 무전탑에서 부품을 써 동료 한 명의 신호를 무작위로 받는다. | C1 L115 승리 후 첫 엔딩 확인. 부품 필요. | 작전본부 → 무전탑 · #607 이전 행정부 |
+| 동료 호출 | 플레이어가 무전탑에서 부품을 써 동료 한 명의 신호를 무작위로 받는다. | 침식 수색 첫 보스 승리. 부품 필요. | 작전본부 → 호출·파견 · #607 이전 행정부 |
 | 신호 배분·성장 | 플레이어가 고르는 신호를 원하는 동료에게 주고, 모인 신호를 써 성급 또는 공명을 올린다. | 무전탑 개방 후. 배분할 신호 보유, 성장별 비용 충족. 공명은 5성부터. | 작전본부 → 무전탑 |
 | 부품 꾸러미 | 플레이어가 무전탑에서 코인을 내고 동료 호출에 쓰는 부품을 산다. | 무전탑 개방 후. 코인과 출격일별 구매 횟수 조건. | 작전본부 → 무전탑 |
 | 파견 | 플레이어가 편성하지 않은 동료를 침식 수색에서 이긴 지역에 보내고, 출격 3번 뒤 돌아오면 보상을 받는다. | <!--fact:unlock.dispatch-->침식 수색 첫 보스<!--/fact-->를 이기면 열린다(`sendOpen`). 그 전에는 탭 이름도 ‘호출’이다. | 무전탑 · 호출과 별도 잠금 |
@@ -196,7 +196,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 
 **코드 확인 위치:** [의뢰 · `boardShut`](../../../assets/quest.js) · [원정·무전탑 플래그 · `testUnl`](../../../assets/main.js) · [편성·강화](../../../assets/domain/roster.js) · [훈련소 상한 · `ROSTER_RULES`](../../../assets/catalog/roster-legacy-data.js) · [탄종 지역 조건 · `PIERCE_AMMO`](../../../assets/c1.js) · [연구 · `labOpen`](../../../assets/lab.js) · [인연·일상·특별 대화 · `BOND`](../../../assets/bond.js) · [수비대](../../../assets/guard.js) · [건설과 방어](../../../assets/defense.js) · [호출·신호](../../../assets/mates.js) · [파견 · `SEND`](../../../assets/send.js) · [마을 집계 · `townPopInfo`](../../../assets/town.js) · [만족도 계산과 적용 · `lifeInfo`](../../../assets/deco.js).
 
-**훈련소 세부 잠금.** [실제 합류 지급 · `reduceRoster`](../../../assets/domain/roster.js)과 [현재 지급표 · `MATES_DATA`](../../../assets/catalog/roster-legacy-data.js) 기준으로, C1 <!--fact:join.c01-->뭉치 L1·모루 L5·나비 L25·방울 L30·쪽지 L45·이슬 L65·영차 L80<!--/fact-->·<!--fact:join.stars-->보리 누적 ★50<!--/fact-->, C2 <!--fact:join.c02-->짤랑 L15<!--/fact-->. 정착 직후 대장 상한은 Lv3, C1 L35/L55 승리 뒤 Lv4/Lv5. 엔딩 후 성장 단계와 지원 칸은 별도 조건이며, 옛 캐릭터 설정표의 합류 수치를 가져다 쓰지 않는다.
+**훈련소 세부 잠금.** [실제 합류 지급 · `reduceRoster`](../../../assets/domain/roster.js)과 [현재 지급표 · `MATES_DATA`](../../../assets/catalog/roster-legacy-data.js) 기준으로, C1 <!--fact:join.c01-->뭉치 L1·모루 L5·나비 L25·방울 L30·쪽지 L45·이슬 L65·영차 L80<!--/fact-->·<!--fact:join.stars-->보리 누적 ★50<!--/fact-->, C2 <!--fact:join.c02-->짤랑 L63<!--/fact-->. 정착 직후 대장 상한은 Lv3, C1 L35/L55 승리 뒤 Lv4/Lv5. 엔딩 후 성장 단계와 지원 칸은 별도 조건이며, 옛 캐릭터 설정표의 합류 수치를 가져다 쓰지 않는다.
 
 **세부 해금.** 첫 정착 직후 병력·화력·보급 강화 상한은 Lv6, C1 L21/L28/L37/L48 승리 후 각각 Lv7/8/9/10. 인연 단계 1–5의 점수 문턱은 0/40/120/240/400이다. 선행 장면 조건은 본편이 나중에 밝히는 사실을 먼저 말하는 단계에만 점수와 함께(AND) 건다: 뭉치 4 고백(`confession`) · 이슬 4 2장 L40(`c02p03_memorial`) · 쪽지 3 2장 L70(`deulkkak`) · 영차 4 2장 L55(`c02p04_evidence`) · 나비 4 2장(`dawn2_2`) · 짤랑 4 2장 L70(`lastline`). 단계는 차례로 열리므로 그 뒤 단계도 함께 기다린다. 쪽지·나비·짤랑의 셋째 모닥불도 같은 장면 뒤. 대장 출격 +2, 지원 출격 +1(1장 엔딩 뒤), 대화 +2, 특별 대화 +4/+8. 이미 열린 단계는 닫히지 않는다. 연구는 현장 노트로 열리는 옵션 6쌍을 고르는 방식이다.
 
