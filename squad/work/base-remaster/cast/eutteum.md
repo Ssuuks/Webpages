@@ -128,7 +128,7 @@ location: "마을"
 cast: ["narr","eutteum","nabi"]
 purpose: "현장으로"
 conflictActionDecision: ["현장으로","상황에 대한 으뜸의 판단/행동","구체 반응 또는 결론"]
-lines: [{"who":"narr","text":"으뜸이 장비를 챙겨 내 앞에 섰다."},{"who":"eutteum","text":"다음에 침식으로 들어갈 땐 나도 데려가."},{"who":"eutteum","text":"내 장비가 현장에서 어떻게 통하는지 직접 봐야겠어."},{"who":"eutteum","text":"설명서는 이제 안 써도 되겠네."},{"who":"nabi","text":"설명서는 써. 다음에도 네가 따라올지는 모르잖아."},{"who":"eutteum","text":"…그건 맞네."},{"who":"narr","text":"으뜸이 장비 가방을 고쳐 멨다."},{"who":"eutteum","text":"그리고 나도 찾는 사람이 있어."}]
+lines: [{"who":"narr","text":"으뜸이 장비를 챙겨 내 앞에 섰다."},{"who":"eutteum","text":"다음에 저 안으로 들어갈 땐 나도 데려가."},{"who":"eutteum","text":"내 장비가 현장에서 어떻게 통하는지 직접 봐야겠어."},{"who":"eutteum","text":"설명서는 이제 안 써도 되겠네."},{"who":"nabi","text":"설명서는 써. 다음에도 네가 따라올지는 모르잖아."},{"who":"eutteum","text":"…그건 맞네."},{"who":"narr","text":"으뜸이 장비 가방을 고쳐 멨다."},{"who":"eutteum","text":"그리고 나도 찾는 사람이 있어."}]
 cue: "찾는 사람이 있다는 사실만 말한다. 후보의 정체와 실종 경위는 인연 3·4에 남긴다. 새 에셋 불필요."
 estimatedReadingSeconds: 31
 skipReplay: "스킵 허용; 다시보기 읽기 전용. 지급·점수·정산·개발 중복 없음."
@@ -136,7 +136,7 @@ variants: "현장·표정 미지원 시 초상/지문. 실제 조건 불충족 �
 crossReview: ["총괄","엔진","UX"]
 canonRefs: ["CANON.md","WRITING-GUIDE.md","BR4-CONTENT-PROGRESSION.md"]
 originalLine: "신규 인물: 기존 원문 없음"
-compactFallback: "다음에 침식으로 들어갈 땐 나도 데려가. 내 장비를 직접 시험해 봐야겠어. 그리고 나도 찾는 사람이 있어."
+compactFallback: "다음에 저 안으로 들어갈 땐 나도 데려가. 내 장비를 직접 시험해 봐야겠어. 그리고 나도 찾는 사람이 있어."
 ```
 
 ### br_eutteum_bond_01 — 과학의 적
