@@ -182,6 +182,12 @@ const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance
 // A brawler is in contact most of the time and a hopper already keeps the squad moving: both throw less often.
 const CALMER = { jab: { every: 2.6, quick: 0.8 } }, BUSIER = { jab: { every: 1.1, quick: 0.25 } };
 const NAMED_LITE = { desert: CALMER, park: CALMER, city: BUSIER };
+// Rematches belong to the named encounter only, never to its king or the endless variant.
+const REMATCH = {
+  snow: { rollcall: { rematch: { cycle: 2, level: 25, escort: { foe: F('snowball'), secs: 0.95, share: 0.045, lead: 5 } } } },
+  forest: { split: { rematch: { cycle: 2, level: 40, swapAt: 0.5 } } },
+  lava: { throw: { rematch: { cycle: 2, level: 55, twin: { lead: 4, share: 0.06, first: { secs: 0.25, share: 0.01 } } } } },
+};
 const DUELS = [
   ['desert', '우락이', 850, 8, 'brawl', ['charge', 'slam'], 'corner', ['tank', 'melee'], 85, 93],
   ['snow', '빙수', 950, 5.5, 'rear', ['rollcall', 'double', 'slam', 'sweep'], 'patrol', ['tank', 'melee', 'summon'], 86, 94, 'melee'],
@@ -277,7 +283,7 @@ export const battle = [
   foe('band', { tier: 1, targetPriority: 21, tags: ['melee'], label: '행진 악대', speed: 6.4, moveScale: 1, beat: { go: 0.3, rest: 0.3 } }),
   // Grows as it rolls: r and attack go from the values here to `grow` over the first `over` metres.
   foe('snowball', { targetLabel: 'prop', tier: 2, targetPriority: 19, tags: ['obstacle'], label: '눈덩이', defense: 'building', hp: 100, r: 0.6, speed: 5, moveScale: 1, attack: 10, grow: { over: 12, r: 1.4, attack: 2.4 } }),
-  ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority, , advance]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles, advance }], { lite: NAMED_LITE[key] })),
+  ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority, , advance]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles, advance }], { lite: { ...NAMED_LITE[key], ...REMATCH[key] } })),
   // The retreating cart sweeps more slowly. The finale adds two aimed strikes with separate warnings.
   boss('parade', { tier:5, targetPriority:74, tags:['tank','melee'] }, '퍼레이드 차', 1350, 3.5, [],
     {move:{speed:1.25,approach:1.3,sweep:{edge:3.5,halfX:.45,halfZ:.72,life:1.1,slow:.78}},phases:[]}),

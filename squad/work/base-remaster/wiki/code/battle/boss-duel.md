@@ -45,6 +45,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `phaseOf` |  |  |  |
 | `quickDue` | 공개 |  | Index of the quick pattern that may start now, or -1 |
 | `recoilPayload` | 공개 |  | A thrown body broken near the boss hurts the boss: one ally payload on its position |
+| `rematchFor` | 공개 |  |  |
 | `sceneSpawns` | 공개 |  | A summon resolves: returns the spawn payloads |
 | `sized` | 공개 |  | 지금 화력으로 secs초가 걸릴 피해량을 보스 최대 체력의 share 비율 안에서 정한다 |
 | `splitDamage` | 공개 |  | Boss damage while split: true = consumed here (no stagger build-up) |

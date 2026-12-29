@@ -22,6 +22,10 @@ export const TROOP_REF = 80, TROOP_EXP = 0.75, TROOP_MIN = 0.35, TROOP_MAX = 8, 
 /** The brawler stops this far in front of its contact distance so both bodies stay readable. */
 export const BRAWL_GAP = 2.2;
 const RETREAT = 12, ARRIVED = 0.3, STOP_MAX = 6, SWING_WINDUP = 0.9, AFTER_REST = 0.4, MIX_GAP = 2.6, MIX_FIRST = 1;
+export function rematchFor(mode, p) {
+  const r = p?.rematch;
+  return r && mode?.kind === 'campaign' && mode.cycle === r.cycle && mode.level === r.level ? r : null;
+}
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 
 /** 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음). */
@@ -100,6 +104,20 @@ export function actUpdate(ctx, b, e, d) {
   if (u.split) {
     const found = u.split.acc >= u.split.find;
     if (found || t >= u.split.until) { endSplit(ctx, b, found); return 'hold'; }
+    // Exchange lanes only between attacks. Keep the original timer and all damage toward finding the real one.
+    const s = u.split, p = d.patterns[s.pat];
+    if (s.swapped === false && s.acc >= s.find * p.rematch.swapAt && !b.tele.length && !b.rep) {
+      const decoy = ctx.st.foes.active.filter(f => f.def === p.foe).map(f => ctx.l2.body(f.l2))
+        .filter(a => a?.alive && a.z > sq.z + LANE_CLEAR && Math.abs(a.x - e.x) >= LANE_CLEAR)
+        .sort((a, b) => Math.abs(b.x - e.x) - Math.abs(a.x - e.x))[0];
+      if (decoy) {
+        const x = e.x;
+        ctx.l2.place(b.l2, decoy.x, e.z);
+        ctx.l2.place(decoy.id, x, decoy.z);
+        s.swapped = true;
+        return 'mix';
+      }
+    }
     if (!holdsStill(b) && !b.rep) ctx.l2.move(b.l2, e.x, Math.max(sq.z + 7, e.z - 1.2 * pace * DT));
     return 'mix';
   }
@@ -271,14 +289,20 @@ export function sceneSpawns(ctx, b, e, d, x) {
   }
   if (p.scene === 'split') {
     ctx.l2.move(b.l2, LANES[pick], e.z);
-    u.split = { pat: x.pat, until: t + p.life, acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
+    u.split = { pat: x.pat, until: t + p.life, ...(rematchFor(ctx.cfg.mode, p)?.swapAt ? { swapped: false } : {}), acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
     return [0, 1, 2].filter(i => i !== pick).slice(0, p.count ?? 2).map(i => one(p.foe, i, 0, body(p.foe, p.size)));
   }
   if (p.scene === 'roll') {
     u.wave = { pat: x.pat, at: t };
     return [{ ...one(p.foe, 1, 2, body(p.foe, p.size)), x: clampX(ctx.st.squad.x) }];
   }
-  return [one(p.foe, pick, 1.5, { ...body(p.foe, p.size), ...(p.recoil ? { recoil: { pat: x.pat, damage: p.recoil.share * e.maxHp, within: p.recoil.within } } : {}) })];
+  const twin = rematchFor(ctx.cfg.mode, p)?.twin;
+  const drum = (lane, lead, size = p.size) => one(p.foe, lane, lead, { ...body(p.foe, size), ...(p.recoil ? {
+    recoil: { pat: x.pat, damage: (twin?.share ?? p.recoil.share) * e.maxHp, within: p.recoil.within }
+  } : {}) });
+  if (!twin) return [drum(pick, 1.5)];
+  // The first rolls down the squad's column. The second starts farther back, on a different lane.
+  return [{ ...drum(1, 1.5 + twin.lead, twin.first), x: clampX(ctx.st.squad.x) }, drum(pick, 1.5)];
 }
 /** A thrown body broken near the boss hurts the boss: one ally payload on its position. */
 export function recoilPayload(ctx, f, ev) {
@@ -292,7 +316,7 @@ export function recoilPayload(ctx, f, ev) {
 export const laneStrike = (ctx, b, d, x) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * b.duel.k, team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
 
 // ---------------- checkpoint ----------------
-export function verifyDuel(need, d, boss, now) {
+export function verifyDuel(need, d, boss, now, mode) {
   const u = boss.duel, fin = Number.isFinite, at = 'foes.boss.duel', pat = (i, ok) => Number.isInteger(i) && !!d.patterns[i] && ok(d.patterns[i]);
   if (!d.style) { need(u === undefined, at, 'boss has no duel style'); return; }
   need(!!u && fin(u.walk) && u.walk >= 0 && [u.k, u.t0, u.dealt0, u.rest, u.exposed, u.need, u.nextHop, u.mixAt, u.calm].every(fin) && u.calm <= now + 1e-9, at, 'duel clocks');
@@ -302,15 +326,23 @@ export function verifyDuel(need, d, boss, now) {
   need(Number.isFinite(u.nextAdv) && (u.adv === null || (!!stopOf(boss.phase ? d.phases[boss.phase - 1]?.style ?? d.style : d.style, u.adv) && fin(u.adv.from) && (u.adv.at === null || fin(u.adv.at)) && Number.isInteger(u.adv.left) && u.adv.left >= 0)), at + '.adv', 'advance');
   need(u.wave === null || (pat(u.wave.pat, p => p.kind === 'summon' && !!p.rest) && fin(u.wave.at)), at + '.wave', 'wave');
   need(u.split === null || (pat(u.split.pat, p => p.scene === 'split') && ['until', 'acc', 'find', 'z'].every(k => fin(u.split[k]))), at + '.split', 'split');
+  if (u.split) {
+    const swap = rematchFor(mode, d.patterns[u.split.pat])?.swapAt;
+    need(swap ? typeof u.split.swapped === 'boolean' : u.split.swapped === undefined, at + '.split.swapped', 'rematch swap');
+  }
   need(u.combo === null || (pat(u.combo.pat, p => p.kind === 'combo' && Array.isArray(p.combo[u.combo.v])) && Number.isInteger(u.combo.i) && u.combo.i >= 0 && u.combo.i <= d.patterns[u.combo.pat].combo[u.combo.v].length && fin(u.combo.t0) && u.combo.k > 0), at + '.combo', 'combo');
 }
 
 // ---------------- projection ----------------
 /** Read-only facts for the screen: what the boss is doing and what the player can do about it. */
-export function duelView(st, l2, def, b) {
+export function duelView(st, l2, def, b, mode) {
   const u = b.duel, t = st.clock.t, d = def(b.def), role = i => d.patterns[i].role, slot = u.swingAt === null ? null : l2.slots(b.l2).find(s => s.ability === b.slots[d.clash]);
   const close = u.adv && stopOf(bossStyle(d, b), u.adv).close ? d.patterns.findIndex(p => p.close && b.slots[p.role] !== undefined) : -1;
-  return { rest: u.rest > t ? u.rest - t : 0, act: close >= 0 ? role(close) : u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
+  const escort = u.wave && rematchFor(mode, d.patterns[u.wave.pat])?.escort;
+  const tactic = u.split?.swapped ? 'swapped' : u.split?.swapped === false ? 'swap' :
+    escort && st.foes.active.some(f => f.def === escort.foe) ? 'escort' :
+    st.foes.active.filter(f => f.recoil && rematchFor(mode, d.patterns[f.recoil.pat])?.twin).length >= 2 ? 'twin' : null;
+  return { ...(tactic ? { tactic } : {}), rest: u.rest > t ? u.rest - t : 0, act: close >= 0 ? role(close) : u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
     air: u.hop ? u.hop.r : null,
     swing: slot ? Math.max(u.swingAt, slot.next) - t : null, push: u.swingAt === null ? null : { damage: Math.min(b.acc, u.need), need: u.need } };
 }

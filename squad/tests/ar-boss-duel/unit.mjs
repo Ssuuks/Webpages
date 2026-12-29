@@ -1,4 +1,5 @@
 // 보스 대결: 보스마다 다른 본싸움 + 기존 공격, 대왕은 연속기 추가. 결정론 · 복원 · 공정성 · 실제 단계에서 보이는지.
+import {prepareC02CampaignLevel} from '../../assets/mode/c02-campaign.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -398,4 +399,87 @@ test('real stages: an average formation sees the fight and wins it; finals show 
     const r=runBossStage(content,L);assert.equal(r.outcome,'won','L'+L);assert.ok(r.acts>=2&&r.seconds>=10&&r.seconds<=60,JSON.stringify(r));
     if(r.boss.endsWith('-king'))assert.ok(r.combos>=1,JSON.stringify(r));
   }
+});
+
+function rematch(L,{troops=120,hp=20000,cycle=2}={}){
+  const level=structuredClone(prepareC02CampaignLevel(L));
+  for(const k of EMPTY)level[k]=[];
+  level.arenaZ=8;level.bossHp=hp;level.cycle=cycle;
+  return createCampaignSession({content,level,runId:'rematch',biome:level.mapId,bossGap:BOSS_GAP,start:troops,weapon:'rifle'});
+}
+
+test('2장 지역 보스는 같은 보스의 1장 전투와 다른 첫 기술과 대응 안내를 보여 준다',()=>{
+  for(const [L,tactic,label] of [[25,'escort','눈덩이'],[40,'swap','자리'],[55,'twin','두 통']]){
+    for(const cycle of [1,2]){
+      const s=rematch(L,{cycle});
+      for(let i=0;i<240&&!s.view().foes.length;i++)s.step({tx:0});
+      const v=s.view(),foes=v.foes;
+      assert.equal(v.boss.duel.tactic,cycle===2?tactic:undefined);
+      if(L===25){
+        const ball=foes.find(f=>f.def==='bfoe:snowball'),guards=foes.filter(f=>f.def==='bfoe:sentry');
+        assert.equal(guards.length,21);
+        if(cycle===2)assert.ok(ball.x===v.squad.x&&guards.every(f=>ball.z<f.z));
+        else assert.equal(ball,undefined);
+      }
+      if(L===55){
+        assert.equal(foes.length,cycle);
+        if(cycle===2)assert.ok(foes[0].z<foes[1].z&&Math.abs(foes[0].x-foes[1].x)>2.9);
+      }
+      if(cycle===2){
+        const screen=newCampaignDisplay(prepareC02CampaignLevel(L));syncCampaignView(screen,s);
+        assert.ok(bossHudModel(screen).some(x=>x.label.includes(label)));
+      }
+    }
+  }
+});
+
+test('뽀글이는 분신과 한 번만 자리를 바꾸고 추적 사격으로 빈틈을 열 수 있다',()=>{
+  let s=rematch(40),swaps=0,found=false;
+  const steer=arenaBot({react:.25});
+  for(let i=0;i<650&&!found;i++){
+    const v=s.view();s.step({tx:steer(v)});
+    const b=s.view().boss;
+    if(v.boss?.duel.tactic==='swap'&&b.duel.tactic==='swapped'){
+      swaps++;
+      assert.ok(Math.abs(v.boss.x-b.x)>2.9);
+      assert.ok(s.view().foes.some(f=>f.def==='bfoe:decoy'&&Math.abs(f.x-v.boss.x)<.1));
+      const cp=clone(s.checkpoint());
+      s=restoreCampaignSession({content,checkpoint:cp});
+      assert.equal(s.view().boss.duel.tactic,'swapped');
+      cp.battle.foes.boss.duel.split.swapped=1;
+      assert.throws(()=>restoreCampaignSession({content,checkpoint:cp}));
+    }
+    found=s.cues().some(c=>c.kind==='bossRest'&&c.why==='found');
+  }
+  assert.equal(swaps,1);assert.ok(found);
+});
+
+test('화르륵의 두 드럼통을 가까이서 깨면 각각 보스 체력이 줄어든다',()=>{
+  const s=rematch(55),steer=arenaBot({react:.25});
+  let hits=0;
+  for(let i=0;i<340;i++){
+    const v=s.view();s.step({tx:steer(v)});
+    if(s.cues().some(c=>c.kind==='bossRecoil')){
+      hits++;assert.ok(v.boss.hp-s.view().boss.hp>=1200);
+    }
+  }
+  assert.equal(hits,2);
+});
+
+test('빙수의 눈덩이는 보초보다 먼저 닿고 옆으로 피하면 병력을 잃지 않는다',()=>{
+  function incoming(dodge){
+    const s=rematch(25,{troops:40,hp:900000});
+    let seen=false,lost=0;
+    for(let i=0;i<450;i++){
+      const v=s.view(),ball=v.foes.find(f=>f.def==='bfoe:snowball');
+      if(!ball&&seen)break;
+      seen||=!!ball;
+      s.step({tx:dodge&&ball?4:0});
+      for(const c of s.cues())if(c.kind==='loss'&&c.cause==='foe')lost+=c.amount;
+    }
+    assert.ok(seen);
+    return lost;
+  }
+  assert.ok(incoming(false)>0);
+  assert.equal(incoming(true),0);
 });

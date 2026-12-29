@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 /** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -563,7 +563,15 @@ export function resolvePatterns(ctx) {
       payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz - d.depth - 1, foe: p.foe, count, spread: p.spread ?? 1,
         ...(p.size ? { body: { hp: sized(ctx, b, e.maxHp, p.size) / (ctx.encounterHpScale ?? 1), attack: ctx.def(p.foe).attack * b.duel.k } } : {}),
         ...(line ? { rows: line.rows ?? 1, dz: line.dz ?? 1, skip } : {}), role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
-      if (b.duel && p.rest) b.duel.wave = { pat: x.pat, at: ctx.st.clock.t };
+      if (b.duel && p.rest) {
+        b.duel.wave = { pat: x.pat, at: ctx.st.clock.t };
+        const escort = rematchFor(ctx.cfg.mode, p)?.escort;
+        if (escort) {
+          payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: ctx.st.squad.x, z: x.oz - d.depth - 1 - escort.lead,
+            foe: escort.foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label,
+            body: { hp: sized(ctx, b, e.maxHp, escort) / (ctx.encounterHpScale ?? 1), attack: ctx.def(escort.foe).attack * b.duel.k } });
+        }
+      }
       results.push({ pat: x.pat, ok: true });
       continue;
     }

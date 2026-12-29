@@ -278,6 +278,12 @@ export function mountRecovery(root){
 const PAT_SAME={coal:'throw',jab:'volley',double:'slam',drumroll:'slam',firespray:'slam'};
 /** Pattern role -> 9x9 icon name; roles without their own picture share a sibling's. */
 export const patIcon=k=>'pat_'+(Object.hasOwn(ICONS,'pat_'+k)?k:PAT_SAME[k]??'slam');
+const TACTICS={
+  escort:['snowball','눈덩이부터 깨라'],
+  swap:['split','본체가 자리를 바꾼다'],
+  swapped:['split','바뀐 본체를 쏴라'],
+  twin:['throw','두 통을 쏴서 터뜨려라'],
+};
 export function bossHudModel(s){
   const b=s?.boss;if(s?.phase!=='arena'||!b||b.dead||b.hp<=0)return [];
   const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
@@ -286,8 +292,9 @@ export function bossHudModel(s){
   if(b.rest>0)return [{key:'rest',label:'빈틈! '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
   if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'보스 멈춤',icon:'star',state:'stun'}];
   if(b.push)return [{key:'push',label:'밀어내라! '+Math.min(99,Math.floor(100*b.push.damage/Math.max(1e-9,b.push.need)))+'%',icon:'gun',state:'warn'}];
-  const act=b.act&&BOSS_PAT[b.act]?.do;
-  if(act)out.push({key:'act',label:act,icon:patIcon(b.act),state:'warn'});
+  const tactic=TACTICS[b.tactic];
+  const act=tactic?.[1]??(b.act&&BOSS_PAT[b.act]?.do);
+  if(act)out.push({key:'act',label:act,icon:patIcon(tactic?.[0]??b.act),state:'warn'});
   for(let i=0;i<roles.length;i++){
     if(act&&roles[i]===b.act)continue;
     const state=states[i];if(state==='idle')continue;
@@ -352,6 +359,7 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
     // Anchor is already in renderer CSS coordinates, including camera and shake.
     // A running act keeps the ground in front of the boss clear (walls, soldiers, drums): its hint sits above the damage numbers.
     const above=list[0].key==='act'&&Number.isFinite(anchor.top);
-    root.style.left=x+'px';root.style.top=(above?Math.max(HINT_TOP,anchor.top-HINT_RISE):anchor.y)+'px';
+    const fallback=s.boss.tactic&&list[0].key==='act'?HINT_TOP:anchor.y;
+    root.style.left=x+'px';root.style.top=(above?Math.max(HINT_TOP,anchor.top-HINT_RISE):fallback)+'px';
   };
 }
