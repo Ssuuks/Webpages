@@ -10,9 +10,10 @@ C02 무리: 1회차 길을 빌린 2회차 레벨의 빈 구간을 약한 적의 
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
-| `addHordes` | 공개 |  | 빈 구간마다 약한 적의 무리를 세운다 |
+| `addHordes` | 공개 |  | 게이트 앞마다 무리를 세운다 |
 | `clamp` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |
 | `dodgeBombs` | 공개 |  | 2장 길의 자폭 좀비: 사격을 피해 비켜 오다 마지막에 달려든다 |
+| `guardPosts` |  |  | Where the hordes stand: the end of each, and how far back it may reach |
 | `most` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |
 | `occupied` |  |  | Stretches no horde may stand on: gate rows with room to pick a cell, props and road hazards |
 | `q` |  |  | A horde is as wide as the squad can sweep (m, half width) and at most eight across |
@@ -26,3 +27,4 @@ C02 무리: 1회차 길을 빌린 2회차 레벨의 빈 구간을 약한 적의 
 | `HORDE_KINDS` | 공개 |  | What walks among the plain bodies: 'runners' = share of 질주병, 'lead' = a special at the head of the horde,… |
 | `HORDE_PACE` | 공개 |  | One rhythm per road tag |
 | `REGION_HORDES` | 공개 |  | 지역마다 선두와 함정을 함께 고른다 |
+| `REGION_MIX` | 공개 |  | What else walks in the crowd: a player who has finished chapter one has met them all, and its last stages… |

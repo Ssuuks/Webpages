@@ -121,7 +121,9 @@ const TRAP_EASE=.1,HARMLESS=new Set(['wind','fork']);
 /** From the first settlement on foes get harder by how they move, not by HP (user decision 2026-12-23): they walk faster toward the last
  *  stage and follow the squad sideways harder than the mode's default, and carry less HP for it. FOE_HP .72 → .65 on 2026-12-26: once
  *  산탄총 paid for the bodies it pierces, a weakly upgraded squad needed an easier road to clear with the gun that fits. */
-const FOE_PACE=.7,FOE_HP=.65,FOE_CROWD=1.5;
+const FOE_PACE=.7,FOE_HP=.65,FOE_CROWD=1.5,PURSUIT_END=1.5;
+/** How foes move on the last stage of chapter one. Chapter two goes on from here on every stage. */
+export const C01_END_MOVE=Object.freeze({pace:1+FOE_PACE,pursuit:PURSUIT_END,speed:10});
 const toughAt=L=>{const i=Math.max(1,TOUGH.findIndex(([l])=>L<=l)),[a,x]=TOUGH[i-1],[b,y]=TOUGH[i];return Math.round((x+(y-x)*(L-a)/(b-a))*(EASE[L]??1));};
 /** What bots did clearly better with on these roads. The other types showed no steady difference here, so their card advises nothing. */
 const FITS=Object.freeze({elite:Object.freeze({guns:['marksman'],ammo:[],heroes:[]})});
@@ -161,7 +163,7 @@ export function c01Map(L){
   // Every other plain stage opens with a choice of special units; the rest open with an ordinary row and keep them in cages.
   // L26 keeps the ordinary row: its cage shows the sniper for the first time.
   const units=story||L%2||L===26?[]:known('boxes',['medic','sniper','rocket'],L);
-  const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(1.5,1+.55*late):undefined;
+  const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(PURSUIT_END,1+.55*late):undefined;
   const [bossShare,bossAttack]=BOSS_FIT[L]??[1],kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid',bossBodies=kind==='mid'?MID_BODIES[worldOf(L)]:null;
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
   return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack:kind==='mid'?Math.round(bossAttack*MID_BLOW[worldOf(L)]):bossAttack}:{}),...(bossBodies?{bossBodies}:{}),units,ramp:true,...(BLUE_GATE[L]?{blue:BLUE_GATE[L]}:{}),pace,afterHalf:AFTER_HALF,...(pursuit===undefined?{}:{pursuit})},hard,line};

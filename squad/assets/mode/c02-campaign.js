@@ -1,4 +1,5 @@
 // C02 progress is never indexed by the donor stage's C01 L.
+import {C01_END_MOVE} from './c01-campaign.js';
 import {C02_REGIONS,C02_LEVELS,C02_FINAL_BOSS} from '../c02.js';
 export {C02_LEVELS};
 import {chapterStageCandidates} from './chapter-stages.js';
@@ -21,6 +22,12 @@ export function c02StageTag(L){
   return levelTagInfo(p.bossId==='bboss:'+p.mapId||donor==='super'?'hard':donor);
 }
 
+/** 2장은 1장 마지막 판의 걸음에서 시작해 끝까지 더 빨라진다(사용자 2026-12-29: "1.7배에서 시작해서 더 빠르거 해도 되겠다", "밸런싱 자체가 1장마지막보다 올라가야한다").
+ *  빌린 길은 1장 첫 판의 걸음이었다. 모든 종류에 같은 배수를 쓰고 판마다 따로 두지 않는다. 부대의 전진도 1장 끝과 같다. */
+const PACE_RISE=.5,onward=level=>{
+  const pace=C01_END_MOVE.pace+PACE_RISE*(level.L-1)/(C02_LEVELS-1);
+  return {...level,speed:Math.max(level.speed,C01_END_MOVE.speed),pursuit:C01_END_MOVE.pursuit,foes:level.foes.map(f=>f.spd>0?{...f,spd:Math.round(f.spd*pace*1000)/1000}:f)};
+};
 /** 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다. */
 export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const profile=c02StageAt(L);
@@ -30,11 +37,11 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const identity=shell=>({...shell,tag,params:{...shell.params,tag},L,cycle:2,mapId:profile.mapId,bossId:profile.bossId,stageId:profile.id,
     sourceLevel:profile.sourceLevel,battleProfile:profile});
   const typed=C02_MAP_TYPES[profile.id];
-  if(typed)return {...dodgeBombs(buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars,mix:typed.mix,pieces:typed.pieces}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{start:C02_START,bossSecs:typed.bossSecs,bossAttack:c02BossAttack(L,profile.bossId)})),
+  if(typed)return {...onward(dodgeBombs(buildMap(mapRecipe({preset:typed.type,seed:typed.seed,vars:typed.vars,mix:typed.mix,pieces:typed.pieces}),identity(structuredClone(prepareDonor(profile.sourceLevel,1))),{start:C02_START,bossSecs:typed.bossSecs,bossAttack:c02BossAttack(L,profile.bossId)}))),
     ...(typed.line?{mapLine:typed.line}:{}),...(typed.fits?{mapFits:typed.fits}:{})};
   // Apply only routes already suitable for the donor's legacy rules, before
   // reidentifying it. Never replay a C01 scope check against C02 progress.
   const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
   // Hordes come last: they fill what is still empty and never touch a gate, special or id above.
-  return dodgeBombs(addHordes(reuseC02Foes(tuneC02Stage(identity(donor))),{turn:L}));
+  return onward(dodgeBombs(addHordes(reuseC02Foes(tuneC02Stage(identity(donor))),{turn:L})));
 }

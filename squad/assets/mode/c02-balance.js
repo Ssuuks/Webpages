@@ -18,7 +18,7 @@ export const C02_GEAR=Object.freeze({start:20,fire:20}),C02_START=52;
 const across=(L,a,b)=>a+(b-a)*(L-1)/89;
 /** Road HP against the donor road, whose foes were fitted to 32 troops and fire 10. Less than the full rise in fire: the roads stay passable for a
  *  squad that has bought little, and the bosses ask for the upgrades. EASE: roads where one early row decided the run. */
-const ROAD_EASE=Object.freeze({29:.6,32:.5,38:.64,44:.75,46:.75,52:.52,62:.8,64:.7,68:.6,69:.85,75:.6,77:.6,79:.43,84:.85,85:.43,90:.7});
+const ROAD_EASE=Object.freeze({23:.68,29:.5,32:.5,38:.64,44:.62,46:.75,52:.52,62:.8,64:.7,68:.6,69:.85,75:.6,77:.6,79:.3,82:.5,84:.85,85:.43,90:.7});
 export const c02RoadHp=L=>across(L,1.2,1.5)*(ROAD_EASE[L]??1);
 /** Per stage: [troops in front of the boss that stars are counted from, boss HP multiplier]. Fitted by bots with that squad: gate-keepers 11-15 s,
  *  region bosses 19-25 s, the last parade 20 s. The only boss HP rule on top of the shared V3 road scale. */
@@ -45,19 +45,19 @@ const GUARDED=Object.freeze({line:'상자가 많지만, 상자로 가는 길마�
 // one type plus the few variables it needs: a seed, foe HP fitted by bots, a boss HP in seconds of fire, a crate where its quest asks for one,
 // and more, thinner bodies on the plain and the rough road (`crowd`: the HP of a wave stays, CD-BAL §3.27).
 export const C02_MAP_TYPES=Object.freeze({
-  'C02-P01:3':{type:'basic',seed:101,bossSecs:21,mix:{grunt:6,runner:2,shield:2,brute:1,spit:1,bomb:2},pieces:{traps:['mine','rock']},vars:{waves:8,traps:2,troops:190,tough:205,crowd:14}},
+  'C02-P01:3':{type:'basic',seed:101,bossSecs:21,mix:{grunt:6,runner:2,shield:2,brute:1,spit:1,bomb:2},pieces:{traps:['mine','rock']},vars:{waves:8,traps:2,troops:190,tough:165,crowd:14}},
   'C02-P01:4':{type:'rough',seed:101,bossSecs:19,mix:{grunt:7,runner:2,bomb:2},pieces:{traps:['rock','saw','mine','fire','roll']},vars:{waves:7,troops:190,tough:150,crowd:10}},
-  'C02-P01:7':{type:'swarm',seed:101,bossSecs:23,mix:{grunt:12,runner:6,split:2,bomb:1},pieces:{traps:['mine','wind']},vars:{waves:9,crowd:24,traps:2,troops:190,tough:240}},
-  'C02-P01:8':{type:'elite',seed:101,bossSecs:18,mix:{brute:4,shield:5,leap:1},pieces:{traps:['rock','mine']},vars:{waves:7,traps:2,troops:190,tough:270,boxes:1}},
-  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,mix:{cannon:17,spit:16,bomb:15},pieces:{traps:['saw','rock']},vars:{waves:8,traps:2,troops:230,tough:240,boxes:1}},
+  'C02-P01:7':{type:'swarm',seed:101,bossSecs:23,mix:{grunt:12,runner:6,split:2,bomb:1},pieces:{traps:['mine','wind']},vars:{waves:9,crowd:24,traps:2,troops:190,tough:130}},
+  'C02-P01:8':{type:'elite',seed:101,bossSecs:18,mix:{brute:4,shield:5,leap:1},pieces:{traps:['rock','mine']},vars:{waves:7,traps:2,troops:190,tough:215,boxes:1}},
+  'C02-P01:13':{type:'trick',seed:101,bossSecs:20,mix:{cannon:17,spit:16,bomb:15},pieces:{traps:['saw','rock']},vars:{waves:8,traps:2,troops:230,tough:175,boxes:1}},
   // 보급로: one per later region, 짤랑 joins after L63, so earlier stages cannot assume her. Stages whose quest is two crates, or free of road pieces.
-  'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,mix:{grunt:6,runner:2,ice:2,brute:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:300}},
-  'C02-P03:3':{type:'supply',seed:102,bossSecs:33.2,mix:{grunt:6,runner:1,split:2,mycelium:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:305}},
+  'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,mix:{grunt:6,runner:2,ice:2,brute:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:240}},
+  'C02-P03:3':{type:'supply',seed:102,bossSecs:33.2,mix:{grunt:6,runner:1,split:2,mycelium:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:245}},
   'C02-P04:8':{type:'supply',seed:103,bossSecs:30,mix:{grunt:6,runner:2,firez:1,brute:1},vars:{crowd:11,waves:7,traps:2,troops:190,tough:235}},
-  'C02-P05:4':{type:'supply',seed:108,bossSecs:33.6,mix:{grunt:6,runner:2,cart:1,bomb:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:340}},
+  'C02-P05:4':{type:'supply',seed:108,bossSecs:33.6,mix:{grunt:6,runner:2,cart:1,bomb:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:250}},
   // The later three guard their crates: 이슬 opens the way, 짤랑 turns the crates into troops.
   'C02-P05:11':{type:'supply',seed:119,bossSecs:30.5,...GUARDED,mix:{grunt:6,runner:2,cart:1,shield:1},vars:{crowd:9,troops:190,tough:220,guard:5}},
-  'C02-P06:8':{type:'supply',seed:112,bossSecs:25.6,...GUARDED,mix:{grunt:6,runner:2,brute:1,split:1},vars:{crowd:7,troops:190,tough:230,guard:5}},
+  'C02-P06:8':{type:'supply',seed:112,bossSecs:25.6,...GUARDED,mix:{grunt:6,runner:2,brute:1,split:1},vars:{crowd:7,troops:190,tough:190,guard:5}},
   'C02-P06:13':{type:'supply',seed:111,bossSecs:22,...GUARDED,mix:{grunt:6,runner:2,leap:1,shield:1},vars:{crowd:10,troops:190,tough:190,guard:5}},
 });
 

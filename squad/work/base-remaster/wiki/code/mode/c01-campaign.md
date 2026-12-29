@@ -25,6 +25,7 @@ Chapter one roads
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
+| `C01_END_MOVE` | 공개 |  | How foes move on the last stage of chapter one |
 | `C01_FIRST` | 공개 |  | First stage of each foe, trap, wall, box and gate row |
 | `C01_SCENES` | 공개 |  | Story stages: the type and what stands on the road |
 | `C01_TROOPS` | 공개 |  | Troops at the boss for a run that takes the better gates: rises on every stage and stays under a thousand |

@@ -35,7 +35,9 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
     if(!c02BalanceIds.includes(profile.id)&&!C02_MAP_TYPES[profile.id]){
       // APPROVED-DIFF (2026-12-26, full balance): C02 is fitted to the squad its open upgrades allow, so road foes carry one HP curve. Bodies, places and kinds stay the donor's.
       const hard=x=>Math.max(1,Math.round(x*c02RoadHp(L)));
-      const own=donor.foes.map(f=>({...f,hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})}));
+      // APPROVED-DIFF 2026-12-29 (user: 2장은 1장 끝 속도에서 이어진다): every kind walks by the chapter's one pace; nothing else changes.
+      const spd=v=>v>0?Math.round(v*(1.7+.5*(L-1)/89)*1000)/1000:v;
+      const own=donor.foes.map(f=>({...f,spd:spd(f.spd),hp:hard(f.hp),...(Number.isFinite(f.max)?{max:hard(f.max)}:{})}));
       const scaled=own;
       // APPROVED-DIFF 2026-12-28 (user: 적 병력을 늘려 쓸어버리는 쾌감, CD-BAL §3.27): hordes are added behind the donor's ids, and its plain walkers keep 60% of their HP. APPROVED-DIFF 2026-12-28 (user): 추격전 is gone.
       const thin=f=>f.z<level.arenaZ&&!f.elite&&!f.as&&(f.kind==='grunt'||f.kind==='runner')?{...f,hp:Math.max(1,Math.round(f.hp*600)/1000),max:Math.max(1,Math.round(f.max*600)/1000)}:f;
@@ -44,7 +46,7 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       else{
         for(const id of changedIds){
           const original=scaled.find(f=>f.id===id),replacement=level.foes.find(f=>f.id===id);
-          assert.equal(replacement.elite,plan.to);assert.equal(replacement.spd,plan.speed);
+          assert.equal(replacement.elite,plan.to);assert.equal(replacement.spd,spd(plan.speed));
           assert.equal(replacement.hp,original.hp);assert.equal(replacement.max,original.max);
         }
         assert.deepEqual(kept.filter(f=>!changedIds.has(f.id)),scaled.filter(f=>!changedIds.has(f.id)).map(thin));
@@ -193,7 +195,7 @@ test('old cycle2 L60 never substitutes the parade skin on a reordered C02 stage'
 test('P02 frost subject is an actual BR roadside foe in the donor\'s place, not a C01 change',async()=>{
   const base=mainStoryLevel(prepareLevel(21,1)), frost=prepareC02CampaignLevel(20);
   assert.equal(base.foes.find(f=>f.id===4).elite,'toxic');
-  assert.deepEqual(frost.foes.filter(f=>f.id<base.nextId).map(({hp,max,as,...f})=>f),base.foes.map(({hp,max,...f})=>f.id===4?{...f,elite:'ice'}:f));
+  assert.deepEqual(frost.foes.filter(f=>f.id<base.nextId).map(({hp,max,as,spd,...f})=>f),base.foes.map(({hp,max,spd,...f})=>f.id===4?{...f,elite:'ice'}:f));
   const content=await createProductBattleContent();
   const {stage}=projectCampaignStage(content,frost);
   assert.ok(stage.foes.some(f=>f.def==='bfoe:ice'&&f.z<stage.arenaZ));
