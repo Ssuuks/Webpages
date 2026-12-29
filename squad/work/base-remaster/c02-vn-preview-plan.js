@@ -447,7 +447,7 @@ export const C02_VN_PLAN = {
       f('**주민 명부로 넘어가기 전.**','뭉치와 나란히 출구를 나섰다. 밖에서 동료들이 기다리고 있었다. 뭉치 품에는 곰곰이 탈 머리뿐이었다. 아무도 묻지 않았다.','narr',null,{beats:{0:show(),1:show('penguin:serious','bori:serious'),2:show('mungchi:sad'),3:show('penguin:sad','bori:sad')}}),
       f('**주민 명부로 넘어가기 전.**',1,'penguin',null,show('penguin:serious','bori:sad')), f('**주민 명부로 넘어가기 전.**',2,'bori',null,show('penguin:serious','bori:sad')),
       f('**주민 명부로 넘어가기 전.**',3,'fox',null,close('upper','fox:happy')),
-      f('7. 고갯마을.','추모비를 광장으로 옮겼다.','narr','town-memorial',{cue:fx(fade)}),
+      f('7. 고갯마을.','추모비를 광장으로 옮겼다.','narr','town-square',{cue:fx(fade)}),
       f('7. 고갯마을.',0,'sprite','town-square',close('upper','sprite:happy')), f('7. 고갯마을.','쪽지가 실종 보고서를 꺼냈다.','narr','town-square',show('cat')),
       f('7. 고갯마을.',1,'cat','town-square',close('upper','cat:happy')), f('7. 고갯마을.','주민 명부에 내 이름이 적혔다.','narr','town-square',show()),
       f('9. 화면 글 ',0,'narr','black'),
