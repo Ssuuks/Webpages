@@ -48,7 +48,7 @@ function fieldTelegraphs(st, ctxDef) {
     if (!m) continue;
     const d = ctxDef(f.def);
     if (m.k === 'charge' && m.ph === 'warn') out.push({ source: 'foe', kind: 'charge', x: m.x, z: m.z, ox: m.x, oz: m.z, dx: m.dx, dz: m.dz, at: m.at, shape: 'line', length: d.move.length });
-    else if (m.k === 'leap') out.push({ source: 'foe', kind: 'leap', x: m.x, z: m.z, ox: m.x, oz: m.z, at: m.at, ability: d.move.ability, shape: 'marker' });
+    else if (m.k === 'leap' || (m.k === 'burrow' && Number.isFinite(m.z))) out.push({ source: 'foe', kind: m.k, x: m.x, z: m.z, ox: m.x, oz: m.z, at: m.at, ability: d.move.ability, shape: 'marker' });
   }
   for (const p of st.field.props) if (p.trig) out.push({ source: 'hazard', kind: 'trigger', x: p.trig.x, z: p.trig.z, ox: p.trig.x, oz: p.trig.z, at: p.trig.at, ability: ctxDef(p.def).trigger.ability });
   return out;

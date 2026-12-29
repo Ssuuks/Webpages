@@ -68,7 +68,7 @@ export function createRaidSession({content,level,screen,runId,biome,bossGap,armo
   const {stage,rewards}=projectCampaignStage(content,source);
   if(front)delete stage.arenaZ;
   stage.window.ahead=productRequiredAhead(content,stage,{facilityMaxZ:Math.max(0,...facilities.map(f=>f.z))});
-  const boss=midBossOf(biome)??'bboss:'+biome, arena={kind:'enterArena',boss,dz:bossGap,hp:screen.bossHp,speed:level.params.bossWalk};
+  const boss=midBossOf(biome)??'bboss:'+biome, arena={kind:'enterArena',boss,dz:bossGap,hp:screen.bossHp,speed:level.params.bossWalk,...(front?.blow?{attack:front.blow}:{})};
   content.battle.require('bboss',boss);
   const start=screen.squad.n, hero=screen.hero?'bhero:'+screen.hero.id:undefined;
   const specials=screen.squad.sp.map(f=>'bspecial:'+f.k);

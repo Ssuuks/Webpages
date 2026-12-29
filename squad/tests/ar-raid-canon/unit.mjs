@@ -7,6 +7,7 @@ import { RAID_LINES, WHO, raidLine } from '../../assets/story.js';
 import { DEF, FACS } from '../../assets/defense.js';
 import { defaults } from '../../assets/store.js';
 import { raidInfo, CLASSES } from '../../assets/guard.js';
+import { wallResultText } from '../../assets/raidview.js';
 import { midBossLabel, midBossOf } from '../../assets/c1.js';
 import { BIOMES } from '../../assets/roster.js';
 
@@ -68,4 +69,11 @@ test('방어 해금 안내는 실제 시점과 표준 용어를 따른다',async
  // 감시탑은 무료로 지어져 나오므로 '지을 수 있어요' 묶음에 넣지 않는다.
  assert.ok(!MAJOR_UNLOCKS.find(x=>x.id==='watchtower').facility);
  for(const p of ['assets/raidview.js','assets/defense.js'])assert.doesNotMatch(shipped(p),/승리 후|방어 후/,p);
+});
+
+test('바리케이드 결과는 막은 병력 수 대신 실제로 소모된 내구도를 보여 준다',()=>{
+ assert.equal(wallResultText(118), '길 막음 · 내구도 118 소모');
+ assert.equal(wallResultText(0), '길 막음 기록 없음');
+ assert.match(shipped('assets/raidview.js'), /wallResultText\(c\.saved\)/);
+ assert.match(shipped('assets/raidview.js'), /f\.id === 'barricade' \? wallResultText\(f\.absorbed\)/);
 });

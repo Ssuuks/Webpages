@@ -3,7 +3,7 @@
 // Order of first appearance and the story scenes follow lore/SCENARIO.md (C1-P01 ~ P06, "첫 적·기믹 안내").
 import {C1_LEVELS,P01_END,worldOf,isWorldEnd,isC1NamedEncounter} from '../c1.js';
 import {expectAt,stageTag,prepareLevel} from '../core.js';
-import {buildMap,mapRecipe,seeded,sendChasers} from './map-types.js';
+import {buildMap,mapRecipe,seeded} from './map-types.js';
 
 /** Troops at the boss for a run that takes the better gates: rises on every stage and stays under a thousand. */
 export const C01_TROOPS=Object.freeze({first:40,last:800});
@@ -108,7 +108,7 @@ const BOSS_FIT=Object.freeze({5:[1.09,12],40:[2],55:[1.484],20:[1.1],
   16:[1.93,23], 17:[1.654,21.4], 18:[1.232,20], 19:[1.71,16], 21:[1.15,28], 22:[1.062,36], 23:[1.701,22.9], 24:[1.67,23], 25:[1.2], 26:[1.75,13.6], 27:[1.08,30.6], 28:[2.36,22], 29:[1.597,21], 30:[1.09],
   31:[2.23,15.3], 32:[2.01,18], 33:[1.793,15.3], 34:[2.33,27], 35:[1.38], 36:[3.25,36], 37:[2.2,25], 38:[4.77,31.5], 39:[2.661,25], 41:[3.54,26.2], 42:[4.75,28.8], 43:[2.99,33], 44:[3.472,27.5],
   45:[2.145,14.1], 46:[5.018,33.6], 47:[2.8,30], 48:[3.53,27.5], 49:[3.714,31.2], 50:[2.392,16], 51:[3.08,27.5], 52:[3.52,27.5], 53:[4.38,32.5], 54:[5.7,33.6], 56:[1.68,19.7], 57:[1.5,16],
-  58:[1.5,21.2], 59:[1,16], 61:[1.575,23.3], 62:[1.6,19], 63:[1,16], 64:[1.68,18.6], 65:[1.48], 66:[1.62,22], 67:[1,16], 68:[1.6,17], 69:[1.5,24.6], 70:[2.134,13.1],
+  58:[1.5,21.6], 59:[1,16], 61:[1.575,23.3], 62:[1.6,19], 63:[1,16], 64:[1.68,18.6], 65:[1.48], 66:[1.62,22], 67:[1,16], 68:[1.6,17], 69:[1.5,24.6], 70:[2.134,13.1],
   71:[.8], 72:[1.54,19.7], 73:[1.5,20.9], 74:[1.512,23.3], 76:[2.96,25], 77:[2.6,25], 78:[3.35,25], 79:[2.17,25], 81:[2.4,25], 82:[3.548,28.6], 83:[2.7,25], 84:[2.805,27.3],
   85:[1.23], 86:[2.979,21.2], 87:[2.15,26.4], 88:[2.96,31.3], 89:[2.506,24.2], 90:[3.262,22.1], 91:[.85], 92:[2.9,27], 93:[2.8,24.8], 94:[3.418,28.5], 95:[1.05], 96:[2.92,46], 97:[3.2184,33.6], 98:[3.15,28.1],
   99:[3.132,30], 101:[2.16,36.3], 102:[3.3,30], 103:[1.982,34.5], 104:[3.337,38.2], 105:[3.29,24], 106:[1.165], 107:[2.3,25], 108:[3.42,31.6], 109:[3.622,29.7], 110:[1.04], 111:[2.106,37.2], 112:[4.51,29.4], 113:[4.125,28],
@@ -121,7 +121,9 @@ const TRAP_EASE=.1,HARMLESS=new Set(['wind','fork']);
 /** From the first settlement on foes get harder by how they move, not by HP (user decision 2026-12-23): they walk faster toward the last
  *  stage and follow the squad sideways harder than the mode's default, and carry less HP for it. FOE_HP .72 → .65 on 2026-12-26: once
  *  산탄총 paid for the bodies it pierces, a weakly upgraded squad needed an easier road to clear with the gun that fits. */
-const FOE_PACE=.7,FOE_HP=.65,FOE_CROWD=1.5;
+const FOE_PACE=.7,FOE_HP=.65,FOE_CROWD=1.5,PURSUIT_END=1.5;
+/** How foes move on the last stage of chapter one. Chapter two goes on from here on every stage. */
+export const C01_END_MOVE=Object.freeze({pace:1+FOE_PACE,pursuit:PURSUIT_END,speed:10});
 const toughAt=L=>{const i=Math.max(1,TOUGH.findIndex(([l])=>L<=l)),[a,x]=TOUGH[i-1],[b,y]=TOUGH[i];return Math.round((x+(y-x)*(L-a)/(b-a))*(EASE[L]??1));};
 /** What bots did clearly better with on these roads. The other types showed no steady difference here, so their card advises nothing. */
 const FITS=Object.freeze({elite:Object.freeze({guns:['marksman'],ammo:[],heroes:[]})});
@@ -129,8 +131,6 @@ const NO_FITS=Object.freeze({guns:[],ammo:[],heroes:[]});
 /** One wrong ÷2 in the first half of the gates must hurt, not end the run: the two waves behind it carry this share of their HP. Before,
  *  every growth lost there within six seconds on nine stages that open with ÷2 (17 23 41 55 69 83 90 97 111). */
 const AFTER_HALF=Object.freeze([.4,.7]);
-/** 추격전: stages where a few 질주 좀비 run ahead of their waves (map-types.js CHASE). Chosen where bots showed a clear winner. */
-const CHASED=new Set([62,73,82,108]);
 /** Help after three defeats, as a share of the usual departure; core supportFor adds what the player's own formation lacks. */
 const HELP=.5;
 const known=(kind,list,L)=>list.filter(k=>C01_FIRST[kind][k]<=L);
@@ -163,7 +163,7 @@ export function c01Map(L){
   // Every other plain stage opens with a choice of special units; the rest open with an ordinary row and keep them in cages.
   // L26 keeps the ordinary row: its cage shows the sniper for the first time.
   const units=story||L%2||L===26?[]:known('boxes',['medic','sniper','rocket'],L);
-  const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(1.5,1+.55*late):undefined;
+  const late=L>P01_END?(L-P01_END)/(C1_LEVELS-P01_END):0,pace=1+FOE_PACE*late,pursuit=late?Math.min(PURSUIT_END,1+.55*late):undefined;
   const [bossShare,bossAttack]=BOSS_FIT[L]??[1],kind=isWorldEnd(L)?'king':isC1NamedEncounter(L)?'named':'mid',bossBodies=kind==='mid'?MID_BODIES[worldOf(L)]:null;
   const line=story?.line??(vars.traps?'':vars.walls?'여러 적과 벽이 섞인 보통 길':'적을 헤치고 달리는 보통 길');
   return {recipe:mapRecipe({preset:type,vars,mix,pieces,seed:L*101}),options:{start:12+2*c01Growth(L).start,bossSecs:BOSS_SECS[kind][worldOf(L)]*bossShare,...(bossAttack?{bossAttack:kind==='mid'?Math.round(bossAttack*MID_BLOW[worldOf(L)]):bossAttack}:{}),...(bossBodies?{bossBodies}:{}),units,ramp:true,...(BLUE_GATE[L]?{blue:BLUE_GATE[L]}:{}),pace,afterHalf:AFTER_HALF,...(pursuit===undefined?{}:{pursuit})},hard,line};
@@ -173,6 +173,5 @@ export function prepareC01CampaignLevel(L,{prepareShell=prepareLevel}={}){
   const {recipe,options,line}=c01Map(L);
   // The shell's troop notes describe the older road: arrival and the help offered after three defeats follow this one.
   const shell=prepareShell(L,1),{tag}=stageTag(L,1);
-  const made={...buildMap(recipe,{...shell,tag,params:{...shell.params,tag}},options),arrive:recipe.vars.troops,helpStart:Math.round(options.start*HELP),mapFits:FITS[recipe.preset]??NO_FITS,...(line?{mapLine:line}:{})};
-  return CHASED.has(L)?sendChasers(made):made;
+  return {...buildMap(recipe,{...shell,tag,params:{...shell.params,tag}},options),arrive:recipe.vars.troops,helpStart:Math.round(options.start*HELP),mapFits:FITS[recipe.preset]??NO_FITS,...(line?{mapLine:line}:{})};
 }

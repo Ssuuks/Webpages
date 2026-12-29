@@ -8,12 +8,15 @@
 import { pickTarget, targetMetadata, inTargetRange } from './targeting.js';
 import { finiteProduct } from './content.js';
 import { recoverable } from './squad.js';
+import { DT } from '../kernel/contracts.js';
 
 /** Level scales (legacy facilities.js): durability 1 + 0.3(lv - 1); attack / heal amount 1 + 0.25(lv - 1). */
 export const durScale = lv => 1 + 0.3 * (lv - 1);
 /** 방어시설 레벨에 따른 위력 배수(레벨마다 +25%). */
 export const powerScale = lv => 1 + 0.25 * (lv - 1);
 export const MAX_FAC_LEVEL = 10;
+/** A boss this near (m) breaks a barricade, and one is not put up again in its way. */
+const WALL_BOSS = 2;
 const kindOf = d => d.behavior?.kind ?? 'attack';
 
 /** 방어전 시설 목록과 표적 표시의 빈 상태를 만든다. */
@@ -127,7 +130,10 @@ export function restoreTick(ctx, gain) {
   for (const f of rf.list) {
     const d = ctx.def(f.def);
     if (f.state === 'BROKEN' && d.behavior?.rebuild !== undefined && !sq.wiped && t + 1e-9 >= f.next) {
+      const boss = ctx.st.foes.boss, at = boss && !boss.down ? ctx.l2.body(boss.l2, true) : null;
+      if (at?.alive && at.z <= f.z + WALL_BOSS + 1) continue;
       f.state = 'READY'; f.dur = f.durMax; f.broke = null; f.next = null; f.c.acts++;
+      if (f.wear !== undefined) f.wear = 0;  // a fresh barricade has no accumulated fractional wear
       out.push({ kind: 'facilityRebuild', index: rf.list.indexOf(f) });
       continue;
     }
@@ -153,8 +159,9 @@ export function restoreTick(ctx, gain) {
  *  still takes k'. Arithmetic on BD state plus the break removal. */
 export function absorbLoss(ctx, unit, k) {
   if (!unit.contact || !(k > 0)) return k;
-  const list = ctx.st.raidFac.list, again = f => ctx.def(f.def).behavior?.rebuild !== undefined;
-  for (const f of [...list.filter(again), ...list.filter(f => !again(f))]) {
+  const list = ctx.st.raidFac.list, stands = !!ctx.cfg.mode.breach, // a wall across the road holds foes off instead (tearWall)
+    again = f => ctx.def(f.def).behavior?.rebuild !== undefined;
+  if (!stands) for (const f of [...list.filter(again), ...list.filter(f => !again(f))]) {
     if (k <= 0) break;
     if (f.state !== 'READY' || kindOf(ctx.def(f.def)) !== 'barricade' || f.dur <= 0) continue;
     const take = Math.min(k, f.dur);
@@ -176,6 +183,24 @@ export function absorbLoss(ctx, unit, k) {
     }
   }
   return Math.max(0, k);
+}
+/** Defence line battles: READY barricades stand across the road, and a foe that walks up to one stops there and tears at it. */
+export const roadWalls = ctx => ctx.cfg.mode.breach ? ctx.st.raidFac.list.filter(f => f.state === 'READY' && f.dur > 0 && kindOf(ctx.def(f.def)) === 'barricade') : [];
+/** One tick of the foes at a barricade: `power` = their attack a second. The part below one point waits in `wear`. */
+export function tearWall(ctx, f, power, x) {
+  if (f.state !== 'READY' || !(power > 0)) return;
+  const wear = (f.wear ?? 0) + power * DT, whole = Math.floor(wear + 1e-9), take = Math.min(f.dur, whole);
+  // The epsilon prevents a missed whole point, but must never create a negative remainder.
+  f.wear = Math.max(0, wear - whole);
+  if (!take) return;
+  f.dur -= take; f.c.absorbed += take;
+  ctx.cue({ kind: 'facilityAbsorb', index: ctx.st.raidFac.list.indexOf(f), n: take, x });
+  if (f.dur <= 0) breakFac(ctx, f, 'absorb');
+}
+/** A boss walks through a barricade. */
+export function bossAtWalls(ctx) {
+  const b = ctx.st.foes.boss, e = b && !b.down ? ctx.l2.body(b.l2, true) : null;
+  if (e?.alive) for (const f of roadWalls(ctx)) if (e.z <= f.z + WALL_BOSS) breakFac(ctx, f, 'boss');
 }
 /** Damage credit of a facility source (registry record of the damage event's source). */
 export function credit(ctx, rec, amount) {

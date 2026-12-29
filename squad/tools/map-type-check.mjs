@@ -10,12 +10,15 @@ import {prepareC02CampaignLevel} from '../assets/mode/c02-campaign.js';
 import {prepareC01CampaignLevel} from '../assets/mode/c01-campaign.js';
 import {biomeOf} from '../assets/roster.js';
 import {arenaBot} from './boss-duel-check.mjs';
+import {WIND_LEAN} from '../assets/battle/squad.js';
 
 const WALLS=new Set(['bprop:wall','bprop:door','bprop:shutter']);
 const near=(list,z,range)=>(list??[]).filter(o=>o.z>z-1&&o.z-z<range);
 /** Road steering four times a second: better gate, thin wall, around traps, otherwise in front of the nearest foes. */
 export function roadX(level,view,pick){
-  const q=view.squad,row=level.rows.find(r=>r.z>=q.z&&r.z-q.z<17);
+  // Where the finger is: a cross wind holds the squad downwind of it, and a player leans back by what the arrows show.
+  const wind=(level.winds??[]).reduce((s,w)=>s+(view.squad.z>=w.z&&view.squad.z<=w.z+w.len?w.v:0),0),lean=wind*(WIND_LEAN+1/12);
+  const q={z:view.squad.z,x:view.squad.x},row=level.rows.find(r=>r.z>=q.z&&r.z-q.z<17);
   const props=view.field.props,walls=near(props.filter(p=>WALLS.has(p.def)),q.z,30).filter(p=>p.z>q.z),saws=near(props.filter(p=>p.def==='bprop:saw'),q.z,11);
   const mines=near(level.mines,q.z,16),rocks=near(level.rocks,q.z,9),fires=near(level.fires,q.z,14),drums=near(props.filter(p=>p.def==='bprop:drum'||p.def==='bprop:roll'),q.z,10),crates=near(props.filter(p=>p.def==='bprop:reward-crate'),q.z,24),foes=near(view.foes,q.z,26).sort((a,b)=>a.z-b.z).slice(0,10);
   const worth=(c,x)=>c.op==='unit'?(c.k===pick?30:0):(c.op==='mul'?view.n*(c.v-1):c.op==='div'?-view.n*(1-1/c.v):c.v)*.6-(Math.min(x-c.x0,c.x1-x)<.5?4:0);
@@ -35,7 +38,7 @@ export function roadX(level,view,pick){
     else score+=1.5*foes.reduce((n,f)=>n+Math.max(0,1.6-Math.abs(f.x-x))/(1+(f.z-foes[0].z)*.25),0);
     if(score>top){top=score;best=x;}
   }
-  return best;
+  return best-lean;
 }
 /** hold = stand at this x from the arena on with automatic skills only: a boss must beat that. null = dodge like a person. */
 export function playStage(content,L,{hero,unit,weapon='rifle',ammo,start=52,fire=20,heroLv=7,supports=[],seed=1,chapter=2,hold=null,hpMul=1,level=chapter===1?prepareC01CampaignLevel(L):prepareC02CampaignLevel(L)}){

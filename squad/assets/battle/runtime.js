@@ -256,6 +256,7 @@ function admitConfig(c, content) {
     bad('config.mode.growthV3', 'chapter 1–2 campaign or endless with fixed stage reference required');
   if (m.spitLead !== undefined && (m.spitLead!==true || !['campaign','endless'].includes(m.kind)))
     bad('config.mode.spitLead','new campaign and endless only');
+  if (m.gateClear !== undefined && (m.gateClear!==true || m.kind!=='campaign')) bad('config.mode.gateClear','campaign only');
   if (m.growthV3 !== undefined && l.hero) {
     const kit = kitForMode(defOf(content,l.hero,'bhero'),l.kitMode);
     if (!kit.basic || kitActions(kit).some(a => a.kind === 'l2Activate' && a.ability === kit.basic.ability))
@@ -505,9 +506,10 @@ function runtime(cfg, content, st0, l20, ports) {
         if (fp && fp.lossUnit === 'own') { key = 'a:' + ev.act; pol = fp; polAb = ev.ab; }
         else { pol = rp; polAb = rootAb; key = (rp?.lossUnit === 'activation') ? 'r:' + ev.root : ev.hitId !== null ? 'h:' + ev.hitId : 'a:' + ev.act; }
       }
-      if (pol?.share) key = 'p:' + polAb;
+      const once = pol?.share && !pol.each;
+      if (once) key = 'p:' + polAb;
       const u = units.get(key);
-      if (u) u.amount = pol?.share ? Math.max(u.amount, ev.amount) : u.amount + ev.amount;
+      if (u) u.amount = once ? Math.max(u.amount, ev.amount) : u.amount + ev.amount;
       else units.set(key, { ...(pol?.share ? { share: pol.share } : {}), unitKey: key, amount: ev.amount, cause: pol?.cause ?? 'foe', threat: pol?.threat ?? 'normal', role: roles[i].role, contact: content.contacts.includes(polAb),
         x: S.l2.body(ev.src)?.x ?? sq.x });
     });
@@ -655,7 +657,7 @@ function runtime(cfg, content, st0, l20, ports) {
     // R2 squad: move (pads scale the forward speed; a held defence front stops it), wind and dividers (BF), R once per
     // tick, shape only when it changes (S1), companions follow.
     const fwd = c.phase === 'arena' || st.mode.front?.hold ? 0 : ctx.stage.speed * BF.forwardMul(ctx);
-    BS.moveSquad(sq, input, fwd, BE.bossGroundSpeed(ctx));
+    BS.moveSquad(sq, input, fwd, BE.bossGroundSpeed(ctx), BF.windAt(ctx, sq.z));
     for (const k of BF.constrainSquad(ctx, prevX)) cues.push(k);
     if (fwd > 0 && sq.z > st.growth.highZ) st.growth.highZ = sq.z;
     const R = BS.radiusOf(sq.n), shape = BS.shapeOf(R);
@@ -725,9 +727,11 @@ function runtime(cfg, content, st0, l20, ports) {
     followups.push(...BF.moveProps(ctx));
     // R4 foes: window, move, boss phase/telegraphs, contact detection (BE + BF).
     BE.spawnWindow(ctx);
-    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.pursuit ?? 1)) cues.push(k);
+    const forwardSpeed = cfg.mode.spitLead ? Math.max(0, (sq.z - prevZ) / DT) : 0;
+    for (const k of BE.moveFoes(ctx, z => BF.windAt(ctx, z), cfg.mode.pursuit ?? 1, forwardSpeed, BD.roadWalls(ctx), (f, power, x) => BD.tearWall(ctx, f, power, x))) cues.push(k);
     for (const f of BE.drainers(ctx)) BF.drainNear(ctx, f.x, f.z, f.reach, f.frac);
     const bossContact = BE.bossUpdate(ctx);
+    if (cfg.mode.breach) BD.bossAtWalls(ctx);
     const contacts = [...BE.detectContacts(ctx, R), ...BF.detectContacts(ctx, R), ...(bossContact ? [bossContact] : [])];
     // R5 domain timers and periodic recovery (§7.1: pool -> N, never after a wipe), then queues only (role slots,
     // targets); no resource spent.
@@ -1351,6 +1355,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const d = defOf(content, f.def, 'bfacility'), k = d.behavior?.kind ?? 'attack';
       need(['READY', 'INACTIVE', 'BROKEN'].includes(f.state), 'raidFac.state', 'state');
       int(f.durMax, 0, Number.MAX_SAFE_INTEGER, 'raidFac.durMax'); int(f.dur, 0, f.durMax, 'raidFac.dur');
+      need(f.wear === undefined || Number.isFinite(f.wear) && f.wear >= 0 && f.wear < 1, 'raidFac.wear', 'part of a point');
       need((f.durMax > 0) === !!d.dur, 'raidFac.durMax', 'durability iff the facility has dur');
       need(f.state !== 'BROKEN' || (f.dur === 0 && f.broke && Number.isFinite(f.broke.t)), 'raidFac.broke', 'broken record');
       need(f.state === 'BROKEN' || f.broke === null, 'raidFac.broke', 'broke only when BROKEN');
@@ -1370,6 +1375,7 @@ function runtime(cfg, content, st0, l20, ports) {
       const d = defOf(content, f.def, 'bfoe'), m = f.mv;
       need(typeof f.used === 'boolean' && (f.ev === null) === !d.evade, 'foes.active', 'movement record');
       need(m === null || (f.used && ['charge', 'leap', 'burrow'].includes(m.k) && m.k === d.move?.kind && Number.isFinite(m.at)), 'foes.active.mv', 'movement act');
+      if (m?.k === 'burrow' && ('x' in m || 'z' in m)) need(Number.isFinite(m.x)&&Number.isFinite(m.z),'foes.active.mv','fixed emergence point');
       if (m?.k === 'burrow') need(l2.entity(f.l2).defense === 'building', 'foes.active.mv', 'burrowed foe is S8 building');
       BE.verifyFoeExtras(need, ctx, f, l2.entity(f.l2), d);
     }

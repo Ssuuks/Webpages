@@ -121,7 +121,7 @@ export const MAJOR_UNLOCKS = Object.freeze([
   {id:'watchtower',cycle:1,L:FACILITY_UNLOCK.tower-1,icon:'gear',name:'감시탑',text:'자동 방어를 할 수 있어요',label:'시설 보기',opens:'guard',panel:'facs'},
   featureRow('sniper','저격조','밤 행렬을 막을 때 저격수가 함께 나가요','c1_unlock_sniper',false),
   featureRow('heavy','중화기조','밤 행렬을 막을 때 로켓병이 함께 나가요','c1p02_town_crater',false),
-  featureRow('engineer','공병조','길에 바리케이드를 세워 앞의 손실을 먼저 받아요','c1_unlock_engineer',false),
+  featureRow('engineer','공병조','바리케이드로 길을 막고, 부서지면 다시 세워요','c1_unlock_engineer',false),
   featureRow('medic','의무조','밤 행렬을 막을 때 의무병이 전투 손실을 되살려요','c1_unlock_medic',false),
   featureRow('scout','정찰조','무엇이 오는지 미리 알리고 조명탄으로 보스를 약하게 해요','c1_unlock_scout',false),
   featureRow('bell','종탑','행렬을 막다 위험해지면 예비 병력이 돌아와요','c1p02_town_bell',true),

@@ -18,3 +18,4 @@ G03 selection and fixed-front admission; shared deterministic generation is supp
 | `selectRaidMix` | 공개 |  | 방어전 단계에 섞여 나오는 적 무리 종류 |
 | `selectRaidPlan` | 공개 |  | 무리 종류에 맞춰 적 물결의 차례를 정한다 |
 | `selectRaidRow` | 공개 |  | 회차 · 단계에 맞는 방어전 기준 병력과 장비(표에 없으면 가까운 회차에서 늘려 잡는다) |
+| `spreadBodies` | 공개 |  | 보통 적 하나를 crowd명의 약한 무리 좀비로 나눈다 |

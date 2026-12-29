@@ -29,6 +29,8 @@ const REGION = ['모래 고개', '얼음 언덕', '공사장', '버섯 숲', '�
 const NEXT_SLOT = { 2: '1장 엔딩', 3: '한 장 모든 레벨 별 3개', 4: '2장 엔딩' };
 const REC = { p: '완벽(한 명도 안 잃음)', a: '아슬아슬', f: '보스 빨리' };
 const fmt = (n) => n.toLocaleString('ko');
+// Barricades now lose durability against walking enemies, not absorbed soldiers.
+export const wallResultText = (wear) => wear > 0 ? `길 막음 · 내구도 ${fmt(wear)} 소모` : '길 막음 기록 없음';
 const price = (coin, parts) => [coin ? `${fmt(coin)}코인` : '', parts ? `부품 ${fmt(parts)}` : ''].filter(Boolean).join(' · ');
 const shortfall = (d, coin, parts = 0) => price(Math.max(0, coin - d.coins), Math.max(0, parts - (d.parts | 0)));
 const rewardText = (rw) => [`코인 +${fmt(rw.coin)}`, rw.parts ? `부품 +${fmt(rw.parts)}` : '', rw.woke ? `새 주민 +${fmt(rw.woke)}명` : ''].filter(Boolean).join(' · ');
@@ -442,7 +444,7 @@ export function createRaidView(ctx) {
 
   /* ---------- 방어전 결과 ---------- */
   const crewText = (c) => c.cls === 'medic' ? (c.healed ? `병사 ${c.healed}명 되살림` : '되살린 병사 없음')
-    : c.cls === 'engineer' ? (c.saved ? `병사 ${c.saved}명 지킴${c.rebuilt ? ` · 바리케이드 ${c.rebuilt}번 다시 세움` : ''}` : '바리케이드에 부딪친 적 없음')
+    : c.cls === 'engineer' ? (`${wallResultText(c.saved)}${c.rebuilt ? ` · 바리케이드 ${c.rebuilt}번 다시 세움` : ''}`)
       : c.cls === 'scout' ? `조명탄 ${c.flares}번 · 보스 체력 −${Math.round(RAID.flare * c.grade * 100)}%`
         : `피해 ${fmt(Math.round(c.damage))} (전체의 ${Math.round(c.share * 100)}%)`;
   function finish(s, run, res) {
@@ -469,7 +471,7 @@ export function createRaidView(ctx) {
       const rows = el('ul', 'facility-results');
       $('rrBody').append(el('h3', '', '시설의 전투 기여'), rows);
       for (const f of stats) {
-        const items = [f.damage > 0 && '피해 ' + fmt(Math.round(f.damage)), f.absorbed > 0 && '흡수 ' + f.absorbed + '명', f.returned > 0 && '복귀 ' + f.returned + '명', f.activations > 0 && '작동 ' + f.activations + '회'].filter(Boolean);
+        const items = [f.damage > 0 && '피해 ' + fmt(Math.round(f.damage)), f.absorbed > 0 && (f.id === 'barricade' ? wallResultText(f.absorbed) : '흡수 ' + f.absorbed + '명'), f.returned > 0 && '복귀 ' + f.returned + '명', f.activations > 0 && '작동 ' + f.activations + '회'].filter(Boolean);
         li(rows, `${FAC[f.id].name} ${f.level}단계 · ${items.join(' · ') || '작동 기록 없음'}${f.state === 'BROKEN' ? ' · 파손 (다음 방어전 자동 복구)' : ''}`);
       }
     }

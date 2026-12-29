@@ -272,7 +272,7 @@ export const l2Contracts = Object.freeze({
       cone: { radius: len(), angleDeg: num({ min: 0, max: 360 }), maxTargets: countMax(1000) },
     },
     l2op: {
-      hp: { mode: enm(['damage', 'heal']), basis: enm(['unit', 'attack', 'flat']), factor },
+      hp: { mode: enm(['damage', 'heal']), basis: enm(['unit', 'attack', 'flat', 'maxHp']), factor },
       stat: { stat: enm(STATS), multiplier: num({ min: 0, max: 100 }) },
       restrict: { move: { type: 'boolean' }, attack: { type: 'boolean' } },
       displace: { distance: len(), direction: opt(enm(['push', 'pull'])) },

@@ -17,6 +17,7 @@
 | `price` |  |  |  |
 | `rewardText` |  |  |  |
 | `shortfall` |  |  |  |
+| `wallResultText` | 공개 |  | Barricades now lose durability against walking enemies, not absorbed soldiers |
 
 ### `createRaidView` 안의 함수
 

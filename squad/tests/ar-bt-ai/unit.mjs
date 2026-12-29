@@ -30,7 +30,7 @@ test('CD-BAL AI catalog: every walking melee/support class has a bounded pursuit
     const p=lateral(key);
     assert.ok(p,`${key} has steer`);
     assert.ok(p.speed>0&&p.speed<16/4,`${key} lateral cap ${p.speed} stays far below the 16 m/s squad`);
-    assert.ok(p.distance>0&&p.distance<=32);
+    assert.ok(p.distance>0&&p.distance<=(key==='bomb-dodge'?60:32)); // APPROVED-DIFF 2026-12-28 (user): the 자폭 of chapter 2 roads leaves the line of fire from afar, then rushes in
   }
   // Fixed, ranged-stop, telegraphed and obstacle classes keep their own movement rule.
   for(const key of ['spit','thief','cannon','leap','mole','rolling-drum']) assert.equal(lateral(key),undefined,key);
@@ -119,7 +119,7 @@ test('BT-AI-01 explicit pursuit-off comparison still uses reduced longitudinal s
 test('BT-AI-01 all production foes receive the scale once at spawn, including stage speed overrides; prop is exempt',()=>{
   for(const [id,d] of defs){
     const key=id.slice(5), scale=d.moveScale??(d.targetLabel==='prop'?1:.8); // bodies a boss brings keep their authored speed
-    if(key==='runner')assert.equal(scale,.9);else if(/sentry|decoy|wall|hot-drum|hot-coal|band|snowball|^cart$/.test(key))assert.equal(scale,1);else assert.equal(scale,d.targetLabel==='prop'?1:.8);
+    if(key==='runner'||key==='mob-runner')assert.equal(scale,.9);else if(/sentry|decoy|wall|hot-drum|hot-coal|band|snowball|^cart$/.test(key))assert.equal(scale,1);else assert.equal(scale,d.targetLabel==='prop'?1:.8);
     near(fixture(key).body.moveSpeed,d.speed*scale);
     near(fixture(key,{speed:4}).body.moveSpeed,4*scale);
   }

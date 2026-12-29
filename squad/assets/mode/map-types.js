@@ -141,33 +141,6 @@ function shotCells(n, up, [from, to], luck, hp) {
     across() { return rise(-Math.max(3, Math.round(n * RED_ACROSS.from)), n * RED_ACROSS.to, Math.max(1, Math.round(around(n * RED_ACROSS.to, RED_ACROSS.spread))), RED_CELL.secs); },
   };
 }
-/** 추격전 maps: what the sortie card says and who does well there (CD-BAL-DESIGN §3.23). */
-export const CHASE = Object.freeze({
-  from: .1, packs: 5, count: 3, hp: 5, speed: 10, lead: 8, wide: 3.6, give: .6, ease: .7,
-  name: '추격전', line: '질주 좀비가 먼저 달려들어 세게 물어요',
-  fits: Object.freeze({guns: Object.freeze([]), ammo: Object.freeze([]), heroes: Object.freeze(['bori', 'newt'])}),
-});
-/** 추격대: past `from` of the road, in each of the first `packs` waves that can spare them, `count` 졸개 become 질주 좀비 and run `lead` m
- *  ahead of their own wave, spread across the road. Earlier than that a small squad has nothing to lose yet. The road keeps
- *  its bodies: the HP the runners gain comes off the rest of their wave (never more than `give` of it), and that rest is
- *  eased to `ease`. They are `bfoe:chaser`, whose bite takes a share of the squad. Pure; `level` is not touched. */
-export function sendChasers(level, {from, ease, packs, count, hp, speed, lead, wide, give} = CHASE) {
-  const road = level.foes.filter(f => f.z < level.arenaZ).sort((a, b) => a.z - b.z || a.id - b.id), waves = [], changed = new Map();
-  const total = list => list.reduce((a, f) => a + f.hp, 0);
-  let sent = 0;
-  for (const f of road) { const w = waves.at(-1); if (w && f.z - w.at(-1).z < 9) w.push(f); else waves.push([f]); }
-  for (const wave of waves) {
-    const plain = wave.filter(f => f.kind === 'grunt' && !f.elite);
-    if (sent === packs || wave[0].z < level.arenaZ * from || plain.length < count + 2) continue;
-    sent++;
-    const ahead = plain.slice(0, count), rest = wave.filter(f => !ahead.includes(f)), was = total(ahead), others = total(rest);
-    const each = Math.min(was / count * hp, (was + others * give) / count), left = (1 - (each * count - was) / others) * ease;
-    ahead.forEach((f, i) => changed.set(f.id, {...f, kind: 'runner', x: q(-wide + 2 * wide * i / (count - 1)), z: q(wave[0].z - lead), hp: q(each), max: q(each),
-      spd: speed, r: MAP_FOES.runner.r, as: 'chaser'}));
-    rest.forEach(f => changed.set(f.id, {...f, hp: q(f.hp * left), max: q(f.max * left)}));
-  }
-  return {...level, foes: level.foes.map(f => changed.get(f.id) ?? f).sort((a, b) => a.z - b.z || a.id - b.id), mapName: CHASE.name, mapLine: CHASE.line, mapFits: CHASE.fits};
-}
 const EMPTY = ['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones','flames','plan','golden','chunks'];
 /**
  * Recipe -> campaign level. `base` lends only the stage shell (number, speed, identity).
@@ -261,8 +234,7 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossB
     } else {
       const kind = pick(P.traps, trap, null) ?? ['saw','mine','rock'][(trap + r.seed) % 3], z = b.z + b.len * .5; trap++;
       if (kind === 'saw') for (const [d, x] of [[0, -2.4], [6, 2.4], [12, 0]]) lv.saws.push({id: nid(), z: q(z + d), x, xa: x - 2, xb: x + 2, spd: 4.5, dir: 1, w: 1.1});
-      if (kind === 'mine') { const gap = (g() - .5) * 5; for (let x = -4.6; x <= 4.6; x += .9) if (Math.abs(x - gap) > 1.7) lv.mines.push({x: q(x), z: q(z)}); }
-      if (kind === 'rock') for (let i = 0; i < 4; i++) lv.rocks.push({x: q((Math.floor(g() * 3) - 1) * 3.3), z: q(z + i * 4)});
+      if (kind === 'mine' || kind === 'rock') placeRoadTrap(lv, kind, z, g);
       // One side burns, then the other: cross over between the two.
       if (kind === 'fire') { const s = g() < .5 ? -1 : 1; for (const i of [0, 1]) lv.fires.push({x: q((i ? -s : s) * 2.6), z: q(b.z + b.len * .3 + i * 11), w: 4.4, len: 5}); }
       if (kind === 'drum') for (let i = 0; i < 3; i++) { const x = (i - 1) * 2.9 + (g() - .5), h = hp(n * .15); lv.props.push({id: nid(), kind, x0: q(x - .45), x1: q(x + .45), z: q(z + (i % 2) * 5), hp: h, max: h, alive: true, hitT: -9}); }
@@ -281,4 +253,10 @@ export function buildMap(r, base, {start = 32, bossSecs = 4.2, bossAttack, bossB
     attempt: r.seed * 1000 + v.tough});   // identity of this drawing: a saved run of another drawing restarts
   delete lv.stopZ;
   return lv;
+}
+
+/** 지뢰 줄에는 통로를 남기고, 낙석은 세 차선에 걸쳐 순서대로 떨어뜨린다. */
+export function placeRoadTrap(lv, kind, z, g) {
+  if (kind === 'mine') { const gap = (g() - .5) * 5; for (let x = -4.6; x <= 4.6; x += .9) if (Math.abs(x - gap) > 1.7) lv.mines.push({x: q(x), z: q(z)}); }
+  if (kind === 'rock') for (let i = 0; i < 4; i++) lv.rocks.push({x: q((Math.floor(g() * 3) - 1) * 3.3), z: q(z + i * 4)});
 }

@@ -6,7 +6,7 @@ import {strikeSpan} from './strike-aim.js';
 import {MORTAR_FLIGHT,SQUAD_FLARE} from '../catalog/battle-facilities.js';
 const tail = id => id?.slice(id.indexOf(':')+1);
 const normal = new Set(['grunt','runner','brute','spit']);
-const SAME_LOOK = {chaser:'runner'};   // drawn as the walker it varies
+const SAME_LOOK = {mob:'grunt','mob-runner':'runner','bomb-dodge':'bomb'};   // drawn as the walker it varies
 const lookOf = def => {const id=tail(def);return SAME_LOOK[id]??id;};
 // Presentation only: restored/current receipts are seeded on every silent projection.
 const observedRewardClaims = new WeakMap();
@@ -17,7 +17,7 @@ const DECOY = 'decoy';
 // Contact consumption is not a kill and never triggers a second damage event.
 const DRUMS = new Set(['bprop:drum','bprop:roll','bfoe:rolling-drum','bfoe:cart']);
 function explosionCue(c, touch=false) {
-  if (c.def === 'bfoe:bomb') return {t:'bomb',x:c.x,z:c.z,r:2.2,touch};
+  if (lookOf(c.def) === 'bomb') return {t:'bomb',x:c.x,z:c.z,r:2.2,touch};
   if (DRUMS.has(c.def)) return {t:'blast',x:c.x,z:c.z,r:touch?0.8:2.2,by:touch?'contact':'shot'};
   return null;
 }
@@ -339,7 +339,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
         if(g){
           const at={cls:g.cls,x:g.x,z:g.z};
           if(c.kind==='facilityAbsorb'){
-            const last=ev.find(e=>e.t==='crewBlock'&&e.cls===g.cls);   // 같은 틱에 여럿이 부딪치면 한 번에 적는다
+            const last=ev.find(e=>e.t==='crewBlock'&&e.cls===g.cls);   // 같은 틱에 여럿이 뜯으면 한 번에 적는다
             if(last)last.n+=c.n;else ev.push({t:'crewBlock',...at,x:c.x??g.x,n:c.n});
           }else if(c.kind==='facilityBreak')ev.push({t:'crewBreak',...at});
           else if(c.kind==='facilityRebuild')ev.push({t:'crewBuild',...at});
@@ -347,7 +347,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
           continue;
         }
         const f=screen.raid.facilities?.[i];if(!f)continue;
-        if(c.kind==='facilityAbsorb'||c.kind==='facilityRebuild')continue;
+        if(c.kind==='facilityAbsorb'){if(!ev.some(e=>e.t==='wallHit'))ev.push({t:'wallHit',x:c.x??f.x,z:f.z});continue;}
+        if(c.kind==='facilityRebuild')continue;
         const at={id:f.id,x:f.x,z:f.z},aim=Number.isFinite(c.x)?{hitX:c.x,hitZ:c.z}:null;
         if(c.kind==='facilityBreak')ev.push({t:'fac_break',...at});
         else if(c.kind==='facilityHeal')ev.push({t:f.id==='bell'?'fac_reserve':'fac_stabilize',...at,n:c.n});

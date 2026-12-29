@@ -29,6 +29,7 @@ CD-E06 D1 — 8 defense facilities
 | `MORTAR_FLIGHT` | 공개 |  | 박격포탄이 떨어지기까지(초) — 판정과 포탄 그림이 같이 쓴다 |
 | `SQUAD_FLARE` | 공개 |  | 정찰조 조명탄: 등급마다 느려지는 시간(초) |
 | `SQUAD_WALL_REBUILD` | 공개 |  | 공병조 바리케이드: 부서진 뒤 다시 세우기까지(초) |
+| `WALL_HP` | 공개 |  | 바리케이드가 길을 막고 버티는 양(1단계) |
 | `battle` | 공개 |  |  |
 | `bindings` | 공개 |  |  |
 | `l2` | 공개 |  |  |

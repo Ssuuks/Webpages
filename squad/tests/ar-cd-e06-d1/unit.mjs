@@ -11,8 +11,8 @@ import * as growth from '../../assets/catalog/battle-growth.js';
 import {l2 as variantEffects} from '../../assets/catalog/battle-variants.js';
 const layers=[ab,field,foes,fac,growth];
 const c=await assembleBattleContent({profile:'product',l2:[...l2,...variantEffects,...layers.flatMap(p=>p.l2)],battle:layers.flatMap(p=>p.battle),affinity:AFFINITY_ID,descriptor:{app:'squad-ar-test',fixture:'cd-e06-d1'}});
-const make=(facilities,foes=[],additionalStage={})=>createBattle({content:c,config:{
-  seed:42,runId:'d1',squad:'bsquad:main',mode:{win:'none'},
+const make=(facilities,foes=[],additionalStage={},mode={win:'none'})=>createBattle({content:c,config:{
+  seed:42,runId:'d1',squad:'bsquad:main',mode,
   stage:{speed:0,rows:[],foes,props:[],window:{ahead:90,back:4},...additionalStage},
   loadout:{specials:[],facilities,specialCap:4},
 }});
@@ -47,12 +47,42 @@ test('D1 attack upgrades compose on the actual body with exact factors',()=>{
  ]}).ok,true);
  assert.ok(Math.abs(b.state().forces.body.atk-base*1.2*1.02**3)<1e-9);
 });
-test('D1 wall absorbs, then breaks; fresh loadout restores durability for the next run only',()=>{
- const layout=[f('barricade')], wave=[row(0,1.8,'brute')];
- const b=make(layout,wave);run(b,60);
- assert.equal(entry(b).state,'BROKEN');assert.ok(entry(b).c.absorbed>0);
- assert.equal(b.command({kind:'facility',index:0,active:true}).reason,'broken');
- assert.equal(entry(make(layout,wave)).state,'READY');
+// APPROVED-DIFF 2026-12-29(사용자: 바리케이드를 의미 있게, 뚫는 동안 못 들어오게): 바리케이드는 손실을 대신 받지 않고 길을 막는다.
+const LINE={win:'none',kind:'defense',breach:{limit:99,depth:2}};
+const zs=b=>b.state().foes.active.map(f=>b.l2view().entity(f.l2).z);
+test('D1 wall holds walkers off until they tear it down; fresh loadout restores durability for the next run only',()=>{
+ const layout=[f('barricade',{z:7.5})], wave=[0,1,2,3].map(i=>row(i*1.6-2.4,12,'brute'));
+ const b=make(layout,wave,{},LINE);let held=0;
+ for(let i=0;i<60*40&&entry(b).state==='READY'&&zs(b).length;i++){b.step({dir:0});if(entry(b).state==='READY'){held++;assert.ok(zs(b).every(z=>z>7.5),'behind the wall while it stands');assert.equal(b.state().squad.ledger.lost,0);}}
+ assert.ok(entry(b).c.absorbed>0&&held>60);
+ const weak=make([f('barricade',{z:7.5,durability:8})],wave,{},LINE);for(let i=0;i<900&&!(zs(weak).some(z=>z<7)||weak.state().squad.ledger.lost>0);i++)weak.step({dir:0});
+ assert.equal(entry(weak).state,'BROKEN');assert.equal(entry(weak).broke.why,'absorb');assert.equal(entry(weak).c.absorbed,8);
+ assert.ok(zs(weak).some(z=>z<7)||weak.state().squad.ledger.lost>0,'they come through once it is down');
+ assert.equal(weak.command({kind:'facility',index:0,active:true}).reason,'broken');
+ assert.equal(entry(make(layout,wave,{},LINE)).state,'READY');
+});
+test('D1 wall: leaping and burrowing foes pass it, and a save in the middle of tearing replays the same',()=>{
+ const past=foe=>{const b=make([f('barricade',{z:7.5})],[row(0,14,foe)],{},LINE);for(let i=0;i<60*12&&!b.result();i++){b.step({dir:0});if(zs(b).some(z=>z<7)||b.state().squad.ledger.lost>0)return entry(b).state==='READY';}return false;};
+ assert.ok(past('leap'),'leap');
+ const b=make([f('barricade',{z:7.5})],[row(-1,10,'brute'),row(1,10,'grunt')],{},LINE);
+ while(!(entry(b).wear>0))b.step({dir:0});
+ const r=restoreBattle({content:c,checkpoint:structuredClone(b.checkpoint())});run(b,120);run(r,120);assert.equal(r.digest(),b.digest());
+});
+test('D1 every integral wall-wear boundary remains a valid engine checkpoint',()=>{
+ for(const foe of ['brute','cart','healer','firez']){
+  const b=make([f('barricade',{z:7.5,durability:1000})],[{...row(4.4,12,foe),hp:100000}],{},LINE);
+  let absorbed=0, checked=0;
+  for(let i=0;i<600&&!b.result();i++){
+   b.step({dir:0});
+   const e=entry(b);assert.ok(e.wear===undefined||e.wear>=0&&e.wear<1,foe+' '+i+' '+e.wear);
+   if(e.c.absorbed!==absorbed){absorbed=e.c.absorbed;checked++;
+    const r=restoreBattle({content:c,checkpoint:structuredClone(b.checkpoint())});
+    assert.equal(r.digest(),b.digest(),foe+' '+i);
+   }
+   if(checked>=4)break;
+  }
+  assert.ok(checked>=4,foe+' did not tear the wall');
+ }
 });
 for(const id of ['bell','infirmary'])test('D1 '+id+' returns actual eligible losses and never grants fresh troops',()=>{
  const b=make([f(id,{x:-4,level:3}),f('tower',{x:0,z:-5})],[row(0,2,'brute')]);

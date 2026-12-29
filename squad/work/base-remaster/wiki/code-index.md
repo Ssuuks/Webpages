@@ -164,6 +164,7 @@
 - [c01-campaign.js](code/mode/c01-campaign.md) — Chapter one roads
 - [c02-balance.js](code/mode/c02-balance.md) — CD-BAL: targeted corrections for C02's imported routes; keys are stable C02 stage IDs
 - [c02-campaign.js](code/mode/c02-campaign.md) — C02 progress is never indexed by the donor stage's C01 L
+- [c02-hordes.js](code/mode/c02-hordes.md) — C02 무리: 1회차 길을 빌린 2회차 레벨의 빈 구간을 약한 적의 큰 무리로 채운다(CD-BAL §3.27)
 - [campaign-stage-definition.js](code/mode/campaign-stage-definition.md) — Campaign scouting is a read-only view of the exact routed map definition
 - [campaign.js](code/mode/campaign.md) — G01 owns calibrated selection and launch policy; no battle or permanent writes
 - [chapter-stages.js](code/mode/chapter-stages.md) — Projects existing, calibrated roads into a new chapter without re-running generation with a new L (which…

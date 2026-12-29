@@ -12,6 +12,7 @@ Campaign scouting is a read-only view of the exact routed map definition
 | --- | --- | --- | --- |
 | `clip` |  |  |  |
 | `encounterMix` | 공개 |  | Metrics count the approach only, not the arena, the selected lane or expected bot behavior |
+| `hordeBody` |  |  |  |
 | `lengthOf` |  |  |  |
 | `prepareCampaignStageDefinition` | 공개 |  | Sortie/inspection contract |
 | `ramp` |  |  |  |

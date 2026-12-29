@@ -73,6 +73,8 @@ export const l2 = [
   ...Array.from({length:9},(_,i)=>effect('knockback-lv'+(i+2), { targetLabels: ['foe'], chance: (11+i)/100, op: { kind: 'displace', distance: M(2) }, limit: { targetCooldown: S(0.4) } }, 'HEROES')),
   effect('crit', { chance: 0.05, op: damage('unit', 1) }, 'PETS'),
   effect('push', { op: { kind: 'displace', distance: M(2) } }, 'HEROES'),
+  effect('horn-push', { targetLabels: ['foe'], op: { kind: 'displace', distance: M(4) } }, 'HEROES'),
+  effect('horn-stun', { targetLabels: ['foe'], op: { kind: 'restrict', move: true, attack: true }, ...status(1) }, 'HEROES'),
   effect('stun', { targetLabels: ['foe', 'boss'], op: { kind: 'restrict', move: true, attack: true }, ...status(0.4) }, 'HEROES'),
   healing('special-medic', 0.7, 1, 'UNITS'),
   ...[1.2, 1.05, 0.9].map((p, i) => aimed('special-sniper' + (i ? '-lv' + (i + 1) : ''), 'sniper', 3, p, 40,
@@ -84,12 +86,15 @@ export const l2 = [
     delivery: area(0, 5, 0.5), shape: circle(radius + 1, 12)
   }, 'UNITS')),
   // Main-kit attacks. Ability/visual IDs are content metadata; no character switch in Battle Runtime.
-  cone('hero-mungchi', 6, 2, 'HEROES'),
+  // The horn's shock wave reaches 16 m, pushes 4 m and holds 1 s (RULES 뭉치): the port to this engine had cut it to 6 m, 2 m and 0.4 s,
+  // and on the road it met nobody in 19 of 20 calls (2026-12-29).
+  cone('hero-mungchi', 16, 2, 'HEROES', ['l2effect:direct', E('horn-push'), E('horn-stun')]),
+  cone('hero-mungchi-wall', 6, 2, 'HEROES'), // 방어전: 밤마다 맞춘 짧은 충격파 그대로
   healing('hero-bori', 6, 1, 'HEROES'),
   aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35), reaim:true }, delivery: projectile(120, 40) }, 'HEROES'),
   // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
   cone('hero-fox', 9, 5, 'HEROES', ['l2effect:direct', E('fox-finisher-push')]),
-  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: { ...near('point'), lead: true }, delivery: area(1, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
+  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: { ...near('point'), lead: true }, delivery: area(0.5, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
   // A single hit per selected enemy; keep the nominal previous seven-hit damage ceiling (0.85 × 7).
   ability('hero-sprite', { ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
     effects: ['l2effect:direct', E('root-snare-captain')] }, 'HEROES'),
@@ -228,7 +233,7 @@ export const battle = [
   hmod('support-cat', [linear('support.amp',1.325,0.075)]),
   hmod('support-puppy', [linear('gain.mul',1.2125,0.0875,{causes:['crate']})]),
   captain('mungchi','뭉치',16,1.4,0.42,[active('hero-mungchi'),scaled('mungchi-horn',5)],['mungchi-passive'],{duration:5,
-    defense:{mods:['mungchi-defense'],actions:[active('hero-mungchi'),scaled('mungchi-horn',5)],duration:5},
+    defense:{mods:['mungchi-defense'],actions:[active('hero-mungchi-wall'),scaled('mungchi-horn',5)],duration:5},
   }),
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
   captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),

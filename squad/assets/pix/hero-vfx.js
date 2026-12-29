@@ -117,7 +117,7 @@ export const HERO_FX = {
       fx.later(.05, () => { fx.shake(.25); fx.push(at0, 6, .8); });
       add(.25, (t, u, w, sec) => { const q = t.p(w.hero.x + .3, 1.5, w.hero.z + .2); if (q) t.fx.play(t.g, 'mungchi', 'clang', sec, q.x, q.y, q.s * 1.2, 0, 0); });
       for (let k = 0; k < 3; k++) {   // 확성기 소리 세 번: 길을 따라 밀고 나간다
-        wave(add, at0, 'mungchi', { from: .9, to: 7 - k * .6, half: .95, T: .5, h: .5 - k * .07, seed: k * 5 + 1, delay: .03 + k * .11 });
+        wave(add, at0, 'mungchi', { from: .9, to: 16 - k * 2, half: .95, T: .6, h: .5 - k * .07, seed: k * 5 + 1, delay: .03 + k * .11 });
         for (let i = 0; i < 4; i++) { const b = (i / 1.5 - 1) * .85, r = 2.8 + k * 1.3; add(.4, (t, u, w, sec) => { const q = t.p(at0.x + Math.sin(b) * r, 0, at0.z + Math.cos(b) * r); if (q) t.fx.play(t.g, 'mungchi', 'dust', sec, q.x, q.y, q.s, 0, (i + k) % 3); }, .14 + k * .11); }
       }
       shout(add, '돌격!', '#ffdc68');

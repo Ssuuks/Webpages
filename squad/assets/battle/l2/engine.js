@@ -412,7 +412,7 @@ function runtime(catalog, plans, state) {
     }
     throw new ValidationError('when', 'unsupported condition'); // unreachable after catalog validation
   }
-  function amountOf(f, ctx) { const b = f.op.basis; return (b === 'unit' ? ctx.amount : b === 'attack' ? ctx.atk : 1) * f.op.factor; }
+  function amountOf(f, ctx, rec) { const b = f.op.basis; return (b === 'unit' ? ctx.amount : b === 'attack' ? ctx.atk : b === 'maxHp' && rec ? rec.maxHp ?? 0 : 1) * f.op.factor; }
   function hitTargetMatches(filter, e) {
     if (!filter) return true;
     if (!e) return false;
@@ -439,7 +439,7 @@ function runtime(catalog, plans, state) {
     const op = f.op;
     switch (op.kind) {
       case 'hp': {
-        let v = amountOf(f, ctx);
+        let v = amountOf(f, ctx, rec);
         // S7: a port body spawned with portAffinity 'none' takes the pre-affinity value everywhere (direct, DoT snapshot,
         // strongest/refresh, events, ledger). hp bodies (pa null) and 'l2' ports keep the #297 affinity arithmetic.
         if (op.mode === 'damage' && rec.pa !== 'none') { const row = AFF.get(ctx.at); v *= row.labels.get(rec.label) ?? row[rec.defense]; }
