@@ -1154,6 +1154,10 @@ file:squad/art-concepts/br-character/nabi/nabi-vn-upper-sad-v01.webp	approved:fu
 file:squad/art-concepts/br-character/nabi/nabi-vn-upper-serious-v01.webp	approved:fullbody.nabi.vn.upper.serious,delivery:fullbody.nabi.vn.upper.serious.10d04def2c7b,product.art-concepts.br-character.nabi.nabi-vn-upper-serious-v01	product-export	3f94885284fb53af1d3a5c68326fac26baef5c98	delivery:fullbody.nabi.vn.upper.serious.10d04def2c7b
 file:squad/art-concepts/br-character/nabi/nabi-vn-upper-signature-v01.webp	approved:fullbody.nabi.vn.upper.signature,delivery:fullbody.nabi.vn.upper.signature.9e2bb13a69d8,product.art-concepts.br-character.nabi.nabi-vn-upper-signature-v01	product-export	a118e11bc0ab89e90bd7de33ac57d28ba84f437e	delivery:fullbody.nabi.vn.upper.signature.9e2bb13a69d8
 file:squad/art-concepts/br-character/newt-base-v02.webp		art-source-tree	384a2e011edcb9b5503df6161e4cfc1bbad38407	-
+file:squad/art-concepts/br-character/newt/glove-review/02.png		art-source-tree	a13aa857fe96f2a9c94ac4f2ae6f8c807feb84eb	-
+file:squad/art-concepts/br-character/newt/glove-review/02.webp		art-source-tree	6883821dcbedfc2142d6b365fcd6954f61a3444b	-
+file:squad/art-concepts/br-character/newt/glove-review/04.png		art-source-tree	16c0db9c76463ebd886192efe18c4b8401549d90	-
+file:squad/art-concepts/br-character/newt/glove-review/04.webp		art-source-tree	aae952579e3b70643c75da47c1bb4cb5453e8a77	-
 file:squad/art-concepts/br-character/newt/newt-base-v01-square-display.webp		art-source-tree	839d247b45f99c5014ec60a4413f7c45cd17f25b	-
 file:squad/art-concepts/br-character/newt/newt-base-v01-square-product.webp	product.bust.newt.base.motion	product-export	e2b1c6170380203134e144d7d32ff13ab08a7fa3	current:art-concepts/br-character/newt/newt-base-v01-square-product.webp
 file:squad/art-concepts/br-character/newt/newt-base-v01-square-still.webp	product.bust.newt.base.still	product-export	881e4a1417d3eb8702b65ee63058506c198e868c	current:art-concepts/br-character/newt/newt-base-v01-square-still.webp
@@ -1434,6 +1438,18 @@ file:squad/art-concepts/br-town/five-stages/boards/places.webp		art-source-tree	
 file:squad/art-concepts/br-town/five-stages/boards/soup.webp		art-source-tree	a6a1acac0848d1522efef1b8010c44abe75c643b	-
 file:squad/art-concepts/br-town/five-stages/boards/vn-early.webp		art-source-tree	e829caba8fd5adcaf3dd6c3d729c182d42048b35	-
 file:squad/art-concepts/br-town/five-stages/boards/vn-late.webp		art-source-tree	7332c07e20bab6e9622ce09951e9c423852cc954	-
+file:squad/art-concepts/br-town/five-stages/empty/v1-day.png		art-source-tree	23479e025178cb964690645fa4c74c4dfb2e7493	-
+file:squad/art-concepts/br-town/five-stages/empty/v1-day.webp		art-source-tree	0b980254051998bba6ef2f969fb059dbdc33ef01	-
+file:squad/art-concepts/br-town/five-stages/empty/v1-night.png		art-source-tree	33e0239b6b288de180bf5cf3376decfc927f44be	-
+file:squad/art-concepts/br-town/five-stages/empty/v1-night.webp		art-source-tree	b262299793647f32d18dd428625557dce2ad2339	-
+file:squad/art-concepts/br-town/five-stages/empty/v3-day.png		art-source-tree	b368e07973bcd5d18d664fd1d8db8f5c6852c0d9	-
+file:squad/art-concepts/br-town/five-stages/empty/v3-day.webp		art-source-tree	bb7a00ded60f527c8dfe7b43dde5b8f43b009af3	-
+file:squad/art-concepts/br-town/five-stages/empty/v3-night.png		art-source-tree	213d261ab9feafab968b9613a63972f0f57520da	-
+file:squad/art-concepts/br-town/five-stages/empty/v3-night.webp		art-source-tree	695b7e7147b794c108a6bcedc3c855736854cf35	-
+file:squad/art-concepts/br-town/five-stages/empty/v4-day.png		art-source-tree	a69e1cb559a547727f2c948c66f917eb736ab41a	-
+file:squad/art-concepts/br-town/five-stages/empty/v4-day.webp		art-source-tree	59c00e7d6842b89f33eb504f21a304a8c1c575b8	-
+file:squad/art-concepts/br-town/five-stages/empty/v4-night.png		art-source-tree	57bb013d7375defeae8737c20e1dcf5c00a09834	-
+file:squad/art-concepts/br-town/five-stages/empty/v4-night.webp		art-source-tree	ffb8bab7ef3d219cfe4f04545849c0e9e1805dfd	-
 file:squad/art-concepts/br-town/five-stages/home/v1-day.webp		art-source-tree	fc38bb1fb2307706f09c33af5498abb472f23bee	-
 file:squad/art-concepts/br-town/five-stages/home/v1-night.webp		art-source-tree	8649edbf8998442400d48048a9672a74b4189b50	-
 file:squad/art-concepts/br-town/five-stages/home/v2-day.webp		art-source-tree	285ab7e6df16b356db0d07d63841e539b425d57b	-
@@ -2009,6 +2025,10 @@ file:squad/art-concepts/remaster/v13/enemies/grunt/grunt-size-test-14x15-v01.png
 file:squad/art-concepts/remaster/v13/enemies/runner/runner-density2x-test-v01.png		art-source-tree	7f49fe47a8dbaeb701eb0cc23e37fff61f20c218	-
 file:squad/art-concepts/remaster/v13/enemies/runner/runner-size-test-v01.png		art-source-tree	2e8b957e56151741c678206af93c7b47dbae5b19	-
 file:squad/art-concepts/remaster/work/visual-adoption-comparison.svg		art-source-tree	0487f75504648cd4fb2f534127978830fe3116bb	-
+file:squad/art-concepts/review-773/breaker.png		art-source-tree	7378bd86bf3a25e9ea368a1c46c0053ce14ad350	-
+file:squad/art-concepts/review-773/breaker.webp		art-source-tree	37144c14947677c0607881cbd17ffc8c47727b80	-
+file:squad/art-concepts/review-773/wheel.png		art-source-tree	6d2042af5803352f18f8c542e2919e7fab6f8ba5	-
+file:squad/art-concepts/review-773/wheel.webp		art-source-tree	3f6e63924d087cb97449bc9a747e3f580280dcdb	-
 file:squad/art-concepts/story/first-victory-recall-v01.png		art-source-tree	cfbfb8fa77343e4bec5d192cad22856a736b209e	-
 file:squad/art-concepts/story/first-victory-recall-v02.webp		art-source-tree	bfac2f5f2ac9e2c52d35ccd16565acc450e0cc1d	-
 file:squad/art-concepts/story/first-victory-result-v02.webp		art-source-tree	6a5d0bd3adef74927b97e462ee64014c4de3dc89	-
@@ -2275,9 +2295,11 @@ file:squad/assets/town/story-bori-bond03.webp	approved:scene.br_bori_bond_03.cg.
 file:squad/assets/town/story-bori-bond04.webp	approved:scene.br_bori_bond_04.cg.main,delivery:ap-vn.cg.bori-bond04.e7c1008f33bc,product.assets.town.story-bori-bond04	product-export	6a94f5e0f59a3e0a578a6aa727fd5f4be49ffba5	delivery:ap-vn.cg.bori-bond04.e7c1008f33bc
 file:squad/assets/town/story-bori-bond05-doodles.webp	approved:scene.br_bori_bond_05.cg.main,delivery:ap-vn.cg.bori-bond05-doodles.aafc29222cff,product.assets.town.story-bori-bond05-doodles	product-export	876b780bfdf513848c36a82d37e438a936024340	delivery:ap-vn.cg.bori-bond05-doodles.aafc29222cff
 file:squad/assets/town/story-bori-bond05.webp	approved:scene.br_bori_bond_05.cg.gaze,delivery:ap-vn.cg.bori-bond05.e1f7779d37b7,product.assets.town.story-bori-bond05	product-export	b2b4bc3d5d8de6fb9fcadb2802aad7a998f39fdb	delivery:ap-vn.cg.bori-bond05.e1f7779d37b7
+file:squad/assets/town/story-c01-p05-wheel-power.webp	approved:scene.c01-p05-wheel-power.cg.main,delivery:ap-vn.cg.c01-p05-wheel-power.cd057a8dd5e3,product.assets.town.story-c01-p05-wheel-power	product-export	3f6e63924d087cb97449bc9a747e3f580280dcdb	delivery:ap-vn.cg.c01-p05-wheel-power.cd057a8dd5e3
 file:squad/assets/town/story-c02-p01-driver-rescue.webp	approved:scene.c02-p01-driver-rescue.cg.main,delivery:ap-vn.cg.c02-p01-driver-rescue.e08e10e0bb20,product.assets.town.story-c02-p01-driver-rescue	product-export	461d6e49795509da8a50b3813e42bebf7c6f5ecd	delivery:ap-vn.cg.c02-p01-driver-rescue.e08e10e0bb20
 file:squad/assets/town/story-c02-p02-captain-relief.webp	approved:scene.c2-p02.bingsu-recovery.cg.main,delivery:ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc,product.assets.town.story-c02-p02-captain-relief	product-export	2c3d8ab3a2e8b4b92edb868c0cd37ba5fe0472a4	delivery:ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc
 file:squad/assets/town/story-c02-p03-sister-memorial.webp	approved:scene.c02-p03-sister-memorial.cg.main,delivery:ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6,product.assets.town.story-c02-p03-sister-memorial	product-export	ee032752c75bef00e4e0bc7f4cfe149c0528c5b2	delivery:ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6
+file:squad/assets/town/story-c02-p04-breaker-shutdown.webp	approved:scene.c02-p04-breaker-shutdown.cg.main,delivery:ap-vn.cg.c02-p04-breaker-shutdown.d80738ff49e7,product.assets.town.story-c02-p04-breaker-shutdown	product-export	37144c14947677c0607881cbd17ffc8c47727b80	delivery:ap-vn.cg.c02-p04-breaker-shutdown.d80738ff49e7
 file:squad/assets/town/story-c02-p06-exit-morning.webp	approved:background.vn.c02-p06-exit-morning,delivery:ap-vn.bg.c02-p06-exit-morning.c390b629c266,product.assets.town.story-c02-p06-exit-morning	product-export	e6685de7d689a1c00b3740dae17ff88b3f4e7ee2	delivery:ap-vn.bg.c02-p06-exit-morning.c390b629c266
 file:squad/assets/town/story-c02-p06-farewell.webp	approved:scene.c2-p06.farewell.cg.main,delivery:ap-vn.cg.c02-p06-farewell.d6b9f6a1ce97,product.assets.town.story-c02-p06-farewell	product-export	fbcd15469e44ff3dafa1c985a79436c801c9ce32	delivery:ap-vn.cg.c02-p06-farewell.d6b9f6a1ce97
 file:squad/assets/town/story-c02-p06-last-parade.webp	approved:scene.c02-p06-last-parade.cg.main,delivery:ap-vn.cg.c02-p06-last-parade.0d6b89e17724,product.assets.town.story-c02-p06-last-parade	product-export	2e828bf7dc8ea67aad0d377757f19886027818cd	delivery:ap-vn.cg.c02-p06-last-parade.0d6b89e17724
@@ -2617,6 +2639,20 @@ file:squad/testlab/ssd7/review/town-news.webp		other-repository	54fda211a2700003
 file:squad/testlab/ssd7/review/train.webp		other-repository	3676d7b9a2fb2a7ba1fb566be77e57a48893ea40	-
 file:squad/testlab/ssd7/review/update.webp		other-repository	ac3134c3d7bdb7cf4f3846c45f3b17b94a5016ea	-
 file:squad/testlab/ssd7/sortie.svg		other-repository	05a6811c29777ab70844efcba99bdae235cf46ee	-
+file:squad/work/art-review/after-320.png		other-repository	b042decdbc8fcf9992c779c92618646330d80e45	-
+file:squad/work/art-review/after-360.png		other-repository	a427470ed364129a8478986f6c1b8cc31d467f14	-
+file:squad/work/art-review/after-390.png		other-repository	94736a9706e25c7ecb73cf24884d6f17b41d7e11	-
+file:squad/work/art-review/before-320.png		other-repository	50efbc8e8421ab9cc8d2f56c0f262afad4face9f	-
+file:squad/work/art-review/before-360.png		other-repository	e96a47744b34f0cba06c3972a7a1cc9479652534	-
+file:squad/work/art-review/before-390.png		other-repository	8ce765472ff8d1ecf569f90466896238e5be7b32	-
+file:squad/work/art-review/newt-02.webp		other-repository	9e85cf46d4048886b1a26681846b09c4fc64f0da	-
+file:squad/work/art-review/newt-04.webp		other-repository	92e474054b85ac706a50b72ca1b608e8b65a8180	-
+file:squad/work/art-review/v1-day.webp		other-repository	d2137071c55cfaaeca5c8da9ab197a979fde8af7	-
+file:squad/work/art-review/v1-night.webp		other-repository	27bac184df3550b7f887e13d5232e4506bd3d15e	-
+file:squad/work/art-review/v3-day.webp		other-repository	5d8744630b875427d69fecdd9ffabec83dd623ef	-
+file:squad/work/art-review/v3-night.webp		other-repository	e66e9877b5a4df5481006062755b4d9a6dbcd4cd	-
+file:squad/work/art-review/v4-day.webp		other-repository	034bf48a47062da78d34c9ec64a044cbe06c3b24	-
+file:squad/work/art-review/v4-night.webp		other-repository	ce15dccf0e1d82b9234e5b50a386cdda0697437d	-
 file:squad/work/combat-design/ally-formation-2026-12-23/in-game.jpg		other-repository	eb01e5e3221f17c426cfe3198005bfacd15d6416	-
 file:squad/work/combat-design/battle-guides-2026-12-25/before-after.jpg		other-repository	f88ddffd7fcbcc4a06e48807d0fd52ba00c5044a	-
 file:squad/work/combat-design/battle-guides-2026-12-25/endless.jpg		other-repository	c8e312983a28a8594ad95a5169f54dd312e69026	-

@@ -4,7 +4,7 @@
 
 [전체 분류](../directory-index.md) · [위키 홈](../index.md)
 
-기획, 작업판, 진행·인수, 에이전트 운영 · 원본 88개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
+기획, 작업판, 진행·인수, 에이전트 운영 · 원본 89개. 분류는 경로에 따른 것이며 승인 상태나 실제 화면 적용 판정이 아니다.
 
 - [AGENTS.md](../../../../../AGENTS.md)
 - [CLAUDE.md](../../../../../CLAUDE.md)
@@ -26,6 +26,8 @@
     - [PHASE3.md](../../../PHASE3.md)
     - [README.md](../../../README.md)
     - [X-E3.md](../../../X-E3.md)
+    - **art-review/**
+      - [README.md](../../../art-review/README.md)
     - **base-remaster/**
       - [BOSS-ART-BOARD.md](../../BOSS-ART-BOARD.md)
       - [BR-C-ASSET-INVENTORY.md](../../BR-C-ASSET-INVENTORY.md)
