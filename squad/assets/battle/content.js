@@ -122,6 +122,10 @@ const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
 export const RECOVERY_BASES = Object.freeze(['runStart','segmentStart','segmentFloor','segmentPeak','runPeak','current','recoverable']);
 const rule = family => ({ type: 'rule', family });
 // Explicit peak-scaled friendly heal packet: fraction of segmentPeak and minimum Lv1 amount.
+// All recovery roles share a monotonically growing peak basis, with diminishing returns above a large formation.
+export const RECOVERY_PEAK_KNEE=1000, RECOVERY_PEAK_TAIL=.25;
+export const recoveryPeak = p => Math.min(p,RECOVERY_PEAK_KNEE)+Math.max(0,p-RECOVERY_PEAK_KNEE)*RECOVERY_PEAK_TAIL;
+export const RECOVERY_PEAK_NOTE = '1,000명 초과분 25% 반영';
 const peakHealRule = obj({fraction:pos(1),minimum:num({min:0,max:1e6})});
 // Modifier contributions (tagged by point) and kit actions (tagged by action kind): closed families, no DSL.
 const filters = { causes: opt(arr(str, 1, 16)), except: opt(arr(str, 1, 16)), threat: opt(enm(['normal', 'heavy'])) };
@@ -421,7 +425,7 @@ export function specialLevel(d, lv) {
 /** 특수병 정의가 허용하는 최고 레벨. */
 export const specialMaxLv = d => 1 + (d.levels?.length ?? 0);
 export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_, i) => i + 2)].map(lv => specialLevel(d, lv).ability))];
-// A peakHeal packet uses a single immediate friendly unit-basis heal. Convert the wanted soldiers to its L2 attack;
+// A peakHeal packet uses a single immediate friendly unit-basis heal. Convert the wanted soldiers to its dedicated L2 recovery power;
 // the port owns actual restoration, the outstanding loss cap and recovery rounding (no alternative heal path).
 export function peakHealFactor(c,id){
   const a=c.require('l2ability',id).data;

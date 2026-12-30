@@ -35,6 +35,7 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `peakHealFactor` | 공개 |  | A peakHeal packet uses a single immediate friendly unit-basis heal |
 | `pos` |  |  |  |
 | `profileTemplate` | 공개 |  | Template of a profile key (null / unknown key = base template) |
+| `recoveryPeak` | 공개 |  |  |
 | `ref` |  |  |  |
 | `requiredAhead` | 공개 |  | Required window.ahead for the allied loadout against a StageSpec (V1-04) |
 | `riderApplies` | 공개 |  | S3 rider applicability (BA): only on hostile damage slots with an attack type, never repeating an own effect |
@@ -79,6 +80,9 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `MOD_POINTS` | 공개 |  | Typed modifier contribution points (CD-E03 §7.1, §7.6) |
 | `PATTERN_KINDS` | 공개 |  | Boss pattern kinds (BE, E05-B): strike = telegraphed judgement; charge = strike then the boss moves to the… |
 | `RECOVERY_BASES` | 공개 |  |  |
+| `RECOVERY_PEAK_KNEE` | 공개 |  | Explicit peak-scaled friendly heal packet: fraction of segmentPeak and minimum Lv1 amount |
+| `RECOVERY_PEAK_NOTE` | 공개 |  |  |
+| `RECOVERY_PEAK_TAIL` | 공개 |  | Explicit peak-scaled friendly heal packet: fraction of segmentPeak and minimum Lv1 amount |
 | `SOURCE_KINDS` | 공개 |  | Source kinds a BA contribution may target |
 | `SQUAD_R_CAP` | 공개 |  | Formation half-width cap (§6.15-3, V1-02): one engine constant for every run, not content data |
 | `SUMMON_SCENES` | 공개 |  | Summon scenes of a styled boss (boss-duel.js): wall = three moving walls, one weak; split = decoys; throw =… |

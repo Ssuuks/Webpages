@@ -290,8 +290,8 @@ test('보리: periodic recovery reads segment peak, and the support stays below 
   assert.equal(lead.of,'segmentPeak');assert.equal(support.of,'segmentPeak');
   for(let i=0;i<10;i++)assert.ok(support.value[i]<lead.value[i]);
   const def={start:2000,nMax:9999},rate=pool=>periodicHealRate({...createSquad(def),n:2000-pool,recoveryByCause:{contact:pool},pool},def,{at:k=>k==='heal.periodic'?[{v:lead.value[0],e:lead}]:[]});
-  assert.equal(rate(100),8);assert.equal(rate(1000),8);assert.equal(rate(0),0);
-  assert.equal(lead.value[0],.004);assert.equal(lead.value[9],.0103);assert.equal(support.value[1],.003);assert.equal(support.value[9],.0078);
+  assert.equal(rate(100),5);assert.equal(rate(1000),5);assert.equal(rate(0),0);
+  assert.equal(lead.value[0],.004);assert.equal(lead.value[9],.0103);assert.equal(support.value[1],.0012);assert.equal(support.value[9],.0028);
 });
 test('뭉치 support: +share of what a positive gate gives, whole troops rounded up; a loss gate gives nothing',()=>{
   const cross=(cell,sup)=>{const level=prepareLevel(2);

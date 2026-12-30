@@ -187,7 +187,7 @@ export const battle = [
   mod('ammo-acid', [rider('acid')], 'AMMO'),
   mod('ammo-execute', [rider('execute')], 'AMMO'),
   // Private kit modules: no general ammo binding and no command/card/relic acquisition.
-  special('medic', '의무병', 'heal', undefined, {fraction:.003,minimum:1.2}),
+  special('medic', '의무병', 'heal', undefined, {fraction:.0035,minimum:1.5}),
   special('sniper', '저격수', 'snipe', 'highestHp'),
   special('rocket', '로켓병', 'rocket', 'densest'),
   special('flame', '화염병', 'flame', 'densest'),
@@ -227,7 +227,7 @@ export const battle = [
   hmod('support-newt', [linear('attack.mul',1.1625,0.0375,{src:['special']})]),
   hmod('support-mungchi', [linear('gate.bonus',0.0045,0.0005,{of:'gain'})]),
   hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
-  hmod('support-bori', [linear('heal.periodic',0.0024,0.0006,{of:'segmentPeak'})]),
+  hmod('support-bori', [linear('heal.periodic',0.001,0.0002,{of:'segmentPeak'})]),
   hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper'))]),
   hmod('support-penguin', [linear('kit.charge',1.15,0.045,{src:['hero']})]),
   hmod('support-cat', [linear('support.amp',1.325,0.075)]),
