@@ -506,15 +506,48 @@ test('Bori support heals four real combat losses without a medic and HUD never c
       loadout:{specials:[],facilities:[],kitMode:'attack',specialCap:4,referenceTroops:298,
         hero:'bhero:penguin',supports:support?['bsupport:bori']:[],kitLevels:{'bhero:penguin':5,...(support?{'bsupport:bori':support}:{})}}}});
     for(let i=0;i<2;i++)b.step({});
-    const p=b.view(),expected=({0:0,2:.06,4:.084,10:.156})[support];
+    const p=b.view(),expected=({0:0,2:.003,4:.0042,10:.0078})[support]*298;
     assert.equal(p.n,294);assert.equal(p.squad.pool,4);
     assert.ok(Math.abs(p.squad.autoRecoveryRate-expected)<1e-9);
     assert.deepEqual(recoveryHudModel({phase:p.phase,squad:{...p.squad,sp:[]}}),
-      {pool:'4명',rate:support===0?null:support===10?'0.1명/초':'<0.1명/초'});
+      {pool:'4명',rate:support===0?null:({2:'0.8명/초',4:'1.2명/초',10:'2.3명/초'})[support]});
     let first=null;while(b.view().t<21){b.step({});if(first===null&&b.view().ledger.healed>0)first=b.view().t;}
     if(!support)assert.equal(first,null);
-    else assert.ok(Math.abs(first-1/expected)<.05);
+    else {assert.ok(Math.abs(first-1/expected)<.05);assert.equal(b.view().ledger.healed,4);assert.equal(b.view().squad.pool,0);assert.equal(b.view().squad.autoRecoveryRate,0);}
   }
+});
+test('Peak recovery: medic and Bori captain use the same segment peak, keep gear and explicit support synergies, and restore',async()=>{
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const content=await createProductBattleContent(),peak=294;
+  const make=(hero,supports=[],kind='campaign')=>createBattle({content,config:{
+    runId:'peak-recovery:'+hero,seed:25,squad:'bsquad:main',mode:{win:'none',kind},initial:{troops:peak,cap:9999,attackMul:2,heroCharge:100},
+    stage:{rows:[],props:[],foes:Array.from({length:5},(_,i)=>({def:'bfoe:brute',x:0,z:.55+i*.05,hp:1000})),speed:0,window:{ahead:120,back:6}},
+    loadout:{specials:[],facilities:[],kitMode:'attack',specialCap:4,referenceTroops:peak,hero:'bhero:'+hero,supports:supports.map(x=>'bsupport:'+x),kitLevels:{['bhero:'+hero]:5,...Object.fromEntries(supports.map(x=>['bsupport:'+x,2]))}}}});
+  const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-8,`${x} != ${y}`);
+  for(const hero of ['penguin','bori']){
+    const b=make(hero);
+    b.step({});b.step({});assert.ok(b.view().squad.pool>=40);
+    const passive=hero==='bori'?peak*.0068:0;
+    near(b.view().squad.recoveryRate,passive);
+    assert.equal(b.command({kind:'addSpecial',special:'bspecial:medic'}).ok,true);
+    const medic=Math.max(1.2,peak*.003)*2*(hero==='bori'?1.29:1);
+    near(b.view().squad.autoRecoveryRate,passive+medic);
+    if(hero==='bori'){
+      // Bori's active gear scaling is kept on its own heal slot with the same level grade; ordinary attack uses its original slot.
+      b.step({skill:true});assert.ok(b.cues().some(x=>x.kind==='allied'&&x.what==='skill'&&x.ok));
+      const from=b.checkpoint().stats.healing['hero:보리'].squad;
+      assert.ok(Math.abs(from-Math.max(6,peak*.02)*1.36*1.28)<=1,from+' Bori heal pulse');
+    }
+    for(let i=0;i<17;i++)b.step({});
+    const restored=restoreBattle({content,checkpoint:JSON.parse(JSON.stringify(b.checkpoint()))});
+    for(let i=0;i<120;i++){b.step({});restored.step({});assert.equal(restored.digest(),b.digest());}
+  }
+  const e=make('penguin',['bori','cat'],'endless');e.step({});e.step({});
+  near(e.view().squad.recoveryRate,peak*.003*1.4);
+  assert.ok(e.view().squad.pool>0);const next=e.view().n;
+  assert.ok(e.command({kind:'beginSegment',stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:6}}}).ok);
+  assert.equal(e.state().squad.segmentPeak,next);near(e.view().squad.recoveryRate,next*.003*1.4);
 });
 test('recovery line sits under the troop number: count and positive one-decimal rate, hidden when nobody can return',async()=>{
   const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');

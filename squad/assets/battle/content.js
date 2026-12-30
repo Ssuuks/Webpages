@@ -32,7 +32,7 @@ export const MOD_OWNERS = Object.freeze(['kit', 'cmd', 'skill']);
  *  loss.reduce  BS stage 1: amount *= 1 - v            loss.contact BS stage 2 (contact units only): amount *= 1 - v
  *  loss.evade   BS stage 3: each soldier blocked w.p. v  loss.revive  BS stage 6: fixed or reference-relative recovery after a loss unit
  *  death.guard  BS stage 7 (before the special death roll): the special is kept w.p. v
- *  heal.periodic BS R5: v soldiers/s back from the pool (of:'lost' = v of the pool per second)  heal.mul BS: pool returns (port + periodic) *= v
+ *  heal.periodic BS R5: v soldiers/s back from the pool (of:'lost' = v of pool; of:'segmentPeak' = v of segment peak per second)  heal.mul BS: pool returns (port + periodic) *= v
  *  gain.mul     BS gain pipeline (not gates): amount *= v gate.reduce BS gate path: a gate loss is cut by v (separate)
  *  attack.mul / attack.speed  BA base attack / attackSpeed *= v (per source kind)
  *  attack.rider BA S3 rider ids[lv-1] on hostile damage slots   attack.profile BA body profile axis key
@@ -121,6 +121,8 @@ const comboStep = obj({ t: num({ min: 0, max: 20 }), warn: num({ min: 0.5, max: 
 const perLevel = arr(num({ min: 0, max: 1e6 }), 1, 10);
 export const RECOVERY_BASES = Object.freeze(['runStart','segmentStart','segmentFloor','segmentPeak','runPeak','current','recoverable']);
 const rule = family => ({ type: 'rule', family });
+// Explicit peak-scaled friendly heal packet: fraction of segmentPeak and minimum Lv1 amount.
+const peakHealRule = obj({fraction:pos(1),minimum:num({min:0,max:1e6})});
 // Modifier contributions (tagged by point) and kit actions (tagged by action kind): closed families, no DSL.
 const filters = { causes: opt(arr(str, 1, 16)), except: opt(arr(str, 1, 16)), threat: opt(enm(['normal', 'heavy'])) };
 const battleRules = {
@@ -130,7 +132,7 @@ const battleRules = {
       basis: opt(enm(RECOVERY_BASES)), method: opt(enm(['target','add','deficit'])),
       threshold: opt(obj({basis:enm(RECOVERY_BASES),ratio:num({min:0,max:10}),comparison:enm(['lt','lte'])})),
       minTroops: opt(num({count:true,min:0})), allowReinforcement:opt(bool) }, 'death.guard': { value: perLevel, ...filters },
-    'heal.periodic': { value: perLevel, of: opt(enm(['lost'])) }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
+    'heal.periodic': { value: perLevel, of: opt(enm(['lost','segmentPeak'])) }, 'heal.mul': { value: perLevel }, 'gain.mul': { value: perLevel, causes: opt(arr(str, 1, 16)) },
     'gate.reduce': { value: perLevel },
     'attack.mul': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
     'attack.speed': { value: perLevel, src: arr(enm(SOURCE_KINDS), 1, 4), targetIds: opt(arr(str, 1, 32)) },
@@ -143,7 +145,7 @@ const battleRules = {
     'facility.attack': { value: perLevel }, 'facility.dur': { value: perLevel },
   },
   bkitAction: {
-    l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)) },
+    l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)), peakHeal: opt(peakHealRule) },
     timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), scaleWithLevel: opt(bool), duration: opt(num({ min: 0.05, max: 600 })) },
     grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })), nByLevel: opt(arr(num({ count: true, min: 1 }), 1, 10)), fractionByLevel: opt(arr(num({ min: 0.000001, max: 1 }), 1, 10)), of: opt(enm(['current'])) },
     recruitSpecial: { special: ref('bspecial') },
@@ -365,7 +367,7 @@ export const battleContracts = Object.freeze({
     // levels: lv 2.. overrides (ability of the same role, attack scale); fallback: troops granted when an acquisition
     // cannot add or level the special (cap reached / max level), else the acquisition is refused.
     bspecial: { fields: { label: str, ability: str, role: str, policy: enm(['auto', 'targeted']), select: opt(enm(TARGET_POLICIES)), attackScale: pos(1000),
-      levels: opt(arr(obj({ ability: opt(str), attackScale: pos(1000) }), 1, MAX_LEVEL - 1)), fallback: opt(count1) } },
+      levels: opt(arr(obj({ ability: opt(str), attackScale: pos(1000) }), 1, MAX_LEVEL - 1)), fallback: opt(count1), peakHeal: opt(peakHealRule) } },
     // Hero / support kit (§7.2): resource (charge/cost/cd), act duration, use cap, activation condition, typed actions,
     // passive modifiers. No actions = one l2Activate of `ability` (E04 behaviour). Supports are kits without a manual input.
     bhero: { fields: modeKitFields, semantic: semanticKit },
@@ -419,6 +421,14 @@ export function specialLevel(d, lv) {
 /** 특수병 정의가 허용하는 최고 레벨. */
 export const specialMaxLv = d => 1 + (d.levels?.length ?? 0);
 export const specialAbilities = d => [...new Set([1, ...(d.levels ?? []).map((_, i) => i + 2)].map(lv => specialLevel(d, lv).ability))];
+// A peakHeal packet uses a single immediate friendly unit-basis heal. Convert the wanted soldiers to its L2 attack;
+// the port owns actual restoration, the outstanding loss cap and recovery rounding (no alternative heal path).
+export function peakHealFactor(c,id){
+  const a=c.require('l2ability',id).data;
+  if(a.filter!=='friendly'||a.delivery.kind!=='instant'||a.burst.count!==1||a.volley.count!==1||a.chain||a.effects.length!==1)return 0;
+  const e=c.require('l2effect',a.effects[0]).data,op=e.op;
+  return e.trigger==='hit'&&e.to==='target'&&op.kind==='hp'&&op.mode==='heal'&&op.basis==='unit'?a.coefficient*op.factor:0;
+}
 /** Kit actions (no actions = one l2Activate of the kit ability, E04 behaviour) and the slot abilities of a kit body. */
 export const kitActions = d => d.actions ?? (d.ability === undefined ? [] : [{ kind: 'l2Activate', ability: d.ability }]);
 /** 영웅 · 지원 구성이 쓰는 능력 ID를 겹치지 않게 모은다. */
@@ -561,7 +571,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     }
   }
   for (const x of b.list('bspecial')) {
-    for (const a of specialAbilities(x.data)) ab('bspecial', x.id, 'ability', a);
+    for (const a of specialAbilities(x.data)) { ab('bspecial', x.id, 'ability', a); if(x.data.peakHeal&&!peakHealFactor(c,a))fail('bspecial',x.id,'peakHeal','requires one instant friendly unit-basis healing pulse'); }
     if (x.data.policy === 'targeted' && !x.data.select) fail('bspecial', x.id, 'select', 'targeted special needs a policy');
   }
   const maxLv = id => b.require('bmod', id).data.maxLv;
@@ -574,7 +584,10 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       if (d.basic.clearFront && !(a.targeting.mode === 'point' && a.shape.kind === 'circle' && a.delivery.kind === 'area' && a.delivery.anchor === 'fixed'))
         fail(ns, x.id, 'basic.clearFront', 'requires a fixed point circle area');
     }
-    for (const a of kitActions(d)) if (a.kind === 'timedModifier' && (a.lv ?? 1) > maxLv(a.mod)) fail(ns, x.id, 'actions', 'level above ' + a.mod + ' maxLv');
+    for (const a of kitActions(d)) {
+      if (a.kind === 'timedModifier' && (a.lv ?? 1) > maxLv(a.mod)) fail(ns, x.id, 'actions', 'level above ' + a.mod + ' maxLv');
+      if (a.kind==='l2Activate'&&a.peakHeal&&!peakHealFactor(c,a.ability))fail(ns,x.id,'peakHeal','requires one instant friendly unit-basis healing pulse');
+    }
     for (const p of d.passive ?? []) if ((p.lv ?? 1) > maxLv(p.mod)) fail(ns, x.id, 'passive', 'level above ' + p.mod + ' maxLv');
   }
   // S3 riders: every (allied hostile damage slot, rider) pair the BA filter can produce must pass the L2 admission, so a

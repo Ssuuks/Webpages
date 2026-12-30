@@ -32,6 +32,7 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `num` |  |  |  |
 | `obj` |  |  |  |
 | `opt` |  |  |  |
+| `peakHealFactor` | 공개 |  | A peakHeal packet uses a single immediate friendly unit-basis heal |
 | `pos` |  |  |  |
 | `profileTemplate` | 공개 |  | Template of a profile key (null / unknown key = base template) |
 | `ref` |  |  |  |

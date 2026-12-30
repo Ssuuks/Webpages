@@ -8,7 +8,7 @@
 import { activeTroopPromotion, attackForDps, bodyDps, bodyWeaponTuning, distanceMm, growthPace, growthStep, heroDamageCoefficient, crowdBonusPct, heroDps, heroGrowthRole, specialDps } from './growth.js';
 import { DT } from '../kernel/contracts.js';
 import { heroDepthOffset, radiusWithCap } from './geometry.js';
-import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP } from './content.js';
+import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP, peakHealFactor } from './content.js';
 import { MAX_RIDERS } from './l2/contracts.js';
 import { MAX_MAGNITUDE, MAX_RATE } from './l2/engine.js';
 import { inTargetRange, leadPool, pickTarget, targetMetadata } from './targeting.js';
@@ -42,6 +42,12 @@ const mul = (ctx, point, kind, base = 1, defId) => finiteProduct([...forKind(ctx
 /** 스킬 지속 시간에 배수를 곱하고 상한으로 자른다. */
 export const kitDuration = (value, multiplier, cap = 600) => value == null ? value : finiteProduct([value, multiplier], cap);
 const kitPower = (ctx, d, k, shotAtk) => d.power ? d.power.attackScale[Math.min(ctx.kitLevel(k.def), d.power.attackScale.length) - 1] * (1 + d.power.troopInfluence * (shotAtk - 1)) : 1;
+// Peak healing retains explicit source attack multipliers/speed and the port's heal.mul.
+// Boss exhaustion is a damage multiplier, not an increase in friendly recovery.
+const peakHealingAttack = (ctx,rule,ability,grade,kind,defId) => {
+  const amount=Math.max(rule.minimum,ctx.st.squad.segmentPeak*rule.fraction)*grade;
+  return finiteProduct([...forKind(ctx,'attack.mul',kind,defId).map(c=>c.v),amount/peakHealFactor(ctx.content.l2,ability)]);
+};
 const basicAuto = (ctx, d, a) => d.basic?.ability === a && ['self','forward'].includes(ctx.content.l2.require('l2ability', a).data.targeting.mode);
 /** Technical saturation (V1-04): a composed base is clamped to what L2 admits (attack <= MAX_MAGNITUDE, attackSpeed <=
  *  MAX_RATE) and riders to the first MAX_RIDERS in the fixed order. These are L2 technical limits, not balance caps:
@@ -133,7 +139,10 @@ export function desired(ctx, n = ctx.st.squad.n) {
     const d = ctx.def(s.def), level = sq.sp.find(x => x.order === s.order).lv, L = specialLevel(d, level);
     const specialAtk = growthOn && abilityDef(L.ability).filter === 'hostile'
       ? attackForDps(specialDps({n,peak:sq.segmentPeak,level,id:s.def}),abilityDef(L.ability)) : L.attackScale * shotAtk;
-    out.sources.push(base(mul(ctx, 'attack.mul', 'special', specialAtk, s.def), mul(ctx, 'attack.speed', 'special', 1, s.def), [slot(ctx, 'special', L.ability, d.policy === 'auto', s.def)]));
+    const raw = d.peakHeal
+      ? peakHealingAttack(ctx,d.peakHeal,L.ability,L.attackScale*(ctx.cfg.initial?.attackMul??1),'special',s.def)
+      : mul(ctx,'attack.mul','special',specialAtk,s.def);
+    out.sources.push(base(raw, mul(ctx, 'attack.speed', 'special', 1, s.def), [slot(ctx, 'special', L.ability, d.policy === 'auto', s.def)]));
   }
   for (const [k, kind] of kitsOf(f)) {
     const d = ctx.kit(k.def);
@@ -148,6 +157,14 @@ export function desired(ctx, n = ctx.st.squad.n) {
       const raw = mul(ctx,'attack.mul',kind,attackForDps(target,abilityDef(basic.ability)),k.def);
       basic.attack = Math.min(raw,LIMIT.atk);
       basic.over ||= raw > LIMIT.atk;
+    }
+    for(const a of kitActions(d))if(a.kind==='l2Activate'&&a.peakHeal){
+      const curve=d.power?.attackScale, lv=ctx.kitLevel(k.def);
+      const grade=curve?.[0]>0?curve[Math.min(lv,curve.length)-1]/curve[0]:1;
+      // Keep kit-specific gear influence, now independent of casualty-driven shot attack.
+      const gear=1+(d.power?.troopInfluence??0)*((ctx.cfg.initial?.attackMul??1)-1);
+      const heal=slots.find(x=>x.ability===a.ability), raw=peakHealingAttack(ctx,a.peakHeal,a.ability,grade*gear,kind,k.def);
+      heal.attack=Math.min(raw,LIMIT.atk);heal.over ||= raw>LIMIT.atk;
     }
     out.kits.push(base(mul(ctx, 'attack.mul', kind, kitPower(ctx, d, k, shotAtk), k.def), mul(ctx, 'attack.speed', kind, 1, k.def), slots));
   }

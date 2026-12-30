@@ -60,7 +60,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1, mode = 'att
         ?? (e.src?.includes('special') ? (e.src.includes('body') ? '본대·특수병' : e.src.includes('hero') ? '대장·특수병' : '특수병') : e.src?.includes('body') ? '본대' : '대장');
       if (compact) {
         switch (e.kind) {
-          case 'heal.periodic': return [e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `10초에 ${per10(v)}명 회복`];
+          case 'heal.periodic': return [e.of==='segmentPeak' ? `구간 최고 병력의 ${powerFormat.format(v*100)}%/초 회복 (전투 손실만)` : e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `10초에 ${per10(v)}명 회복`];
           case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트 병력 +${pct(v)}` : `증원 게이트 +${Math.floor(v)}명`];
           case 'support.amp': return [`다른 동료의 지원 스킬 +${pct(v - 1)} 강화`];
           case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
@@ -80,7 +80,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1, mode = 'att
         case 'loss.contact': return [`충돌로 잃는 병력 −${pct(v)}`];
         case 'loss.reduce': return [`${e.causes ? '길의 위험물에 ' : ''}잃는 병력 −${pct(v)}`];
         case 'death.guard': return [`특수병 손실을 ${pct(v)} 확률로 방지`];
-        case 'heal.periodic': return [e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `전투 손실 10초에 ${per10(v)}명 회복`];
+        case 'heal.periodic': return [e.of==='segmentPeak' ? `구간 최고 병력의 ${powerFormat.format(v*100)}%/초 회복 (전투 손실만)` : e.of === 'lost' ? `전투 손실 초당 ${pct(v)} 회복` : `전투 손실 10초에 ${per10(v)}명 회복`];
         case 'gate.bonus': return [e.of === 'gain' ? `증원 게이트로 얻는 병력 +${pct(v)}` : `증원 게이트마다 병력 +${Math.floor(v)}명`];
         case 'gate.reduce': return [`게이트 손실 −${pct(v)}`];
         case 'gain.mul': return [`${e.causes?.includes('skill') ? (e.causes.length === 1 ? '스킬' : '상자·스킬') : '상자'} 병력 +${pct(v - 1)}`];
@@ -106,6 +106,7 @@ export function trainingCombatNotes(id, leadLevel, supportLevel = 1, mode = 'att
     const effects = b.effects.map(key => alliedEffects.get(key)).filter(Boolean);
     const heal = effects.find(e => e.op.mode === 'heal');
     if (heal) {
+      if(a.peakHeal){const curve=kit.power?.attackScale,grade=curve?.[0]>0?atLevel(curve,leadLevel)/curve[0]:1;return [`구간 최고 병력의 ${powerFormat.format(a.peakHeal.fraction*grade*100)}% 즉시 회복 (최소 ${powerFormat.format(a.peakHeal.minimum*grade)}명, 화력 강화 반영, 전투 손실만)`];}
       // 병력과 장비에 따라 달라지며 실제 회복은 전투 손실 한도까지만 가능하다.
       const factor = heal.op.factor * (heal.op.basis === 'unit' ? b.coefficient : 1);
       return [`전투 손실 즉시 회복 (공격력 ×${n(factor)})`];

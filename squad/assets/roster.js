@@ -16,12 +16,12 @@ export const UNITS = {
   medic: {
     name: '의무병', unlock: 10, color: '#FF8FB8',
     line: '다친 병사를 일으켜 세워요',
-    desc: '좀비·벽·독침·톱날·보스에게 잃은 병사의 60%가 몇 초 만에 다시 일어나요(병력 숫자 옆 초록 +N이 돌아올 병사)',
+    desc: '구간 최고 병력을 기준으로 전투에서 잃은 병사를 되살려요. 화력 강화와 의무병 레벨에 따라 빨라져요(초록 +N이 돌아올 병사)',
     tip: '의무병 합류!\n전투 손실 일부를 되살려요',
-    role: '좀비·벽·독침·톱날·보스에게 잃은 병사를 몇 초 만에 되살려요(숫자 옆 초록 +N)',
+    role: '구간 최고 병력에 비례해 전투 손실을 회복해요',
     lv: { share: [0.6, 0.7, 0.8] },
     over: { share: ['to', 0.95, 0.7] },
-    up: (lv) => `전투 손실의 ${pc(unitVal('medic', 'share', lv))}%를 되살려요`,
+    up: (lv) => medicRecoveryText(lv),
   },
   sniper: {
     name: '저격수', unlock: 26, color: '#4FD1C5',
@@ -88,6 +88,10 @@ export const synergyOf = (lv) => { const l = Math.max(1, Math.floor(lv) || 1); r
 import { battle as ALLY_BATTLE, l2 as ALLY_L2 } from './catalog/battle-allies.js';
 const kitData = id => [...ALLY_BATTLE, ...ALLY_L2].find(d => d.id === id).data;
 const kitLv = lv => Math.min(10, Math.max(1, Math.round(Number(lv) || 1)));
+function medicRecoveryText(lv){
+  const d=kitData('bspecial:medic'),l=kitLv(lv),scale=l===1?d.attackScale:d.levels[l-2].attackScale;
+  return `구간 최고 병력의 ${tidy(d.peakHeal.fraction*scale*100)}%/초 회복 (최소 ${tidy(d.peakHeal.minimum*scale)}명/초)`;
+}
 const kitMod = (key, kind, lv, pick = () => true) => kitData('bmod:ally-' + key).effects.find(x => x.kind === kind && pick(x)).value[kitLv(lv) - 1];
 const kitHero = id => kitData('bhero:' + id);
 const kitAbility = key => kitData('l2ability:ally-' + key);
@@ -119,7 +123,7 @@ export const HEROES = {
     line: '다치면 혼나요! …그래도 다치면 바로 와요.',
     unlock: { type: 'stars', n: 50, text: '모래 고개를 되찾고 별 50개를 모으면 합류' },
     num: { share: [0.08, 0.18], heal: [0.4, 0.55], guard: 0.5, shareB: [0.25, 0.4] },   // shareB: 56절 개편 판 응급 간호(봇 32판 — 0.35~0.55 23.1 · 0.2~0.35 19.2 · 0.1~0.2 22.1, 뭉치 17.0 — 흔들림이 커 가운데로)
-    passive: { name: '응급처치', text: (lv) => `전투 손실 초당 ${tidy(kitMod('bori-passive', 'heal.periodic', lv) * 100).toFixed(1)}% 회복\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
+    passive: { name: '응급처치', text: (lv) => `구간 최고 병력의 ${tidy(kitMod('bori-passive', 'heal.periodic', lv) * 100)}%/초 회복 (전투 손실만)\n의무병 회복 +${pctOf(kitMod('bori-passive', 'attack.mul', lv, x => (x.targetIds ?? []).includes('bspecial:medic')) - 1)}%` },
     skill: { name: '괜찮아 주사', cd: 20, dur: 2.5, text: (lv) => `전투 손실 일부 즉시 회복\n3초간 잃는 병력 −${pctOf(kitMod('bori-guard', 'loss.reduce', lv))}%` },
     passiveB: { name: '응급 간호', text: (lv) => `전투 손실 ${pc(hv('bori', 'shareB', lv))}% 회복` },
     skillB: { name: '괜찮아 주사', text: (lv) => `방금 잃은 병사(무엇에 잃었든)의 ${pc(hv('bori', 'heal', lv))}%를 바로 되살리고, ${HEROES.bori.skill.dur}초 동안 잃는 병사를 절반으로 줄여요` },
@@ -323,7 +327,7 @@ export const PETS = {
   bori: {
     name: '보리', fx: 'kit', p: [0.04, 0.2], color: '#FF8FB8',
     line: '움직이지 마요, 붙여 줄게요.',
-    fxName: '응급 키트', text: (lv) => `게이트 밖에서 잃은 병사가 ${pp('bori', lv)}% 확률로 천천히 돌아와요`,
+    fxName: '응급 키트', text: (lv) => `구간 최고 병력의 ${tidy(kitMod('support-bori','heal.periodic',lv)*100)}%/초 회복 (전투 손실만)`,
   },
   nabi: {
     name: '나비', fx: 'snipe', p: [0.15, 0.6], color: '#4FD1C5', every: 2, dmg: 0.8,

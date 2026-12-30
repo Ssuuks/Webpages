@@ -32,6 +32,7 @@ CD-E04/E05-A BA — attack sources (body gun, specials, hero, supports), ability
 | `kitZ` |  |  | Hero (kind 'hero') or support (kind 'support') kit body: one slot per kit ability, all domain-driven (grade… |
 | `kitsOf` | 공개 |  | 영웅과 지원 동료를 역할과 함께 한 줄로 늘어놓는다 |
 | `mul` |  |  | Composed multiplier of one point for a source kind, times 'base' last (finite, V2-01; saturated by base()) |
+| `peakHealingAttack` |  |  | Peak healing retains explicit source attack multipliers/speed and the port's heal.mul |
 | `profileKey` | 공개 |  | attack.profile: the first contribution in declaration order whose key the weapon has (else the base template) |
 | `queueAllied` | 공개 |  | R5: kit timers (act, cd, charge), skill items (manual input for the hero, auto conditions for any kit),… |
 | `rangeOf` |  |  |  |

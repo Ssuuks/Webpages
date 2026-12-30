@@ -3,7 +3,7 @@ import {BOSS_PAT,HEROES,UNITS,PETS,AMMO,GUNS} from '../roster.js';
 import {patName} from '../chronicle.js';
 import {ICONS} from '../pix/art.js';
 import {bossPatternStates} from './campaign-view.js';
-import {heroBasicStats,statFormat} from '../training-guide.js';
+import {heroBasicStats,statFormat,powerFormat} from '../training-guide.js';
 
 const EFFECTS={
   'attack.mul':['화력 강화','gun'],'attack.speed':['공격 속도 강화','fx_rapid'],
@@ -48,7 +48,7 @@ function effectDescription(e,fallback){
   if(e.kind==='loss.contact')return `충돌 손실 −${statFormat.format(v*100)}%`;
   if(e.kind==='gate.reduce')return `게이트 손실 −${statFormat.format(v*100)}%`;
   if(e.kind==='loss.evade')return `피해 회피 ${statFormat.format(v*100)}%`;
-  if(e.kind==='heal.periodic')return e.of==='lost'?`손실 병력 ${statFormat.format(v*100)}%/초 회복`:`초당 ${statFormat.format(v)}명 회복`;
+  if(e.kind==='heal.periodic')return e.of==='segmentPeak'?`구간 최고 병력 ${powerFormat.format(v*100)}%/초 회복`:e.of==='lost'?`손실 병력 ${statFormat.format(v*100)}%/초 회복`:`초당 ${statFormat.format(v)}명 회복`;
   if(e.kind==='gate.bonus')return e.of==='gain'?`게이트 증원 ${signedPct(v)}`:`게이트 증원 +${statFormat.format(v)}명`;
   return fallback;
 }
