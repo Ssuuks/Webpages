@@ -38,7 +38,7 @@
 #hud.live-hud-product #bossBar .bar{grid-column:1;height:16px}
 #hud.live-hud-product #bossBar #bossEta{grid-column:2;font-size:12px;padding:1px 5px}
 #hud.live-hud-product.live-hud-boss-active .hud-goal>.prog{display:none}
-#hud.live-hud-product.boss-intro .hud-goal,#hud.live-hud-product.boss-intro #hudHero,#hud.live-hud-product.boss-intro .hud-sides,#hud.live-hud-product.boss-intro #hudBossNear{visibility:hidden}
+#hud.live-hud-product.boss-intro .hud-goal,#hud.live-hud-product.boss-intro #hudHero,#hud.live-hud-product.boss-intro .hud-sides{visibility:hidden}
 #skillBtn,#skillMode{--skill-size:80px;--skill-top:63%;--skill-right:max(10px,env(safe-area-inset-right))}
 #skillBtn{left:auto;right:var(--skill-right);bottom:auto;top:var(--skill-top);transform:translateY(-50%);width:var(--skill-size);height:var(--skill-size);grid-template:minmax(0,1fr)/minmax(0,1fr)}
 /* Independent 48px touch area above the skill portrait; only the compact mode pill is painted. */

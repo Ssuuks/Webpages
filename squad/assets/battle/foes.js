@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { sweepX, rhythmStart, rhythmTick, rhythmHits, nextWallRow, ventCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 /** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -333,6 +333,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
   ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + (p.first ?? p.every)),
+    ...rhythmStart(ctx.cfg.mode,d,ctx.st.clock.t),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
     ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0, d.style, instance.bodies) } : {}),
     ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
@@ -357,7 +358,7 @@ export function onBossDamage(ctx, amount) {
   const e = ctx.l2.body(b.l2);
   if (!e || !e.alive) return;
   const d = ctx.def(b.def), t = ctx.st.clock.t;
-  if (splitDamage(ctx, b, amount)) return;
+  if (b.rhythm?.at !== undefined || splitDamage(ctx, b, amount)) return;
   if (!d.stagger || t + 1e-9 < b.stun) return;
   const brawl = !!b.duel && inBrawl(d, b, e, bossReach(ctx, d, b), 0.6) && b.duel.swingAt !== null;
   if (d.stagger.contactOnly && !chargePending(b) && !(b.duel ? brawl : atClash(ctx, d, b, e))) { b.acc = 0; return; }
@@ -453,6 +454,7 @@ export function bossUpdate(ctx) {
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
+  if (!exposedNow(ctx,b) && rhythmTick(ctx,b,e)) return;
   let act = null;
   if (b.duel) {
     if (exposedNow(ctx, b)) { b.duel.calm = t; return; } // exposed: stands still, starts nothing
@@ -469,9 +471,7 @@ export function bossUpdate(ctx) {
     const z = d.move.approach ? Math.max(bossReach(ctx, d, b), e.z - e.moveSpeed * rate * DT) : e.z;
     if(b.sweep){
       const sweep=d.move.sweep, path=b.sweep, halfX=sweep.halfX, halfZ=sweep.halfZ;
-      if(e.x>=sweep.edge-1e-9)path.dir=-1;
-      else if(e.x<=-sweep.edge+1e-9)path.dir=1;
-      const x=Math.max(-sweep.edge,Math.min(sweep.edge,e.x+path.dir*d.move.speed*DT));
+      const x=sweepX(path,d.move,e.x);
       if(x!==e.x && t>=path.next-1e-9){
         path.zones=activeSweepZones(b,t);
         // Project the sweep onto the playable lane even while approaching.
@@ -541,7 +541,18 @@ export function bossUpdate(ctx) {
  *  front (event path). Returns { results, payloads }. */
 export function resolvePatterns(ctx) {
   const b = ctx.st.foes.boss, results = [], payloads = [];
-  if (!b || !b.tele.length) return { results, payloads };
+  if (!b || b.down) return { results, payloads };
+  if (b.rhythm?.at !== undefined) {
+    if (ctx.l2.body(b.l2)?.alive) payloads.push(...rhythmHits(ctx,b,ctx.def(b.def)));
+    return {results,payloads};
+  }
+  if (b.duel?.wave?.row !== undefined) {
+    const e = ctx.l2.body(b.l2);
+    if (e?.alive) payloads.push(...nextWallRow(ctx,b,e,ctx.def(b.def)));
+    if (payloads.length) results.push({ pat: b.duel.wave.pat, ok: true });
+    return { results, payloads };
+  }
+  if (!b.tele.length) return { results, payloads };
   const due = b.tele.filter(x => x.at <= ctx.st.clock.t + 1e-9);
   b.tele = b.tele.filter(x => !due.includes(x));
   const e = ctx.l2.body(b.l2);
@@ -563,12 +574,25 @@ export function resolvePatterns(ctx) {
       payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz - d.depth - 1, foe: p.foe, count, spread: p.spread ?? 1,
         ...(p.size ? { body: { hp: sized(ctx, b, e.maxHp, p.size) / (ctx.encounterHpScale ?? 1), attack: ctx.def(p.foe).attack * b.duel.k } } : {}),
         ...(line ? { rows: line.rows ?? 1, dz: line.dz ?? 1, skip } : {}), role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
-      if (b.duel && p.rest) b.duel.wave = { pat: x.pat, at: ctx.st.clock.t };
+      if (b.duel && p.rest) {
+        b.duel.wave = { pat: x.pat, at: ctx.st.clock.t };
+        const escort = rematchFor(ctx.cfg.mode, p)?.escort;
+        if (escort) {
+          b.duel.wave.crackSide = 0;
+          payloads.push({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: ctx.st.squad.x, z: x.oz - d.depth - 1 - escort.lead,
+            foe: escort.foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label,
+            body: { hp: sized(ctx, b, e.maxHp, escort) / (ctx.encounterHpScale ?? 1), attack: ctx.def(escort.foe).attack * b.duel.k } });
+        }
+      }
       results.push({ pat: x.pat, ok: true });
       continue;
     }
     const r = ctx.l2.activate(b.l2, x.ability, { x: x.x, z: x.z });
     results.push({ ...r, pat: x.pat });
+    if (r.ok && x.quick && b.duel?.vent) {
+      const counter = ventCounter(ctx, b, e, d, x);
+      if (counter) payloads.push(counter);
+    }
     if (x.kind === 'charge' && r.ok) {
       const len = ctx.content.l2.require('l2ability', x.ability).data.shape.length.value;
       const z = x.oz + x.dz * len;

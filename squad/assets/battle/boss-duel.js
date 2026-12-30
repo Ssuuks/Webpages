@@ -22,6 +22,10 @@ export const TROOP_REF = 80, TROOP_EXP = 0.75, TROOP_MIN = 0.35, TROOP_MAX = 8, 
 /** The brawler stops this far in front of its contact distance so both bodies stay readable. */
 export const BRAWL_GAP = 2.2;
 const RETREAT = 12, ARRIVED = 0.3, STOP_MAX = 6, SWING_WINDUP = 0.9, AFTER_REST = 0.4, MIX_GAP = 2.6, MIX_FIRST = 1;
+export function rematchFor(mode, p) {
+  const r = p?.rematch;
+  return r && mode?.kind === 'campaign' && mode.cycle === r.cycle && mode.level === r.level ? r : null;
+}
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 
 /** 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음). */
@@ -50,13 +54,21 @@ export const paceOf = (b, e) => e.canMove === false ? 0 : b.duel.walk > 0 ? e.mo
 const phaseOf = (d, b) => (b.phase ? d.phases[b.phase - 1] : null);
 export const bossStyle = (d, b) => phaseOf(d, b)?.style ?? d.style ?? null;
 /** Damage multiplier on an exposed boss (BA reads it as a base-attack multiplier of every allied source). */
-export const bossExposed = ctx => { const b = ctx.st.foes?.boss; return b?.duel && !b.down && b.duel.rest > ctx.st.clock.t + 1e-9 ? b.duel.exposed : 1; };
+export const bossExposed = ctx => {
+  const b = ctx.st.foes?.boss;
+  if (b?.rhythm?.at !== undefined && !b.down) {
+    const r = ctx.def(b.def).rhythm;
+    if (b.rhythm.until === undefined) return r.cover ?? 1;
+    if (b.rhythm.until > ctx.st.clock.t + 1e-9) return r.rest.exposed;
+  }
+  return b?.duel && !b.down && b.duel.rest > ctx.st.clock.t + 1e-9 ? b.duel.exposed : 1; };
 /** 보스가 큰 기술 뒤 빈틈을 보이는 중인지 본다. */
 export const exposedNow = (ctx, b) => !!b.duel && ctx.st.clock.t + 1e-9 < b.duel.rest;
 /** 보스가 쉬며 더 아프게 맞는 빈틈을 연다. */
 export function openRest(ctx, b, rest, why) {
   if (!rest) return;
   const u = b.duel; u.rest = ctx.st.clock.t + rest.time; u.exposed = rest.exposed; b.gapT = Math.max(b.gapT, u.rest + AFTER_REST);
+  if (why === 'exhausted') u.exhausted = true; else delete u.exhausted;
   ctx.cue({ kind: 'bossRest', until: u.rest, why });
 }
 const bodyZ = (ctx, f) => ctx.l2.body(f.l2)?.z ?? -Infinity;
@@ -79,10 +91,48 @@ export function splitDamage(ctx, b, amount) {
 }
 /** A warning drawn from the boss's own spot keeps it standing there; a quick throw (a circle on the ground) does not. */
 export const holdsStill = b => b.tele.some(x => !x.quick);
+// The first crack stays open until the wave ends. Breaking the opposite side
+// drops the ice sheet, consuming only this formation (no kills or death triggers).
+function crackIce(ctx, b, p) {
+  const wave = b.duel.wave, fs = ctx.st.foes, escort = p.rematch.escort;
+  const x = ctx.st.squad.x;
+  if (Math.abs(x) < escort.crackX) return;
+  if (!wave.crackSide) wave.crackSide = Math.sign(x);
+  if (wave.crackSide === Math.sign(x)) return;
+  fs.active = fs.active.filter(f => {
+    if (f.origin !== 'summon' || (f.def !== p.foe && f.def !== escort.foe)) return true;
+    ctx.traceFoe?.('contactConsumed', f);
+    ctx.drop(f.l2);
+    return false;
+  });
+  counterFlash(ctx, b, 'shatter');
+}
+
+function counterFlash(ctx, b, kind) {
+  b.duel.flash = { kind, until: ctx.st.clock.t + 0.8 };
+  ctx.cue({ kind: 'bossCounter', action: kind });
+}
+
 /** One tick of the running act. 'hold' = the boss does nothing else this tick; 'back' = it walks back to its line (only a
  *  quick throw may start); 'mix' = basics may still join. */
 export function actUpdate(ctx, b, e, d) {
   const u = b.duel, t = ctx.st.clock.t, sq = ctx.st.squad, style = bossStyle(d, b), pace = paceOf(b, e);
+  if (u.exhausted) delete u.exhausted;
+  if (u.flash && t >= u.flash.until) delete u.flash;
+  if (u.wave?.row !== undefined) {
+    // No stray throws between beats. Keep walking into shotgun range behind the last row.
+    const w = u.wave, p = d.patterns[w.pat], r = p.rematch.barrage;
+    const keep = sq.z + (w.row === r.gaps.length ? (style.trail ?? r.distance) : r.distance + d.depth);
+    if (e.z > keep) ctx.l2.move(b.l2, e.x, Math.max(keep, e.z - style.speed * pace * DT));
+    if (w.row === r.gaps.length && t + 1e-9 >= w.at + w.row * r.beat &&
+        !ctx.st.foes.active.some(f => f.def === p.foe && bodyZ(ctx,f) > sq.z - ctx.def(p.foe).r - SQUAD_DEPTH * SQUAD_R_CAP)) {
+      u.wave = null;
+      b.pats[w.pat] = t + r.rest.time + p.every;
+      openRest(ctx, b, r.rest, 'exhausted');
+    }
+    return 'hold';
+  }
+  if (u.wave?.crackSide !== undefined) crackIce(ctx, b, d.patterns[u.wave.pat]);
   if (u.wave && t > u.wave.at + 0.2 && !ahead(ctx)) {
     const i = u.wave.pat, p = d.patterns[i];
     u.wave = null; b.pats[i] = t + p.rest.time + p.every; openRest(ctx, b, p.rest, 'clear');
@@ -98,8 +148,28 @@ export function actUpdate(ctx, b, e, d) {
     return 'hold';
   }
   if (u.split) {
-    const found = u.split.acc >= u.split.find;
+    const s = u.split, p = d.patterns[s.pat];
+    // The spore trail moves opposite to the squad. It sees through decoys;
+    // dodging or a lane swap pauses the lock without erasing earlier progress.
+    const spores = s.spores !== undefined && p.rematch.spores;
+    if (spores && Math.abs(e.x + sq.x) <= spores.radius) s.spores += DT;
+    const locked = spores && s.spores + 1e-9 >= spores.seconds;
+    if (locked) counterFlash(ctx, b, 'reveal');
+    const found = locked || s.acc >= s.find;
     if (found || t >= u.split.until) { endSplit(ctx, b, found); return 'hold'; }
+    // Exchange lanes only between attacks. Keep the original timer and all damage toward finding the real one.
+    if (s.swapped === false && s.acc >= s.find * p.rematch.swapAt && !b.tele.length && !b.rep) {
+      const decoy = ctx.st.foes.active.filter(f => f.def === p.foe).map(f => ctx.l2.body(f.l2))
+        .filter(a => a?.alive && a.z > sq.z + LANE_CLEAR && Math.abs(a.x - e.x) >= LANE_CLEAR)
+        .sort((a, b) => Math.abs(b.x - e.x) - Math.abs(a.x - e.x))[0];
+      if (decoy) {
+        const x = e.x;
+        ctx.l2.place(b.l2, decoy.x, e.z);
+        ctx.l2.place(decoy.id, x, decoy.z);
+        s.swapped = true;
+        return 'mix';
+      }
+    }
     if (!holdsStill(b) && !b.rep) ctx.l2.move(b.l2, e.x, Math.max(sq.z + 7, e.z - 1.2 * pace * DT));
     return 'mix';
   }
@@ -260,26 +330,62 @@ function awayLane(ctx) {
   const other = [0, 1, 2].filter(i => Math.abs(LANES[i] - ctx.st.squad.x) >= LANE_CLEAR);
   return other[Math.floor(rand(ctx.st.rng.ai) * other.length)];
 }
+const wallGap = (r,w,i) => w.flip ? 2 - r.gaps[i] : r.gaps[i];
+// R8 uses the same spawn and contact path as a single wall. Only the empty lane changes.
+export function nextWallRow(ctx, b, e, d) {
+  const w = b.duel.wave, p = d.patterns[w.pat], r = p.rematch.barrage;
+  if (w.row >= r.gaps.length || ctx.st.clock.t + 1e-9 < w.at + w.row * r.beat) return [];
+  const gap = wallGap(r,w,w.row++), role = 'boss:' + d.label;
+  const body = { hp: e.maxHp / (ctx.encounterHpScale ?? 1), speed: r.speed, attack: ctx.def(p.foe).attack * b.duel.k };
+  return LANES.flatMap((x, lane) => lane === gap ? [] : [{ kind: 'spawn', epoch: ctx.st.clock.epoch,
+    x, z: ctx.st.squad.z + r.distance, foe: p.foe, count: 1, spread: 0, role, def: b.def, creditRole: role, body }]);
+}
+
 /** A summon resolves: returns the spawn payloads. Bodies get HP and attack for this fight. */
 export function sceneSpawns(ctx, b, e, d, x) {
   const p = d.patterns[x.pat], u = b.duel, t = ctx.st.clock.t, hpOf = size => sized(ctx, b, e.maxHp, size) / (ctx.encounterHpScale ?? 1), pick = awayLane(ctx);
   const one = (foe, lane, dz, body) => ({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: LANES[lane], z: e.z - dz, foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label, body });
   const body = (foe, size) => ({ hp: hpOf(u.bodies ?? size), attack: ctx.def(foe).attack * u.k });
+  if (rematchFor(ctx.cfg.mode, p)?.barrage) {
+    u.wave = { pat: x.pat, at: t, row: 0, flip: pick === 2 };
+    return nextWallRow(ctx, b, e, d);
+  }
   if (p.scene === 'wall') {
     u.wave = { pat: x.pat, at: t };
     return LANES.flatMap((_, i) => (i !== pick ? [one(p.foe, i, 2.5, body(p.foe, p.size))] : p.weak ? [one(p.weak.foe, i, 2.5, body(p.weak.foe, p.weak))] : []));
   }
   if (p.scene === 'split') {
     ctx.l2.move(b.l2, LANES[pick], e.z);
-    u.split = { pat: x.pat, until: t + p.life, acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
+    u.split = { pat: x.pat, until: t + p.life, ...(rematchFor(ctx.cfg.mode, p)?.swapAt ? { swapped: false, spores: 0 } : {}), acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
     return [0, 1, 2].filter(i => i !== pick).slice(0, p.count ?? 2).map(i => one(p.foe, i, 0, body(p.foe, p.size)));
   }
   if (p.scene === 'roll') {
     u.wave = { pat: x.pat, at: t };
     return [{ ...one(p.foe, 1, 2, body(p.foe, p.size)), x: clampX(ctx.st.squad.x) }];
   }
-  return [one(p.foe, pick, 1.5, { ...body(p.foe, p.size), ...(p.recoil ? { recoil: { pat: x.pat, damage: p.recoil.share * e.maxHp, within: p.recoil.within } } : {}) })];
+  const twin = rematchFor(ctx.cfg.mode, p)?.twin;
+  const drum = (lane, lead, size = p.size) => one(p.foe, lane, lead, { ...body(p.foe, size), ...(p.recoil ? {
+    recoil: { pat: x.pat, damage: (twin?.share ?? p.recoil.share) * e.maxHp, within: p.recoil.within }
+  } : {}) });
+  if (!twin) return [drum(pick, 1.5)];
+  // One vent stays put until a successful bait. A new pair never moves a live target.
+  u.vent ??= { pat: x.pat, x: LANES[pick] };
+  // The first rolls down the squad's column. The second starts farther back, on a different lane.
+  return [{ ...drum(1, 1.5 + twin.lead, twin.first), x: clampX(ctx.st.squad.x) }, drum(pick, 1.5)];
 }
+// Resolve the vent against the same locked point and squad width as the quick throw.
+// The attack still lands normally. Only a clean dodge sends pressure back at the boss.
+export function ventCounter(ctx, b, e, d, x) {
+  const v = b.duel.vent, p = d.patterns[v.pat];
+  const shape = ctx.content.l2.require('l2ability', x.ability).data.shape;
+  if (Math.abs(x.x - v.x) > shape.radius.value || !closeMissed(ctx, x)) return null;
+  delete b.duel.vent;
+  counterFlash(ctx, b, 'steam');
+  const role = 'boss:' + d.label;
+  return { kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, ability: p.recoil.ability,
+    attack: p.rematch.twin.ventShare * e.maxHp, team: 'ally', role, def: b.def };
+}
+
 /** A thrown body broken near the boss hurts the boss: one ally payload on its position. */
 export function recoilPayload(ctx, f, ev) {
   const b = ctx.st.foes.boss, e = b && !b.down ? ctx.l2.body(b.l2) : null;
@@ -289,11 +395,114 @@ export function recoilPayload(ctx, f, ev) {
   return { kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, ability: d.patterns[f.recoil.pat].recoil.ability, attack: f.recoil.damage, team: 'ally', role, def: b.def };
 }
 /** 예고선 하나의 판정을 전투 엔진에 넘길 공격 정보로 만든다. */
-export const laneStrike = (ctx, b, d, x) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * b.duel.k, team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
+export const laneStrike = (ctx, b, d, x, power = 1) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * power * (b.duel?.k ?? b.rhythm?.scale ?? troopScale(ctx.st.squad.n)), team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
+
+// Parade carts use the same beat clock without a duel style.
+export function rhythmStart(mode, d, t) {
+  return mode?.kind === 'campaign' && mode.cycle === 2 && d.rhythm ? { rhythm: { due: t + d.rhythm.delay } } : {};
+}
+export function sweepX(path, move, x) {
+  const {edge} = move.sweep;
+  if (x >= edge-1e-9) path.dir = -1;
+  else if (x <= -edge+1e-9) path.dir = 1;
+  return Math.max(-edge, Math.min(edge, x + path.dir * move.speed * DT));
+}
+export function rhythmTick(ctx, b, e) {
+  const q = b.rhythm, u = b.duel, t = ctx.st.clock.t;
+  if (!q) return false;
+  // Its own attacks come first. A squad that breaks it quickly meets the beats sooner.
+  const {below} = ctx.def(b.def).rhythm;
+  if (q.at === undefined && below && t < q.due && e.hp <= e.maxHp * below) q.due = t;
+  if (t + 1e-9 < q.due) return false;
+  if (q.until !== undefined && t + 1e-9 >= q.until) {
+    const {reprise} = ctx.def(b.def).rhythm;
+    if (reprise) b.rhythm = { due: t + reprise, flip: !q.flip };
+    else delete b.rhythm;
+    return false;
+  }
+  if (q.at === undefined) {
+    if (b.tele.length || b.rep || u?.wave || u?.split || u?.combo || u?.hop || u?.swingAt != null) return false;
+    // Drain the previous cast before another throw can claim the next opening.
+    if (ctx.st.foes.active.some(f => f.origin === 'summon' && bodyZ(ctx,f) > ctx.st.squad.z - 2.5)) return true;
+    q.at = t;
+    q.row = 0;
+    q.flip ??= ctx.def(b.def).rhythm.reprise ? false : ctx.st.squad.x > 0;
+    if (!u) q.scale = troopScale(ctx.st.squad.n);
+    if (b.sweep) b.sweep.zones = [];
+  }
+  // Advance behind the warning so even the shortest weapon can reach the resting boss.
+  const limit = ctx.st.squad.z + 13;
+  if (q.until === undefined) {
+    // The cart keeps crossing the road, but leaves no slow patches between beats.
+    const x = b.sweep ? sweepX(b.sweep,ctx.def(b.def).move,e.x) : e.x;
+    if (x !== e.x || e.z > limit) ctx.l2.move(b.l2, x, Math.min(e.z, Math.max(limit, e.z - 5 * DT)));
+  }
+  if (u) u.calm = t;
+  return true;
+}
+const gapX = (r,q,i) => LANES[wallGap(r,q,i)];
+// Row indices are zero-based. The pause belongs to neither warning.
+const beatLength = (r,i) => r.finale && i >= 4 ? r.finale.beat : r.beat;
+const beatStart = (r,i) => r.finale && i >= 4
+  ? 4*r.beat + r.finale.pause + (i-4)*r.finale.beat : i*r.beat;
+const beatEnd = (r,i) => beatStart(r,i) + beatLength(r,i);
+// Both the warning and the damage read the same two lanes and the same expiry.
+export function rhythmLines(st, b, d) {
+  const q = b?.rhythm;
+  if (q?.at === undefined || q.until !== undefined || b.down) return [];
+  const r = d.rhythm, z = st.squad.z, at = q.at + beatEnd(r,q.row);
+  if (st.clock.t + 1e-9 < q.at + beatStart(r,q.row)) return [];
+  return LANES.filter(x => x !== gapX(r,q,q.row)).map(x => ({
+    kind:'lane', ability:r.ability, x, z, ox:x, oz:z+14, dx:0, dz:-1, at
+  }));
+}
+export function rhythmHits(ctx,b,d) {
+  const lines = rhythmLines(ctx.st,b,d), t = ctx.st.clock.t;
+  if (!lines.length || t + 1e-9 < lines[0].at) return [];
+  const q = b.rhythm, r = d.rhythm;
+  ctx.cue({kind:'bossBeat', ability:r.ability});
+  if (++q.row === r.gaps.length) {
+    q.until = t + r.rest.time;
+    b.gapT = Math.max(b.gapT, q.until + AFTER_REST);
+    ctx.cue({kind:'bossRest', until:q.until, why:'exhausted'});
+  }
+  // The squad is a single target. Both columns have the same width and depth,
+  // so the nearer column covers every hit, including a squad straddling the seam.
+  if (r.cover) {
+    const x = ctx.st.squad.x;
+    const nearest = lines.reduce((a,b) => Math.abs(a.x-x) <= Math.abs(b.x-x) ? a : b);
+    return [laneStrike(ctx,b,d,nearest,r.power)];
+  }
+  return lines.map(x => laneStrike(ctx,b,d,x,r.power));
+}
+export function rhythmView(st,b,d) {
+  const q = b.rhythm, r = d.rhythm, t = st.clock.t;
+  if (q?.at === undefined) return {};
+  if (q.until !== undefined) return { counter:{kind:'exhausted'}, rest:Math.max(0,q.until-t) };
+  const elapsed = t - q.at - beatStart(r,q.row);
+  if (elapsed < -1e-9) return {counter:{kind:'intermission', x:gapX(r,q,q.row)}, rest:0};
+  return {counter:{kind:'barrage', ...(r.cover ? {march:true} : {}), name:r.name, theme:r.ability.split('-').at(-1), row:q.row+1, total:r.gaps.length,
+    x:gapX(r,q,q.row), next:q.row+1<r.gaps.length ? gapX(r,q,q.row+1) : null,
+    progress:Math.max(0,Math.min(1,elapsed/beatLength(r,q.row)))}, rest:0};
+}
 
 // ---------------- checkpoint ----------------
-export function verifyDuel(need, d, boss, now) {
+export function verifyDuel(need, d, boss, now, mode) {
   const u = boss.duel, fin = Number.isFinite, at = 'foes.boss.duel', pat = (i, ok) => Number.isInteger(i) && !!d.patterns[i] && ok(d.patterns[i]);
+  const q = boss.rhythm, r = d.rhythm;
+  if (q !== undefined) {
+    need(q && r && mode?.kind === 'campaign' && mode.cycle === 2 && fin(q.due) && q.due <= now+Math.max(r.delay,r.reprise??0)+1e-9, 'foes.boss.rhythm','beat start');
+    if (q.at === undefined) need(Object.keys(q).every(k => k === 'due' || (k === 'flip' && r.reprise && typeof q.flip === 'boolean')),'foes.boss.rhythm','waiting');
+    else {
+      const elapsed = now-q.at, end = beatEnd(r,r.gaps.length-1);
+      need(u ? q.scale === undefined : fin(q.scale) && q.scale >= TROOP_MIN && q.scale <= TROOP_MAX, 'foes.boss.rhythm','march strength');
+      need(fin(q.at) && q.at+1e-9>=q.due && elapsed>=0 && typeof q.flip==='boolean' && !boss.tele.length && !boss.rep &&
+        Number.isInteger(q.row) && q.row>=0 && (q.row<r.gaps.length ?
+          q.until===undefined && (q.row===0 || elapsed+1e-9>=beatEnd(r,q.row-1)) && elapsed<beatEnd(r,q.row)+1e-9 :
+          q.row===r.gaps.length && fin(q.until) && Math.abs(q.until-q.at-end-r.rest.time)<DT+1e-9 && q.until>=now-1e-9 && elapsed+1e-9>=end),
+        'foes.boss.rhythm','beat timing');
+    }
+  }
   if (!d.style) { need(u === undefined, at, 'boss has no duel style'); return; }
   need(!!u && fin(u.walk) && u.walk >= 0 && [u.k, u.t0, u.dealt0, u.rest, u.exposed, u.need, u.nextHop, u.mixAt, u.calm].every(fin) && u.calm <= now + 1e-9, at, 'duel clocks');
   need(u.bodies === undefined || (Object.keys(u.bodies).sort().join() === 'secs,share' && bodySize(u.bodies)), at + '.bodies', 'body size');
@@ -302,15 +511,51 @@ export function verifyDuel(need, d, boss, now) {
   need(Number.isFinite(u.nextAdv) && (u.adv === null || (!!stopOf(boss.phase ? d.phases[boss.phase - 1]?.style ?? d.style : d.style, u.adv) && fin(u.adv.from) && (u.adv.at === null || fin(u.adv.at)) && Number.isInteger(u.adv.left) && u.adv.left >= 0)), at + '.adv', 'advance');
   need(u.wave === null || (pat(u.wave.pat, p => p.kind === 'summon' && !!p.rest) && fin(u.wave.at)), at + '.wave', 'wave');
   need(u.split === null || (pat(u.split.pat, p => p.scene === 'split') && ['until', 'acc', 'find', 'z'].every(k => fin(u.split[k]))), at + '.split', 'split');
+  if (u.wave) {
+    const barrage = rematchFor(mode, d.patterns[u.wave.pat])?.barrage;
+    need(barrage ? typeof u.wave.flip === 'boolean' && Number.isInteger(u.wave.row) && u.wave.row >= 1 && u.wave.row <= barrage.gaps.length &&
+      u.wave.at + (u.wave.row - 1) * barrage.beat <= now + 1e-9 : u.wave.row === undefined, at + '.wave.row', 'wall beat');
+    const escort = rematchFor(mode, d.patterns[u.wave.pat])?.escort;
+    need(escort ? [-1, 0, 1].includes(u.wave.crackSide) : u.wave.crackSide === undefined, at + '.wave.crackSide', 'ice crack');
+  }
+  if (u.exhausted !== undefined) need(u.exhausted === true && d.patterns.some(p => rematchFor(mode, p)?.barrage), at + '.exhausted', 'wall recovery');
+  if (u.vent !== undefined) need(u.vent && LANES.includes(u.vent.x) && pat(u.vent.pat, p => !!rematchFor(mode, p)?.twin), at + '.vent', 'steam vent');
+  if (u.flash !== undefined) need(u.flash && ['shatter','reveal','steam'].includes(u.flash.kind) && fin(u.flash.until) && u.flash.until <= now + 0.8 + 1e-9, at + '.flash', 'counter feedback');
+  if (u.split) {
+    const spores = rematchFor(mode, d.patterns[u.split.pat])?.spores;
+    need(spores ? fin(u.split.spores) && u.split.spores >= 0 && u.split.spores < spores.seconds : u.split.spores === undefined, at + '.split.spores', 'spore trail');
+    const swap = rematchFor(mode, d.patterns[u.split.pat])?.swapAt;
+    need(swap ? typeof u.split.swapped === 'boolean' : u.split.swapped === undefined, at + '.split.swapped', 'rematch swap');
+  }
   need(u.combo === null || (pat(u.combo.pat, p => p.kind === 'combo' && Array.isArray(p.combo[u.combo.v])) && Number.isInteger(u.combo.i) && u.combo.i >= 0 && u.combo.i <= d.patterns[u.combo.pat].combo[u.combo.v].length && fin(u.combo.t0) && u.combo.k > 0), at + '.combo', 'combo');
 }
 
 // ---------------- projection ----------------
 /** Read-only facts for the screen: what the boss is doing and what the player can do about it. */
-export function duelView(st, l2, def, b) {
+export function duelView(st, l2, def, b, mode, content) {
   const u = b.duel, t = st.clock.t, d = def(b.def), role = i => d.patterns[i].role, slot = u.swingAt === null ? null : l2.slots(b.l2).find(s => s.ability === b.slots[d.clash]);
   const close = u.adv && stopOf(bossStyle(d, b), u.adv).close ? d.patterns.findIndex(p => p.close && b.slots[p.role] !== undefined) : -1;
-  return { rest: u.rest > t ? u.rest - t : 0, act: close >= 0 ? role(close) : u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
+  const escort = u.wave && rematchFor(mode, d.patterns[u.wave.pat])?.escort;
+  const tactic = u.split?.swapped ? 'swapped' : u.split?.swapped === false ? 'swap' :
+    escort && st.foes.active.some(f => f.def === escort.foe) ? 'escort' :
+    st.foes.active.filter(f => f.recoil && rematchFor(mode, d.patterns[f.recoil.pat])?.twin).length >= 2 ? 'twin' : null;
+  let counter;
+  if (u.wave?.row !== undefined) {
+    const w = u.wave, r = d.patterns[w.pat].rematch.barrage;
+    counter = { kind: 'barrage', row: w.row, total: r.gaps.length, x: LANES[wallGap(r,w,w.row-1)],
+      next: w.row < r.gaps.length ? LANES[wallGap(r,w,w.row)] : null, progress: Math.min(1,(t - w.at) / r.beat - w.row + 1) };
+  } else if (u.rest > t && u.exhausted) counter = { kind: 'exhausted' };
+  else if (u.flash?.until > t) counter = { kind: u.flash.kind, left: u.flash.until - t };
+  else if (escort) counter = { kind: 'ice', x: escort.crackX, side: u.wave.crackSide };
+  else if (u.split?.spores !== undefined) {
+    const m = d.patterns[u.split.pat].rematch.spores;
+    counter = { kind: 'spores', x: -st.squad.x, progress: u.split.spores / m.seconds,
+      aligned: Math.abs(l2.body(b.l2).x + st.squad.x) <= m.radius };
+  } else if (u.vent) {
+    const aimed = b.tele.some(x => x.quick && Math.abs(x.x - u.vent.x) <= content.l2.require('l2ability', x.ability).data.shape.radius.value);
+    counter = { kind: 'vent', x: u.vent.x, aimed };
+  }
+  return { ...(counter ? { counter } : {}), ...(tactic ? { tactic } : {}), rest: u.rest > t ? u.rest - t : 0, act: close >= 0 ? role(close) : u.split ? role(u.split.pat) : u.wave ? role(u.wave.pat) : u.combo ? role(u.combo.pat) : null,
     air: u.hop ? u.hop.r : null,
     swing: slot ? Math.max(u.swingAt, slot.next) - t : null, push: u.swingAt === null ? null : { damage: Math.min(b.acc, u.need), need: u.need } };
 }

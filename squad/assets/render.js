@@ -3829,6 +3829,8 @@ export function createRenderer(cvs, opt = {}) {
       ctx.fillStyle = OUT;
       trapLine(face.ax, face.bx, face.ay, face.dx, face.cx, face.dy, 1);
     }
+    // The rapid demolition rows are read by their opening, not as damage targets.
+    if (s.boss?.counter?.kind==='barrage' && String(p.id).startsWith('duel:')) { ctx.globalAlpha=1; return; }
     const mx = (face.ax + face.bx) / 2;
     const t = hideNum(s, p) ? '?' : String(Math.max(1, Math.ceil(p.hp)));
     // 탄과 불꽃이 숫자를 덮지 않게 게이트와 같은 단계에서 그린다.
@@ -4700,6 +4702,11 @@ export function createRenderer(cvs, opt = {}) {
     if (b.rest > 0) return 6;
     if (b.air !== null) return 3;
     const { windup, blow } = bossActFrames(b.def);
+    if (b.counter?.kind === 'barrage') {
+      if (b.counter.theme) return b.counter.progress>.7 ? windup : b.counter.progress<.16 ? blow : 0;
+      if (b.counter.progress < .18) return blow;
+      if (b.counter.next !== null && b.counter.progress > .7) return windup;
+    }
     if (b.swing !== null) return b.swing > 0.95 ? blow : b.swing < 0.5 ? windup : 0;
     if (!b.decoy && (s.newTelegraphs ?? []).some((t) => t.source === 'boss' && !t.quick)) return windup;
     const toss = b.decoy ? null : (s.newTelegraphs ?? []).find((t) => t.quick), at = toss && teleSeen.get(teleKey(toss));   // 던지기: 들고, 뿌리고, 바로 다시 걷는다
@@ -6551,6 +6558,146 @@ export function createRenderer(cvs, opt = {}) {
     }
     return c;
   }
+  // The crest travels down each warned lane. Its tip meets the squad on the hit tick.
+  const beatArt = {
+    corner: ['#FFD07A',[24,48,126,12,24,48,96,64]],
+    patrol: ['#99EAFF',[24,90,60,255,255,60,90,24]],
+    forget: ['#E5AEFF',[60,126,219,255,24,24,60,0]],
+    overwork: ['#FFB954',[8,12,78,110,255,219,153,126]],
+    rewind: ['#FFD864',[60,102,219,189,189,219,102,60]],
+    spotlight: ['#FFB4E1',[24,24,255,126,60,126,102,66]],
+  };
+  // Project the devices into their lanes. Draw underneath warning fills and actors.
+  function drawCounter(s) {
+    const c = s.boss?.counter;
+    if (!c || s.phase !== 'arena' || s.boss.dead) return;
+    const z = s.squad.z, ink = '#132139', ice = '#70EBFF', mint = '#6CFFBF', gold = '#FFDC69';
+    const stamp = (x, color, glyph, amount, dz = 3.4) => {
+      if (!project(view, x, 0.04, z + dz)) return;
+      const size = Math.max(1, Math.round(2.7 / cssPer * pixelScale) / pixelScale);
+      ctx.save();
+      ctx.translate(Math.round(P.x), Math.round(P.y));
+      ctx.scale(size, size);
+      const tile = (r, col) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(-r, 2-r, 2*r, 2*r-4);
+        ctx.fillRect(2-r, -r, 2*r-4, 2*r);
+        ctx.fillRect(1-r, 1-r, 2*r-2, 2*r-2);
+      };
+      tile(8, ink); tile(7, color); tile(6, '#1C3552');
+      ctx.fillStyle = color;
+      glyph.forEach((bits,i) => {
+        for(let j=0;j<8;j++) if(bits & (128>>j)) ctx.fillRect(j-4,i-4,1,1);
+      });
+      if (amount !== undefined) {
+        ctx.fillStyle=ink;ctx.fillRect(-10,9,20,4);
+        ctx.fillStyle=color;ctx.fillRect(-9,10,Math.round(18*amount),2);
+      }
+      ctx.restore();
+    };
+    ctx.save();
+    if (c.kind==='intermission') {
+      ctx.fillStyle='#77FFCA33';
+      groundQuad(c.x-1.48,c.x+1.48,z-1,z+13);
+      stamp(c.x,mint,[24,60,126,219,24,24,24,24]);
+    } else if (c.kind==='barrage') {
+      if (c.theme && beatArt[c.theme]) {
+        const [color, glyph] = beatArt[c.theme], dz = reduce ? 5 : 14*(1-c.progress);
+        for (const t of s.newTelegraphs ?? []) {
+          if (t.source!=='boss' || t.kind!=='lane') continue;
+          ctx.fillStyle=color;
+          for (let i=0;i<3;i++){
+            ctx.globalAlpha=.95-i*.25;
+            const half=1.4-i*.22, front=z+dz+i*.42;
+            groundQuad(t.ox-half,t.ox+half,front,front+.22);
+          }
+          ctx.globalAlpha=1;
+          if (!c.march) stamp(t.ox,color,glyph,undefined,dz+1.6);
+        }
+      }
+      // The chevrons stay in the current opening until the wall has passed.
+      ctx.fillStyle='#77FFCA33';
+      groundQuad(c.x-1.48,c.x+1.48,z-1,z+13);
+      for (let i=0;i<3;i++) {
+        const at=z+4+i*1.25;
+        ctx.fillStyle=reduce||i===2-Math.floor(c.progress*3)?'#C0FFE0':'#5DE8BE';
+        for (const side of [-1,1]) for(let j=0;j<5;j++) {
+          const x=c.x+side*j*.16;
+          groundQuad(x-.10,x+.10,at-j*.13,at-j*.13+.34);
+        }
+      }
+    } else if (c.kind==='exhausted') {
+      ctx.strokeStyle=gold;ctx.lineWidth=2;
+      if(traceBattleGroundCircle(ctx,view,s.boss.x,s.boss.z,2.5))ctx.stroke();
+    } else if (c.kind==='ice') {
+      ctx.fillStyle='#A2EEFF38';
+      groundQuad(-ROAD,ROAD,z-1.7,s.boss.z);
+      for (const side of [-1,1]) {
+        const x=side*c.x, on=side===c.side, color=on?mint:ice;
+        ctx.fillStyle=on?'#164770CC':'#6FDFFF88';
+        groundQuad(Math.min(x,side*ROAD),Math.max(x,side*ROAD),z-1.7,z+3.5);
+        // The fault runs back under the sentry ranks, widening where the squad stepped.
+        ctx.beginPath();
+        for(let i=0;i<=20;i++){
+          const dx=x*(1-i/23)+.32*Math.sin(i*9.8);
+          if(project(view,dx,.04,z+(s.boss.z-z)*i/20))ctx.lineTo(P.x,P.y);
+        }
+        ctx.strokeStyle='#245989';ctx.lineWidth=on?4:2;ctx.stroke();
+        ctx.strokeStyle='#DEFAFF';ctx.lineWidth=1;ctx.stroke();
+        stamp(x,color,on?[0,1,3,134,204,120,48,0]:[153,90,60,255,255,60,90,153]);
+      }
+    } else if (c.kind==='spores') {
+      const color=c.aligned?mint:'#F1B1FF';
+      ctx.fillStyle=c.aligned?'#52FFBC44':'#BF64FF33';
+      groundQuad(c.x-.56,c.x+.56,z+3.4,s.boss.z);
+      const drift=reduce?0:s.t*.65;
+      for(let i=0;i<24;i++){
+        const k=(i/24+drift)%1;
+        if(!project(view,c.x+.38*Math.sin(i*13+k*9),.18+.16*Math.sin(i),z+3.4+(s.boss.z-z-3.4)*k))continue;
+        const size=Math.max(1,Math.round(P.s*(i%3?.12:.23)));
+        ctx.fillStyle=i%3?color:'#FFFAE6';ctx.fillRect(Math.round(P.x)-size/2,Math.round(P.y),size,size);
+      }
+      stamp(c.x,color,[60,126,219,255,126,24,24,60],c.progress);
+    } else if (c.kind==='vent') {
+      // The second burning drum leaves a steaming fissure in its lane.
+      for(let i=0;i<9;i++){
+        const x=c.x+.16*Math.sin(5*i),a=z-1+i*.55;
+        ctx.fillStyle='#45182A';groundQuad(x-.53,x+.53,a,a+.7);
+        ctx.fillStyle=c.aimed?gold:'#FF793C';groundQuad(x-.24,x+.24,a,a+.62);
+        const r=(i/9+(reduce?0:s.t*.8))%1;
+        if(project(view,x+.24*Math.sin(i*7),r*1.6,a)){
+          ctx.fillStyle='#FFF3CAAA';ctx.fillRect(Math.round(P.x),Math.round(P.y),3,3);
+        }
+      }
+      stamp(c.x,c.aimed?gold:'#FFB068',[68,34,68,34,68,0,255,126]);
+    } else {
+      const color=c.kind==='steam'?ice:c.kind==='shatter'?gold:mint;
+      const r=reduce?1.8:1+(1-c.left/.8)*2;
+      ctx.strokeStyle=color;ctx.lineWidth=2;ctx.globalAlpha=Math.min(1,c.left*3);
+      if(traceBattleGroundCircle(ctx,view,s.boss.x,s.boss.z,r))ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // A marching rank is the moving warning, not a separately targetable enemy.
+  function drawMarch(s) {
+    const c=s.boss?.counter;
+    if (!c?.march || s.boss.dead || s.phase!=='arena') return;
+    const pose=nativeBandPose({stride:c.progress*2,halt:c.progress>.82},s.t,reduce,reduce);
+    const art=foeLook(pose.look) || foeLook('band');
+    const dz=reduce?5:14*(1-c.progress);
+    for(const t of s.newTelegraphs ?? []){
+      if(t.source!=='boss'||t.kind!=='lane')continue;
+      for(const offset of [-.76,.76]){
+        if(!project(view,t.ox+offset,.04,s.squad.z+dz+.52))continue;
+        const x=Math.round(P.x), y=Math.round(P.y);
+        if (art) atlas.draw(ctx,art,pose.frame,x,y,0,'',1);
+        else {
+          const rr=atlas.draw(ctx,'grunt',FR.foe.walk[pose.frame&3],x,y,0,'',1);
+          drawBandGear(x,y,rr,{march:{halt:c.progress>.82}});
+        }
+      }
+    }
+  }
   function drawBattleTelegraphs(s) {
     const now = s.t;
     if (now < teleT) { teleSeen.clear(); teleHits.length = 0; }   // 새 판·되돌린 판
@@ -7509,7 +7656,9 @@ export function createRenderer(cvs, opt = {}) {
     }
     selectFillers(qx);
     drawDecals(s, bio, qx, lag, R);
+    drawCounter(s);
     drawBattleTelegraphs(s);
+    drawMarch(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
       const x=Math.round(P.x),y=Math.round(P.y),r=Math.max(1,Math.min(4,Math.round(P.s*.16)));
       ctx.fillStyle='#20152C';ctx.fillRect(x-r-1,y-r-1,r*2+3,r*2+3);

@@ -102,10 +102,13 @@ test('C02 is fitted to the upgrades its opening sells, and a defeat below them r
 // 2026-12-26 (v2.152.0): on these stages a fully upgraded squad won standing still with one gun or more.
 test('full upgrades standing still lose to the gate-keepers that were made to hit harder; moving wins',async()=>{
   const {playStage}=await import('../../tools/map-type-check.mjs'),product=await createProductBattleContent();
-  for(const L of [27,51,76])for(const weapon of ['rifle','shotgun','marksman']){
+  for(const L of [27,51,76,85,90])for(const weapon of ['rifle','shotgun','marksman']){
     const run=hold=>playStage(product,L,{hero:'mungchi',unit:'sniper',weapon,ammo:'pierce',supports:[{id:'bori',lv:1}],hold});
-    const still=run(0);assert.ok(still.troops>0&&!still.won,`L${L} ${weapon} ${still.left}/${still.troops}`);
-    assert.ok(run(null).won,`L${L} ${weapon} moving`);
+    for(const x of (L>=76?[-4,0,4]:[0])){
+      const still=run(x);
+      assert.ok(still.troops>0&&!still.won&&still.left===0,`L${L} ${weapon} x=${x} ${still.left}/${still.troops}`);
+    }
+    assert.ok(run(null).stars>=1,`L${L} ${weapon} moving`);
   }
 });
 // 2026-12-27: L59 carried an ease that its map-type build never read.

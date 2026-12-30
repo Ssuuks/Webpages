@@ -59,6 +59,26 @@ test('boss HUD reserves skill space only at collision and keeps the Lab anchor',
   }
 });
 
+test('boss HUD changes its picture when the same slot moves from an attack to the exhausted window', t => {
+  const el=()=>({dataset:{},style:{},children:[],classList:{add(){}},
+    append(n){this.children.push(n);},replaceChildren(...a){this.children=a;},
+    get lastElementChild(){return this.children.at(-1);}});
+  const oldDocument=globalThis.document;
+  globalThis.document={createElement:el};
+  t.after(()=>{if(oldDocument===undefined)delete globalThis.document;else globalThis.document=oldDocument;});
+  const s={phase:'arena',L:1,cyc:2,t:1,boss:{hp:100,patternRoles:['slam'],counter:{kind:'barrage',name:'발구르기',row:2,total:2,x:0,next:null}}};
+  const root=el(),update=mountBossStatus(root,null),at={x:160,y:395};
+  update(s,at,true);assert.equal(root.hidden,true);
+  s.boss.counter.march=true;
+  update(s,at,true);assert.equal(root.hidden,false);
+  const beat=root.children[0];
+  assert.equal(beat.dataset.icon,'pat_slam');
+  s.boss.counter.row=1;update(s,at);assert.equal(root.children[0],beat,'the same picture keeps its element');
+  s.boss.counter={kind:'exhausted'};s.boss.rest=1.4;update(s,at);
+  assert.equal(root.children[0].dataset.icon,'star');
+  assert.match(root.children[0].lastElementChild.textContent,/^탈진!/);
+});
+
 test('result damage rank labels enemy collateral without leaking IDs or changing shares', () => {
   const source = readFileSync(new URL('../../assets/main.js', import.meta.url), 'utf8');
   const take = (a,b) => {

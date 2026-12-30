@@ -22,7 +22,7 @@ function explosionCue(c, touch=false) {
   return null;
 }
 /** Presentation facts of a styled boss (projection `boss.duel`); a boss without a duel keeps its shipped shape. */
-const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
+const duelFacts = b => b.duel ? {look:b.look??null,act:b.duel.act,tactic:b.duel.tactic,counter:b.duel.counter,rest:b.duel.rest,air:b.duel.air,swing:b.duel.swing,push:b.duel.push,clash:!!b.duel.push} : {};
 
 /** 전투 화면이 읽는 표시용 상태의 처음 값을 만든다. */
 export function newCampaignDisplay(level,{fire=0,hero,pets=[],ammo,mapId=level.mapId}={}){
@@ -301,6 +301,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
         ev.push({t:'troopPromotion',threshold:c.threshold,name:c.name,pct:c.pct,x:q.x,z:q.z});
       }else if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
         screen.growthFlashUntil=p.t+0.8;
+      } else if(c.kind==='bossBeat'){
+        ev.push({t:'bossCast',role:c.ability.endsWith('corner')?'charge':c.ability.endsWith('overwork')?'firespray':'slam'});
       } else if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;
         ev.push({t:'bossCast',role:p.boss.patternRoles?.[c.pat]??'slam'});

@@ -273,6 +273,12 @@ function semanticBoss(b, ctx) {
     }));
     if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.close || p.size || p.quick !== undefined)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
     if (p.quick !== undefined && (p.kind || p.repeat || p.close || p.mix)) fail('patterns.' + i + '.quick', 'COMBINATION', 'a quick throw is a plain strike the boss adds by itself');
+    if (p.rematch) {
+      const { escort, swapAt, twin, barrage } = p.rematch;
+      if ([escort, swapAt, twin, barrage].filter(Boolean).length !== 1 || (escort && !(p.line && p.rest)) ||
+          (barrage && p.scene !== 'wall') || (!!swapAt !== !!p.rematch.spores) || (swapAt && p.scene !== 'split') || (twin && !(p.scene === 'throw' && p.recoil)))
+        fail('patterns.' + i + '.rematch', 'COMBINATION', 'expected one rematch for a wave, split, wall or recoil throw');
+    }
     if (p.scene && p.kind !== 'summon') fail('patterns.' + i + '.scene', 'RANGE', 'only a summon pattern has a scene');
     if ((p.scene || p.size) && !p.size) fail('patterns.' + i + '.size', 'REQUIRED', 'a scene sizes its bodies');
     if (p.scene === 'wall' && !p.rest) fail('patterns.' + i + '.rest', 'REQUIRED', 'a wall ends in a rest');
@@ -332,6 +338,10 @@ export const battleContracts = Object.freeze({
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
     bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
+      rhythm: opt(obj({ name: str, ability: str, gaps: arr(num({ count: true, min: 0, max: 2 }), 2, 8),
+        cover: opt(num({ min: .1, max: 1 })), reprise: opt(num({ min: 1, max: 60 })), below: opt(num({ min: .1, max: .9 })),
+        finale: opt(obj({ pause: num({ min: .1, max: 3 }), beat: num({ min: 1, max: 3 }) })),
+        beat: num({ min: 1.2, max: 3 }), delay: num({ min: 0, max: 20 }), power: num({ min: 0.1, max: 6 }), rest: restRule })),
       slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)), sweep: opt(obj({ edge: pos(4.4), halfX: pos(0.6), halfZ: pos(0.9), life: num({min:0.25,max:1.5}), slow: num({min:0.5,max:0.95}) })) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })), style: opt(styleRule), look: opt(str),
       phases: arr(obj({ style: opt(styleRule), below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
       patterns: arr(obj({ role: str, every: num({ min: 0.1, max: 600 }), warn: num({ min: 0, max: 60 }), kind: opt(enm(PATTERN_KINDS)),
@@ -340,6 +350,12 @@ export const battleContracts = Object.freeze({
         // quick: thrown when the boss has warned nothing for this many seconds, also while it walks (a circle: its origin does not matter).
         first: opt(num({ min: 0, max: 60 })), mix: opt(bool), close: opt(bool), quick: opt(num({ min: 0, max: 10 })), rest: opt(restRule), combo: opt(arr(arr(comboStep, 1, 12), 1, 8)), tempo: opt(num({ min: 0.5, max: 1 })),
         scene: opt(enm(SUMMON_SCENES)), size: opt(sizeRule), weak: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: num({ min: 0.0001, max: 1 }) })), life: opt(num({ min: 1, max: 30 })), find: opt(sizeRule),
+        rematch: opt(obj({ cycle: num({ count: true, min: 1 }), level: num({ count: true, min: 1 }),
+          barrage: opt(obj({ gaps: arr(num({ count: true, min: 0, max: 2 }), 3, 8), beat: num({ min: 1.2, max: 3 }),
+            speed: num({ min: 10, max: 14 }), distance: num({ min: 14, max: 18 }), rest: restRule })),
+          escort: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: pos(1), lead: pos(6), crackX: num({ min: 2, max: EDGE }) })),
+          swapAt: opt(num({ min: 0.1, max: 0.9 })), spores: opt(obj({ radius: pos(2), seconds: pos(5) })),
+          twin: opt(obj({ lead: pos(6), share: pos(1), ventShare: pos(1), first: sizeRule })) })),
         recoil: opt(obj({ ability: str, share: num({ min: 0.0001, max: 1 }), within: pos(40) })),
         foe: opt(ref('bfoe')), count: opt(num({ count: true, min: 1, max: 8 })), spread: opt(pos(4)),
         // line (summon only): `rows` rows `dz` apart, each leaving `gaps` slots empty (drawn at resolution).
@@ -505,6 +521,12 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       }
     }
     if (x.data.stagger?.contactOnly && x.data.clash === undefined) fail('bboss', x.id, 'stagger', 'contact-only stagger requires clash');
+    if (x.data.rhythm) {
+      const r = x.data.rhythm, a = ab('bboss', x.id, 'rhythm', r.ability);
+      if (a.shape.kind !== 'line' || a.delivery.kind !== 'instant' || !dodgeable(a.shape) ||
+          (r.finale && (r.gaps.length !== 8 || r.finale.beat >= r.beat)) ||
+          (r.finale?.beat ?? r.beat) < fairWarn(2 * LANE_W, LANE_W)) fail('bboss', x.id, 'rhythm', 'unfair rhythm lane');
+    }
     const roles = new Set(x.data.slots.map(s => s.role));
     for (const p of x.data.patterns) if (!roles.has(p.role) && !x.data.phases.some(ph => ph.slots.some(s => s.role === p.role))) fail('bboss', x.id, 'patterns', 'pattern role has no slot ' + p.role);
     // V1-05 / E05-B telegraph contract: a telegraph fixes its point (and the boss origin, which holds still while a

@@ -278,16 +278,38 @@ export function mountRecovery(root){
 const PAT_SAME={coal:'throw',jab:'volley',double:'slam',drumroll:'slam',firespray:'slam'};
 /** Pattern role -> 9x9 icon name; roles without their own picture share a sibling's. */
 export const patIcon=k=>'pat_'+(Object.hasOwn(ICONS,'pat_'+k)?k:PAT_SAME[k]??'slam');
+const TACTICS={
+  escort:['snowball','눈덩이부터 깨라'],
+  swap:['split','본체가 자리를 바꾼다'],
+  swapped:['split','바뀐 본체를 쏴라'],
+  twin:['throw','두 통을 쏴서 터뜨려라'],
+};
+const COUNTER_SUCCESS={shatter:'얼음판 붕괴!',reveal:'본체 발견!',steam:'증기 폭발!'};
+function counterHint(c, tactic){
+  const lane=x=>x<0?'왼쪽':x>0?'오른쪽':'가운데';
+  if(c?.kind==='intermission')return ['slam','잠깐! 다음은 더 빠르게 · '+lane(c.x)];
+  if(c?.kind==='barrage'){
+    return [c.name?'slam':'wall',(c.name??'철거')+' '+c.row+'/'+c.total+'  '+lane(c.x)+(c.next===null?' · 마지막!':' → '+lane(c.next))];
+  }
+  if(c?.kind==='ice')return ['snowball',c.side===0?'양쪽 금 간 얼음을 밟아라':c.side<0?'오른쪽 얼음도 깨라!':'왼쪽 얼음도 깨라!'];
+  if(c?.kind==='spores')return ['split',c.aligned?'포자가 붙었다! 유지!':tactic==='swapped'?'교대! 본체에 포자를 붙여라':'반대로 흐르는 포자를 맞혀라'];
+  if(c?.kind==='vent')return ['throw',c.aimed?'증기 틈에서 빠져나와!':'증기 틈으로 불을 유도하라'];
+}
 export function bossHudModel(s){
   const b=s?.boss;if(s?.phase!=='arena'||!b||b.dead||b.hp<=0)return [];
   const roles=b.patternRoles??[],states=bossPatternStates(s,roles.length),out=[];
   // Read the authoritative telegraph progress; HP outside its window is irrelevant.
   // A duel boss names what to do now: the exposed window, the push-back, or the running act.
+  if(b.counter?.kind==='exhausted')return [{key:'act',label:'탈진! 집중 사격 '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
+  const success=COUNTER_SUCCESS[b.counter?.kind];
+  if(success)out.push({key:'act',label:success,icon:'star',state:'stun'});
+  if(success&&b.rest>0)return out;
   if(b.rest>0)return [{key:'rest',label:'빈틈! '+b.rest.toFixed(1)+'초',icon:'star',state:'stun'}];
   if(b.stun>0)return [{key:'stun',label:s.bossChargeBlockedUntil>s.t?'돌진 저지!':'보스 멈춤',icon:'star',state:'stun'}];
   if(b.push)return [{key:'push',label:'밀어내라! '+Math.min(99,Math.floor(100*b.push.damage/Math.max(1e-9,b.push.need)))+'%',icon:'gun',state:'warn'}];
-  const act=b.act&&BOSS_PAT[b.act]?.do;
-  if(act)out.push({key:'act',label:act,icon:patIcon(b.act),state:'warn'});
+  const tactic=counterHint(b.counter,b.tactic)??TACTICS[b.tactic];
+  const act=tactic?.[1]??(b.act&&BOSS_PAT[b.act]?.do);
+  if(act&&!success)out.push({key:'act',label:act,icon:patIcon(tactic?.[0]??b.act),state:'warn'});
   for(let i=0;i<roles.length;i++){
     if(act&&roles[i]===b.act)continue;
     const state=states[i];if(state==='idle')continue;
@@ -309,14 +331,17 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
   let key='', sizing=null;
   return (s,anchor,intro=false)=>{
     const list=bossHudModel(s);
-    const show=!!anchor&&!intro&&list.length>0;root.hidden=!show;
+    // The conductor starts marching before the entrance banner slides away.
+    const show=!!anchor&&(!intro||s.boss?.counter?.march===true)&&list.length>0;root.hidden=!show;
     if(!show){sizing=null;return;}
     const next=JSON.stringify(list);
     if(next!==key){
       key=next;
       const prior=new Map([...root.children].map(el=>[el.dataset.key,el]));
       const children=list.map(e=>{
-        let el=prior.get(e.key);if(!el){el=document.createElement('span');el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);el.append(document.createElement('b'));}
+        let el=prior.get(e.key);
+        // The same slot can move on to another act: a kept icon would show the last attack over the rest.
+        if(!el||el.dataset.icon!==e.icon){el=document.createElement('span');el.dataset.key=e.key;el.dataset.icon=e.icon;const img=dot(e.icon,icon);if(img)el.append(img);el.append(document.createElement('b'));}
         if(el.dataset.state!==e.state)el.dataset.state=e.state;
         setText(el.lastElementChild,e.label);return el;
       });
@@ -349,9 +374,13 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
         x=centerIn(anchor.x,sizing.narrowWidth,sizing.right);
       }
     }
+    // The lab has no skill controls. Keep long counter instructions inside its frame.
+    if(!skillButton&&s.boss.counter&&root.parentElement?.clientWidth)
+      x=centerIn(x,root.offsetWidth,root.parentElement.clientWidth-HUD_EDGE);
     // Anchor is already in renderer CSS coordinates, including camera and shake.
     // A running act keeps the ground in front of the boss clear (walls, soldiers, drums): its hint sits above the damage numbers.
     const above=list[0].key==='act'&&Number.isFinite(anchor.top);
-    root.style.left=x+'px';root.style.top=(above?Math.max(HINT_TOP,anchor.top-HINT_RISE):anchor.y)+'px';
+    const fallback=(s.boss.counter||s.boss.tactic)&&list[0].key==='act'?HINT_TOP:anchor.y;
+    root.style.left=x+'px';root.style.top=(above?Math.max(HINT_TOP,anchor.top-HINT_RISE):fallback)+'px';
   };
 }

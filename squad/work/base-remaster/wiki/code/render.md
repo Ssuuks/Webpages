@@ -157,6 +157,7 @@
 - `drawCage`
 - `drawCageHead`
 - `drawCount`
+- `drawCounter`
 - `drawCracks`
 - `drawCrate`
 - `drawCrewWall`
@@ -185,6 +186,7 @@
 - `drawIconText`
 - `drawLaneWalls`
 - `drawLava`
+- `drawMarch`
 - `drawMarks`
 - `drawMember`
 - `drawPad`

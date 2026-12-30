@@ -99,9 +99,33 @@ const pattern = {
   drumroll: { role: 'drumroll', every: 7, warn: 1.2, kind: 'summon', foe: F('rolling-drum'), count: 3, spread: 4, line: { gaps: 1 } },
   firespray: { role: 'firespray', every: 8, warn: 1.6 },
 };
+// City sends solid walls. A marching formation covers its leader until the last beat.
+const rhythm = (name, role, gaps, beat, delay, time = 3.5, power = 1) =>
+  ({ rhythm: { name, ability: A(role), gaps, beat, delay, power, rest: { time, exposed: 1.6 } } });
+// One round of its own attacks first. `below`: a squad that brings it down to this share of its HP sooner meets the beats then.
+const opened = ({ rhythm: score }, below) => ({ rhythm: { ...score, below } });
+const march = (name, gaps, beat, delay, rest, power, extra = {}) => {
+  const {rhythm: score} = rhythm(name, 'spotlight', gaps, beat, delay, rest, power);
+  return { rhythm: { ...score, cover: 0.3, ...extra } };
+};
+const RHYTHMS = {
+  'mid-lost-giant': opened(rhythm('발구르기','corner',[0,1],1.6,10,1.5,4),.4),
+  'mid-yeti': opened(rhythm('눈사태','patrol',[0,1,2],1.5,11,1.8,4),.4),
+  'mid-mycelium': rhythm('균사','forget',[1,0,1],1.4,3,1.8),
+  'mid-coal': rhythm('불똥','overwork',[0,2,1],1.6,3,1.8,3.5),
+  'mid-demolition': opened(rhythm('낙석','rewind',[2,0,2],1.6,14,1.8,3.5),.3),
+  'mid-conductor': march('행진',[0,1,2,1,0],1.5,.8,2.5,2.5,{ reprise: 5 }),
+  desert: rhythm('지진','corner',[0,1,2,0],1.5,4,3.5,2),
+  snow: rhythm('빙하','patrol',[0,2,1,0],1.4,3,3.5,2.4),
+  forest: rhythm('포자','forget',[1,0,1,2,1],1.3,3),
+  lava: rhythm('분화','overwork',[0,2,1,0,2],1.5,4),
+  park: rhythm('발도장','spotlight',[1,0,2,1,2,0],1.25,2,3.5,1.9),
+  parade: march('퍼레이드',[0,1,2,1,0,2,1,2],1.25,8.1,3.5,6),
+  'last-parade': march('피날레',[0,1,2,0,2,1,0,2],1.5,8.1,4,5,{ finale: { pause: .8, beat: 1.2 } }),
+};
 const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
   const slots = [...roles, 'clash'].map(role => ({ role, ability: A(role), auto: false }));
-  return d('bboss', key, { ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
+  return d('bboss', key, { ...RHYTHMS[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
     move: { speed: 0.6, approach: 1.3 }, clash: 'clash', stagger: { damage: hp * 0.15, time: 1.3, push: 2, contactOnly: true },
     slots, phases: [{ below: 0.5, slots, defense: 'large', depth: 0.8, rate: 1.25, moveRate: 1.25 }],
     patterns: roles.map(role => pattern[role]), ...extra });
@@ -174,7 +198,7 @@ const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance
   acts = acts.map(act => ({ ...act, roles: [act.roles[0], 'jab', ...act.roles.slice(1)] })); // every duel boss throws while it walks
   const styleOf = act => ({ ...STYLE[act.style], ...(act.advance ? { advance: { ...ADVANCE[act.advance], ...advance } } : {}) });
   const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: styleOf(act) });
-  return d('bboss', key, { ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
+  return d('bboss', key, { ...RHYTHMS[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
     stagger: STAGGER, style: styleOf(acts[0]), slots: slotsOf(acts[0].roles),
     phases: acts.length > 1 ? acts.slice(1).map((act, i) => phase(act, 1 - (i + 1) / acts.length, 1)) : [phase(acts[0], 0.5, 1.25)],
     patterns: [...new Set(acts.flatMap(act => act.roles))].map(role => Object.fromEntries(Object.entries({ ...ACT[role], ...lite[role] }).filter(([, v]) => v !== undefined))), ...extra });
@@ -182,6 +206,15 @@ const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance
 // A brawler is in contact most of the time and a hopper already keeps the squad moving: both throw less often.
 const CALMER = { jab: { every: 2.6, quick: 0.8 } }, BUSIER = { jab: { every: 1.1, quick: 0.25 } };
 const NAMED_LITE = { desert: CALMER, park: CALMER, city: BUSIER };
+// Rematches belong to the named encounter only, never to its king or the endless variant.
+const REMATCH = {
+  city: { wall: { rematch: { cycle: 2, level: 70, barrage: {
+    gaps: [0, 1, 2, 1, 0], beat: 1.4, speed: 12, distance: 14.4, rest: EXPOSED(3.5, 1.6)
+  } } } },
+  snow: { rollcall: { rematch: { cycle: 2, level: 25, escort: { foe: F('snowball'), secs: 0.95, share: 0.045, lead: 5, crackX: 3.3 } } } },
+  forest: { split: { rematch: { cycle: 2, level: 40, swapAt: 0.5, spores: { radius: 1.15, seconds: 0.85 } } } },
+  lava: { throw: { rematch: { cycle: 2, level: 55, twin: { lead: 4, share: 0.06, ventShare: 0.05, first: { secs: 0.25, share: 0.01 } } } } },
+};
 const DUELS = [
   ['desert', '우락이', 850, 8, 'brawl', ['charge', 'slam'], 'corner', ['tank', 'melee'], 85, 93],
   ['snow', '빙수', 950, 5.5, 'rear', ['rollcall', 'double', 'slam', 'sweep'], 'patrol', ['tank', 'melee', 'summon'], 86, 94, 'melee'],
@@ -277,7 +310,7 @@ export const battle = [
   foe('band', { tier: 1, targetPriority: 21, tags: ['melee'], label: '행진 악대', speed: 6.4, moveScale: 1, beat: { go: 0.3, rest: 0.3 } }),
   // Grows as it rolls: r and attack go from the values here to `grow` over the first `over` metres.
   foe('snowball', { targetLabel: 'prop', tier: 2, targetPriority: 19, tags: ['obstacle'], label: '눈덩이', defense: 'building', hp: 100, r: 0.6, speed: 5, moveScale: 1, attack: 10, grow: { over: 12, r: 1.4, attack: 2.4 } }),
-  ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority, , advance]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles, advance }], { lite: NAMED_LITE[key] })),
+  ...DUELS.map(([key, label, hp, attack, style, roles, , tags, priority, , advance]) => duel(key, { tier: 5, targetPriority: priority, tags }, label, hp, attack * NAMED_ATTACK, [{ style, roles, advance }], { lite: { ...NAMED_LITE[key], ...REMATCH[key] } })),
   // The retreating cart sweeps more slowly. The finale adds two aimed strikes with separate warnings.
   boss('parade', { tier:5, targetPriority:74, tags:['tank','melee'] }, '퍼레이드 차', 1350, 3.5, [],
     {move:{speed:1.25,approach:1.3,sweep:{edge:3.5,halfX:.45,halfZ:.72,life:1.1,slow:.78}},phases:[]}),

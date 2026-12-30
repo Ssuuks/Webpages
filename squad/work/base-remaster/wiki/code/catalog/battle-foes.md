@@ -35,9 +35,12 @@ CD-E06-C production enemy definitions
 | `event` |  |  |  |
 | `foe` |  |  |  |
 | `line` |  |  |  |
+| `march` |  |  |  |
 | `near` |  |  |  |
+| `opened` |  |  | One round of its own attacks first |
 | `point` |  |  |  |
 | `policy` |  |  |  |
+| `rhythm` |  |  | City sends solid walls |
 | `safe` |  |  |  |
 | `slotsOf` |  |  |  |
 | `steer` |  |  | CD-BAL AI P0/P1 (CD-BAL-DESIGN §3.2): one shared pursuit table per behaviour class |
