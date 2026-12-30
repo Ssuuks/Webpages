@@ -247,10 +247,10 @@ const MID_BASICS = { jab: { every: 1.9, quick: 0.6 }, slam: { every: 5, first: 4
 const LIGHTER = { every: 2.6, quick: 0.8 }; // their thrown bodies and bands already ask for aim
 const MIDS = [
   ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'slam'], {}, ['tank', 'melee'], 77],
-  ['mid-yeti', '설인', 460, 4, 'rear', ['snowball', 'slam', 'stamp'], { snowball: { size: { secs: 2.2, share: 0.13 } }, jab: LIGHTER }, ['tank', 'area', 'summon'], 78, 'melee'],
+  ['mid-yeti', '설인', 460, 4, 'rear', ['snowball', 'slam', 'stamp'], { snowball: { size: { secs: 2.2, share: 0.13 }, rematch: { cycle: 2, level: 16, secondLead: 4 } }, jab: LIGHTER }, ['tank', 'area', 'summon'], 78, 'melee'],
   // Two walls and an open lane instead of a weak wall to break. Chapter one's main road brings thicker ones (c01-campaign MID_BODIES).
-  ['mid-demolition', '철거 작업자', 480, 5, 'rear', ['wall', 'slam', 'stamp'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 } }, jab: { every: 1.35, quick: 0.35 } }, ['tank', 'area', 'summon'], 79, 'melee'],
-  ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5 } }, ['tank', 'ranged', 'summon'], 80, 'step'],
+  ['mid-demolition', '철거 작업자', 480, 5, 'rear', ['wall', 'slam', 'stamp'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 }, rematch: { cycle: 2, level: 56, secondLead: 4 } }, jab: { every: 1.35, quick: 0.35 } }, ['tank', 'area', 'summon'], 79, 'melee'],
+  ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5, rematch: { cycle: 2, level: 26, copies: 2 } } }, ['tank', 'ranged', 'summon'], 80, 'step'],
   ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['coal', 'slam', 'stamp'], { coal: { every: 4 }, jab: LIGHTER }, ['tank', 'ranged', 'melee'], 82, 'melee'],
   ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 }, jab: LIGHTER }, ['tank', 'melee', 'summon'], 84, 'step'],
 ];
