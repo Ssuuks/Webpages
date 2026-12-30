@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { recentDamageShares } from '../../assets/playlog.js';
+import { SRC_NAME, recentDamageShares } from '../../assets/playlog.js';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { FOE_GUIDES } from '../../assets/battle/guides.js';
+import { battle as foeCatalog } from '../../assets/catalog/battle-foes.js';
+import { HEROES, MATES, AMMO, UNITS } from '../../assets/roster.js';
 import { bossHudModel, mountBossStatus } from '../../assets/battle/hud-status.js';
 
 test('recent battle display never rounds two sources to 101% or discards the rest', () => {
@@ -52,4 +57,43 @@ test('boss HUD reserves skill space only at collision and keeps the Lab anchor',
     assert.equal(lab.style.left,`${w}px`);
     assert.equal(lab.style.maxWidth,undefined);
   }
+});
+
+test('result damage rank labels enemy collateral without leaking IDs or changing shares', () => {
+  const source = readFileSync(new URL('../../assets/main.js', import.meta.url), 'utf8');
+  const take = (a,b) => {
+    const i = source.indexOf(a), j = source.indexOf(b,i);
+    assert.ok(i >= 0 && j > i);
+    return source.slice(i,j);
+  };
+  const el = tag => ({tag, children:[], style:{}, appendChild(e){this.children.push(e);},
+    append(...e){this.children.push(...e);}});
+  // Execute the product's shared name resolver and its actual result/pause renderer.
+  const {srcName, runDmgBox, runDmgRows} = runInNewContext(
+    take('const srcName =', 'function showRecentRuns') +
+    take('function runDmgRows(', '/* 39.3 판 끝') +
+    ';({srcName,runDmgBox,runDmgRows})',
+    {document:{createElement:el}, FOE_GUIDES, SRC_NAME, HEROES, MATES, AMMO, UNITS, fmtN:String});
+  assert.equal(srcName('foe:bomb'), '자폭 좀비 피해');
+  assert.equal(srcName('foe:bomb-dodge'), '자폭 좀비 피해');
+  assert.equal(srcName('foe:cart'), '수레 좀비 피해');
+  assert.equal(srcName('foe:굴러오는 드럼통'), '굴러오는 드럼통 피해');
+  assert.equal(srcName('foe:future-unknown'), '기타 적 피해');
+  assert.equal(srcName('squad'), '본대');
+  assert.equal(srcName('hero:mungchi'), HEROES.mungchi.name);
+  for (const def of foeCatalog.filter(x=>x.namespace==='bfoe')) {
+    const key = 'foe:' + def.data.label;
+    assert.match(srcName(key), / 피해$/);
+    assert.notEqual(srcName(key), '기타 적 피해', key);
+    assert.doesNotMatch(srcName(key), /foe:|bfoe:/);
+  }
+  const st={stats:{dmg:{squad:691,'hero:mungchi':306,'foe:bomb':3},kb:{squad:97,'hero:mungchi':9}}};
+  const rows=runDmgRows(st);
+  assert.deepEqual(JSON.parse(JSON.stringify(rows)), [
+    {k:'squad',pct:69.1,kills:97},{k:'hero:mungchi',pct:30.6,kills:9},{k:'foe:bomb',pct:0.3,kills:0}
+  ]);
+  const box=runDmgBox(st,{n:3,loss:false});
+  const labels=box.children[1].children.map(r=>[r.children[0].textContent,r.children[2].textContent]);
+  assert.deepEqual(JSON.parse(JSON.stringify(labels)), [['본대','69.1% · 처치 97마리'],[HEROES.mungchi.name,'30.6% · 처치 9마리'],['자폭 좀비 피해','0.3% · 처치 0마리']]);
+  assert.equal(st.stats.dmg['foe:bomb'],3,'telemetry key and value unchanged');
 });
