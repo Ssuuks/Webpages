@@ -118,7 +118,7 @@ test('chapter two plants each answer in the stages before it, and rescue scenes 
     ['c02p02_roster',/대장님 글씨.*남으라고 했어.*교대가 온다고/,'dawn2_2',/내가 남으라고 했지.*교대가 바로 올 줄/],
     ['c02p02_snow',/문 앞 눈.*담요 두 장.*순찰 도는 길/,'dawn2_2',/순찰이 남았다/],
     ['c02p03_mark',/나보다 잘하는 사람.*표식 있는 데만/,'c02p03_trace',/언니랑 내가 같이 새긴/],
-    ['c02p03_tail',/못 놓는 것 하나는 안 깎여/,'ending2',/덮어 주는 것만 남아.*기다리던 마음만 남아/],
+    ['c02p03_tail',/지금까진 그랬어.*하나씩은 남아 있었어/,'ending2',/덮어 주는 것만 남아.*기다리던 마음만 남아/],
     ['c02p04_line',/한 줄이요/,'c02p04_evidence',/‘사상자 없음.’ 이 문장, 제가 쳤어요/],
     ['c02p05_mic',/그다음 말이 안 나와/,'ending2',/이제 집으로 돌아가십시오/],
     ['c02p05_soup',/사진만 내미셨어요/,'deulkkak',/사진 들고 오신 분들/],
@@ -133,6 +133,9 @@ test('chapter two plants each answer in the stages before it, and rescue scenes 
   assert.doesNotMatch(text('c02p04_line'),/사상자|제가 쳤/);
   // L25: 알아봄 → 점호에 대답 → 사과 → 임무 교대 → 치료 → 두 사람만 남는 순간
   assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*대장님.*점호. 하나.*둘..*셋!.*다 있군.*미안하다.*교대 왔습니다.*인계한다.*살아 있었다.*보건소.*울어도 돼요/);
+  // 빙수 그림은 알아봄 · 점호 · 인계의 세 대목에만 뜨고, 대목 안에서는 끊기지 않는다(2026-12-30 독립 검증 의견).
+  const relief=byId('dawn2_2').frames,on=f=>f?.visual.cg==='c02-p02-captain-relief';
+  assert.deepEqual(relief.filter((f,i)=>on(f)&&!on(relief[i-1])).map(f=>f.text),['얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.','눈은 떴는데 아무도 보고 있지 않았다.','대장님, 교대 왔습니다.']);
   // 단서 장면은 짧다. 첫 안(12~19컷)은 사용자가 '너무 길어진거같음'이라고 했다.
   for(const id of ['c02p01_count','c02p02_roster','c02p02_snow','c02p03_report','c02p03_mark','c02p03_tail','c02p04_line','c02p05_mic','c02p05_soup','c02p06_route'])assert.ok(byId(id).frames.length<=11,id);
   // L71은 사진을 본 다음 날의 출발이다.

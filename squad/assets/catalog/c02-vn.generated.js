@@ -2750,33 +2750,17 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "nabi",
             "text": "둘.",
-            "framing": "upper",
             "visual": {
               "background": "p02-watchtower",
-              "actors": [
-                {
-                  "who": "nabi",
-                  "art": "nabi",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
             "who": "penguin",
             "text": "셋!",
-            "framing": "upper",
             "visual": {
               "background": "p02-watchtower",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -2890,17 +2874,9 @@ export const C02_PREVIEW_REGIONS = [
           {
             "who": "penguin",
             "text": "문 앞 눈은 이제 제가 치울게요.",
-            "framing": "upper",
             "visual": {
               "background": "p02-watchtower",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "center",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p02-captain-relief"
             }
           },
           {
@@ -3960,7 +3936,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "eutteum",
-            "text": "셔틀 기사는 기다리는 것만, 빙수는 점호만 남았지.",
+            "text": "셔틀 기사는 기다리는 것만, 빙수는 점호만 남아 있었지.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -3980,7 +3956,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "eutteum",
-            "text": "모습은 깎여 나가도, 제일 못 놓는 것 하나는 안 깎여.",
+            "text": "지금까진 그랬어. 모습은 깎여도 하나씩은 남아 있었어.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -4059,7 +4035,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "eutteum",
-            "text": "아직 몰라. 뭘 못 놓고 있는지.",
+            "text": "아직 몰라. 뭐가 남았는지 못 봤어.",
             "framing": "upper",
             "visual": {
               "background": "town-plaza",
