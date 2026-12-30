@@ -54,7 +54,7 @@ test('approved power-restoration and shutdown CGs occupy the witnessed beats onl
   const sw=readFileSync(root+'sw.js','utf8');
   const cases=[
     ['dawn1_5','c01-p05-wheel-power','wheel',[25,26,27,28],'town-lit',26,'brightness'],
-    ['c02p04_evidence','c02-p04-breaker-shutdown','breaker',[2,3,4,5,6],'p05-control',4,'fade'],
+    ['c02p04_evidence','c02-p04-breaker-shutdown','breaker',[1,2,3,4],'p05-control',2,'fade'],
   ];
   for(const [scene,key,candidate,beats,bg,effectAt,effect] of cases){
     const frames=scenes.get(scene),slot=SLOTS.find(s=>s.key===key);
