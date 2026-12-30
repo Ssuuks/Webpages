@@ -89,3 +89,25 @@ test('cached sky matches a fresh draw after shake, camera, scale and palette cha
   }
  }
 });
+
+test('lava flows beside the road with a fixed camera and leaves other regions still',()=>{
+  const w=390,h=844,view=makeView(),ground=createGround();
+  fitView(view,w,h,ROAD,0,lensOpt(w,h));
+  for(const key of ['lava','forest']){
+    const sample=time=>{
+      const pixels=new Uint32Array(w*h);
+      ground.draw(pixels,w,h,view,BIOME[key],0,'high',1,time);
+      return pixels;
+    };
+    const first=sample(0),next=sample(.7);
+    assert.deepEqual(first,sample(0));
+    let changed=0;
+    for(let i=0;i<first.length;i++)if(first[i]!==next[i]){
+      changed++;
+      const y=Math.floor(i/w)+.5;
+      const scale=(view.F*view.sin+(y-view.cy)*view.cos)/view.camH;
+      assert.ok(Math.abs(i%w-view.cx)>=ROAD*scale-1);
+    }
+    assert.ok(key==='lava'?changed>100:changed===0);
+  }
+});

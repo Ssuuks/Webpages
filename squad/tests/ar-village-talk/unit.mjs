@@ -78,6 +78,15 @@ test('every C1 village feature has one scene and one notice, both on the same un
       assert.ok(rules(d).some(r=>r.fact?.kind==='member-owned'&&r.fact.id==='mate:'+who),x.id+' '+who);
   }
 });
+test('으뜸이 현상에 이름을 붙인 뒤 뭉치가 작전명을 정한다',()=>{
+  const {frames}=unlock.find(d=>bare(d)==='c2_unlock_endless').data;
+  const name=frames.findIndex(f=>f.who==='eutteum'&&f.text.includes('침식이라고'));
+  const search=frames.findIndex(f=>f.text.includes('침식 수색'));
+  assert.ok(name>=0 && search>name);
+  assert.equal(frames[search].who,'mungchi');
+  assert.ok(frames[name].visual.actors.some(a=>a.who==='eutteum'));
+});
+
 test('a feature is new from the moment it opens until it is promoted or built',()=>{
   assert.equal(featureNew(village(),'sniper'),false,'still locked');
   assert.equal(featureNew(village({open:['sniper']}),'sniper'),true);

@@ -54,6 +54,45 @@ test('처음 다가올 때 한 번, 가까운 것부터, 짚을 자리와 함께
   assert.equal(nextGuide(s,{...never,count:GUIDE_MAX}),null,'한 판에 몰아서 설명하지 않는다');
 });
 
+test('대포 좀비는 실제 2장 L13에서 처음 발사하기 전에 한 번 안내한다',async()=>{
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {createCampaignSession,mainStoryLevel}=await import('../../assets/battle/campaign-session.js');
+  const {prepareC02CampaignLevel}=await import('../../assets/mode/c02-campaign.js');
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const {BOSS_GAP,parFor,starGoals}=await import('../../assets/core.js');
+  const content=await createProductBattleContent();
+  const level=mainStoryLevel(prepareC02CampaignLevel(13),{growthV3:true,kind:'campaign'});
+  const hero={id:'mungchi',lv:7,charge:35};
+  for(const full of [false,true]){
+    const br=createCampaignSession({content,level,runId:'cannon-guide-'+full,biome:level.mapId,
+      bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start:52,fire:20,weapon:'rifle',hero,growthV3:true,troopPromotion:true});
+    const s=newCampaignDisplay(level,{fire:20,hero});syncCampaignView(s,br);
+    const seen=new Set(),guides=[];let since=0,count=full?GUIDE_MAX:0,calm=0,shot=null,impact=null;
+    for(let i=0;i<600&&!br.result();i++){
+      br.step({autoSkill:true});syncCampaignView(s,br,{events:true});since+=1/60;
+      if(shot===null&&s.ev.some(e=>e.t==='foeCannonFire'))shot=s.t;
+      if(impact===null&&s.ev.some(e=>e.t==='foeCannonImpact'))impact=s.t;
+      const g=nextGuide(s,{seen:id=>seen.has(id),count,calm,since,manual:false});
+      if(g){
+        seen.add(g.id);for(const id of g.also??[])seen.add(id);
+        since=0;if(!g.brief)count++;if(g.calm)calm++;
+        if(g.id==='foe-cannon'){guides.push(s.t);assert.match(g.text,/바닥에 표시/);}
+      }
+    }
+    assert.ok(shot!==null&&impact!==null,'실제 제품 대포가 발사·착탄한다');
+    assert.equal(guides.length,1,'안내는 처음 한 번만');
+    assert.ok(guides[0]<shot&&shot<impact,'첫 발사 전에 안내');
+  }
+});
+
+test('방어전 돌파 카운터에 공격전 별 기준을 설명하지 않는다',()=>{
+  assert.equal(nextGuide(screen({L:8,raid:{k:8,c:2}}),never),null);
+  assert.equal(nextGuide(screen({L:8}),never).id,'stars');
+  assert.match(FOE_GUIDES.bomb.text,/먼저 쓰러뜨리면 옆 좀비만 다쳐요/);
+  const urgent=screen({foes:[foe('cannon',25)],divs:[{z0:140,risk:0}]});
+  assert.equal(nextGuide(urgent,{...never,count:GUIDE_MAX,since:.5}).id,'road-fork-crates','진입 안내는 첫 포격보다 우선');
+});
+
 test('사격 게이트는 쏴서 오르는 칸이 있을 때만',()=>{
   const row=cells=>screen({rows:[{z:115,done:false,cells}]}),o={...never,calm:CALM_MAX};
   assert.equal(nextGuide(row([cell('add',6),cell('add',2)]),o),null);
@@ -210,7 +249,10 @@ test('첫 줄은 작은 화면에서도 한 줄, 할 일은 두 줄 안',()=>{
 });
 
 test('전투 화면은 이 모듈로만 고르고, 울리지 않는 옛 신호에 안내를 걸지 않는다',()=>{
-  assert.match(main,/import \{GUIDE_TIP,SQUAD_COUNT,nextGuide\} from '\.\/battle\/guides\.js'/);
+  const guideImport=main.match(/import\s*\{([^}]+)\}\s*from\s*'\.\/battle\/guides\.js'/);
+  assert.ok(guideImport,'battle/guides.js import');
+  const guideBindings=guideImport[1].split(',').map(x=>x.trim());
+  for(const name of ['GUIDE_TIP','SQUAD_COUNT','nextGuide'])assert.ok(guideBindings.includes(name),name);
   assert.equal(GUIDE_TIP,'g:');
   // 전투 엔진이 내지 않는 신호. 여기에 건 안내는 영영 뜨지 않는다.
   for(const t of ['heroReady','spitFire','split','fork','learn','obstacle','leapWarn','drain','drumHit','bossPat','lanes','gaunt'])
