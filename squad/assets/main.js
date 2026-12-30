@@ -5279,7 +5279,7 @@ async function showCampaignResult(rec, live = null) {
   if (live) fillResDmg(false); else $('resDmg').textContent = '';   // 39.3: 캠페인은 위 셋만
   renderNear(won);
   const cause = won ? null : !anyInput
-    ? ['한 번도 움직이지 않았어요', FINE ? '마우스를 누른 채 옆으로 끌어 큰\u00a0숫자\u00a0게이트로 가세요' : '화면을 누른 채 옆으로 끌어 큰\u00a0숫자\u00a0게이트로 가세요']
+    ? ['이동 입력이 감지되지 않았어요', FINE ? '마우스를 누른 채 옆으로 끌어 큰\u00a0숫자\u00a0게이트로 가세요' : '화면을 누른 채 옆으로 끌어 큰\u00a0숫자\u00a0게이트로 가세요']
     : CAUSE[s.cause] || CAUSE.foe;
   $('resCause').hidden = won;
   $('resCause').innerHTML = won ? '' : `<b>${cause[0]}</b><span>${cause[1]}</span>`;
