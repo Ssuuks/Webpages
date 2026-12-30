@@ -36,13 +36,13 @@ const tempoDraw = (ctx,role,when) => rand(keyedRng(ctx.cfg.seed,'battle:boss-tem
  * stops and combo internals depend on exact clocks; leave these alone. */
 export function bossInterval(ctx,d,p,base,when) {
   const profile=bossTempo(ctx,d);
-  if(!profile||!base||p.close||p.kind==='combo')return base;
+  if(!profile||!base||when==='first'||when==='phase'||p.close||p.kind==='combo')return base;
   const spread=p.quick!==undefined?Math.min(.1,profile.spread):profile.spread;
   return base*(1+(2*tempoDraw(ctx,p.role,when)-1)*spread);
 }
 /** A bounded later opening allows signature acts to play in different orders. */
 export function rhythmDelay(ctx,d,base,when) {
-  const jitter=bossTempo(ctx,d)?.rhythmJitter??0;
+  const jitter=when==='first'?0:bossTempo(ctx,d)?.rhythmJitter??0;
   return base+jitter*(when==='reprise'?.5:1)*(jitter?tempoDraw(ctx,'rhythm',when):0);
 }
 /** 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음). */
