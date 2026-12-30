@@ -3674,7 +3674,7 @@ const pct = (x) => Math.round(x * 100);
 function spPowText(u, lv) {
   const P = BUILD.sp[u];
   if (P) return ` · 위력 ×${(P.dmg * (1 + P.lv * (Math.min(lv, BUILD.evo) - 1)) * awk(lv)).toFixed(1)}`;
-  return u === 'medic' ? ` · 좀비·보스에게 잃는 병사 −${pct(1 - 1 / (1 + BUILD.med * lv))}%, 회복 +${50 * lv}%` : '';
+  return u === 'medic' ? ` · ${UNITS.medic.up(lv)}` : '';
 }
 /* 개편 판 카드의 '지금 → 고르면' 숫자(레벨 lv의 핵심 수치 — 0이면 '없음'). 탄 효과는 전투 수치표(ammoLiveText), 특수병은 간격·범위·위력 */
 function statOf(k, id, lv) {
@@ -3688,7 +3688,7 @@ function statOf(k, id, lv) {
   if (id === 'sniper') return `${oneDecimal(unitVal('sniper', 'every', L))}초마다${pow}`;
   if (id === 'rocket') return `${oneDecimal(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 · 반경 ${unitVal('rocket', 'r', L)}m${pow}`;
   if (id === 'flame') return `${oneDecimal(unitVal('flame', 'every', L))}초마다 · 폭 ${unitVal('flame', 'w', L)}m${pow}`;
-  if (id === 'medic') return `되살림 ${pct(unitVal('medic', 'share', lv))}% · 잃는 병사 −${pct(1 - 1 / (1 + BUILD.med * lv))}%`;
+  if (id === 'medic') return UNITS.medic.up(lv);
   return `Lv${lv}`;
 }
 const enhLine = (c) => enhText(c).replace(/^ · /, '');
@@ -3700,14 +3700,14 @@ function bldCardLines(fromTxt, toTxt, c, later = []) {
 const deltaOf = (k, id, from, to) => (bldOf(s) && to > from ? `지금 ${statOf(k, id, from)} → 고르면 ${statOf(k, id, to)}` : '');
 /* 특수병 레벨 글(개편 판의 로켓병은 간격·조준이 다르다 — BUILD.rocket) */
 function spUp(u, lv) {
-  if (u === 'medic' && bldOf(s)) return `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', lv))}%가 돌아와요 · 돌아오는 속도 ×${1 + 0.5 * Math.min(lv, BUILD.evo)}`;   // 55절: 개편 판은 좀비 · 보스 피해만 · 94절: 레벨마다 빨라지는 것도(core specialsUpdate 1 + 0.5 × Lv)
+  if (u === 'medic') return UNITS.medic.up(lv);
   if (u !== 'rocket' || !bldOf(s)) return UNITS[u].up(lv);
   const L = Math.min(lv, BUILD.evo);
   return `${oneDecimal(unitVal('rocket', 'every', L) * BUILD.rocket.cd)}초마다 로켓 · 반경 ${unitVal('rocket', 'r', L)}m · 벽 먼저`;
 }
 const spDesc = (u) => (u === 'rocket' && bldOf(s) ? '벽을 먼저, 없으면 큰 무리를 폭격해요'
-  : u === 'medic' && bldOf(s) ? `좀비·보스에게 잃은 병사의 ${pct(unitVal('medic', 'share', 1))}%가 돌아와요 — 길의 위험물에 잃은 병사는 못 살려요` : UNITS[u].desc);   // 55절 · 94절: 어디에 보이나
-const spRole = (u) => (u === 'medic' && bldOf(s) ? '좀비·보스에게 잃은 병사를 되살려요' : UNITS[u].role);
+  : UNITS[u].desc);
+const spRole = (u) => UNITS[u].role;
 function cardText(c) {
   if(c.k==='growth-body')return {kind:'본대 강화',lead:'기본 화력',from:'',to:'+10%',det:'본대 총알이 더 세져요.',col:'#6CC0FF',icon:'gun'};
   if(c.k==='growth-hero')return {kind:'대장 강화',lead:'기본 공격',from:'',to:'+10%',det:s.growth?.role==='operations'?'병력이 많을수록 세져요.':'구간 최고 병력이 많을수록 세져요.',col:'#F8DC6B',icon:'star'};

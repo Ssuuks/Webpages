@@ -24,7 +24,7 @@ const fixture=(growthV3=true,level=1,extra={})=>{
 };
 const output=(a,attack)=>attack*a.coefficient*a.volley.count*a.burst.count*(a.delivery.kind==='area'?a.delivery.pulses:1)/a.period.value;
 
-test('CG-03: normalize volley, burst and area once; preserve body ammo traits and exact legacy active/medic values',()=>{
+test('CG-03: normalize volley, burst and area once; preserve body ammo traits, attack-slot contracts, and dedicated healing power',()=>{
   const original=fixture(false).checkpoint().battle, now=fixture(true).checkpoint().battle;
   const g=now.forces.body, w=def('bweapon',g.weapon);
   const a=l2(bodyAbility(w,100));
@@ -37,15 +37,25 @@ test('CG-03: normalize volley, burst and area once; preserve body ammo traits an
     const lv=now.squad.sp.find(x=>x.kind===r.def).lv;
     const ability=l2(specialLevel(def('bspecial',r.def),lv).ability);
     assert.equal(r.spd,before.spd);
-    if(r.def==='bspecial:medic')assert.equal(r.atk,before.atk);
+    if(r.def==='bspecial:medic'){
+      assert.equal(r.atk,before.atk);
+      const m=current(now,r.l2).slots[0], oldM=current(original,before.l2).slots[0];
+      assert.equal(m.atk,undefined);
+      assert.ok(Number.isFinite(m.heal)&&m.heal>0);
+      near(m.heal,oldM.heal);
+    }
     else near(output(ability,r.atk),specialDps({n:100,peak:100,level:lv,id:r.def}));
   }
   const hero=current(now,now.forces.hero.l2);
   const old=current(original,original.forces.hero.l2);
-  assert.deepEqual(hero.base,old.base); // Active and its derived healing keep the old source.
+  assert.deepEqual(hero.base,old.base); // Basic attack growth must not redefine non-basic slot attack or source base.
   const basic=hero.slots.find(s=>s.ab===def('bhero','bhero:bori').basic.ability);
   near(output(l2(basic.ab),basic.atk),heroDps({n:100,peak:100,captain:'bhero:bori'}));
   assert.ok(hero.slots.filter(s=>s.ab!==basic.ab).every(s=>s.atk===undefined));
+  const healSlot=hero.slots.find(s=>s.ab==='l2ability:ally-hero-bori');
+  assert.ok(Number.isFinite(healSlot.heal)&&healSlot.heal>0);
+  near(healSlot.heal,old.slots.find(s=>s.ab===healSlot.ab).heal);
+  assert.equal(basic.heal,undefined);
   const synthetic={...a,volley:{count:3},burst:{count:2},delivery:{kind:'area',pulses:5}};
   near(output(synthetic,attackForDps(500,synthetic)),500);
 });

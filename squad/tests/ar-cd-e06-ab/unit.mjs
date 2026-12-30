@@ -536,7 +536,7 @@ test('Iseul and Jjallang join notes match their current sortie skills', async ()
   assert.match(joinCombatNotes('puppy', 1).skill, /지금 병력의 8% 즉시.*스킬 충전 28초$/);   // APPROVED-DIFF (2026-12-28): 14 s -> 28 s
   assert.match(joinCombatNotes('puppy', 10).skill, /지금 병력의 19.7% 즉시/);
   assert.match(joinCombatNotes('puppy', 1).passive, /병력 \+65%/);
-  assert.match(joinCombatNotes('bori', 1).skill, /전투 손실 즉시 회복.*공격력 ×6/);
+  assert.match(joinCombatNotes('bori', 1).skill, /구간 최고 병력의 2% 즉시 회복.*최소 6명.*전투 손실만/);
 });
 
 test('Moru receipt shares the detail skill shout and describes the live kit', async () => {

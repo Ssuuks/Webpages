@@ -45,6 +45,7 @@
 | `lerp` |  |  |  |
 | `lvNext` | 공개 |  | 무한모드 카드 한 장을 먹었을 때의 다음 표 레벨 |
 | `lvShow` | 공개 |  | 표 레벨을 화면에 보일 Lv 숫자로 바꾼다 |
+| `medicRecoveryText` |  |  |  |
 | `oneDecimal` | 공개 |  |  |
 | `pc` |  |  |  |
 | `pctOf` |  |  |  |
