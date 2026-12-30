@@ -652,3 +652,28 @@ test('Nabi picks the strongest remaining forward target and skips empty launches
    assert.equal(s.snapshot().work,0);
  }
 });
+
+test('Bangul basic and radio barrage select only ahead of the squad, in campaign and defense',()=>{
+  for (const kitMode of ['attack','defense']) {
+    const scenario = foes => createBattle({content:C,config:{runId:'bangul-ahead',seed:7,squad:'bsquad:main',
+      stage:{speed:0,rows:[],foes,props:[],window:{ahead:90,back:4}},
+      mode:{win:'none'},initial:{heroCharge:100},loadout:{hero:'bhero:penguin',kitMode,specials:[],facilities:[],specialCap:4}}});
+    const rear={...post,z:-1,x:2}, same={...post,z:0,x:-2}, front={...post,z:15,x:2};
+    const behind=scenario([rear,same]);
+    const none=run(behind,90,{autoSkill:true});
+    assert.ok(behind.state().foes.active.length>0, 'rear enemy still present');
+    assert.equal(none.filter(c=>c.kind==='heroBasicVfx'||c.kind==='heroSkillVfx').length,0,kitMode+' rear only');
+    assert.equal(behind.state().forces.hero.uses,0,kitMode+' no empty auto cast');
+    const manual=run(behind,1,{skill:true});
+    assert.ok(manual.some(c=>c.kind==='skillSkipped'&&c.reason==='no-target'),kitMode+' rear-only manual skipped');
+    assert.equal(run(behind,80).filter(c=>c.kind==='heroBasicVfx'||c.kind==='heroSkillVfx').length,0);
+    const both=scenario([rear,same,front]);
+    const fired=run(both,120,{autoSkill:true});
+    const basic=fired.filter(c=>c.kind==='heroBasicVfx'&&c.phase==='pulse');
+    const skill=fired.filter(c=>c.kind==='heroSkillVfx'&&c.phase==='pulse');
+    assert.ok(basic.length>0&&skill.length===6,kitMode+' existing attacks fire');
+    assert.ok([...basic,...skill].every(c=>c.z===front.z),kitMode+' only the forward point');
+    assert.ok(fired.some(c=>c.kind==='heroBasicVfx'&&c.phase==='hit'),kitMode+' basic hit');
+    assert.ok(fired.some(c=>c.kind==='heroSkillVfx'&&c.phase==='hit'),kitMode+' skill hit');
+  }
+});

@@ -23,7 +23,7 @@
 
 ### 대장 스킬과 자동 발동
 
-- [입력](../../../assets/main.js)의 수동 버튼과 자동 설정은 독립이다. 충전 후 [11인별 조건](../../../assets/battle/hero-auto.js)을 [전투 엔진](../../../assets/battle/forces.js)이 실행 직전 다시 확인한다. 뭉치는 근접전·보스 교전 또는 전방 25m 이내 강화 가능한 게이트·방해물에 반응한다. 방울은 포격의 실제 유효 표적이 있을 때 발동한다.
+- [입력](../../../assets/main.js)의 수동 버튼과 자동 설정은 독립이다. 충전 후 [11인별 조건](../../../assets/battle/hero-auto.js)을 [전투 엔진](../../../assets/battle/forces.js)이 실행 직전 다시 확인한다. 뭉치는 근접전·보스 교전 또는 전방 25m 이내 강화 가능한 게이트·방해물에 반응한다. 방울은 부대 앞에 포격의 실제 유효 표적이 있을 때 발동한다. 기본 포격·자동 스킬은 후방 표적만 있으면 발동하지 않는다.
 - [공격전 카탈로그](../../../assets/catalog/battle-allies.js)에서 모루는 기절 없이 2m 밀치고 충돌 손실을 Lv.1 45%~Lv.10 70% 줄인다. 영차는 특수병과 자신의 공격력·공격 속도를 올린다.
 - 이슬은 16초 충전, 사거리 20m, 반경 3.3m 안 최대 12대상을 한 번 공격한다. 일반 적은 2초간 이동만 제한된다. 보스는 피해만 받고 뒤늦게 들어온 적은 맞지 않는다. 방어전 서리 장판은 유지한다.
 - [CD-HR2 결정 기록](../../combat-design/CD-HR2-HERO-REWORK.md)에서 기존 2,448행 비교표는 이슬 변경 전 자료다. 방어전 시간 성장과 포화 상한은 설계 단계다.
@@ -131,7 +131,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 | 단계 | 어디서 확인하나 |
 | --- | --- |
 | 결정·해금 | [PLAN](../../../PLAN.md), [마을 리마스터 계획](../../village-design/VD-REMASTER-PLAN.md). 주민·시설·마을 단계/진입 규칙은 [town.js](../../../assets/town.js)와 [성장·해금 계약](../BR4-CONTENT-PROGRESSION.md)을 대조한다. |
-| 실행 | [village.js](../../../assets/village.js)는 마을 이벤트·일과 연계, [defense.js](../../../assets/defense.js)와 [facilities.js](../../../assets/facilities.js)는 시설·배치·방어 규칙. 실제 방어전 실행은 [raid-session.js](../../../assets/battle/raid-session.js)에서 전투 런타임으로 넘어간다. |
+| 실행 | [village.js](../../../assets/village.js)는 마을 이벤트·일과 연계, [defense.js](../../../assets/defense.js)와 [facilities.js](../../../assets/facilities.js)는 시설·배치·방어 규칙. 실제 방어전 실행은 [raid-session.js](../../../assets/battle/raid-session.js)에서 전투 런타임으로 넘어간다. 보스 입장 시 [runtime.js](../../../assets/battle/runtime.js)는 방어전의 살아 있는 적을 유지하여 함께 싸우게 한다. 다른 모드의 입장 및 새 구간의 기존 정리는 유지한다. |
 | 화면 | [townview.js](../../../assets/townview.js)는 **정적 마을 그림과 해금된 메뉴**를 조립한다. 별도 이동형 맵 엔진이 아니다. 배경·마을 원화는 [settlementart.js](../../../assets/settlementart.js), 방어 화면은 [raidview.js](../../../assets/raidview.js). |
 | 검수 | 첫 정착 전후 메뉴 차이, 인연 접근, 시설 구매 후 표시·저장, 직접 방어 → 정산 → 마을 복귀를 확인한다. |
 

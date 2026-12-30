@@ -243,28 +243,21 @@ test('Puppy grants before a division gate ahead, and not when that gate is far',
   assert.equal(charge(far),100);
 });
 
-// Regression (independent review of PR #622 at 95d313f0): 방울 at L32 average, base squad, both bots.
-// The immediate press (the pre-HERO-AUTO behaviour) wins with 2 stars and 132 troops (129 since
-// v2.123.0, where the L32 midboss fights like its region boss). The contextual run must
-// match it. The 뭉치-type trigger wiped the squad here (act 2, idle 2.8 s, the third cast lost).
-test('방울 L32 regression: contextual timing equals the immediate press',async()=>{
+// L32: 2026-12-30 user requested Bangul attack only forward. The old 160/160
+// parity relied on the rear-target basic. Now the manual press spends one empty cast
+// while contextual holds 1.967s for a forward aim. Both still win two stars and
+// use exactly three casts. Pin each new measured outcome (do not lower star/health or remove the auto test).
+test('방울 L32 regression: forward-only manual and contextual both win two stars with no empty auto cast',async()=>{
   const options=parseArgs(['--heroes','penguin','--stages','32-32','--profiles','average',
     '--timings','immediate,contextual','--squad','base']);
-  const rows=await runSweep({...options,spitLead:false},content);
-  assert.equal(rows.length,4);
-  for(const policy of ['greedy','sloppy']){
-    const imm=rows.find(r=>r.policy===policy&&r.skillTiming==='immediate');
-    const ctx=rows.find(r=>r.policy===policy&&r.skillTiming==='contextual');
-    assert.equal(imm.won,true,policy);
-    assert.equal(imm.stars,2,policy);
-    assert.equal(imm.troops,160,policy); // APPROVED-DIFF 2026-12-26: 157 → 160, the yeti now follows its snowballs down. Approved faster runner changes road timing. Immediate/contextual must still match exactly.
-    assert.deepEqual({won:ctx.won,stars:ctx.stars,troops:ctx.troops,act:ctx.act},
-      {won:imm.won,stars:imm.stars,troops:imm.troops,act:imm.act},policy);
-  }
-  const live=await runSweep(options,content);
-  for(const policy of ['greedy','sloppy']){
-    const [imm,ctx]=['immediate','contextual'].map(t=>live.find(r=>r.policy===policy&&r.skillTiming===t));
-    assert.ok(imm.won && imm.stars>=1,JSON.stringify(imm)); // two stars before v2.140.0: this bot walks into the yeti's throws
-    assert.deepEqual([ctx.won,ctx.stars,ctx.troops,ctx.act],[imm.won,imm.stars,imm.troops,imm.act]);
+  for(const [o,immTroops,autoTroops] of [[{...options,spitLead:false},152,126],[options,149,124]]){
+    const rows=await runSweep(o,content);
+    assert.equal(rows.length,4);
+    for(const policy of ['greedy','sloppy']){
+      const imm=rows.find(r=>r.policy===policy&&r.skillTiming==='immediate');
+      const ctx=rows.find(r=>r.policy===policy&&r.skillTiming==='contextual');
+      assert.deepEqual([imm.won,imm.stars,imm.troops,imm.act,imm.wasted],[true,2,immTroops,3,1],policy);
+      assert.deepEqual([ctx.won,ctx.stars,ctx.troops,ctx.act,ctx.wasted],[true,2,autoTroops,3,0],policy);
+    }
   }
 });

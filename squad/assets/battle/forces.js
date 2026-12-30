@@ -271,14 +271,14 @@ function hostiles(ctx) { return team(ctx, 'enemy'); }
 function team(ctx, t) { return ctx.l2.targetBodies(t); }
 const abilityOf = (ctx, ability) => ctx.content.l2.require('l2ability', ability).data;
 const rangeOf = (ctx, ability) => abilityOf(ctx, ability).range.value;
-// Mobile allies face forward. Only directed hostile projectiles are restricted;
-// healing, fixed zones, melee and separate facility targeting retain their contracts.
+// Mobile allies face forward. Directed hostile projectiles and explicitly opted-in
+// directed area attacks are restricted; other fixed zones and facilities retain their contracts.
 const forwardShot = a => a.filter === 'hostile' && a.delivery.kind === 'projectile' &&
   ['target','point'].includes(a.targeting.mode);
 const aheadOf = (ctx, origin, target) => !!origin && !!target && target.z > Math.max(origin.z, ctx.st.squad.z);
-const shotPool = (ctx, origin, a, pool) => forwardShot(a) ? pool.filter(e => aheadOf(ctx, origin, e)) : pool;
-function rearShot(ctx, src, ability, aim) {
-  if (!forwardShot(abilityOf(ctx, ability))) return false;
+const shotPool = (ctx, origin, a, pool, forwardOnly = false) => forwardOnly || forwardShot(a) ? pool.filter(e => aheadOf(ctx, origin, e)) : pool;
+function rearShot(ctx, src, ability, aim, forwardOnly = false) {
+  if (!forwardOnly && !forwardShot(abilityOf(ctx, ability))) return false;
   const target = aim?.targetId !== undefined ? ctx.l2.body(aim.targetId) : aim;
   return target && !aheadOf(ctx, ctx.l2.body(src), target);
 }
@@ -301,7 +301,7 @@ function aimOf(ctx, k, a, foes) {
     pool = pool.filter(e=>e.z - ability.shape.radius.value >= front);
   }
   const origin = ctx.l2.body(k.l2);
-  const t = pickTarget(origin, shotPool(ctx, origin, ability, pool), ability.range.value, a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
+  const t = pickTarget(origin, shotPool(ctx, origin, ability, pool, a.forwardOnly), ability.range.value, a.aim ?? 'nearest', id => targetMetadata(ctx, id), mode);
   return !t ? null : mode === 'target' ? { targetId: t.id } : { x: t.x, z: t.z };
 }
 /** A crate or cage was opened: a captain whose kit says so gains gauge at once. */
@@ -474,7 +474,7 @@ export function runAllied(ctx, queue) {
   }
   for (const item of queue.filter(x => x.kind === 'basic')) {
     const k = f.hero?.id === item.src ? f.hero : null;
-    if (k) out.push({ ...item, ...(rearShot(ctx,k.l2,item.ability,item.aim) ? {ok:false,reason:'rear-target'} : ctx.l2.activate(k.l2, item.ability, item.aim)) });
+    if (k) out.push({ ...item, ...(rearShot(ctx,k.l2,item.ability,item.aim,ctx.kit(k.def).basic?.forwardOnly) ? {ok:false,reason:'rear-target'} : ctx.l2.activate(k.l2, item.ability, item.aim)) });
   }
   for (const item of queue.filter(x => x.kind === 'targeted').sort((a, b) => a.src - b.src)) {
     const s = resolve(ctx, item.src);
