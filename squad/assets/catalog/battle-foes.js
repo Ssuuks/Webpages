@@ -104,18 +104,18 @@ const rhythm = (name, role, gaps, beat, delay, time = 3.5, power = 1) =>
   ({ rhythm: { name, ability: A(role), gaps, beat, delay, power, rest: { time, exposed: 1.6 } } });
 const RHYTHMS = {
   'mid-lost-giant': rhythm('발구르기','corner',[0,1],1.6,.7,1.5),
-  'mid-yeti': rhythm('눈사태','patrol',[0,1,2],1.5,3,1.8),
+  'mid-yeti': rhythm('눈사태','patrol',[0,1,2],1.5,3,1.8,4),
   'mid-mycelium': rhythm('균사','forget',[1,0,1],1.4,3,1.8),
-  'mid-coal': rhythm('불똥','overwork',[0,2,1],1.5,3,1.8),
-  'mid-demolition': rhythm('낙석','rewind',[1,0,2],1.4,3,1.8),
-  'mid-conductor': rhythm('행진','spotlight',[0,1,2,1],1.3,3,2),
+  'mid-coal': rhythm('불똥','overwork',[0,2,1],1.6,3,1.8,3.5),
+  'mid-demolition': rhythm('낙석','rewind',[1,0,2],1.6,3,1.8,3.5),
+  'mid-conductor': rhythm('행진','spotlight',[0,2,0],1.6,3,1.5,5),
   desert: rhythm('지진','corner',[0,1,2,0],1.5,4,3.5,2),
   snow: rhythm('빙하','patrol',[0,2,1,0],1.4,3,3.5,2.4),
   forest: rhythm('포자','forget',[1,0,1,2,1],1.3,3),
   lava: rhythm('분화','overwork',[0,2,1,0,2],1.5,4),
   park: rhythm('발도장','spotlight',[1,0,2,1,2,0],1.25,2,3.5,1.9),
-  parade: rhythm('차륜','rewind',[0,1,2,1,0],1.25,8.1),
-  'last-parade': rhythm('피날레','spotlight',[0,1,2,0,2,1,0],1.2,8.1,4),
+  parade: rhythm('차륜','rewind',[0,1,2,1,0],1.25,8.1,3.5,3),
+  'last-parade': rhythm('피날레','spotlight',[0,1,2,0,2,1,0],1.2,8.1,4,2.5),
 };
 const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
   const slots = [...roles, 'clash'].map(role => ({ role, ability: A(role), auto: false }));

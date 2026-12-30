@@ -594,7 +594,7 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
 });
 
 test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
-  for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,4],[75,6],[85,5],[90,7]]){
+  for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,3],[75,6],[85,5],[90,7]]){
     for(const dodge of [true,false]){
       const s=rematch(L,{troops:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
       let beats=0,loss=0,hp,rest=0,copy,interval;
@@ -631,7 +631,7 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
       }
       assert.equal(beats,count,'L'+L);
       assert.equal(loss===0,dodge,'L'+L);
-      assert.equal(rest,L===90?240:L===1?90:L===71?120:[16,26,41,56].includes(L)?108:210);
+      assert.equal(rest,L===90?240:L===1?90:L===71?90:[16,26,41,56].includes(L)?108:210);
       assert.ok(s.view().boss.hp<hp);
       assert.deepEqual(clone(copy.checkpoint()),clone(s.checkpoint()));
     }

@@ -337,7 +337,9 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
       key=next;
       const prior=new Map([...root.children].map(el=>[el.dataset.key,el]));
       const children=list.map(e=>{
-        let el=prior.get(e.key);if(!el){el=document.createElement('span');el.dataset.key=e.key;const img=dot(e.icon,icon);if(img)el.append(img);el.append(document.createElement('b'));}
+        let el=prior.get(e.key);
+        // The same slot can move on to another act: a kept icon would show the last attack over the rest.
+        if(!el||el.dataset.icon!==e.icon){el=document.createElement('span');el.dataset.key=e.key;el.dataset.icon=e.icon;const img=dot(e.icon,icon);if(img)el.append(img);el.append(document.createElement('b'));}
         if(el.dataset.state!==e.state)el.dataset.state=e.state;
         setText(el.lastElementChild,e.label);return el;
       });
