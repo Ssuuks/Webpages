@@ -140,7 +140,7 @@ const C02_TEMPO = {
   lava: tempo(['throw','pound'], .22, 3.2, 2),
   city: tempo(['wall','crush'], .18, 0, 2), // the moving wall is the signature
   park: tempo(['hug','slam'], .20, 4, 2),
-  parade: tempo([], .12, 1.2), // sweep and march, no artificial new attack
+  parade: tempo([], .12, 0), // a fixed march opening gives the sweep a predictable escape window
   'last-parade': tempo(['double'], .12, 1.2, 1.8),
 };
 const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
