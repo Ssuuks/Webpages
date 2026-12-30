@@ -102,16 +102,18 @@ const pattern = {
 // City sends solid walls. A marching formation covers its leader until the last beat.
 const rhythm = (name, role, gaps, beat, delay, time = 3.5, power = 1) =>
   ({ rhythm: { name, ability: A(role), gaps, beat, delay, power, rest: { time, exposed: 1.6 } } });
+// One round of its own attacks first. `below`: a squad that brings it down to this share of its HP sooner meets the beats then.
+const opened = ({ rhythm: score }, below) => ({ rhythm: { ...score, below } });
 const march = (name, gaps, beat, delay, rest, power, extra = {}) => {
   const {rhythm: score} = rhythm(name, 'spotlight', gaps, beat, delay, rest, power);
   return { rhythm: { ...score, cover: 0.3, ...extra } };
 };
 const RHYTHMS = {
-  'mid-lost-giant': rhythm('발구르기','corner',[0,1],1.6,.7,1.5),
-  'mid-yeti': rhythm('눈사태','patrol',[0,1,2],1.5,3,1.8,4),
+  'mid-lost-giant': opened(rhythm('발구르기','corner',[0,1],1.6,10,1.5,4),.4),
+  'mid-yeti': opened(rhythm('눈사태','patrol',[0,1,2],1.5,11,1.8,4),.4),
   'mid-mycelium': rhythm('균사','forget',[1,0,1],1.4,3,1.8),
   'mid-coal': rhythm('불똥','overwork',[0,2,1],1.6,3,1.8,3.5),
-  'mid-demolition': rhythm('낙석','rewind',[1,0,2],1.6,3,1.8,3.5),
+  'mid-demolition': opened(rhythm('낙석','rewind',[2,0,2],1.6,14,1.8,3.5),.3),
   'mid-conductor': march('행진',[0,1,2,1,0],1.5,.8,2.5,2.5,{ reprise: 5 }),
   desert: rhythm('지진','corner',[0,1,2,0],1.5,4,3.5,2),
   snow: rhythm('빙하','patrol',[0,2,1,0],1.4,3,3.5,2.4),

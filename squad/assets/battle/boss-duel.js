@@ -409,7 +409,11 @@ export function sweepX(path, move, x) {
 }
 export function rhythmTick(ctx, b, e) {
   const q = b.rhythm, u = b.duel, t = ctx.st.clock.t;
-  if (!q || t + 1e-9 < q.due) return false;
+  if (!q) return false;
+  // Its own attacks come first. A squad that breaks it quickly meets the beats sooner.
+  const {below} = ctx.def(b.def).rhythm;
+  if (q.at === undefined && below && t < q.due && e.hp <= e.maxHp * below) q.due = t;
+  if (t + 1e-9 < q.due) return false;
   if (q.until !== undefined && t + 1e-9 >= q.until) {
     const {reprise} = ctx.def(b.def).rhythm;
     if (reprise) b.rhythm = { due: t + reprise, flip: !q.flip };

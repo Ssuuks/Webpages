@@ -37,6 +37,7 @@ CD-E06-C production enemy definitions
 | `line` |  |  |  |
 | `march` |  |  |  |
 | `near` |  |  |  |
+| `opened` |  |  | One round of its own attacks first |
 | `point` |  |  |  |
 | `policy` |  |  |  |
 | `rhythm` |  |  | City sends solid walls |

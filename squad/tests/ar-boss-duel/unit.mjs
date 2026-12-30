@@ -596,8 +596,8 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
 test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
   for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]]){
     for(const dodge of [true,false]){
-      // A deliberately missed full march is lethal for normal formations.
-      const s=rematch(L,{troops:!dodge&&[71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
+      // A deliberately missed full march is lethal for normal formations. L1 and L56 fight their own round first and wear them down.
+      const s=rematch(L,{troops:!dodge&&[1,56,71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
       let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between;
       for(let i=0;i<1700&&!s.result();i++){
         const v=s.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage';
@@ -646,6 +646,25 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
     const first=rematch(L,{cycle:1});
     for(let i=0;i<120&&!first.view().boss;i++)first.step({tx:0});
     assert.equal(first.checkpoint().battle.foes.boss.rhythm,undefined);
+  }
+});
+
+test('거인·설인·철거 작업자는 기존 공격을 먼저 하고 연속 공격을 시작한다. 체력이 먼저 줄면 바로 시작한다',()=>{
+  const start=(L,hp)=>{
+    const s=rematch(L,{troops:900,hp});let t0,own=0;
+    for(let i=0;i<1500&&!s.result();i++){
+      const v=s.view(),b=v.boss;
+      if(b){t0??=v.t;if(b.duel.counter?.kind==='barrage')return {at:v.t-t0,own,left:b.hp/b.maxHp};}
+      s.step({tx:b?.x??0});
+      own+=s.cues().filter(e=>e.kind==='loss').length;
+    }
+    return null;
+  };
+  for(const [L,delay,below] of [[1,10,.4],[16,11,.4],[56,14,.3]]){
+    const slow=start(L,900000);
+    assert.ok(slow&&slow.at>=delay-1e-6&&slow.own>0,`L${L} ${JSON.stringify(slow)}`);
+    const fast=[2000,4000,6000,8000].map(hp=>start(L,hp)).find(r=>r&&r.at<delay-.1);
+    assert.ok(fast&&fast.left<=below,`L${L} ${JSON.stringify(fast)}`);
   }
 });
 
