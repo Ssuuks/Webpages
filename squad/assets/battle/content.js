@@ -280,10 +280,11 @@ function semanticBoss(b, ctx) {
     if (!b.style && (p.scene || p.kind === 'combo' || p.kind === 'pounce' || p.close || p.size || p.quick !== undefined)) fail('patterns.' + i, 'COMBINATION', 'acts need a boss style');
     if (p.quick !== undefined && (p.kind || p.repeat || p.close || p.mix)) fail('patterns.' + i + '.quick', 'COMBINATION', 'a quick throw is a plain strike the boss adds by itself');
     if (p.rematch) {
-      const { escort, swapAt, twin, barrage } = p.rematch;
-      if ([escort, swapAt, twin, barrage].filter(Boolean).length !== 1 || (escort && !(p.line && p.rest)) ||
-          (barrage && p.scene !== 'wall') || (!!swapAt !== !!p.rematch.spores) || (swapAt && p.scene !== 'split') || (twin && !(p.scene === 'throw' && p.recoil)))
-        fail('patterns.' + i + '.rematch', 'COMBINATION', 'expected one rematch for a wave, split, wall or recoil throw');
+      const { escort, swapAt, twin, barrage, secondLead, copies } = p.rematch;
+      if ([escort, swapAt, twin, barrage, secondLead, copies].filter(Boolean).length !== 1 || (escort && !(p.line && p.rest)) ||
+          (barrage && p.scene !== 'wall') || (!!swapAt !== !!p.rematch.spores) || (swapAt && p.scene !== 'split') || (twin && !(p.scene === 'throw' && p.recoil)) ||
+          (secondLead && !['roll','wall'].includes(p.scene)) || (copies && p.scene !== 'split'))
+        fail('patterns.' + i + '.rematch', 'COMBINATION', 'expected one rematch for a wave, split, wall, roll or recoil throw');
     }
     if (p.scene && p.kind !== 'summon') fail('patterns.' + i + '.scene', 'RANGE', 'only a summon pattern has a scene');
     if ((p.scene || p.size) && !p.size) fail('patterns.' + i + '.size', 'REQUIRED', 'a scene sizes its bodies');
@@ -361,6 +362,7 @@ export const battleContracts = Object.freeze({
           barrage: opt(obj({ gaps: arr(num({ count: true, min: 0, max: 2 }), 3, 8), beat: num({ min: 1.2, max: 3 }),
             speed: num({ min: 10, max: 14 }), distance: num({ min: 14, max: 18 }), rest: restRule })),
           escort: opt(obj({ foe: ref('bfoe'), secs: pos(60), share: pos(1), lead: pos(6), crackX: num({ min: 2, max: EDGE }) })),
+          secondLead: opt(num({ min: 3, max: 6 })), copies: opt(num({ count: true, min: 2, max: 2 })),
           swapAt: opt(num({ min: 0.1, max: 0.9 })), spores: opt(obj({ radius: pos(2), seconds: pos(5) })),
           twin: opt(obj({ lead: pos(6), share: pos(1), ventShare: pos(1), first: sizeRule })) })),
         recoil: opt(obj({ ability: str, share: num({ min: 0.0001, max: 1 }), within: pos(40) })),

@@ -160,6 +160,22 @@ with sync_playwright() as pw:
         page.locator('#cv').screenshot(path=str(out/f'390px-C02-L{L}-signature-attack.png'))
         print('C02 L',L,'signature attack capture',pose,flush=True)
         ctx.close()
+    # The three strengthened signature acts must be visible in a real
+    # product stage, including all repeated bodies in the same frame.
+    for L,stage,defid,count in [(16,"C02-P02:1","bfoe:snowball",2),(26,"C02-P03:1","bfoe:decoy",2),(56,"C02-P05:1","bfoe:wall",4)]:
+        ctx,page=new_context(browser,390,844)
+        launch_lab(page,f"c02Stage={stage}&troops=200&fire=10&weapon=shotgun&hero=mungchi&heroLevel=5&auto=1&speed=4")
+        page.locator('#pause').click()
+        page.wait_for_function("""([id,n])=>{const v=window.__bg3Lab?.()?.view;
+          if(v?.foes.filter(f=>f.def===id).length>=n){document.getElementById('pause').click();return true;}
+          return false;
+        }""",arg=[defid,count],timeout=90000)
+        page.wait_for_function("window.__bg3Lab?.()?.paused")
+        pose=page.evaluate("""id=>{const {view,info}=window.__bg3Lab();return {graphics:info.graphics,boss:view.boss.def,foes:view.foes.filter(f=>f.def===id).map(f=>[f.x,f.z]),t:view.t};}""",defid)
+        assert pose['graphics']=='hd3' and len(pose['foes'])>=count,pose
+        page.locator('#cv').screenshot(path=str(out/f'390px-C02-L{L}-signature-group.png'))
+        print('C02 L',L,'strengthened signature group capture',pose,flush=True)
+        ctx.close()
     for reduce in ("no-preference","reduce"):
         ctx,page=new_context(browser,390,844,reduce)
         page.add_init_script(watch_saw)
