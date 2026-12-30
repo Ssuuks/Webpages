@@ -1923,7 +1923,7 @@ export function createRenderer(cvs, opt = {}) {
   }
   const badgeBody={left:Infinity,right:-Infinity,front:Infinity,rear:-Infinity};
   const badgePos={x:0,y:0,side:0};
-  const escortDrawn=[];
+  const escortDrawn=[], leapDrawn=[];
   let escortRearY=-Infinity;
   const vehicleBox={ax:0,w:0};
   function noteBadgeActor(x, r, foot) {
@@ -2527,11 +2527,11 @@ export function createRenderer(cvs, opt = {}) {
         case 'duelRecoil': fx('boom', e.x, 2.4, e.z - 0.5, 0.6); shake(0.35); break;   // 되받은 불통이 보스를 때렸다
         case 'kill': {
           if(e.explosive)break; // the actual blast provides the death presentation
-          const big = e.kind === 'brute';
+          const big = e.kind === 'brute', air=e.airY??0;
           if ((big || e.elite) && !reduce && !lowFx()) {
             ring(e.x, e.z, 0.22, big ? 1.8 : 1.25, 0.24, s.mode === 'raid' ? '#D7A5DC' : '#F4D2A3', { thick: 1 });
           }
-          fx('puff', e.x, big ? 0.9 : 0.5, e.z, big ? 0.4 : 0.3, { step: big ? 0 : 1 });
+          fx('puff', e.x, (big ? 0.9 : 0.5)+air, e.z, big ? 0.4 : 0.3, { step: big ? 0 : 1 });
           const kc = e.elite ? eliteColor(e.elite).burst : e.kind === 'spit' ? FX_COL.purple : FOE_BURST[curBid] || FX_COL.green;
           if (e.by === 'drum' && lastBlast) {
             // 드럼통 폭발: 폭발 가운데에서 바깥으로 날아간다(위로 높이, 멀리)
@@ -2548,7 +2548,7 @@ export function createRenderer(cvs, opt = {}) {
             burst(e.x, big ? 0.9 : 0.5, e.z, big ? 12 : 7, FIRE_COL.ash, 1.4, 2.2, 0.7);
             part(e.x, big ? 1.2 : 0.8, e.z, (Math.random() - 0.5) * 0.3, 0.9, 0, 0.8, '#9AA2B0', 1, -0.6, 'smoke');
           } else {
-            burst(e.x, big ? 1.2 : 0.7, e.z, big ? 14 : 7, kc, big ? 3.5 : 2.5, 3);
+            burst(e.x, (big ? 1.2 : 0.7)+air, e.z, big ? 14 : 7, kc, big ? 3.5 : 2.5, 3);
             // 전차 포탄 몫: 총으로 잡은 자리에 작은 터짐(전차가 차지하는 병력 몫만큼)
             if (shotShare[3] > 0 && Math.random() < shotShare[3]) { fx('boom', e.x, 0.7, e.z, 0.18); burst(e.x, 0.7, e.z, 5, FX_COL.boom, 3, 3, 0.4); }
           }
@@ -3114,7 +3114,7 @@ export function createRenderer(cvs, opt = {}) {
         case 'shotHit':
           if (bg3Fx && isSniperHit(e)) {
             spMarks.push({ x: e.x, z: e.z, at: time });
-            burst(e.x, 1.8, e.z, 9, ['#FFFFFF', '#7FE3FF'], 6, 4, 0.35);
+            burst(e.x, 1.8+(e.airY??0), e.z, 9, ['#FFFFFF', '#7FE3FF'], 6, 4, 0.35);
           }
           break;
         case 'heroCast': {
@@ -4402,7 +4402,7 @@ export function createRenderer(cvs, opt = {}) {
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
     const approachingSpit = !!s.raid?.front && f.kind === 'spit' && f.spd > 0;
     const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;
-    const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / (f.lpDuration ?? .35), 0, 1)) * 2 : 0;   // 뛰는 동안 포물선
+    const hop = f.lp === 2 ? (f.lpLift ?? Math.sin(Math.PI * clamp((s.t - f.lpT) / (f.lpDuration ?? .35), 0, 1)) * 2) : 0;   // 뛰는 동안 포물선
     if (hop > 0 && project(view, f.x, 0, z)) { ctx.fillStyle = bio.shadow; ellipse(P.x, P.y, Math.max(2, f.r * P.s), Math.max(1, f.r * 0.36 * P.s)); }
     const jolt = bg3Fx && !reduce ? heroVfx.joltOf(f.id, time) : null;   // 영웅 주먹에 맞은 몸이 밀렸다 돌아온다(그림만)
     if (!project(view, f.x + (jolt?.x ?? 0), hop, z - (jolt?.y ?? 0))) return;
@@ -4493,6 +4493,7 @@ export function createRenderer(cvs, opt = {}) {
     }
     const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,spitRecoil?4:nativeFoeFrame,pxs,pys,0,white?'white':'',1)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
+    if (f.elite==='leap' && f.lp) leapDrawn.push({id:f.id,tick:s.tick,phase:f.lp,frame:nativeFoeFrame,sheet:pxFoe||sheet,x:f.x,z,lift:hop,px:pxs,py:pys});
     if (spitRecoil && !reduce) ctx.restore();
     if (spitRecoil) {
       const r=Math.max(1,Math.round(ps*.12)), y=pys-rr.h*.66;
@@ -7687,7 +7688,10 @@ export function createRenderer(cvs, opt = {}) {
     }
     for (const w of wrecks) if (w.on) { if (w.z < view.camZ + 1.5) w.on = false; else if (w.z < zMax) push(w.z - 0.3, 14, w); }
     for (const w of s.saws) if (w.z < zMax && w.z > view.camZ + 2) push(w.z, 3, w);
-    for (const f of s.foes) if (f.alive && f.z < zMax && f.z > view.camZ + 2) push(f.z, 4, f);
+    for (const f of s.foes) {
+      const z=f.lpZ??f.z;
+      if (f.alive && z<zMax && z>view.camZ+2) push(z,4,f.lpMotion?{...f,x:f.lpX,z}:f);
+    }
     for (const g of s.folk ?? []) if (g.state === 'walk' && g.z < zMax && g.z > view.camZ + 1.5) push(g.z, 19, g);
     for (const g of s.crewGear ?? []) if (g.cls === 'engineer') push(g.z, 20, g);
     // 돌진 위치·준비 동작은 위험을 읽는 정보이므로 장식 효과와 달리 줄이지 않는다.
@@ -7722,7 +7726,7 @@ export function createRenderer(cvs, opt = {}) {
     layerShots(s);
     prepareMuzzles(s, qx, R);
     const nOrd = sortItems();
-    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity; escortRearY=-Infinity; escortDrawn.length=0;
+    badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity; escortRearY=-Infinity; escortDrawn.length=0; leapDrawn.length=0;
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z, bio.terrainArt); }
     for (let j = 0; j < nOrd; j++) {
@@ -7929,7 +7933,7 @@ export function createRenderer(cvs, opt = {}) {
     portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {
-        pixelGridDrawn:[...pixelShown], supportEscortDrawn:escortDrawn.map(x=>({...x})),
+        pixelGridDrawn:[...pixelShown], supportEscortDrawn:escortDrawn.map(x=>({...x})), leapDrawn:leapDrawn.map(x=>({...x})),
         bodyTracerPresentation:{muzzles:bodyFrontMuzzles.length,drawn:bodyTracersDrawn,anchored:bodyTracersAnchored},
         graphics: opt.bg3Pilot ? 'hd3-preview' : nativeHD3 ? 'hd3' : 'legacy',
         fieldArt: fieldArt.info,
