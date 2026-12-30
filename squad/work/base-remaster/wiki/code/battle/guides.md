@@ -26,6 +26,7 @@ In-battle guides: which rule to explain, when, and what to point at
 | `CALM_CLEAR` | 공개 |  | 안내 사이 최소 시간(초) |
 | `CALM_GAP` | 공개 |  | 안내 사이 최소 시간(초) |
 | `CALM_MAX` | 공개 |  | 안내 사이 최소 시간(초) |
+| `CANNON_GUIDE_AHEAD` | 공개 |  | 대포는 30m부터 발사할 수 있다 |
 | `ENTRY_GUIDES` | 공개 |  | 들어가면 되돌릴 수 없는 길 |
 | `FOE_GUIDES` | 공개 |  | 적: 화면에 처음 다가올 때 |
 | `GROWTH_AT` | 공개 |  |  |
