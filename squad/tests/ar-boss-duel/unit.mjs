@@ -839,6 +839,13 @@ test('세 판의 고유 패턴 강화: 설인은 눈덩이 두 개, 균사는 �
       const a=make(L,cycle);let seen=[];
       for(let i=0;i<900&&!a.result();i++){seen=a.view().foes.filter(f=>f.def===def);if(seen.length)break;a.step({tx:0});}
       assert.equal(seen.length,cycle===2?n:old,'body count L'+L+' cycle '+cycle);
+      const marked=a.checkpoint().battle.foes.active.filter(f=>f.independentWave);
+      assert.equal(marked.length,cycle===2&&L===16?1:0,'only extra roll is independent');
+      if(marked.length){
+        const primary=seen.find(f=>f.id!==marked[0].id),extra=seen.find(f=>f.id===marked[0].id);
+        assert.equal(primary.x,a.view().squad.x,'original target column');
+        assert.ok(primary.z>extra.z,'the original roll keeps its original distance');
+      }
       if(cycle===2&&L!==26){
         const safe=LANES.find(x=>seen.every(f=>Math.abs(f.x-x)>=2.9));
         assert.ok(safe!==undefined,'a real safe lane remains L'+L);

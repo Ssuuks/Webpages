@@ -89,7 +89,9 @@ export function openRest(ctx, b, rest, why) {
   ctx.cue({ kind: 'bossRest', until: u.rest, why });
 }
 const bodyZ = (ctx, f) => ctx.l2.body(f.l2)?.z ?? -Infinity;
-const ahead = ctx => ctx.st.foes.active.some(f => f.origin === 'summon' && bodyZ(ctx, f) > ctx.st.squad.z - 0.5);
+// The extra rematch roll is a separate threat, not another lock on the authored wave or advance.
+// Rhythm safety still checks all summoned bodies.
+const ahead = ctx => ctx.st.foes.active.some(f => f.origin === 'summon' && !f.independentWave && bodyZ(ctx, f) > ctx.st.squad.z - 0.5);
 
 /** The decoys vanish; `found` = the squad kept its fire on the real one long enough. */
 export function endSplit(ctx, b, found) {
@@ -412,7 +414,8 @@ export function sceneSpawns(ctx, b, e, d, x) {
     // three centres, use another lane (or the original column).
     const valid=LANES.filter(lane=>Math.abs(lane-first)>=LANE_CLEAR&&LANES.some(safe=>Math.abs(safe-first)>=LANE_CLEAR&&Math.abs(safe-lane)>=LANE_CLEAR));
     const second=valid.includes(LANES[pick])?LANES[pick]:valid[0]??first;
-    return [ball(first,2+lead),ball(second,2)];
+    const extra=ball(second,2+lead);
+    return [ball(first,2),{...extra,body:{...extra.body,independentWave:true}}];
   }
   const twin = rematchFor(ctx.cfg.mode, p)?.twin;
   const drum = (lane, lead, size = p.size) => one(p.foe, lane, lead, { ...body(p.foe, size), ...(p.recoil ? {

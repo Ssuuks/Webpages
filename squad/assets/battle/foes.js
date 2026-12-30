@@ -29,7 +29,7 @@ export function spawnFoe(ctx, defId, x, z, instance = {}, origin = 'stage') {
   const id = ctx.newId();
   ctx.link(l2, { role: 'foe:' + d.label, def: defId, kind: 'foe', id });
   // mv: the movement act in progress (charge/leap/burrow); used: the one-shot act already started; ev: next evade time.
-  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}), ...(d.grow ? { grow: { z, attack: instance.attack ?? d.attack } } : {}) };
+  const rec = { id, def: defId, l2, origin, bit: false, mv: null, used: false, ev: d.evade ? ctx.st.clock.t + d.evade.every : null, ...(instance.recoil ? { recoil: instance.recoil } : {}), ...(origin==='summon'&&instance.independentWave===true?{independentWave:true}:{}), ...(d.grow ? { grow: { z, attack: instance.attack ?? d.attack } } : {}) };
   if (d.death?.some(x => x.hpShare)) rec.kin = instance.hp ?? d.hp;
   ctx.st.foes.active.push(rec);
   return rec;
@@ -76,6 +76,10 @@ export function verifyFoeExtras(need, ctx, f, e, d) {
   }
   need(f.kin === undefined ? !d.death?.some(x => x.hpShare) : Number.isFinite(f.kin) && f.kin > 0 && f.kin <= MAX_MAGNITUDE, at + '.kin', 'HP its children share');
   need(f.past === undefined || f.past === true && ctx.cfg.mode.breach !== undefined, at + '.past', 'crossed a defence line');
+  if(f.independentWave!==undefined){
+    const b=ctx.st.foes.boss;
+    need(f.independentWave===true&&f.origin==='summon'&&!!b&&ctx.def(b.def).patterns.some(p=>p.scene==='roll'&&p.foe===f.def&&rematchFor(ctx.cfg.mode,p)?.secondLead),'foes.active.independentWave','independent rematch roll only');
+  }
   if (f.recoil === undefined) return;
   const boss = ctx.st.foes.boss, p = boss && only(f.recoil, 'damage,pat,within') ? ctx.def(boss.def).patterns[f.recoil.pat] : null;
   need(!!p?.recoil && p.foe === f.def && f.recoil.within === p.recoil.within && Number.isFinite(f.recoil.damage) && f.recoil.damage > 0 && f.recoil.damage <= MAX_MAGNITUDE, at + '.recoil', 'recoil of a boss pattern');
