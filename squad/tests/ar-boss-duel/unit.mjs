@@ -8,7 +8,7 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {actUpdate,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {actUpdate,awayFromGap,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
@@ -728,5 +728,46 @@ test('뽑은 순서는 정해 둔 순서보다 어렵거나 쉽지 않다',()=>{
       assert.ok(g.every((x,i)=>!i||x!==g[i-1]));
       assert.ok(far(g)<=Math.max(far(gaps),cover?0:1)&&mid(g)<=mid(gaps)&&mid(g)>=mid(gaps)-1);
     }
+  }
+});
+
+
+test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이동하고 탈진할 때 실제로 쏠 수 있다',()=>{
+  const near=LANES[0],far=LANES[2];
+  assert.equal(awayFromGap(0,near,1),1);
+  assert.equal(awayFromGap(0,far,1),-1);
+  assert.equal(awayFromGap(-1,0,1),-2);
+  assert.equal(awayFromGap(1,0,1),2);
+  assert.equal(awayFromGap(far-.1,near,1),far);
+  // Three representative products: regular lane strike, moving wall and the
+  // finale with its intermission. Test actual coordinates, not pose alone.
+  for(const L of [15,70,90]){
+    const a=rematch(L,{troops:2400,hp:900000,weapon:'shotgun'}),data=[];
+    let prev,restDmg=0,restTicks=0,copy;
+    for(let i=0;i<2200&&!a.result();i++){
+      const v=a.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage'||c?.kind==='intermission';
+      if(active){
+        if(!copy)copy=restoreCampaignSession({content,checkpoint:clone(a.checkpoint())});
+        if(prev?.c?.kind===c.kind&&prev.c.row===c.row&&prev.c.x===c.x){
+          // Regular cadence has the old 5m/s approach pace on x too;
+          // city can additionally be slowed, so its x step may be shorter.
+          assert.ok(Math.abs(b.x-prev.x)<=5/60+1e-8, 'no teleport '+L);
+          const target=awayFromGap(prev.x,c.x,5/60);
+          assert.ok(Math.abs(b.x-prev.x)<1e-9||Math.sign(b.x-prev.x)===Math.sign(target-prev.x), 'moves away '+L);
+          data.push(Math.abs(b.x-c.x));
+        }
+        prev={c,x:b.x};
+      }else prev=null;
+      if(c?.kind==='exhausted'){
+        restTicks++;
+        assert.ok(b.z-v.squad.z<=13.01,'short range opening '+L);
+      }else if(restTicks)break;
+      const tx=active?c.x:b?.x??0;
+      a.step({tx});copy?.step({tx});
+      if(c?.kind==='exhausted')restDmg+=b.hp-(a.view().boss?.hp??0);
+    }
+    assert.ok(data.length>60&&data.reduce((x,y)=>x+y,0)/data.length>3.4,'separation '+L);
+    assert.ok(restDmg>0&&restTicks>0,'earned counterattack '+L);
+    assert.deepEqual(clone(copy.checkpoint()),clone(a.checkpoint()),'checkpoint '+L);
   }
 });
