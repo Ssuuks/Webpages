@@ -31,7 +31,12 @@ function spawnBody(ctx, f) {
 }
 /** Base attack: the floor, or perTroop x squad start N when that is larger (same start the 'troops' durability uses). */
 const baseAttack = (ctx, d) => Math.max(d.attack, (d.perTroop ?? 0) * ctx.sqDef.start);
-const attackOf = (ctx, f) => finiteProduct([baseAttack(ctx, ctx.def(f.def)) * powerScale(f.lv), ...ctx.at('facility.attack').map(c => c.v)], 1e15);
+// Direct attack buildings grow more gently, without changing repair/power of non-attacking facilities.
+export const attackPowerScale = lv => 1 + 0.1 * (lv - 1);
+const attackOf = (ctx, f) => {
+  const d=ctx.def(f.def),scale=d.perTroop!==undefined?attackPowerScale(f.lv):powerScale(f.lv);
+  return finiteProduct([baseAttack(ctx,d)*scale,...ctx.at('facility.attack').map(c=>c.v)],1e15);
+};
 /** Creation: one record per loadout entry {def, x, z, level?, active?}. durMax = dur.value (x squad start N for
  *  'troops') x durScale(lv) x facility.dur (whole, at least 1 when the facility has durability). */
 export function spawnFacilities(ctx) {

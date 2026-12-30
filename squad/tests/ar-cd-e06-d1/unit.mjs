@@ -27,6 +27,21 @@ test('D1 all eight facilities compile; level and inactive state preserved; real 
   run(b,75);const r=restoreBattle({content:c,checkpoint:structuredClone(b.checkpoint())});
   run(b,90);run(r,90);assert.equal(r.digest(),b.digest());
 });
+test('D1 offensive facility coefficients and rank scale are separate from utility and durability',()=>{
+  const ids=['tower','mg_tower','mortar','barricade','bell','infirmary','lamp','magazine'];
+  const get=(lv,n)=>createBattle({content:c,config:{seed:42,runId:'d1-attack-rank',squad:'bsquad:main',mode:{win:'none'},initial:{troops:n,cap:9999},
+    stage:{speed:0,rows:[],foes:[],props:[],window:{ahead:90,back:4}},loadout:{specials:[],facilities:ids.map((id,i)=>f(id,{x:i-4,level:lv})),specialCap:4}}}).state().raidFac.list;
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' != '+b);
+  for(const n of [10,100,300]){
+    const one=get(1,n),three=get(3,n);
+    for(const [i,rate,floor] of [[0,1.5,4],[1,.04,1],[2,.24,12]]){
+      near(one[i].atk,Math.max(floor,n*rate));near(three[i].atk,one[i].atk*1.2);
+    }
+    near(three[3].durMax,one[3].durMax*1.6);
+    for(let i=3;i<ids.length;i++)near(three[i].atk,one[i].atk*1.5);
+    assert.equal(three[5].budget,Math.ceil(.16*n*1.5)); // same utility recovery budget
+  }
+});
 for(const id of ['tower','mg_tower','mortar']) test('D1 '+id+' applies real damage to a foe',()=>{
   const b=make([f(id)],[row(3,14)]);run(b,180);assert.ok(entry(b).c.acts>0);assert.ok(entry(b).c.damage>0);
 });

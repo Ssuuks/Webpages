@@ -18,8 +18,8 @@ const stat = (key, stat, multiplier, time) => def('l2effect', 'fac-' + key, {
   trigger: 'hit', to: 'target', op: { kind: 'stat', stat, multiplier }, duration: S(time),
   group: 'facility-' + key, stacking: { policy: 'refresh', max: 1 },
 });
-// 건물은 수비대와 함께 세진다: 고정 공격력이면 병력이 늘수록 건물이 준 피해가 묻힌다(측정 — work/defense-remaster/RESCUE-JOIN.md).
-const TROOP_POWER = Object.freeze({ tower: 2, mg_tower: 0.05, mortar: 0.6 });
+// 직접 공격 시설은 수비대 시작 병력에 비례하되 본대/대장을 대체하지 않는다. 역할별 하향과 단계별 공격 성장 +10%는 RESCUE-JOIN.md의 실측 근거.
+const TROOP_POWER = Object.freeze({ tower: 1.5, mg_tower: 0.04, mortar: 0.24 });
 /** 박격포탄이 떨어지기까지(초) — 판정과 포탄 그림이 같이 쓴다. */
 export const MORTAR_FLIGHT = 1.25;
 /** 정찰조 조명탄: 등급마다 느려지는 시간(초). 떨어질 때까지 flight초, 반지름 r은 길 폭을 덮는다. */
