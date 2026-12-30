@@ -192,7 +192,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true, forwardSpeed = 0
         f.mv = null;
         if (!canMove) { out.push({ kind: 'foeAct', act: 'leap', ok: false, reason: 'restricted' }); continue; }
         ctx.l2.place(f.l2, clampX(m.x), m.z);
-        if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'leap', ok: r.ok, reason: r.reason }); }
+        if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'leap', ok: r.ok, reason: r.reason, landing: true, id: f.id, tgt: f.l2, x: clampX(m.x), z: m.z }); }
         continue;
       } else if (m.k === 'burrow') {
         if (t + 1e-9 >= m.at) {

@@ -105,7 +105,10 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
     }) },
     foes:st.foes.active.flatMap(f=>{
       const e=byId.get(f.l2);
-      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed,...marchView(def(f.def).beat,e,st.clock.t),...(f.mv?.k==='burrow'?{burrowed:true}:{})}]:[];
+      // A visual flight uses the authoritative stationary departure and committed landing.
+      // Nothing writes these derived presentation facts back into the battle/checkpoint.
+      const leap=f.mv?.k==='leap' ? {body:f.l2,at:f.mv.at,duration:Math.min(.35,def(f.def).move.warn*.5),x:Math.max(-EDGE,Math.min(EDGE,f.mv.x)),z:f.mv.z} : null;
+      return e?.alive?[{id:f.id,def:f.def,x:e.x,z:e.z,hp:e.hp,maxHp:e.maxHp,r:e.r,speed:e.moveSpeed,...marchView(def(f.def).beat,e,st.clock.t),...(f.mv?.k==='burrow'?{burrowed:true}:{}),...(leap?{leap}:{})}]:[];
     }),
     activity:{...st.stats.activity,spPk:{...st.stats.activity.spPk},down:{...st.stats.activity.down},spawned:start,
       kb},

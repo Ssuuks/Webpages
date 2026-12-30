@@ -72,6 +72,37 @@ with sync_playwright() as pw:
             info=page.evaluate("window.__bg3Lab().info")
             assert info['graphics']=='hd3' and info['squad']['displayScale']==1,info
             page.locator('#cv').screenshot(path=str(out/f'{width}px-product-{id}.png'))
+        # Product native sprite, not just a projected combat record: follow the
+        # full jump while stepping the real renderer. Its world hitbox must stay
+        # at the origin during the visual arc.
+        launch_lab(page,"scenario=foe&level=6&foe=leap&foeCount=1&troops=18")
+        page.wait_for_function("window.__bg3Lab?.()?.hd?.baked.includes('bg3_px_enemy_leap')",timeout=45000)
+        leap=[]
+        for i in range(120):
+            v=page.evaluate("""()=>{const v=window.__bg3Lab();return {
+                draw:v.info.leapDrawn[0],foe:v.view.foes.find(f=>f.def==='bfoe:leap'),n:v.display.n,tick:v.display.tick};}""")
+            d=v.get('draw')
+            if d:
+                assert d['sheet']=='bg3_px_enemy_leap',d
+                assert d['frame']==(2 if d['phase']==1 else 6),d
+                if d['phase']==2:
+                    leap.append((d,v['foe']))
+                    if len(leap) in (1,5,10,15,20):
+                        page.locator('#cv').screenshot(path=str(out/f'{width}px-leap-{len(leap):02d}.png'))
+                elif not leap and i%15==0:
+                    page.locator('#cv').screenshot(path=str(out/f'{width}px-leap-crouch.png'))
+            elif leap:
+                page.locator('#cv').screenshot(path=str(out/f'{width}px-leap-land.png'))
+                break
+            page.evaluate("document.getElementById('step').click()")
+        assert 18<=len(leap)<=23,(width,len(leap))
+        air=[x[0] for x in leap]
+        assert max(d['lift'] for d in air)>1.9 and air[-1]['lift']<.4,air
+        assert len({(d['px'],d['py']) for d in air})>=10,air
+        assert len({(f['x'],f['z']) for d,f in leap})==1,leap
+        assert all((a['x']-b['x'])**2+(a['z']-b['z'])**2<1.0 for a,b in zip(air,air[1:])),air
+        assert v['n']<18,(width,v)
+        print(width,'native leap: crouch, continuous lift and travel, stationary collision origin, landing',flush=True)
         if width in (320,390):
             launch_lab(page,"scenario=empty&level=6&troops=205&hero=mungchi&support=cat")
             page.wait_for_function("""()=>{const v=window.__bg3Lab?.();

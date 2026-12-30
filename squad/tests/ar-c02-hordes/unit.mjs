@@ -282,6 +282,99 @@ test('대포·땅굴·도약·독침 예고는 전진 부대에 맞고 옆으로
   }
 });
 
+
+test('도약 좀비는 예고 중 웅크린 뒤 표시 좌표를 연속 이동하고 기존 착지 순간에만 피해를 준다',async()=>{
+  const {createBattle,restoreBattle}=await import('../../assets/battle/runtime.js');
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const content=await createProductBattleContent();
+  const config={runId:'leap-flight',seed:7,squad:'bsquad:main',stage:{speed:8,rows:[],props:[],foes:[{def:'bfoe:leap',x:0,z:23,hp:5000,attack:10}],window:{ahead:96,back:4}},mode:{win:'boss',kind:'campaign',level:5,spitLead:true,growthV3:30},initial:{troops:52},loadout:{specials:[],facilities:[],specialCap:4}};
+  const level={L:5,speed:8,arenaZ:120,rows:[],params:{}};
+  for(const dodge of [false,true]){
+    const bt=createBattle({content,config});
+    const screen=newCampaignDisplay(level), travel=[];
+    let mark, crouch, restored, loss=0, landings=0, landingFx=0, tx=0;
+    for(let i=0;i<220&&!bt.result();i++){
+      const digest=bt.digest();
+      syncCampaignView(screen,bt,{events:true});
+      assert.equal(bt.digest(),digest,'display never changes battle');
+      const v=bt.view(), f=v.foes.find(f=>f.def==='bfoe:leap'), drawn=screen.foes.find(f=>f.elite==='leap');
+      if(screen.ev.some(e=>e.t==='leap')){landingFx++;assert.ok(screen.ev.some(e=>e.t==='leap'&&e.x===mark.x&&e.z===mark.z));}
+      if(f?.leap){
+        const warning=v.telegraphs.find(t=>t.kind==='leap');
+        mark??=warning;assert.deepEqual(warning,mark);
+        assert.equal(drawn.x,f.x);assert.equal(drawn.z,f.z);
+        if(dodge)tx=mark.x>=0?-5:5;
+        crouch??=[f.x,f.z];
+        assert.deepEqual([f.x,f.z],crouch,'authoritative hurt box stays at departure until original judgement tick');
+        if(drawn.lp===1){assert.deepEqual([drawn.lpX,drawn.lpZ,drawn.lpLift],[...crouch,0]);}
+        if(drawn.lp===2){
+          assert.equal(drawn.lpDuration,.35);
+          travel.push([drawn.lpX,drawn.lpZ,drawn.lpLift]);
+          if(!restored&&travel.length===10){
+            restored=restoreBattle({content,checkpoint:bt.checkpoint()});
+            const resumed=newCampaignDisplay(level);
+            syncCampaignView(resumed,restored,{events:false});
+            const r=resumed.foes.find(f=>f.elite==='leap');
+            assert.deepEqual([r.lpX,r.lpZ,r.lpLift],travel.at(-1),'restore resumes the same visible midair frame');
+            assert.ok(!resumed.ev.some(e=>e.t==='leap'),'restoring does not replay landing');
+          }
+        }
+      }
+      bt.step({tx});
+      if(restored){restored.step({tx});assert.equal(restored.digest(),bt.digest());}
+      for(const c of bt.cues()){
+        if(c.kind==='foeAct'&&c.act==='leap'&&c.landing&&c.ok){landings++;assert.equal(c.x,mark.x);assert.equal(c.z,mark.z);}
+        if(c.kind==='loss'&&c.cause==='leap'){assert.ok(Math.abs(bt.view().t-mark.at)<.02);loss+=c.amount;}
+      }
+    }
+    assert.ok(crouch&&restored&&travel.length>=17);
+    assert.ok(travel.at(-1)[1]<travel[0][1]);
+    const distances=travel.slice(1).map((p,i)=>Math.hypot(p[0]-travel[i][0],p[1]-travel[i][1]));
+    assert.ok(distances.every(d=>d<1),'no warp');
+    assert.ok(Math.hypot(travel.at(-1)[0]-mark.x,travel.at(-1)[1]-mark.z)<1);
+    assert.ok(Math.max(...travel.map(p=>p[2]))>1.9);
+    assert.ok(travel.at(-1)[2]<.35,'arc comes back to ground at original landing');
+    assert.equal(landings,1);assert.equal(landingFx,1);assert.equal(loss>0,!dodge);
+  }
+});
+
+test('공중 도약 좀비의 실제 명중·사망 효과는 움직이는 몸에서 보이고 착지는 취소된다',async()=>{
+  const {createBattle}=await import('../../assets/battle/runtime.js');
+  const {newCampaignDisplay,syncCampaignView,leapDisplayPose}=await import('../../assets/battle/campaign-view.js');
+  const content=await createProductBattleContent();
+  const config={runId:'leap-flight',seed:7,squad:'bsquad:main',stage:{speed:8,rows:[],props:[],foes:[{def:'bfoe:leap',x:0,z:23,hp:50,attack:10}],window:{ahead:96,back:4}},mode:{win:'boss',kind:'campaign',level:5,spitLead:true,growthV3:30},initial:{troops:52},loadout:{specials:[],facilities:[],specialCap:4}};
+  const bt=createBattle({content,config}),screen=newCampaignDisplay({L:5,speed:8,arenaZ:120,rows:[],params:{}});
+  let hits=0,kills=0,mark,prior;
+  for(let i=0;i<220&&!bt.result();i++){
+    const v=bt.view();
+    syncCampaignView(screen,bt,{events:true});
+    const f=screen.foes.find(f=>f.elite==='leap');
+    if(f?.lpMotion)mark??=f.lpMotion;
+    const cues=bt.cues();
+    for(const c of cues.filter(c=>c.kind==='shotHit'&&c.target==='foe')){
+      const m=f?.lpMotion??prior?.lpMotion;
+      if(!m||v.t<=m.at-m.duration||v.t>=m.at)continue;
+      const pose=leapDisplayPose(m,v.t);
+      const e=screen.ev.find(e=>e.t==='shotHit'&&e.proj===c.proj);
+      assert.ok(e&&e.airY>0,'real shot hit has an airborne flash');
+      assert.ok(Math.abs(e.z-(c.z+pose.lpZ-m.oz))<1e-9,'same hit tick, sprite-space effect rather than abandoned origin');
+      hits++;
+    }
+    for(const c of cues.filter(c=>c.kind==='kill'&&c.def==='bfoe:leap')){
+      assert.ok(prior?.lp===2&&!f&&v.t<mark.at);
+      const pose=leapDisplayPose(prior.lpMotion,v.t), e=screen.ev.find(e=>e.t==='kill');
+      assert.equal(c.z,prior.lpMotion.oz,'BR death point remains original');
+      assert.ok(e&&e.airY>0&&Math.abs(e.z-pose.lpZ)<1e-9&&e.z<c.z-1,'death puff follows airborne body');
+      kills++;
+    }
+    assert.ok(!cues.some(c=>c.kind==='foeAct'&&c.act==='leap'&&c.landing));
+    assert.ok(!screen.ev.some(e=>e.t==='leap'),'a killed leap never lands');
+    assert.ok(!cues.some(c=>c.kind==='loss'&&c.cause==='leap'));
+    prior=f;bt.step({tx:0});
+  }
+  assert.ok(hits>0);assert.equal(kills,1);
+});
+
 test('2장 L47: 잠복 예고를 보고 늦게 들어가면 출현 피해, 반대편에 있으면 회피',async()=>{
   const game=await loadGame(),L=47,level=game.level(L,2),g=GEAR.low;
   const losses=[];

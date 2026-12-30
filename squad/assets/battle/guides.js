@@ -127,10 +127,10 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
       if(c)add('gate',RULE_GUIDES.gate,world((c.x0+c.x1)/2,r.z,c.x1-c.x0,2.6),near(r.z));
     }
     for(const f of s.foes??[]){
-      const kind=f.elite??f.kind, cannon=kind==='cannon', dist=near(f.z);
+      const z=f.lpZ??f.z, x=f.lpX??f.x, kind=f.elite??f.kind, cannon=kind==='cannon', dist=near(z);
       if(!f.alive||!Object.hasOwn(FOE_GUIDES,kind)||dist<=GUIDE_NEAR||dist>=(cannon?CANNON_GUIDE_AHEAD:GUIDE_AHEAD))continue;
       // 다른 안내가 많았거나 방금 나왔어도 첫 포격 전에 딱 한 번 알려 준다.
-      add('foe-'+kind,FOE_GUIDES[kind],world(f.x,f.z,2.4,2.6),dist,cannon?{must:1,open:'bottom'}:undefined);
+      add('foe-'+kind,FOE_GUIDES[kind],world(x,z,2.4,2.6),dist,cannon?{must:1,open:'bottom'}:undefined);
     }
     for(const p of s.props??[]){
       // 셋 중 하나만 열리는 묶음만 행운 상자로 설명한다. 미로의 상자는 저마다 열리고, 행운 길은 입구에서 이미 알렸다.

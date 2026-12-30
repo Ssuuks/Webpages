@@ -100,6 +100,17 @@ export function bossChargePose(motion, boss, now) {
 
 // 표시 전용: 병력이 많을수록 한 발의 무게를 크게 보여 준다(10명 0.2 → 약 3,000명 1). 피해 계산과 무관.
 export const hitForce=n=>Math.max(.2,Math.min(1,.2+.8*(Math.log10(Math.max(10,n))-1)/2.5));
+/** Read-only pose: the BR target/hurt box stays at its existing coordinates during the tell.
+ *  The sprite travels the final .35 s to the same committed point, with no new battle clock or save state. */
+export function leapDisplayPose(m,t) {
+  const f=m.duration>0?Math.max(0,Math.min(1,(t-(m.at-m.duration))/m.duration)):0;
+  return {lpX:m.ox+(m.x-m.ox)*f,lpZ:m.oz+(m.z-m.oz)*f,lpLift:Math.sin(Math.PI*f)*2};
+}
+function leapDisplay(o,t) {
+  if(!o.leap)return {};
+  const m={...o.leap,ox:o.x,oz:o.z};
+  return {lp:t>=m.at-m.duration-1e-9?2:1,lpT:m.at-m.duration,lpDuration:m.duration,lpMotion:m,...leapDisplayPose(m,t)};
+}
 /** 전투 엔진의 최신 상태를 화면용 상태에 옮긴다. */
 export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[]}={}) {
   const p=session.view(), q=screen.squad, lastZ=q.z, oldPhase=screen.phase, oldTick=screen.tick;
@@ -160,7 +171,20 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   const hitOf=new Map(screen.duelBodies);
   screen.bossClones=scene.filter(o=>tail(o.def)===DECOY).map(o=>({id:o.id,x:o.x,z:o.z,hp:o.hp,max:o.maxHp,hitT:hitOf.get(o.id).hitT}));
   screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=lookOf(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
-    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
+    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),...leapDisplay(o,p.t),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
+  const airFoes=screen.foes.filter(f=>f.lpMotion), oldAir=[...oldFoes.values()].filter(f=>f.lpMotion);
+  const airHit=(c,body=false)=>{
+    if(!liveStep)return c;
+    const match=f=>body?f.lpMotion.body===c.tgt:f.id===c.tgt;
+    const live=airFoes.find(match);
+    const prior=live?undefined:oldAir.find(match);
+    // When BR lands/cancels, the current position is again authoritative. Only a
+    // removed pre-landing foe needs its previous pose for the death/hit feedback.
+    const f=live??(prior&&p.t<prior.lpMotion.at-1e-9&&!screen.foes.some(o=>o.id===prior.id)?prior:null);
+    if(!f||p.t<f.lpT-1e-9)return c;
+    const pose=leapDisplayPose(f.lpMotion,p.t);
+    return {...c,x:c.x+pose.lpX-f.lpMotion.ox,z:c.z+pose.lpZ-f.lpMotion.oz,airY:pose.lpLift};
+  };
   // 조명탄·등불로 느려진 적: 제 걸음보다 느린 동안 발밑에 고리가 보인다(방어전)
   if(screen.raid)for(const f of screen.foes){f.top=Math.max(oldFoes.get(f.id)?.top??0,f.spd);f.slowT=f.spd<f.top*.9?p.t+.1:-9;}
   screen.saws=[];screen.props=[];
@@ -321,13 +345,16 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       } else if(c.kind==='gateFlip'){
         const row=screen.rows[c.row],cell=row?.cells[c.cell];
         if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
+      } else if(c.kind==='foeAct'&&c.act==='leap'&&c.landing&&c.ok&&liveStep){
+        ev.push({t:'leap',x:c.x,z:c.z});
       } else if(c.kind==='contact'&&c.ok&&liveStep){
         const explosion=explosionCue(c,true);if(explosion)ev.push(explosion);
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){
         const id=lookOf(c.def);
         if(id==='hot-drum'||id==='hot-coal'||id==='snowball'||id===DECOY||DUEL_WALLS.has(id)){ev.push({t:'duelBreak',what:id,x:c.x,z:c.z});continue;}
         const explosion=explosionCue(c);if(explosion&&liveStep)ev.push(explosion);
-        ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:c.x,z:c.z,...(explosion?{explosive:true}:{})});
+        const hit=airHit(c,true);
+        ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:hit.x,z:hit.z,...(hit.airY?{airY:hit.airY}:{}),...(explosion?{explosive:true}:{})});
       } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
         const explosion=explosionCue(c);
         if(explosion){if(liveStep)ev.push(explosion);}else if(!luckyKills.has(c))ev.push({t:'propBreak',def:tail(c.def)});
@@ -337,7 +364,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
         ev.push({t:'loss',cause:c.cause,n:c.amount,x:q.x,z:q.z});
         if(!q.n)screen.cause=c.cause;
       } else if(c.kind==='foeCannonImpact'&&liveStep)ev.push({...c,t:'foeCannonImpact'});
-      else if(c.kind==='shotHit')ev.push({...c,t:'shotHit'});
+      else if(c.kind==='shotHit')ev.push({...airHit(c),t:'shotHit'});
       else if(c.kind==='heroBasicVfx')ev.push({...c,t:'heroBasicVfx'});
       else if(c.kind==='heroSkillVfx')ev.push({...c,t:'heroSkillVfx'});
       else if(liveStep&&screen.raid&&(['facilityHeal','facilityBreak','facilityAbsorb','facilityRebuild'].includes(c.kind)||(c.kind==='allied'&&c.what==='facility'&&c.ok))){
