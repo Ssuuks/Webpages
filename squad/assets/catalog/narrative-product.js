@@ -19552,20 +19552,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "이슬이 마을 밖을 가리켰다.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "newt",
-                "slot": "right",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "cg": "c01-p05-wheel-power"
           }
         },
         {
@@ -19580,20 +19567,7 @@ export const productNarrativeDefinitions=()=>([
           ],
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "newt",
-                "slot": "right",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "cg": "c01-p05-wheel-power"
           }
         },
         {
@@ -19601,20 +19575,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "어? 저기도 불 켜졌다!",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "newt",
-                "slot": "right",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "cg": "c01-p05-wheel-power"
           }
         },
         {
@@ -19622,20 +19583,7 @@ export const productNarrativeDefinitions=()=>([
           "text": "허허! 저기까지 전기가 들어가는 모양이구먼.",
           "visual": {
             "background": "town-lit",
-            "actors": [
-              {
-                "who": "sprite",
-                "slot": "left",
-                "art": "clean:sprite",
-                "expression": "normal"
-              },
-              {
-                "who": "newt",
-                "slot": "right",
-                "art": "clean:newt",
-                "expression": "normal"
-              }
-            ]
+            "cg": "c01-p05-wheel-power"
           }
         },
         {

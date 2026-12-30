@@ -703,6 +703,7 @@ test('no condition waits for a scene that does not exist',()=>{
 // Reviewed inclusive frame windows. A still can persist through dialogue, but
 // must not survive a framing cue, scene transition or its depicted action.
 const reviewedCgSpans={
+ 'c01-p05-wheel-power':['dawn1_5',25,28],
  'prologue-awakening':['prologue',1,3],
  'p01-settlement-bag':['p01_settlement',5,7],
  'p02-village-volunteers':['raid_form',22,25],

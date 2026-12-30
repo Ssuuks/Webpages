@@ -1,0 +1,187 @@
+{
+  "status": "CANDIDATE",
+  "tool": "ImageGen",
+  "conversion": "ImageMagick WebP quality 92",
+  "records": [
+    {
+      "id": "v1-day",
+      "reference": {
+        "path": "../home/v1-day.webp",
+        "sha256": "08fd6b5443435c7a926f227225c1547c64c72b38a81a472d3b39d4d96e7397b9",
+        "size": [
+          733,
+          1071
+        ],
+        "bytes": 343106
+      },
+      "original": {
+        "path": "v1-day.png",
+        "sha256": "19e59cd9b9b3d0a269bfe81befd5645a0bbc955be66f9cf080dc374b477b0631",
+        "size": [
+          1038,
+          1516
+        ],
+        "bytes": 2646972
+      },
+      "preview": {
+        "path": "v1-day.webp",
+        "sha256": "024b724b5ff7bfe9789b1e6adeeefdaed09038621a68b75b166158eeb2066b36",
+        "size": [
+          1038,
+          1516
+        ],
+        "bytes": 459294
+      }
+    },
+    {
+      "id": "v1-night",
+      "reference": {
+        "path": "../home/v1-night.webp",
+        "sha256": "395035641e6a1c127b5f82bddd8d760946cc4bdf2aa31672c0302a548aeaa5e8",
+        "size": [
+          733,
+          1071
+        ],
+        "bytes": 257594
+      },
+      "original": {
+        "path": "v1-night.png",
+        "sha256": "f34b9e27d7db2a194310483a1966fe95ea9eda81020c70d4d96f50be4ea3a79b",
+        "size": [
+          1038,
+          1516
+        ],
+        "bytes": 2271817
+      },
+      "preview": {
+        "path": "v1-night.webp",
+        "sha256": "0b3c31f6520f6766be459b4802762420854ebceafc8dfaf4f06f652c075b757c",
+        "size": [
+          1038,
+          1516
+        ],
+        "bytes": 317604
+      }
+    },
+    {
+      "id": "v3-day",
+      "reference": {
+        "path": "../home/v3-day.webp",
+        "sha256": "2aaf22160888b485164dbab608afea53e744d4116234768ff0b892d8f15eae09",
+        "size": [
+          664,
+          1182
+        ],
+        "bytes": 421216
+      },
+      "original": {
+        "path": "v3-day.png",
+        "sha256": "481f6d9335f26bc46cb7c3fef42c08bcda95fa2553ed13e7f7e331d0a9171c40",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 3147788
+      },
+      "preview": {
+        "path": "v3-day.webp",
+        "sha256": "5a2678a334c0888dd59ce7cf60501ac8bed07e90cb1cbab2802e25a5e1e98850",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 584110
+      }
+    },
+    {
+      "id": "v3-night",
+      "reference": {
+        "path": "../home/v3-night.webp",
+        "sha256": "8e9e6d0f27eeab3c57ac0e11baaf93110aaad2075d4bdec1335c252a53aae22f",
+        "size": [
+          664,
+          1182
+        ],
+        "bytes": 381702
+      },
+      "original": {
+        "path": "v3-night.png",
+        "sha256": "68771d54da9f1236e4214a0a9e8b434bb0c7ad2ec81888b4b62c0b5ff2a6b90a",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 2987509
+      },
+      "preview": {
+        "path": "v3-night.webp",
+        "sha256": "63e3a5779d577cbc30a0e00cb50040954f9430d3226f912e24d94d6e611ea11c",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 543860
+      }
+    },
+    {
+      "id": "v4-day",
+      "reference": {
+        "path": "../home/v4-day.webp",
+        "sha256": "a8f9a863460300e9e362499b95aaf77a926dc8ea6caf1fdc6f6f1ecd9b8bfb9c",
+        "size": [
+          664,
+          1182
+        ],
+        "bytes": 401174
+      },
+      "original": {
+        "path": "v4-day.png",
+        "sha256": "49d068530bb7f07fbc32fe5493c1fbf6fc8edfe5815c23a8592f699ac23ef02c",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 3217946
+      },
+      "preview": {
+        "path": "v4-day.webp",
+        "sha256": "5ec4794e0c8b62c70140333d4a58bc3d5b16e1baed51ac64fcf75b13f859f8de",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 596730
+      }
+    },
+    {
+      "id": "v4-night",
+      "reference": {
+        "path": "../home/v4-night.webp",
+        "sha256": "d964e91dbe25dcb2c0a980bc16017f5fc22bf1b365f4903a84258cc2360e5055",
+        "size": [
+          664,
+          1182
+        ],
+        "bytes": 367438
+      },
+      "original": {
+        "path": "v4-night.png",
+        "sha256": "5a7ee8f51967731babf73b79622356da3564cfe42c228a74015cc1966440063b",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 2843715
+      },
+      "preview": {
+        "path": "v4-night.webp",
+        "sha256": "1aeef269810ce27ab6a3ac27c90457ffa64515fa76f5e32ac638c0de302fed94",
+        "size": [
+          940,
+          1673
+        ],
+        "bytes": 505396
+      }
+    }
+  ]
+}

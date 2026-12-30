@@ -72,6 +72,21 @@ test('road silhouette reaches into distant fog continuously without changing leg
  }
 });
 
+// Compare only scalar values so a failure never formats two full pixel buffers.
+function assertPixelsEqual(actual, expected, context) {
+  assert.equal(actual.length, expected.length, context + ' pixel count');
+  assert.equal(actual.findIndex((pixel, i) => pixel !== expected[i]), -1, context + ' first different pixel');
+}
+
+test('pixel comparison detects length and first/last pixel changes without dumping buffers',()=>{
+  const expected=Uint32Array.of(11,22,33);
+  assert.doesNotThrow(()=>assertPixelsEqual(expected.slice(),expected,'same'));
+  assert.throws(()=>assertPixelsEqual(Uint32Array.of(11,22),expected,'short'),/short pixel count/);
+  assert.throws(()=>assertPixelsEqual(Uint32Array.of(11,22,33,44),expected,'long'),/long pixel count/);
+  assert.throws(()=>assertPixelsEqual(Uint32Array.of(99,22,33),expected,'first'),/first first different pixel/);
+  assert.throws(()=>assertPixelsEqual(Uint32Array.of(11,22,99),expected,'last'),/last first different pixel/);
+});
+
 test('cached sky matches a fresh draw after shake, camera, scale and palette changes',()=>{
  const ground=createGround(), view=makeView();
  const biome=Object.values(BIOME).find(b=>b.terrainArt==='sand-pass');
@@ -85,7 +100,7 @@ test('cached sky matches a fresh draw after shake, camera, scale and palette cha
   fitView(view,160*k,284*k,ROAD,0,lensOpt(160,284));
   for(const [b,x,shake] of [[biome,0,0],[biome,0,3],[biome,0,-3],[biome,2,0],[night,2,0]]){
    view.camX=x;view.shakeY=shake;
-   assert.deepEqual(draw(ground,b,k),draw(createGround(),b,k));
+   assertPixelsEqual(draw(ground,b,k),draw(createGround(),b,k),JSON.stringify({k,x,shake,night:b===night}));
   }
  }
 });
@@ -100,7 +115,7 @@ test('lava flows beside the road with a fixed camera and leaves other regions st
       return pixels;
     };
     const first=sample(0),next=sample(.7);
-    assert.deepEqual(first,sample(0));
+    assertPixelsEqual(first,sample(0),JSON.stringify({key,time:0}));
     let changed=0;
     for(let i=0;i<first.length;i++)if(first[i]!==next[i]){
       changed++;

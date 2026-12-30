@@ -6085,14 +6085,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "영차가 차단기를 끝까지 내렸다.",
             "visual": {
               "background": "p05-control",
-              "actors": [
-                {
-                  "who": "newt",
-                  "art": "newt",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p04-breaker-shutdown"
             }
           },
           {
@@ -6105,14 +6098,16 @@ export const C02_PREVIEW_REGIONS = [
               }
             ],
             "visual": {
-              "background": "p05-control"
+              "background": "p05-control",
+              "cg": "c02-p04-breaker-shutdown"
             }
           },
           {
             "who": "narr",
             "text": "다시 켜지지 않았다.",
             "visual": {
-              "background": "p05-control"
+              "background": "p05-control",
+              "cg": "c02-p04-breaker-shutdown"
             }
           },
           {
@@ -6120,14 +6115,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "됐어. 오늘 일은 여기까지일세.",
             "visual": {
               "background": "p05-control",
-              "actors": [
-                {
-                  "who": "newt",
-                  "art": "newt",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p04-breaker-shutdown"
             }
           },
           {

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {SLOTS,readySlots,slotAssetKey,slotBeats,slotPath,applySlots} from '../../tools/lib/vn-art-slots.mjs';
 import {imageInfo,problems} from '../../tools/vn-art-slots.mjs';
@@ -45,4 +46,36 @@ test('picture checks reject the wrong shape, format and missing transparency',()
 test('an unregistered person form resolves to nothing instead of the boss',()=>{
   const slot=SLOTS.find(s=>s.kind==='human'), art=resolvePoseArt(slotAssetKey(slot));
   assert.equal(art,readySlots().includes(slot)?'./'+slotPath(slot):null);
+});
+
+test('approved power-restoration and shutdown CGs occupy the witnessed beats only',()=>{
+  const ledger=JSON.parse(readFileSync(root+'art-concepts/ART-DELIVERY.json','utf8'));
+  const manifest=JSON.parse(readFileSync(root+'art-concepts/review-773/manifest.json','utf8'));
+  const sw=readFileSync(root+'sw.js','utf8');
+  const cases=[
+    ['dawn1_5','c01-p05-wheel-power','wheel',[25,26,27,28],'town-lit',26,'brightness'],
+    ['c02p04_evidence','c02-p04-breaker-shutdown','breaker',[1,2,3,4],'p05-control',2,'fade'],
+  ];
+  for(const [scene,key,candidate,beats,bg,effectAt,effect] of cases){
+    const frames=scenes.get(scene),slot=SLOTS.find(s=>s.key===key);
+    assert.ok(readySlots().includes(slot),key);
+    assert.deepEqual(slotBeats(slot.place[0],frames),beats,key);
+    assert.deepEqual(frames.flatMap((f,i)=>f.visual.cg===key?[i]:[]),beats,key);
+    for(const i of beats){assert.deepEqual(frames[i].visual,{background:bg,cg:key},key);assert.ok(!frames[i].framing,key);}
+    assert.ok(frames[effectAt].effects.some(e=>e.type===effect),key);
+    assert.ok(frames[beats[0]-1].visual.cg!==key && frames[beats.at(-1)+1].visual.cg!==key,key);
+    const binding=ledger.bindings.find(x=>x.assetKey===slotAssetKey(slot));
+    assert.equal(binding.status,'APPROVED_ASSET');
+    assert.equal(binding.visibilityRef,'scene:'+scene);
+    const asset=ledger.assets.find(x=>x.assetId===binding.assetId);
+    const source=manifest.records.find(x=>x.id===candidate);
+    const bytes=readFileSync(root+slotPath(slot));
+    assert.deepEqual([asset.file.width,asset.file.height],[900,1600]);
+    assert.equal(asset.file.sha256,createHash('sha256').update(bytes).digest('hex'));
+    assert.equal(asset.file.sha256,source.webp.sha256);
+    const id='product.assets.town.story-'+key;
+    assert.equal(ledger.runtimeImages.find(x=>x.id===id).source,'delivery:'+asset.assetId);
+    assert.ok(sw.includes("'./"+slotPath(slot)+"'"));
+  }
+  assert.ok(!ledger.bindings.some(x=>x.assetKey==='background.vn.c02-town-memorial'),'plaza proposal stays unapproved');
 });
