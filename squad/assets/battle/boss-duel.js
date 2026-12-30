@@ -33,10 +33,12 @@ const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 export const bossTempo = (ctx,d) => ctx.cfg?.mode?.kind==='campaign' && ctx.cfg.mode.cycle===2 ? d.c02Tempo : undefined;
 const tempoDraw = (ctx,role,when) => rand(keyedRng(ctx.cfg.seed,'battle:boss-tempo',ctx.cfg.runId,role,when,Math.round(ctx.st.clock.t/DT)));
 /** Vary the next opportunity, not the telegraph/boss ability cooldown. Close
- * stops and combo internals depend on exact clocks; leave these alone. */
+ * stops and combo internals depend on exact clocks; leave these alone. The
+ * brawler can vary its first attack, otherwise the close-in clash punishes
+ * even an ordinary delayed dodge (C02 L1). */
 export function bossInterval(ctx,d,p,base,when) {
   const profile=bossTempo(ctx,d);
-  if(!profile||!base||when==='first'||when==='phase'||p.close||p.kind==='combo')return base;
+  if(!profile||!base||(when==='first'&&!profile.varyOpening)||when==='phase'||p.close||p.kind==='combo')return base;
   const spread=p.quick!==undefined?Math.min(.1,profile.spread):profile.spread;
   return base*(1+(2*tempoDraw(ctx,p.role,when)-1)*spread);
 }
@@ -144,7 +146,7 @@ export function actUpdate(ctx, b, e, d) {
     const keep = sq.z + (w.row === r.gaps.length ? (style.trail ?? r.distance) : r.distance + d.depth);
     // Follow the gap actually advertised by duelView, including the last
     // travelling wall. Keep the same pursuit depth for the earned opening.
-    const x=awayGapPilot(ctx.cfg.mode)?awayFromGap(e.x,LANES[wallGap(r,w,Math.max(0,w.row-1))],style.speed*pace*DT):e.x;
+    const x=awayFromGap(e.x,LANES[wallGap(r,w,Math.max(0,w.row-1))],style.speed*pace*DT);
     if (x!==e.x || e.z>keep) ctx.l2.move(b.l2,x,e.z>keep?Math.max(keep,e.z-style.speed*pace*DT):e.z);
     if (w.row === r.gaps.length && t + 1e-9 >= w.at + w.row * r.beat &&
         !ctx.st.foes.active.some(f => f.def === p.foe && bodyZ(ctx,f) > sq.z - ctx.def(p.foe).r - SQUAD_DEPTH * SQUAD_R_CAP)) {
@@ -469,9 +471,6 @@ export function awayFromGap(x, gap, distance) {
   const target=gap===left?right:gap===right?left:x<0?left:right;
   return x+Math.sign(target-x)*Math.min(Math.abs(target-x),distance);
 }
-// First three representative product stages only; the same shared lane
-// behaviour can be expanded once these preserve the ordinary clear paths.
-export const awayGapPilot = mode => mode?.kind==='campaign'&&mode.cycle===2&&[15,70,90].includes(mode.level);
 export function rhythmTick(ctx, b, e) {
   const q = b.rhythm, u = b.duel, t = ctx.st.clock.t;
   if (!q) return false;
@@ -490,7 +489,7 @@ export function rhythmTick(ctx, b, e) {
     // Drain the previous cast before another throw can claim the next opening.
     // A volley may have resolved its warning but still be in flight in L2.
     // Do not advertise a safe lane until the old fixed-area damage has landed.
-    if (ctx.l2.fixedCircleAreas?.(new Set(Object.values(b.slots))).length) return true;
+    if (ctx.l2.fixedCircleAreas(undefined, b.l2).length) return true;
     if (ctx.st.foes.active.some(f => f.origin === 'summon' && bodyZ(ctx,f) > ctx.st.squad.z - 2.5)) return true;
     q.at = t;
     q.row = 0;
@@ -506,9 +505,8 @@ export function rhythmTick(ctx, b, e) {
     // the existing advance pace (5m/s) while the special sequence plays.
     // The cart resumes its usual slower sweep and trail outside the march.
     const d=ctx.def(b.def);
-    const pilot=awayGapPilot(ctx.cfg.mode);
-    const x=pilot?awayFromGap(e.x,gapX(d.rhythm,q,q.row),5*DT):b.sweep?sweepX(b.sweep,d.move,e.x):e.x;
-    if (pilot&&b.sweep&&x!==e.x) b.sweep.dir=Math.sign(x-e.x);
+    const x=awayFromGap(e.x,gapX(d.rhythm,q,q.row),5*DT);
+    if (b.sweep&&x!==e.x) b.sweep.dir=Math.sign(x-e.x);
     if (x !== e.x || e.z > limit) ctx.l2.move(b.l2, x, Math.min(e.z, Math.max(limit, e.z - 5 * DT)));
   }
   if (u) u.calm = t;
