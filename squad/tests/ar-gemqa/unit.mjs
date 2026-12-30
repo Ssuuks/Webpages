@@ -68,7 +68,10 @@ test('boss HUD changes its picture when the same slot moves from an attack to th
   t.after(()=>{if(oldDocument===undefined)delete globalThis.document;else globalThis.document=oldDocument;});
   const s={phase:'arena',L:1,cyc:2,t:1,boss:{hp:100,patternRoles:['slam'],counter:{kind:'barrage',name:'발구르기',row:2,total:2,x:0,next:null}}};
   const root=el(),update=mountBossStatus(root,null),at={x:160,y:395};
-  update(s,at);const beat=root.children[0];
+  update(s,at,true);assert.equal(root.hidden,true);
+  s.boss.counter.march=true;
+  update(s,at,true);assert.equal(root.hidden,false);
+  const beat=root.children[0];
   assert.equal(beat.dataset.icon,'pat_slam');
   s.boss.counter.row=1;update(s,at);assert.equal(root.children[0],beat,'the same picture keeps its element');
   s.boss.counter={kind:'exhausted'};s.boss.rest=1.4;update(s,at);

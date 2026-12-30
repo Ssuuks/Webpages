@@ -594,10 +594,11 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
 });
 
 test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
-  for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,3],[75,6],[85,5],[90,7]]){
+  for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]]){
     for(const dodge of [true,false]){
-      const s=rematch(L,{troops:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
-      let beats=0,loss=0,hp,rest=0,copy,interval;
+      // A deliberately missed full march is lethal for normal formations.
+      const s=rematch(L,{troops:!dodge&&[71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
+      let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between;
       for(let i=0;i<1700&&!s.result();i++){
         const v=s.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage';
         let tx=c?.kind==='ice'?(c.side===0?-4:4):c?.kind==='spores'?-b.x:b?.x??0;
@@ -613,8 +614,13 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
             cp.battle.foes.boss.rhythm.row=count;
             assert.throws(()=>restoreCampaignSession({content,checkpoint:cp}));
           }
-          if(c.progress<1e-6)assert.ok(Math.abs(lines[0].at-v.t-interval)<1e-6);
+          if(c.progress<1e-6)assert.ok(Math.abs(lines[0].at-v.t-(L===90?(c.row>4?1.2:1.5):interval))<1e-6);
           tx=dodge?c.x:lines[0].ox;
+        }else if(c?.kind==='intermission'){
+          assert.equal(beats,4);
+          assert.equal(v.telegraphs.filter(t=>t.source==='boss').length,0);
+          if(!pause++)between=restoreCampaignSession({content,checkpoint:clone(s.checkpoint())});
+          tx=c.x;
         }else if(c?.kind==='exhausted'){
           if(!rest)hp=b.hp;
           assert.ok(b.z-v.squad.z<=13.01);
@@ -622,7 +628,7 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
           assert.ok(!v.telegraphs.some(t=>t.source==='boss'));
           assert.ok(b.duel.rest>0);
         }else if(rest)break;
-        s.step({tx});copy?.step({tx});
+        s.step({tx});copy?.step({tx});between?.step({tx});
         for(const e of s.cues()){
           if(e.kind==='bossBeat')beats++;
           if(e.kind==='loss'&&active)loss+=e.amount;
@@ -631,7 +637,9 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
       }
       assert.equal(beats,count,'L'+L);
       assert.equal(loss===0,dodge,'L'+L);
-      assert.equal(rest,L===90?240:L===1?90:L===71?90:[16,26,41,56].includes(L)?108:210);
+      assert.equal(pause,L===90?48:0);
+      if(between)assert.deepEqual(clone(between.checkpoint()),clone(s.checkpoint()));
+      assert.equal(rest,L===90?240:L===1?90:L===71?150:[16,26,41,56].includes(L)?108:210);
       assert.ok(s.view().boss.hp<hp);
       assert.deepEqual(clone(copy.checkpoint()),clone(s.checkpoint()));
     }
@@ -639,4 +647,25 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
     for(let i=0;i<120&&!first.view().boss;i++)first.step({tx:0});
     assert.equal(first.checkpoint().battle.foes.boss.rhythm,undefined);
   }
+});
+
+test('지휘자는 두 번째 행진의 방향을 뒤집고 두 위험 칸 경계에서도 한 번만 때린다',()=>{
+  const s=rematch(76,{troops:5000,hp:900000}),gaps=[];
+  let resumed,hits=0;
+  for(let i=0;i<2500&&!s.result()&&gaps.length<10;i++){
+    const v=s.view(),c=v.boss?.duel.counter;
+    const tx=c?.march?(gaps.length===0?5/3:c.x):v.boss?.x??0;
+    s.step({tx});resumed?.step({tx});
+    const cues=s.cues();
+    if(cues.some(e=>e.kind==='bossBeat')){
+      if(!gaps.length)hits=cues.filter(e=>e.kind==='loss'&&e.cause==='boss').length;
+      gaps.push(c.x);
+    }
+    if(gaps.length===5&&!resumed&&!c&&v.boss?.duel.rest===0)
+      resumed=restoreCampaignSession({content,checkpoint:clone(s.checkpoint())});
+  }
+  assert.equal(hits,1);
+  assert.deepEqual(gaps,[0,1,2,1,0,2,1,0,1,2].map(i=>LANES[i]));
+  assert.ok(resumed);
+  assert.deepEqual(clone(resumed.checkpoint()),clone(s.checkpoint()));
 });

@@ -16,6 +16,9 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `advanceTick` | 공개 |  | Start, arrival and end of an advance; called while no act, warning or repeat is running |
 | `ahead` |  |  |  |
 | `awayLane` |  |  |  |
+| `beatEnd` |  |  |  |
+| `beatLength` |  |  | Row indices are zero-based |
+| `beatStart` |  |  |  |
 | `bodyArrives` |  |  |  |
 | `bodySize` | 공개 |  | Same limits as a pattern's own size (content.js sizeRule) |
 | `bodyZ` |  |  |  |
@@ -52,7 +55,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `rematchFor` | 공개 |  |  |
 | `rhythmHits` | 공개 |  |  |
 | `rhythmLines` | 공개 |  | Both the warning and the damage read the same two lanes and the same expiry |
-| `rhythmStart` | 공개 |  | A single interlude between attacks |
+| `rhythmStart` | 공개 |  | Parade carts use the same beat clock without a duel style |
 | `rhythmTick` | 공개 |  |  |
 | `rhythmView` | 공개 |  |  |
 | `sceneSpawns` | 공개 |  | A summon resolves: returns the spawn payloads |

@@ -6596,7 +6596,11 @@ export function createRenderer(cvs, opt = {}) {
       ctx.restore();
     };
     ctx.save();
-    if (c.kind==='barrage') {
+    if (c.kind==='intermission') {
+      ctx.fillStyle='#77FFCA33';
+      groundQuad(c.x-1.48,c.x+1.48,z-1,z+13);
+      stamp(c.x,mint,[24,60,126,219,24,24,24,24]);
+    } else if (c.kind==='barrage') {
       if (c.theme && beatArt[c.theme]) {
         const [color, glyph] = beatArt[c.theme], dz = reduce ? 5 : 14*(1-c.progress);
         for (const t of s.newTelegraphs ?? []) {
@@ -6608,7 +6612,7 @@ export function createRenderer(cvs, opt = {}) {
             groundQuad(t.ox-half,t.ox+half,front,front+.22);
           }
           ctx.globalAlpha=1;
-          stamp(t.ox,color,glyph,undefined,dz+1.6);
+          if (!c.march) stamp(t.ox,color,glyph,undefined,dz+1.6);
         }
       }
       // The chevrons stay in the current opening until the wall has passed.
@@ -6673,6 +6677,26 @@ export function createRenderer(cvs, opt = {}) {
       if(traceBattleGroundCircle(ctx,view,s.boss.x,s.boss.z,r))ctx.stroke();
     }
     ctx.restore();
+  }
+  // A marching rank is the moving warning, not a separately targetable enemy.
+  function drawMarch(s) {
+    const c=s.boss?.counter;
+    if (!c?.march || s.boss.dead || s.phase!=='arena') return;
+    const pose=nativeBandPose({stride:c.progress*2,halt:c.progress>.82},s.t,reduce,reduce);
+    const art=foeLook(pose.look) || foeLook('band');
+    const dz=reduce?5:14*(1-c.progress);
+    for(const t of s.newTelegraphs ?? []){
+      if(t.source!=='boss'||t.kind!=='lane')continue;
+      for(const offset of [-.76,.76]){
+        if(!project(view,t.ox+offset,.04,s.squad.z+dz+.52))continue;
+        const x=Math.round(P.x), y=Math.round(P.y);
+        if (art) atlas.draw(ctx,art,pose.frame,x,y,0,'',1);
+        else {
+          const rr=atlas.draw(ctx,'grunt',FR.foe.walk[pose.frame&3],x,y,0,'',1);
+          drawBandGear(x,y,rr,{march:{halt:c.progress>.82}});
+        }
+      }
+    }
   }
   function drawBattleTelegraphs(s) {
     const now = s.t;
@@ -7634,6 +7658,7 @@ export function createRenderer(cvs, opt = {}) {
     drawDecals(s, bio, qx, lag, R);
     drawCounter(s);
     drawBattleTelegraphs(s);
+    drawMarch(s);
     for(const p of s.battleHostileShots??[])if(project(view,p.x,0.55,p.z)){
       const x=Math.round(P.x),y=Math.round(P.y),r=Math.max(1,Math.min(4,Math.round(P.s*.16)));
       ctx.fillStyle='#20152C';ctx.fillRect(x-r-1,y-r-1,r*2+3,r*2+3);

@@ -186,6 +186,7 @@
 - `drawIconText`
 - `drawLaneWalls`
 - `drawLava`
+- `drawMarch`
 - `drawMarks`
 - `drawMember`
 - `drawPad`

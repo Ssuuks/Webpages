@@ -286,8 +286,9 @@ const TACTICS={
 };
 const COUNTER_SUCCESS={shatter:'얼음판 붕괴!',reveal:'본체 발견!',steam:'증기 폭발!'};
 function counterHint(c, tactic){
+  const lane=x=>x<0?'왼쪽':x>0?'오른쪽':'가운데';
+  if(c?.kind==='intermission')return ['slam','잠깐! 다음은 더 빠르게 · '+lane(c.x)];
   if(c?.kind==='barrage'){
-    const lane=x=>x<0?'왼쪽':x>0?'오른쪽':'가운데';
     return [c.name?'slam':'wall',(c.name??'철거')+' '+c.row+'/'+c.total+'  '+lane(c.x)+(c.next===null?' · 마지막!':' → '+lane(c.next))];
   }
   if(c?.kind==='ice')return ['snowball',c.side===0?'양쪽 금 간 얼음을 밟아라':c.side<0?'오른쪽 얼음도 깨라!':'왼쪽 얼음도 깨라!'];
@@ -330,7 +331,8 @@ export function mountBossStatus(root,icon,skillButton,skillModeButton){
   let key='', sizing=null;
   return (s,anchor,intro=false)=>{
     const list=bossHudModel(s);
-    const show=!!anchor&&!intro&&list.length>0;root.hidden=!show;
+    // The conductor starts marching before the entrance banner slides away.
+    const show=!!anchor&&(!intro||s.boss?.counter?.march===true)&&list.length>0;root.hidden=!show;
     if(!show){sizing=null;return;}
     const next=JSON.stringify(list);
     if(next!==key){

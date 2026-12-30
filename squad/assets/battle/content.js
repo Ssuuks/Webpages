@@ -339,6 +339,8 @@ export const battleContracts = Object.freeze({
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
     bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
       rhythm: opt(obj({ name: str, ability: str, gaps: arr(num({ count: true, min: 0, max: 2 }), 2, 8),
+        cover: opt(num({ min: .1, max: 1 })), reprise: opt(num({ min: 1, max: 60 })),
+        finale: opt(obj({ pause: num({ min: .1, max: 3 }), beat: num({ min: 1, max: 3 }) })),
         beat: num({ min: 1.2, max: 3 }), delay: num({ min: 0, max: 20 }), power: num({ min: 0.1, max: 6 }), rest: restRule })),
       slots: arr(slotRow, 0, 8), move: opt(obj({ speed: pos(100), approach: opt(pos(100)), sweep: opt(obj({ edge: pos(4.4), halfX: pos(0.6), halfZ: pos(0.9), life: num({min:0.25,max:1.5}), slow: num({min:0.5,max:0.95}) })) })), clash: opt(str), gap: opt(num({ min: 0, max: 60 })), style: opt(styleRule), look: opt(str),
       phases: arr(obj({ style: opt(styleRule), below: num({ min: 0, max: 1 }), slots: arr(slotRow, 0, 8), defense: enm(DEFENSE_TYPES), depth: pos(8), rate: opt(num({ min: 0.1, max: 10 })), moveRate: opt(num({ min: 0.1, max: 10 })) }), 0, 8),
@@ -522,7 +524,8 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
     if (x.data.rhythm) {
       const r = x.data.rhythm, a = ab('bboss', x.id, 'rhythm', r.ability);
       if (a.shape.kind !== 'line' || a.delivery.kind !== 'instant' || !dodgeable(a.shape) ||
-          r.beat < fairWarn(2 * LANE_W, LANE_W)) fail('bboss', x.id, 'rhythm', 'unfair rhythm lane');
+          (r.finale && (r.gaps.length !== 8 || r.finale.beat >= r.beat)) ||
+          (r.finale?.beat ?? r.beat) < fairWarn(2 * LANE_W, LANE_W)) fail('bboss', x.id, 'rhythm', 'unfair rhythm lane');
     }
     const roles = new Set(x.data.slots.map(s => s.role));
     for (const p of x.data.patterns) if (!roles.has(p.role) && !x.data.phases.some(ph => ph.slots.some(s => s.role === p.role))) fail('bboss', x.id, 'patterns', 'pattern role has no slot ' + p.role);
