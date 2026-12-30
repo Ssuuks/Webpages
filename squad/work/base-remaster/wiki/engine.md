@@ -131,7 +131,7 @@ N은 현재 병력, P는 해당 구간의 최고 병력이다. 아래 식은 기
 | 단계 | 어디서 확인하나 |
 | --- | --- |
 | 결정·해금 | [PLAN](../../../PLAN.md), [마을 리마스터 계획](../../village-design/VD-REMASTER-PLAN.md). 주민·시설·마을 단계/진입 규칙은 [town.js](../../../assets/town.js)와 [성장·해금 계약](../BR4-CONTENT-PROGRESSION.md)을 대조한다. |
-| 실행 | [village.js](../../../assets/village.js)는 마을 이벤트·일과 연계, [defense.js](../../../assets/defense.js)와 [facilities.js](../../../assets/facilities.js)는 시설·배치·방어 규칙. 실제 방어전 실행은 [raid-session.js](../../../assets/battle/raid-session.js)에서 전투 런타임으로 넘어간다. |
+| 실행 | [village.js](../../../assets/village.js)는 마을 이벤트·일과 연계, [defense.js](../../../assets/defense.js)와 [facilities.js](../../../assets/facilities.js)는 시설·배치·방어 규칙. 실제 방어전 실행은 [raid-session.js](../../../assets/battle/raid-session.js)에서 전투 런타임으로 넘어간다. 보스 입장 시 [runtime.js](../../../assets/battle/runtime.js)는 방어전의 살아 있는 적을 유지하여 함께 싸우게 한다. 다른 모드의 입장 및 새 구간의 기존 정리는 유지한다. |
 | 화면 | [townview.js](../../../assets/townview.js)는 **정적 마을 그림과 해금된 메뉴**를 조립한다. 별도 이동형 맵 엔진이 아니다. 배경·마을 원화는 [settlementart.js](../../../assets/settlementart.js), 방어 화면은 [raidview.js](../../../assets/raidview.js). |
 | 검수 | 첫 정착 전후 메뉴 차이, 인연 접근, 시설 구매 후 표시·저장, 직접 방어 → 정산 → 마을 복귀를 확인한다. |
 

@@ -142,9 +142,9 @@ const levels = key => Array.from({ length: 9 }, (_, i) => ({
   attackScale: 1 + 0.2 * (i + 1),
   ...(key !== 'medic' && i < 2 ? { ability: A('special-' + key + '-lv' + (i + 2)) } : {})
 }));
-const special = (key, label, role, select) => def('bspecial', key, {
+const special = (key, label, role, select, peakHeal) => def('bspecial', key, {
   label, role, ability: A('special-' + key), policy: select ? 'targeted' : 'auto', ...(select ? { select } : {}),
-  attackScale: 1, levels: levels(key), fallback: 4
+  attackScale: 1, levels: levels(key), fallback: 4, ...(peakHeal?{peakHeal}:{})
 }, 'UNITS');
 const active = (key, aim) => ({ kind: 'l2Activate', ability: A(key), ...(aim ? { aim } : {}) });
 const timed = (key, duration) => ({ kind: 'timedModifier', mod: B(key), duration });
@@ -187,7 +187,7 @@ export const battle = [
   mod('ammo-acid', [rider('acid')], 'AMMO'),
   mod('ammo-execute', [rider('execute')], 'AMMO'),
   // Private kit modules: no general ammo binding and no command/card/relic acquisition.
-  special('medic', '의무병', 'heal'),
+  special('medic', '의무병', 'heal', undefined, {fraction:.0035,minimum:1.5}),
   special('sniper', '저격수', 'snipe', 'highestHp'),
   special('rocket', '로켓병', 'rocket', 'densest'),
   special('flame', '화염병', 'flame', 'densest'),
@@ -195,7 +195,7 @@ export const battle = [
   // 마을 방어에는 게이트가 없어 예전 충돌 손실 감소를 그대로 쓴다.
   hmod('mungchi-defense', [linear('loss.contact',0.1,0.01)]),
   hmod('mungchi-horn', [linear('attack.mul',1.12,0.02,{src:['body','special']})]),
-  hmod('bori-passive', [linear('heal.periodic',0.02,0.0035,{of:'lost'}), linear('attack.mul',1.15,0.035,targetSpecial('medic'))]),
+  hmod('bori-passive', [linear('heal.periodic',0.004,0.0007,{of:'segmentPeak'}), linear('attack.mul',1.15,0.035,targetSpecial('medic'))]),
   hmod('bori-guard', [linear('loss.reduce',0.35,0.025)]),
   // 특성은 겹치지 않게 하나씩 확실히(2026-12-23 사용자 결정, CD-BAL §3.13): 나비 저격수 · 영차 특수병 전체 · 쪽지 다른 지원 · 짤랑 상자와 코인.
   hmod('nabi-passive', [linear('attack.mul',1.3,0.11,targetSpecial('sniper'))]),
@@ -227,7 +227,7 @@ export const battle = [
   hmod('support-newt', [linear('attack.mul',1.1625,0.0375,{src:['special']})]),
   hmod('support-mungchi', [linear('gate.bonus',0.0045,0.0005,{of:'gain'})]),
   hmod('support-mungchi-defense', [linear('attack.mul',1.08,0.027,{src:['body']})]),
-  hmod('support-bori', [linear('heal.periodic',0.012,0.003,{of:'lost'})]),
+  hmod('support-bori', [linear('heal.periodic',0.001,0.0002,{of:'segmentPeak'})]),
   hmod('support-nabi', [linear('attack.mul',1.1,0.03,targetSpecial('sniper')),linear('attack.speed',1.12,0.035,targetSpecial('sniper'))]),
   hmod('support-penguin', [linear('kit.charge',1.15,0.045,{src:['hero']})]),
   hmod('support-cat', [linear('support.amp',1.325,0.075)]),
@@ -236,7 +236,7 @@ export const battle = [
     defense:{mods:['mungchi-defense'],actions:[active('hero-mungchi-wall'),scaled('mungchi-horn',5)],duration:5},
   }),
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
-  captain('bori','보리',20,1.05,0.28,[active('hero-bori'),scaled('bori-guard',3)],['bori-passive'],{duration:3}),
+  captain('bori','보리',20,1.05,0.28,[{...active('hero-bori'),peakHeal:{fraction:.02,minimum:6}},scaled('bori-guard',3)],['bori-passive'],{duration:3}),
   captain('nabi','나비',15,1.75,0.3,[active('hero-nabi','highestHp')],['nabi-passive'],{duration:3,basicAim:'highestHp'}),
   captain('penguin','방울',16,1.55,0.36,[active('hero-penguin','densest')],['penguin-passive'],{duration:1.5}),
   captain('cat','쪽지',16,1.05,0.45,[{kind:'fieldAction',field:'gatePull'},{kind:'fieldAction',field:'pathGuard',dist:12}],['cat-passive'],{
