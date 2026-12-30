@@ -7,6 +7,7 @@ import {C02_VN_PLAN} from '../../work/base-remaster/c02-vn-preview-plan.js';
 import {productNarrativeDefinitions} from '../../assets/catalog/narrative-product.js';
 import {publishedCatalog} from '../../assets/app/catalog.js';
 import {C02_REGIONS} from '../../assets/c02.js';
+import {WHO} from '../../assets/story.js';
 
 const scenes=regions.flatMap(r=>r.scenes);
 const byId=id=>scenes.find(s=>s.id===id);
@@ -285,7 +286,7 @@ test('early field beats are chapter cards, without adding hard dependencies to l
   assert.equal(byId('c02p03_trace').after,'dawn2_2');
   // 2026-12-25 user decision: the squad now hopes Bingsu is a person too, but nobody ties that person to the captain
   // until the face shows after the battle.
-  assert.match(text('c02p02_relay'),/우락이도 사람이었잖아요\. 그럼 빙수도…\?.*우리 대장님도/);
+  assert.match(text('c02p02_relay'),/달구 아저씨도 돌아오셨잖아요\. 그럼 빙수도…\?.*우리 대장님도/);
   assert.ok(byId('c02p02_relay').frames.every(f=>!(/빙수/.test(f.text)&&/대장님/.test(f.text))));
   assert.match(text('c02p02_rollcall'),/점호!! 하나!!.*저 안에 사람 있어.*이번엔 꺼내러 가자/);
   assert.doesNotMatch(text('c02p02_rollcall'),/대장님/);
@@ -341,16 +342,16 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   assert.match(text('c02p02_relay'),/확인 못 한 초소/);
   assert.match(text('c02p03_approach'),/사상자 없음.*못 돌아온 사람들 이름, 비석에 있는데/);
   // Chapter one no longer explains these, so chapter two has to introduce each link before it pays off.
-  assert.match(text('c02p03_trace'),/‘잊어~’ 하고 도망갔어.*잊어…….*……언니\?/);
+  assert.match(text('c02p03_trace'),/‘잊어~’ 하고 도망갔어.*잊어…….*……산들 언니\?/);
   assert.match(text('c02p04_shutdown'),/곱슬머리!.*그 말버릇.*하나 더.*잘하니까 더 주지.*본사가 미루랬어.*아니\. 도장 찍은 건 나야/);
   assert.match(text('c02p04_evidence'),/화르륵의 불도 꺼졌다\. 다시 켜지지 않았다/);
   assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
   assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
-  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이가 비석 글자 위를 덮고.*……언니\?.*언니도 돌아올 수 있지\? 기사님처럼/);
+  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이가 비석 글자 위를 덮고.*……산들 언니\?.*언니도 돌아올 수 있지\? 기사님처럼/);
   // Discovery: nobody knows he is a person before the sand falls, and 모루 recognizes him only from his face.
   assert.doesNotMatch(scenes.slice(0,scenes.indexOf(byId('dawn2_1'))).flatMap(s=>s.frames).map(f=>f.text).join(' '),/기사님|사람이었/);
-  assert.match(text('dawn2_1'),/데려가야 해!!.*다 왔다니까! 봐, 한 명도 안 빠졌어!.*그 안에서 사람이 나왔다.*사람이었어\?!.*으응\?\?.*사람들은 괜찮나.*셔틀 기사님\?.*우리 가게로 다 왔어요/);
-  assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……대장님.*……점호\. 하나\..*둘\..*셋!.*내가 남으라고 했지.*교대 왔습니다.*문 앞 눈은 이제 제가.*살아 있었다/);
+  assert.match(text('dawn2_1'),/데려가야 해!!.*다 왔다니까! 봐, 한 명도 안 빠졌어!.*그 안에서 사람이 나왔다.*사람이었어\?!.*으응\?\?.*사람들은 괜찮나.*달구 아저씨\?.*셔틀 기사님이에요.*우리 가게로 다 왔어요/);
+  assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*……서리 대장님.*……점호\. 하나\..*둘\..*셋!.*내가 남으라고 했지.*교대 왔습니다.*문 앞 눈은 이제 제가.*살아 있었다/);
   assert.match(text('deulkkak'),/모르니까… 없던 걸로 했지/);
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>f.who!=='narr'||!/지휘관|부대[가는]/.test(f.text)));
   const art=id=>byId(id).frames.flatMap(f=>f.visual.actors??[]).map(a=>a.art);
@@ -367,6 +368,27 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   const back=shock.find(f=>f.text.startsWith('다시 켜지자'));
   assert.equal(back.visual.background,'town-hq');
   assert.deepEqual(back.effects.map(e=>e.type),['brightness']);
+});
+test('human names first appear in the recognition dialogue and human nameplates follow it',()=>{
+  const c01=productNarrativeDefinitions().map(d=>d.data);
+  assert.doesNotMatch(JSON.stringify(c01),/달구|서리|산들/);
+  for(const [id,name,who] of [['dawn2_1','달구','fox'],['dawn2_2','서리','nabi'],['c02p03_trace','산들','sprite']]){
+    const scene=byId(id);
+    const captions=({title,frames})=>[title,...frames.flatMap(f=>[WHO[f.who].name,f.text])];
+    assert.ok(!scenes.slice(0,scenes.indexOf(scene)).flatMap(captions).some(s=>s.includes(name)),id);
+    assert.ok(!scene.title.includes(name),id);
+    const first=scene.frames.find(f=>f.text.includes(name)||WHO[f.who].name.includes(name));
+    assert.equal(first.who,who,id);
+    assert.ok(first.text.includes(name),id);
+  }
+  const rescue=byId('dawn2_1').frames;
+  assert.equal(WHO[rescue.find(f=>f.text.startsWith('사람들은?')).who].name,'남자');
+  assert.equal(WHO[rescue.find(f=>f.text==='……다?').who].name,'달구');
+  assert.equal(WHO[byId('dawn2_2').frames.find(f=>f.text==='……점호. 하나.').who].name,'서리');
+  const meal=byId('c02p01_meal').frames.find(f=>f.text==='배고파서 못 눕겠어.');
+  assert.deepEqual(meal.visual.actors,[{who:meal.who,art:'fullbody.urak.vn.human',slot:'center'}]);
+  assert.equal(WHO[meal.who].name,'달구');
+  assert.match(text('c02p03_memorial'),/사람은 없었다.*덮여 있던 이름만 멀쩡하고요.*안 잊을게, 언니/);
 });
 test('C02 speech stays within one short thought per beat',()=>{
   const long=scenes.flatMap(s=>s.frames).filter(f=>f.who!=='narr'&&f.text.length>38).map(f=>f.text);

@@ -28,7 +28,7 @@ export function slotBeats(place,frames){
 function staged(slot,visual){
   if(slot.kind==='background')return {...visual,background:slot.key};
   if(slot.kind==='cg')return {background:visual.background,cg:slot.key};
-  return {background:visual.background,actors:[{who:slot.who,art:slotAssetKey(slot),slot:'center'}]};
+  return {background:visual.background,actors:[{who:slot.speaker??slot.who,art:slotAssetKey(slot),slot:'center'}]};
 }
 export function applySlots(sceneId,frames,ready=readySlots()){
   let out=frames;

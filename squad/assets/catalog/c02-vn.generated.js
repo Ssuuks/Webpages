@@ -1367,7 +1367,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "unknownMan",
             "text": "……으응?? 어떻게 된 거지?",
             "visual": {
               "background": "p01-shuttle",
@@ -1375,7 +1375,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "unknownMan",
             "text": "사람들은? 사람들은 괜찮나???",
             "visual": {
               "background": "p01-shuttle",
@@ -1384,7 +1384,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "fox",
-            "text": "……셔틀 기사님?",
+            "text": "……달구 아저씨?",
             "framing": "upper",
             "visual": {
               "background": "p01-shuttle",
@@ -1400,7 +1400,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "fox",
-            "text": "우리 가게 단골이세요.",
+            "text": "셔틀 기사님이에요. 우리 가게 단골이세요.",
             "visual": {
               "background": "p01-shuttle",
               "actors": [
@@ -1450,7 +1450,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "dalgu",
             "text": "……다?",
             "visual": {
               "background": "p01-shuttle",
@@ -1473,7 +1473,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "dalgu",
             "text": "……그럼 됐네. 그럼 됐어.",
             "visual": {
               "background": "p01-shuttle",
@@ -1530,7 +1530,7 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "narr",
-            "text": "다음 날, 기사님이 국밥집에 앉아 있었다.",
+            "text": "다음 날, 달구 아저씨가 국밥집에 앉아 있었다.",
             "visual": {
               "background": "town-dining"
             }
@@ -1551,13 +1551,13 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "dalgu",
             "text": "배고파서 못 눕겠어.",
             "visual": {
               "background": "town-dining",
               "actors": [
                 {
-                  "who": "urak",
+                  "who": "dalgu",
                   "art": "fullbody.urak.vn.human",
                   "slot": "center"
                 }
@@ -1579,13 +1579,13 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "dalgu",
             "text": "곱빼기 달란 말도 안 했는데.",
             "visual": {
               "background": "town-dining",
               "actors": [
                 {
-                  "who": "urak",
+                  "who": "dalgu",
                   "art": "fullbody.urak.vn.human",
                   "slot": "center"
                 }
@@ -1607,13 +1607,13 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "dalgu",
             "text": "…내가 사람들 앞길을 막았다며.",
             "visual": {
               "background": "town-dining",
               "actors": [
                 {
-                  "who": "urak",
+                  "who": "dalgu",
                   "art": "fullbody.urak.vn.human",
                   "slot": "center"
                 }
@@ -1650,13 +1650,13 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "dalgu",
             "text": "안 온 사람만 보이더라고. 이렇게들 와 있었는데 말이야.",
             "visual": {
               "background": "town-dining",
               "actors": [
                 {
-                  "who": "urak",
+                  "who": "dalgu",
                   "art": "fullbody.urak.vn.human",
                   "slot": "center"
                 }
@@ -1664,13 +1664,13 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "urak",
+            "who": "dalgu",
             "text": "계산은 다음에……",
             "visual": {
               "background": "town-dining",
               "actors": [
                 {
-                  "who": "urak",
+                  "who": "dalgu",
                   "art": "fullbody.urak.vn.human",
                   "slot": "center"
                 }
@@ -1700,7 +1700,7 @@ export const C02_PREVIEW_REGIONS = [
               "background": "town-dining",
               "actors": [
                 {
-                  "who": "urak",
+                  "who": "dalgu",
                   "art": "fullbody.urak.vn.human",
                   "slot": "center"
                 }
@@ -1747,7 +1747,7 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "penguin",
-            "text": "우락이도 사람이었잖아요. 그럼 빙수도…?",
+            "text": "달구 아저씨도 돌아오셨잖아요. 그럼 빙수도…?",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -2701,7 +2701,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "nabi",
-            "text": "……대장님.",
+            "text": "……서리 대장님.",
             "framing": "upper",
             "visual": {
               "background": "p02-watchtower",
@@ -2740,7 +2740,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "……점호. 하나.",
             "visual": {
               "background": "p02-watchtower",
@@ -2772,7 +2772,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "……다 있군.",
             "visual": {
               "background": "p02-watchtower",
@@ -2780,7 +2780,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "내가 남으라고 했지. 교대가 바로 올 줄 알았다.",
             "visual": {
               "background": "p02-watchtower",
@@ -2788,7 +2788,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "……많이 기다렸다. 미안하다.",
             "visual": {
               "background": "p02-watchtower",
@@ -2856,7 +2856,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "……아직 순찰이 남았다.",
             "visual": {
               "background": "p02-watchtower",
@@ -2880,7 +2880,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "……그래. 인계한다.",
             "visual": {
               "background": "p02-watchtower",
@@ -3239,7 +3239,7 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "narr",
-            "text": "빙수 대장님이 깨어났다.",
+            "text": "서리 대장님이 깨어났다.",
             "visual": {
               "background": "town-infirmary"
             }
@@ -3265,7 +3265,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "지금부터 짧게.",
             "visual": {
               "background": "town-infirmary",
@@ -3325,7 +3325,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "괜찮다. 저쪽에선 종일 방송만 들었으니까.",
             "visual": {
               "background": "town-infirmary",
@@ -3362,7 +3362,7 @@ export const C02_PREVIEW_REGIONS = [
             }
           },
           {
-            "who": "bingsu",
+            "who": "seori",
             "text": "기다리라더군. 계속.",
             "visual": {
               "background": "town-infirmary",
@@ -3936,7 +3936,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "eutteum",
-            "text": "셔틀 기사한테는 기다리던 게, 빙수한테는 점호가 남아 있었지.",
+            "text": "달구한텐 기다리던 사람이, 서리한텐 점호가 남아 있었지.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -4220,7 +4220,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "……언니?",
+            "text": "……산들 언니?",
             "framing": "upper",
             "visual": {
               "background": "p04-memorial",
@@ -4454,7 +4454,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "언니를 구할 방법은 없었을까?",
+            "text": "산들 언니를 구할 방법은 없었을까?",
             "framing": "upper",
             "visual": {
               "background": "p04-memorial",
@@ -9425,7 +9425,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "penguin",
-            "text": "빙수 대장님도 저렇게 갇혀 있었잖아요! 기사님도요!",
+            "text": "서리 대장님도 저렇게 갇혀 있었잖아요! 달구 아저씨도요!",
             "visual": {
               "background": "p06-entrance",
               "actors": [
@@ -10333,7 +10333,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "penguin",
-            "text": "…왜요? 빙수 대장님은 안에 계셨잖아요.",
+            "text": "…왜요? 서리 대장님은 안에 계셨잖아요.",
             "visual": {
               "background": "p06-reopened",
               "actors": [
@@ -10402,7 +10402,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "언니 때랑 똑같아. 덮어 주는 것만 남아 있었잖아.",
+            "text": "산들 언니 때랑 똑같아. 덮어 주는 것만 남아 있었잖아.",
             "framing": "upper",
             "visual": {
               "background": "p06-reopened",

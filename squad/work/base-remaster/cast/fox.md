@@ -9,7 +9,7 @@
 - 기준 main: 36f1856256ac870f1f2333cd7e195fbd8edd12ca (#149·#150·#152 머지 확인, 제품 v2.100.1).
 - 사용자 2026-12-09 방향 승인(#153) 및 2026-12-10 리워크 승인 반영. 기존 52개 ID 유지; 인연3~5 및 관련 문장만 개정. 제품 코드, 정본, 저장, 보상·성·별·인연·경제·전투·버전 변경 없음.
 - 출처: AGENTS, BASE-REMASTER, CANON/TIMELINE/RELATIONSHIPS/WRITING-GUIDE, context/fox, 승인 cast/mungchi; CHARACTERS §5.2/§8, SCENARIO §3, WORLD R2/R10, STORY; story.js, roster.js, core.js, mates.js, store.js, bond.js, chronicle.js, storyview.js, main.js, townworld.js.
-- 아래 신규 생활 사건/소품/대사/guard는 집필 후보이고 현재 구현된 기능이 아니다. 핵심 세계관, 타인의 과거·속마음 및 메인 사건은 총괄 소유.
+- 아래 신규 생활 사건/소품/대사/guard는 집필 후보이고 현재 구현된 기능이 아니다. 핵심 세계관, 타인의 과거·속마음 및 메인 사건은 총괄 소유. 휴게소 단골 셔틀 기사. C2-P01 L15 승리 뒤 사람 얼굴을 보고 “달구 아저씨”로 알아본다. 보건소나 국밥집에서는 “기사님”도 자연스럽다. 기존 인연2에서는 인형 취향만 드러난다.
 
 ## A. 인물·연기·전투 정체성
 
