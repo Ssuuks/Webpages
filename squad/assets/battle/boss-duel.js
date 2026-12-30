@@ -123,7 +123,10 @@ export function actUpdate(ctx, b, e, d) {
     // No stray throws between beats. Keep walking into shotgun range behind the last row.
     const w = u.wave, p = d.patterns[w.pat], r = p.rematch.barrage;
     const keep = sq.z + (w.row === r.gaps.length ? (style.trail ?? r.distance) : r.distance + d.depth);
-    if (e.z > keep) ctx.l2.move(b.l2, e.x, Math.max(keep, e.z - style.speed * pace * DT));
+    // Follow the gap actually advertised by duelView, including the last
+    // travelling wall. Keep the same pursuit depth for the earned opening.
+    const x=awayGapPilot(ctx.cfg.mode)?awayFromGap(e.x,LANES[wallGap(r,w,Math.max(0,w.row-1))],style.speed*pace*DT):e.x;
+    if (x!==e.x || e.z>keep) ctx.l2.move(b.l2,x,e.z>keep?Math.max(keep,e.z-style.speed*pace*DT):e.z);
     if (w.row === r.gaps.length && t + 1e-9 >= w.at + w.row * r.beat &&
         !ctx.st.foes.active.some(f => f.def === p.foe && bodyZ(ctx,f) > sq.z - ctx.def(p.foe).r - SQUAD_DEPTH * SQUAD_R_CAP)) {
       u.wave = null;
@@ -426,6 +429,17 @@ export function sweepX(path, move, x) {
   else if (x <= -edge+1e-9) path.dir = 1;
   return Math.max(-edge, Math.min(edge, x + path.dir * move.speed * DT));
 }
+/** The announced safe lane is never the boss's target during a dodge sequence.
+ * In a middle gap both ends are equally far; keep the current side, not a random
+ * new choice each tick. Lane centres keep the whole boss on the existing road. */
+export function awayFromGap(x, gap, distance) {
+  const left=LANES[0],right=LANES.at(-1);
+  const target=gap===left?right:gap===right?left:x<0?left:right;
+  return x+Math.sign(target-x)*Math.min(Math.abs(target-x),distance);
+}
+// First three representative product stages only; the same shared lane
+// behaviour can be expanded once these preserve the ordinary clear paths.
+export const awayGapPilot = mode => mode?.kind==='campaign'&&mode.cycle===2&&[15,70,90].includes(mode.level);
 export function rhythmTick(ctx, b, e) {
   const q = b.rhythm, u = b.duel, t = ctx.st.clock.t;
   if (!q) return false;
@@ -453,8 +467,13 @@ export function rhythmTick(ctx, b, e) {
   // Advance behind the warning so even the shortest weapon can reach the resting boss.
   const limit = ctx.st.squad.z + 13;
   if (q.until === undefined) {
-    // The cart keeps crossing the road, but leaves no slow patches between beats.
-    const x = b.sweep ? sweepX(b.sweep,ctx.def(b.def).move,e.x) : e.x;
+    // Follow the fixed safe-lane order, not the player's actual position. Use
+    // the existing advance pace (5m/s) while the special sequence plays.
+    // The cart resumes its usual slower sweep and trail outside the march.
+    const d=ctx.def(b.def);
+    const pilot=awayGapPilot(ctx.cfg.mode);
+    const x=pilot?awayFromGap(e.x,gapX(d.rhythm,q,q.row),5*DT):b.sweep?sweepX(b.sweep,d.move,e.x):e.x;
+    if (pilot&&b.sweep&&x!==e.x) b.sweep.dir=Math.sign(x-e.x);
     if (x !== e.x || e.z > limit) ctx.l2.move(b.l2, x, Math.min(e.z, Math.max(limit, e.z - 5 * DT)));
   }
   if (u) u.calm = t;

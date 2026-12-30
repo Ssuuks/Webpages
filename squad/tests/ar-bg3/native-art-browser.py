@@ -23,7 +23,16 @@ CanvasRenderingContext2D.prototype.drawImage = function(img,...args) {
 
 def launch_lab(page, query):
     page.goto(f"{base}/testlab/index.html?hdArt=1&hold=1&{query}")
-    page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')", timeout=60000)
+    # Normal and C02 launches have distinct ready labels. For C02 require the exact requested stage,
+    # and never treat loading/error, or the wrong paused stage, as a successful launch.
+    from urllib.parse import parse_qs
+    stage = parse_qs(query).get('c02Stage', [None])[0]
+    page.wait_for_function("""stage => {
+      const lab = window.__bg3Lab?.(), status = document.getElementById('status')?.textContent;
+      return !!lab?.paused && (stage
+        ? lab.stageId === stage && status?.startsWith('C02 전투 초안 · ' + stage + ' (')
+        : !lab.stageId && status?.startsWith('실행:'));
+    }""", arg=stage, timeout=60000)
 
 def new_context(browser, width, height, reduced="no-preference"):
     ctx = browser.new_context(viewport={"width":width,"height":height},
@@ -115,6 +124,26 @@ with sync_playwright() as pw:
             page.locator('#cv').screenshot(path=str(out/f'{width}px-product-support-cat.png'))
         ctx.close()
         print(width,'gallery 44 + default-rendered native cannon/cart/mole/bomb PASS',flush=True)
+    # Three shipped C02 stage captures, not stand-in drawings. Wait until
+    # a visibly announced outer safe lane has the boss in the opposite lane,
+    # then freeze the actual product renderer on that beat.
+    for L,stage,troops in [(15,"C02-P01:15",150),(70,"C02-P05:15",52),(90,"C02-P06:20",52)]:
+        ctx,page=new_context(browser,390,844)
+        launch_lab(page,f"c02Stage={stage}&troops={troops}&fire=10&weapon=shotgun&hero=mungchi&heroLevel=5&auto=1&speed=4")
+        page.locator('#pause').click()
+        page.wait_for_function("""()=>{const v=window.__bg3Lab?.(), b=v?.view?.boss,c=b?.duel?.counter;
+          if(c?.kind==='barrage' && c.row===1 && c.progress>=.75 && Math.abs(c.x)>3 && Math.abs(b.x-c.x)>5.2){
+            document.getElementById('pause').click();return true;
+          }return false;
+        }""",timeout=90000)
+        page.wait_for_function("window.__bg3Lab?.()?.paused")
+        pose=page.evaluate("""()=>{const {view,info}=window.__bg3Lab();return {
+          boss:view.boss.x,safe:view.boss.duel.counter.x,progress:view.boss.duel.counter.progress,
+          graphics:info.graphics,drawn:info.pixelGridDrawn};}""")
+        assert pose['graphics']=='hd3' and abs(pose['boss']-pose['safe'])>5.2,pose
+        page.locator('#cv').screenshot(path=str(out/f'390px-C02-L{L}-boss-opposite-safe-lane.png'))
+        print('C02 L',L,'actual HD3 safe-lane separation',pose,flush=True)
+        ctx.close()
     for reduce in ("no-preference","reduce"):
         ctx,page=new_context(browser,390,844,reduce)
         page.add_init_script(watch_saw)
