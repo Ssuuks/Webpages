@@ -163,7 +163,7 @@ const visual = ['pistolShot','boxingHit','smgBurst','longRifle','radioBarrage','
 const heroKeys = ['mungchi','fox','bori','nabi','penguin','cat','sprite','newt','puppy','eutteum','click'];
 const captain = (id,label,cd,base,troopInfluence,actions,mods,{duration,basicAim,defense,crowd,chargeOnCrate}={}) => {
   const shared={label,...(crowd?{crowd}:{}),...(chargeOnCrate?{chargeOnCrate}:{}),...gauge(cd),formation:['mungchi','fox','newt'].includes(id)?'front':'rear',power:{attackScale:curve(base,base*0.09),troopInfluence},
-    basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
+    basic:{ability:A('basic-'+id),visualKey:visual[heroKeys.indexOf(id)],...(id==='puppy'?{clearFront:true}:{}),...(id==='penguin'?{forwardOnly:true}:{}),...(aimedBasic.includes(id)?{aim:basicAim??'nearest'}:{})}};
   const variant=(effects,pass,dur)=>({...shared,actions:effects,...passives(pass),...(dur===undefined?{}:{duration:dur})});
   return def('bhero',id,{...variant(actions,mods,duration),...(defense?{defense:{...variant(defense.actions,defense.mods,defense.duration),...(defense.cd?gauge(defense.cd):{})}}:{})},'CD-HR');
 };
@@ -238,7 +238,7 @@ export const battle = [
   captain('fox','모루',15,2.2,0.22,[active('hero-fox'),scaled('fox-counter',3)],['fox-passive'],{duration:3}),
   captain('bori','보리',20,1.05,0.28,[{...active('hero-bori'),peakHeal:{fraction:.02,minimum:6}},scaled('bori-guard',3)],['bori-passive'],{duration:3}),
   captain('nabi','나비',15,1.75,0.3,[active('hero-nabi','highestHp')],['nabi-passive'],{duration:3,basicAim:'highestHp'}),
-  captain('penguin','방울',16,1.55,0.36,[active('hero-penguin','densest')],['penguin-passive'],{duration:1.5}),
+  captain('penguin','방울',16,1.55,0.36,[{...active('hero-penguin','densest'),forwardOnly:true}],['penguin-passive'],{duration:1.5}),
   captain('cat','쪽지',16,1.05,0.45,[{kind:'fieldAction',field:'gatePull'},{kind:'fieldAction',field:'pathGuard',dist:12}],['cat-passive'],{
     defense:{mods:['cat-defense'],actions:[scaled('cat-siege',5)],duration:5},
   }),

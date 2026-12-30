@@ -149,7 +149,7 @@ const battleRules = {
     'facility.attack': { value: perLevel }, 'facility.dur': { value: perLevel },
   },
   bkitAction: {
-    l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)), peakHeal: opt(peakHealRule) },
+    l2Activate: { ability: str, aim: opt(enm(TARGET_POLICIES)), peakHeal: opt(peakHealRule), forwardOnly: opt(bool) },
     timedModifier: { mod: ref('bmod'), lv: opt(num({ count: true, min: 1, max: 10 })), scaleWithLevel: opt(bool), duration: opt(num({ min: 0.05, max: 600 })) },
     grantTroops: { n: opt(num({ count: true, min: 1 })), fraction: opt(num({ min: 0.000001, max: 1 })), nByLevel: opt(arr(num({ count: true, min: 1 }), 1, 10)), fractionByLevel: opt(arr(num({ min: 0.000001, max: 1 }), 1, 10)), of: opt(enm(['current'])) },
     recruitSpecial: { special: ref('bspecial') },
@@ -216,7 +216,7 @@ function semanticKit(k, { fail }) {
 // chargeOnCrate: gauge gained at once when the squad opens a crate or a cage (its cooldown falls by the same share).
 const kitFields = { label: str, ability: opt(str), chargeOnCrate: opt(pos(1e6)), chargeMax: pos(1e6), chargePerSec: pos(1e6), cost: pos(1e6), cd: pos(600),
   formation: opt(enm(['front','rear'])),
-  basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str), clearFront: opt(bool) })),
+  basic: opt(obj({ ability: str, aim: opt(enm(TARGET_POLICIES)), visualKey: opt(str), clearFront: opt(bool), forwardOnly: opt(bool) })),
   power: opt(obj({ attackScale: arr(num({ min: 0, max: 1e6 }), 1, 10), troopInfluence: num({ min: 0, max: 1 }) })),
   crowd: opt(obj({ bonusPct: num({ count: true, min: 1, max: 100 }), fullRatio: num({ min: 1.000001, max: 100 }) })),
   actions: opt(arr(rule('bkitAction'), 1, 4)), duration: opt(num({ min: 0, max: 600 })), uses: opt(count1),
@@ -587,6 +587,11 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
       if (['target','point'].includes(a.targeting.mode) && d.basic.aim === undefined) fail(ns, x.id, 'basic.aim', 'target/point requires aim policy');
       if (d.basic.clearFront && !(a.targeting.mode === 'point' && a.shape.kind === 'circle' && a.delivery.kind === 'area' && a.delivery.anchor === 'fixed'))
         fail(ns, x.id, 'basic.clearFront', 'requires a fixed point circle area');
+    }
+    for (const aim of [d.basic, ...kitActions(d).filter(a => a.kind === 'l2Activate')]) if (aim?.forwardOnly) {
+      const a = ab(ns, x.id, 'forwardOnly', aim.ability);
+      if (a.filter !== 'hostile' || !['target','point'].includes(a.targeting.mode))
+        fail(ns, x.id, 'forwardOnly', 'requires a hostile target/point attack');
     }
     for (const a of kitActions(d)) {
       if (a.kind === 'timedModifier' && (a.lv ?? 1) > maxLv(a.mod)) fail(ns, x.id, 'actions', 'level above ' + a.mod + ' maxLv');
