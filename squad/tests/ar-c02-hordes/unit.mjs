@@ -14,6 +14,7 @@ import {prepareDonorLevel} from '../../assets/core.js';
 import {mainStoryLevel} from '../../assets/battle/campaign-session.js';
 import {GEAR,layout,loadGame,runEncounter,campaignDifficulty} from '../../tools/encounter-check.mjs';
 import {roadX} from '../../tools/map-type-check.mjs';
+import {arenaBot} from '../../tools/boss-duel-check.mjs';
 import {C1_LEVELS} from '../../assets/c1.js';
 import {prepareC01CampaignLevel} from '../../assets/mode/c01-campaign.js';
 import {appCatalog} from '../../assets/app/catalog.js';
@@ -155,9 +156,17 @@ test('stages the first version took away are won again',async()=>{
   // APPROVED-DIFF 2026-12-28: this bot never steers away from a saw and now loses L61 with 뭉치; one that dodges wins it.
   assert.ok(runEncounter(game,61,{gear:'high',hero:'mungchi'}).won);
   assert.ok(runEncounter(game,63,{gear:'high',hero:'penguin'}).won,'L63 penguin');
-  for(const [L,hero] of [[45,'mungchi'],[76,'mungchi']]){
-    const t=await runTrial({stageId:L,policy:'greedy',loadout:{start:52,fire:20,hero:{id:hero,lv:7,charge:35},weapon:'rifle',experimental:true},growthV3:true,traceFoes:false,restoreTick:0},content,prepareC02CampaignLevel(L),{campaignChapter:2,skillTiming:'contextual'});
-    assert.equal(t.outcome,'won',`L${L} ${hero}`);
+  // B3/B7: preserve the exact prior road/loadout/skill choice, but the player
+  // must dodge at the boss. The old no-dodge victory requirement predates B7.
+  for(const L of [45,76]){
+    const spec={stageId:L,policy:'greedy',loadout:{start:52,fire:20,hero:{id:'mungchi',lv:7,charge:35},weapon:'rifle',experimental:true},growthV3:true,traceFoes:false,restoreTick:0};
+    const level=prepareC02CampaignLevel(L), opts={campaignChapter:2,skillTiming:'contextual'};
+    const still=await runTrial(spec,content,level,opts);
+    assert.ok(still.bossS!==null&&still.outcome==='lost'&&still.current===0,`L${L} stationary ${still.outcome}`);
+    for(const steer of [{react:.35},{react:.5,miss:.25,seed:1}]){
+      const moving=await runTrial(spec,content,level,{...opts,arenaSteer:arenaBot(steer)});
+      assert.ok(moving.outcome==='won'&&moving.stars>=1,`L${L} moving ${moving.outcome}`);
+    }
   }
 });
 test('방어전: a town with only a tower and a barricade is not saved by a strong captain alone',async()=>{

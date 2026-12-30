@@ -123,9 +123,29 @@ const RHYTHMS = {
   parade: march('퍼레이드',[0,1,2,1,0,2,1,2],1.25,8.1,3.5,6),
   'last-parade': march('피날레',[0,1,2,0,2,1,0,2],1.5,8.1,4,5,{ finale: { pause: .8, beat: 1.2 } }),
 };
+// C02 fight personalities: vary only the time until an attack, never its warning,
+// damage, hit geometry, or the number of rhythm beats. The named roles are the
+// boss's existing signature attacks, preferred over its common fillers.
+const tempo = (signature, spread, rhythmJitter, weight = 1.6, varyOpening = false) => ({ c02Tempo: { signature, spread, rhythmJitter, weight, ...(varyOpening ? { varyOpening } : {}) } });
+const C02_TEMPO = {
+  'mid-lost-giant': tempo(['charge','slam'], .16, 2.2, 1.6, true), // a wandering giant's first approach varies
+  'mid-yeti': tempo(['snowball','stamp'], .20, 2.5, 1.8), // roll, then close
+  'mid-mycelium': tempo(['split','volley'], .24, 3.2, 2), // decoys and volleys
+  'mid-coal': tempo(['coal','stamp'], .22, 2.8, 1.9), // coal / close strike
+  'mid-demolition': tempo(['wall','stamp'], .18, 2.5, 1.9), // wall then press
+  'mid-conductor': tempo(['march','slam'], .14, 2, 2), // marching rhythm
+  desert: tempo(['charge','slam'], .18, 3.2, 1.8),
+  snow: tempo(['rollcall','sweep'], .20, 3.5, 2),
+  forest: tempo(['split','line'], .24, 3.5, 2),
+  lava: tempo(['throw','pound'], .22, 3.2, 2),
+  city: tempo(['wall','crush'], .18, 0, 2), // the moving wall is the signature
+  park: tempo(['hug','slam'], .20, 4, 2),
+  parade: tempo([], .12, 0), // a fixed march opening gives the sweep a predictable escape window
+  'last-parade': tempo(['double'], .12, 1.2, 1.8),
+};
 const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
   const slots = [...roles, 'clash'].map(role => ({ role, ability: A(role), auto: false }));
-  return d('bboss', key, { ...RHYTHMS[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
+  return d('bboss', key, { ...RHYTHMS[key], ...C02_TEMPO[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
     move: { speed: 0.6, approach: 1.3 }, clash: 'clash', stagger: { damage: hp * 0.15, time: 1.3, push: 2, contactOnly: true },
     slots, phases: [{ below: 0.5, slots, defense: 'large', depth: 0.8, rate: 1.25, moveRate: 1.25 }],
     patterns: roles.map(role => pattern[role]), ...extra });
@@ -198,7 +218,7 @@ const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance
   acts = acts.map(act => ({ ...act, roles: [act.roles[0], 'jab', ...act.roles.slice(1)] })); // every duel boss throws while it walks
   const styleOf = act => ({ ...STYLE[act.style], ...(act.advance ? { advance: { ...ADVANCE[act.advance], ...advance } } : {}) });
   const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: styleOf(act) });
-  return d('bboss', key, { ...RHYTHMS[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
+  return d('bboss', key, { ...RHYTHMS[key], ...C02_TEMPO[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
     stagger: STAGGER, style: styleOf(acts[0]), slots: slotsOf(acts[0].roles),
     phases: acts.length > 1 ? acts.slice(1).map((act, i) => phase(act, 1 - (i + 1) / acts.length, 1)) : [phase(acts[0], 0.5, 1.25)],
     patterns: [...new Set(acts.flatMap(act => act.roles))].map(role => Object.fromEntries(Object.entries({ ...ACT[role], ...lite[role] }).filter(([, v]) => v !== undefined))), ...extra });

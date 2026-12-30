@@ -44,6 +44,7 @@ CD-E06-C production enemy definitions
 | `safe` |  |  |  |
 | `slotsOf` |  |  |  |
 | `steer` |  |  | CD-BAL AI P0/P1 (CD-BAL-DESIGN §3.2): one shared pursuit table per behaviour class |
+| `tempo` |  |  | C02 fight personalities: vary only the time until an attack, never its warning, damage, hit geometry, or… |
 
 ## 값
 

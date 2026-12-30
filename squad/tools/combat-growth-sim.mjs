@@ -209,6 +209,7 @@ function foeTraceSummary(authored, rows){
 
 // options.stageRoutes: a route table read through the product's mainStoryLevel (the same path a sortie uses).
 // options.skillTiming: compare the old fire-on-ready bot with the product contextual option or no press.
+// options.arenaSteer: optionally steer only in the arena using the visible player projection; preserve the road policy.
 export async function runTrial(spec, content=undefined, preparedLevel=undefined, options={}){
   const chapter=options.campaignChapter??1;
   if(chapter!==1&&chapter!==2)throw new RangeError('unknown simulation chapter');
@@ -236,6 +237,7 @@ export async function runTrial(spec, content=undefined, preparedLevel=undefined,
   let arenaAt=null,stagger=0,peakActive=0,restored=false,lastLoss=null,lowest=Infinity,heroActivations=0,heroWasted=0,heroIdleTicks=0;
   for(let t=0;t<maxTicks&&!s.result();t++){
     const input=planInput(level,s,policy);
+    if(options.arenaSteer) {const v=s.view();if(v.phase==='arena')input.tx=options.arenaSteer(v);}
     if(skillTiming==='contextual'){input.skill=false;input.autoSkill=true;}
     if(skillTiming==='off')input.skill=false;
     s.step(input);
