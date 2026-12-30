@@ -1135,13 +1135,14 @@ function runtime(catalog, plans, state) {
     // Effective friendly recovery stat uses the same status modifiers as the actual activation, not hostile attack base.
     recoveryPower(id,ability) { const e=index.get(id), slot=e?.slots.find(s=>s.ab===ability);return slot?.heal===undefined?undefined:stats(e,slot.heal).attack; },
     slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]), ...(x.atk === undefined ? {} : { attack: x.atk }), ...(x.heal===undefined?{}:{recoveryPower:x.heal}) })) : undefined; },
-    /** Read-only fixed circular areas; bounds are the first and final scheduled pulses. */
-    fixedCircleAreas(abilities) {
+    /** Read-only fixed circular areas, filtered by ability and/or casting body. */
+    fixedCircleAreas(abilities, source) {
       const out = [];
       for (const q of state.queue) {
         if (q.kind !== 'pulse' || !q.fixed) continue;
         const act = state.acts[q.act];
-        if (!abilities.has(act.ab)) continue;
+        if (source !== undefined && act.src !== source) continue;
+        if (abilities !== undefined && !abilities.has(act.ab)) continue;
         const p = actPlan(act);
         if (p.shape.kind !== 'circle') continue;
         out.push({ id:act.id, x:q.ox, z:q.oz, radius:p.shape.radius,

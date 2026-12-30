@@ -16,7 +16,6 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `advanceTick` | 공개 |  | Start, arrival and end of an advance; called while no act, warning or repeat is running |
 | `ahead` |  |  |  |
 | `awayFromGap` | 공개 |  | The announced safe lane is never the boss's target during a dodge sequence |
-| `awayGapPilot` | 공개 |  | First three representative product stages only; the same shared lane behaviour can be expanded once these… |
 | `awayLane` |  |  |  |
 | `beatEnd` |  |  |  |
 | `beatLength` |  |  | Row indices are zero-based |
@@ -25,7 +24,9 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `bodySize` | 공개 |  | Same limits as a pattern's own size (content.js sizeRule) |
 | `bodyZ` |  |  |  |
 | `bossExposed` | 공개 |  | Damage multiplier on an exposed boss (BA reads it as a base-attack multiplier of every allied source) |
+| `bossInterval` | 공개 |  | Vary the next opportunity, not the telegraph/boss ability cooldown |
 | `bossStyle` | 공개 |  |  |
+| `bossTempo` | 공개 |  | C02-only personality |
 | `brawlTick` | 공개 |  | In contact: the push-back need is fixed when contact starts and fills a little by itself, so a squad cut… |
 | `clampX` |  |  |  |
 | `closeMissed` | 공개 |  | A close strike opens the boss only when it hits nothing: the squad (at its real width) left the drawn shape |
@@ -59,6 +60,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `quickDue` | 공개 |  | Index of the quick pattern that may start now, or -1 |
 | `recoilPayload` | 공개 |  | A thrown body broken near the boss hurts the boss: one ally payload on its position |
 | `rematchFor` | 공개 |  |  |
+| `rhythmDelay` | 공개 |  | A bounded later opening allows signature acts to play in different orders |
 | `rhythmHits` | 공개 |  |  |
 | `rhythmLines` | 공개 |  | Both the warning and the damage read the same two lanes and the same expiry |
 | `rhythmStart` | 공개 |  | Parade carts use the same beat clock without a duel style |
@@ -73,6 +75,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `stopOf` |  |  | advance: the boss leaves its line, attacks from middle and close distance, walks back |
 | `styleMove` | 공개 |  | Movement of a styled boss that is neither acting nor warning |
 | `sweepX` | 공개 |  |  |
+| `tempoDraw` |  |  |  |
 | `troopScale` | 공개 |  | 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음) |
 | `ventCounter` | 공개 |  | Resolve the vent against the same locked point and squad width as the quick throw |
 | `verifyDuel` | 공개 |  | checkpoint |

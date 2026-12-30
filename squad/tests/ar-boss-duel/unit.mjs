@@ -8,13 +8,14 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {actUpdate,awayFromGap,awayGapPilot,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {actUpdate,awayFromGap,bossInterval,bossTempo,rhythmDelay,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
 import {actorRegion} from '../../assets/pix/bg3-native-roster.js';
 import {C1_LEVELS,c1BossDef,isMidBossDef} from '../../assets/c1.js';
 import {arenaBot,runBossStage} from '../../tools/boss-duel-check.mjs';
+import {tempoProbe} from '../../tools/boss-tempo-check.mjs';
 
 const content=await createProductBattleContent(),clone=x=>JSON.parse(JSON.stringify(x));
 const EMPTY=['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones'];
@@ -595,11 +596,14 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
 });
 
 test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
-  for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]]){
+  const cases=[[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]];
+  // Every C02 stage maps to one of these 13 rhythm bosses or the L70 moving wall.
+  assert.deepEqual(new Set(Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1).bossId)),new Set([...cases.map(([L])=>L),70].map(L=>prepareC02CampaignLevel(L).bossId)));
+  for(const [L,count] of cases){
     for(const dodge of [true,false]){
       // A deliberately missed full march is lethal for normal formations. L1, L16 and L56 fight their own round first and wear them down.
       const s=rematch(L,{troops:!dodge&&[1,16,56,71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
-      let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between;
+      let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between,prev,awayTicks=0,atTargetTicks=0;
       for(let i=0;i<1700&&!s.result();i++){
         const v=s.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage';
         let tx=c?.kind==='ice'?(c.side===0?-4:4):c?.kind==='spores'?-b.x:b?.x??0;
@@ -608,6 +612,14 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
           assert.deepEqual(lines.map(t=>t.ox),LANES.filter(x=>x!==c.x));
           assert.ok(lines.every(t=>t.shape==='line'&&t.at===lines[0].at));
           assert.equal(c.row,beats+1);
+          if(prev?.row===c.row&&prev.gap===c.x){
+            const expected=awayFromGap(prev.x,c.x,5/60);
+            const dx=b.x-prev.x;
+            assert.ok(Math.abs(dx)<=5/60+1e-8,'no teleport L'+L);
+            if(Math.abs(dx)>1e-8){assert.equal(Math.sign(dx),Math.sign(expected-prev.x),'move away L'+L);awayTicks++;}
+            if(Math.abs(expected-prev.x)<1e-8)atTargetTicks++;
+          }
+          prev={row:c.row,gap:c.x,x:b.x};
           if(!copy){
             interval=lines[0].at-v.t;
             const cp=clone(s.checkpoint());
@@ -637,6 +649,7 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
         }
       }
       assert.equal(beats,count,'L'+L);
+      assert.ok(awayTicks>0||atTargetTicks>60,'actual retreat or already in far lane L'+L);
       assert.equal(loss===0,dodge,'L'+L);
       assert.equal(pause,L===90?48:0);
       if(between)assert.deepEqual(clone(between.checkpoint()),clone(s.checkpoint()));
@@ -648,6 +661,32 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
     for(let i=0;i<120&&!first.view().boss;i++)first.step({tx:0});
     assert.equal(first.checkpoint().battle.foes.boss.rhythm,undefined);
   }
+});
+
+test('균사 거인의 마지막 포자가 착탄한 뒤에만 새 안전 칸을 예고한다',()=>{
+  const s=rematch(26,{troops:900,hp:900000});
+  let airborne,restored;
+  for(let i=0;i<1100&&!s.result();i++){
+    const v=s.view(), cp=s.checkpoint(), {foes,l2}=cp.battle, b=foes.boss;
+    if(b?.rhythm?.at===undefined&&b?.rhythm?.due<=v.t&&!b.tele.length&&!b.rep){
+      const pulse=l2.queue.find(q=>q.kind==='pulse'&&q.fixed&&l2.acts[q.act].src===b.l2&&l2.acts[q.act].ab==='l2ability:c-volley');
+      if(pulse&&!restored){
+        airborne=pulse.at;
+        restored=restoreCampaignSession({content,checkpoint:cp});
+      }
+    }
+    if(airborne!==undefined){
+      if(v.boss.duel.counter?.kind==='barrage'){
+        assert.ok(v.t>=airborne,'safe lane appeared before the previous volley landed');
+        assert.deepEqual(restored.checkpoint(),s.checkpoint());
+        return;
+      }
+    }
+    const tx=v.boss?.x??0;
+    s.step({tx});
+    restored?.step({tx});
+  }
+  assert.fail('the test must see the last volley in flight followed by the lane attack');
 });
 
 test('거인·설인·철거 작업자는 기존 공격을 먼저 하고 연속 공격을 시작한다. 체력이 먼저 줄면 바로 시작한다',()=>{
@@ -672,7 +711,9 @@ test('거인·설인·철거 작업자는 기존 공격을 먼저 하고 연속 
 test('지휘자는 두 번째 행진을 다른 칸에서 시작하고 두 위험 칸 경계에서도 한 번만 때린다',()=>{
   const s=rematch(76,{troops:5000,hp:900000}),gaps=[];
   let resumed,hits=0;
-  for(let i=0;i<2500&&!s.result()&&gaps.length<10;i++){
+  // The second march is delayed by the personality clock and any signature act already in progress.
+  // Keep both complete marches and all hit/restore assertions; allow a 50 s observation window.
+  for(let i=0;i<3000&&!s.result()&&gaps.length<10;i++){
     const v=s.view(),c=v.boss?.duel.counter;
     const tx=c?.march?(gaps.length===0?5/3:c.x):v.boss?.x??0;
     s.step({tx});resumed?.step({tx});
@@ -733,10 +774,6 @@ test('뽑은 순서는 정해 둔 순서보다 어렵거나 쉽지 않다',()=>{
 
 
 test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이동하고 탈진할 때 실제로 쏠 수 있다',()=>{
-  assert.deepEqual(Array.from({length:90},(_,i)=>i+1).filter(level=>awayGapPilot({kind:'campaign',cycle:2,level})),[15,70,90]);
-  assert.equal(awayGapPilot({kind:'campaign',cycle:1,level:15}),false);
-  assert.equal(awayGapPilot({kind:'raid',cycle:2,level:15}),false);
-  assert.equal(awayGapPilot({kind:'endless',cycle:2,level:15}),false);
   const near=LANES[0],far=LANES[2];
   assert.equal(awayFromGap(0,near,1),1);
   assert.equal(awayFromGap(0,far,1),-1);
@@ -773,5 +810,74 @@ test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이�
     assert.ok(data.length>60&&data.reduce((x,y)=>x+y,0)/data.length>3.4,'separation '+L);
     assert.ok(restDmg>0&&restTicks>0,'earned counterattack '+L);
     assert.deepEqual(clone(copy.checkpoint()),clone(a.checkpoint()),'checkpoint '+L);
+  }
+});
+
+
+test('C02 personality covers every boss and varies the clocks without changing warnings or the C1 path',()=>{
+  const ids=new Set(Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1).bossId));
+  assert.equal(ids.size,14);
+  assert.deepEqual([...ids].filter(id=>content.battle.require('bboss',id).data.c02Tempo.varyOpening),['bboss:mid-lost-giant']);
+  assert.deepEqual(ids,new Set(content.battle.list('bboss').filter(b=>b.data.c02Tempo).map(b=>b.id)));
+  for(const id of ids){
+    const d=content.battle.require('bboss',id).data,p=d.c02Tempo;
+    const context=(runId,cycle=2)=>({cfg:{mode:{kind:'campaign',cycle},runId,seed:123},st:{clock:{t:12}}});
+    assert.equal(bossTempo(context('same'),d),p);
+    assert.equal(bossTempo(context('same',1),d),undefined);
+    for(const a of d.patterns){
+      const base=a.first??a.every,values=Array.from({length:20},(_,i)=>bossInterval(context('sortie'+i),d,a,base,'next'));
+      const first=Array.from({length:20},(_,i)=>bossInterval(context('sortie'+i),d,a,base,'first'));
+      if(p.varyOpening&&base&&!a.close&&a.kind!=='combo') {
+        assert.ok(new Set(first).size>1,id+' variable brawler opening');
+        assert.ok(first.every(v=>v>=base*(1-p.spread)-1e-9&&v<=base*(1+p.spread)+1e-9));
+      } else assert.ok(first.every(v=>v===base),id+' deliberate opening');
+      for(let i=0;i<20;i++)assert.equal(bossInterval(context('sortie'+i),d,a,base,'phase'),base,id+' deliberate phase opening');
+      assert.ok(values.every(v=>v>=base*(1-p.spread)-1e-9&&v<=base*(1+p.spread)+1e-9));
+      assert.equal(bossInterval(context('same',1),d,a,base,'next'),base);
+      assert.equal(bossInterval(context('same'),d,a,base,'next'),bossInterval(context('same'),d,a,base,'next'));
+      if(base&&!a.close&&a.kind!=='combo')assert.ok(new Set(values).size>1,id+' '+a.role);
+    }
+    if(d.rhythm){
+      const values=Array.from({length:20},(_,i)=>rhythmDelay(context('sortie'+i),d,d.rhythm.delay,'first'));
+      assert.ok(values.every(v=>v===d.rhythm.delay),id+' authored first rhythm');
+      if(d.rhythm.reprise){
+        const repeats=Array.from({length:20},(_,i)=>rhythmDelay(context('sortie'+i),d,d.rhythm.reprise,'reprise'));
+        assert.ok(repeats.every(v=>v>=d.rhythm.reprise&&v<=d.rhythm.reprise+p.rhythmJitter*.5+1e-9));
+        assert.ok(new Set(repeats).size>1,id+' variable reprises');
+        assert.equal(rhythmDelay(context('same',1),d,d.rhythm.reprise,'reprise'),d.rhythm.reprise);
+      }
+    }
+  }
+});
+
+test('three product boss personalities actually use different signature attacks and vary their pattern order per sortie',()=>{
+  for(const [L,signature] of [[1,'charge'],[26,'split'],[41,'coal']]){
+    const seconds=L===41?60:32; // slower coal cycle needs its full later attacks
+    const runs=Array.from({length:3},(_,i)=>tempoProbe(content,L,'tempo-'+i,{seconds,restore:i===0}));
+    assert.ok(runs.every(r=>r.exact&&r.beats>0&&r.rest>0),JSON.stringify(runs));
+    assert.ok(runs.some(r=>r.roles[signature]>0),L+' '+signature);
+    const brawl=content.battle.require('bboss',prepareC02CampaignLevel(L).bossId).data.c02Tempo.varyOpening;
+    const firstClocks=new Set(runs.map(r=>JSON.stringify(r.first))).size;
+    if(brawl)assert.ok(firstClocks>1,L+' variable brawler opening');
+    else {
+      assert.equal(firstClocks,1,L+' authored first opportunities');
+      const openings=runs.map(r=>r.timeline.find(e=>e[0]==='3칸')?.[1]);
+      assert.equal(new Set(openings).size,1,L+' authored first rhythm with same input');
+    }
+    const after=runs.map(r=>r.timeline.slice(r.timeline.findIndex(e=>e[0]==='탈진')+1));
+    assert.ok(new Set(after.map(xs=>JSON.stringify(xs))).size>1,L+' later opportunities vary');
+    assert.ok(new Set(after.map(xs=>xs.map(e=>e[0]).join('|'))).size>1,L+' later attack roles vary');
+    assert.deepEqual(tempoProbe(content,L,'tempo-0',{seconds,restore:true}),runs[0]);
+  }
+});
+
+test('C02 L1 delayed dodge remains winnable and L85 moving clears after boss lane retreat',()=>{
+  for(const L of [1,85]){
+    for(const bot of ['person1','careful']){
+      const r=runBossStage(content,L,{chapter:2,bot});
+      assert.ok(r.outcome==='won'&&r.stars>=1,JSON.stringify(r));
+    }
+    const still=runBossStage(content,L,{chapter:2,bot:'still'});
+    assert.equal(still.outcome,'lost',JSON.stringify(still));
   }
 });

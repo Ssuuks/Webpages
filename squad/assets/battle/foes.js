@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { sweepX, rhythmStart, rhythmTick, rhythmHits, nextWallRow, ventCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { sweepX, bossTempo, bossInterval, rhythmStart, rhythmTick, rhythmHits, nextWallRow, ventCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 /** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -335,8 +335,8 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
-  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + (p.first ?? p.every)),
-    ...rhythmStart(ctx.cfg.mode,d,ctx.st.clock.t),
+  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + bossInterval(ctx,d,p,p.first ?? p.every,'first')),
+    ...rhythmStart(ctx,d,ctx.st.clock.t),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
     ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0, d.style, instance.bodies) } : {}),
     ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
@@ -453,7 +453,7 @@ export function bossUpdate(ctx) {
     if (b.duel?.combo && b.slots[d.patterns[b.duel.combo.pat].role] === undefined) b.duel.combo = null;
     // Patterns this phase introduces start on their own first delay, not on a clock that ran out long ago.
     if (b.duel) phaseAdvance(ctx, b, d);
-    if (b.duel) d.patterns.forEach((p, i) => { if (b.slots[p.role] !== undefined && !current.includes(b.slots[p.role])) b.pats[i] = t + (p.first ?? p.every); });
+    if (b.duel) d.patterns.forEach((p, i) => { if (b.slots[p.role] !== undefined && !current.includes(b.slots[p.role])) b.pats[i] = t + bossInterval(ctx,d,p,p.first ?? p.every,'phase'); });
     ctx.cue({ kind: 'bossPhase', phase: b.phase, cancelled: cancelled.length });
   }
   if (t + 1e-9 < b.stun) return; // staggered: no movement, no pattern start (due patterns start when it ends)
@@ -518,12 +518,19 @@ export function bossUpdate(ctx) {
     if (b.rep || charging() || waits(p) || !startTele(ctx, b, ee, i)) return;
     if (p.kind === 'pounce') startPounce(ctx, b, ee, p);
     if (b.duel) { if (p.quick === undefined) noteMix(ctx, b); noteStop(b); }
-    b.pats[i] = t + p.every / rate;
+    b.pats[i] = t + bossInterval(ctx,d,p,p.every / rate,'next');
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
   const due = join === 'none' ? [] : d.patterns.map((p, i) => i).filter(i => d.patterns[i].quick === undefined && (join ? d.patterns[i][join] : !d.patterns[i].close) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
   const left = Math.max(0, b.gapT - t), turn = due.some(i => alone(d.patterns[i])) ? left : due.length && !left ? 0 : Infinity;
-  const quick = b.duel ? quickDue(ctx, b, d, turn) : -1;
+  // A generic quick throw may fill real downtime, but must not steal the
+  // upcoming turn of a signature attack that is already eligible in this act.
+  const profile=bossTempo(ctx,d),signature=p=>profile?.signature.includes(p.role);
+  let quick=b.duel?quickDue(ctx,b,d,turn):-1;
+  if(quick>=0&&profile&&join!=='none'&&!b.rep&&!b.tele.length&&!b.duel?.wave&&!b.duel?.split){
+    const warn=d.patterns[quick].warn;
+    if(d.patterns.some((p,i)=>signature(p)&&!p.close&&(join?p[join]:true)&&b.slots[p.role]!==undefined&&Math.max(left,b.pats[i]-t,0)<warn&&canStart(ctx,b,ee,i)))quick=-1;
+  }
   if (quick >= 0) { start(quick); return; }
   if (!due.length || charging() || b.rep) return;
   if (d.gap === undefined) { for (const i of due) start(i); return; }
@@ -533,9 +540,10 @@ export function bossUpdate(ctx) {
   if (due.some(i => d.patterns[i].kind === 'combo') && b.tele.length) return;
   const ok = due.filter(i => canStart(ctx, b, ee, i) && !waits(d.patterns[i]));
   if (!ok.length) return;
-  const total = ok.reduce((sum, i) => sum + (d.patterns[i].weight ?? 1), 0);
+  const weight=i=>(d.patterns[i].weight??1)*(signature(d.patterns[i])?profile.weight:1);
+  const total = ok.reduce((sum, i) => sum + weight(i), 0);
   let r = rand(ctx.st.rng.ai) * total, pick = ok[ok.length - 1];
-  for (const i of ok) { r -= d.patterns[i].weight ?? 1; if (r < 0) { pick = i; break; } }
+  for (const i of ok) { r -= weight(i); if (r < 0) { pick = i; break; } }
   start(pick);
   b.gapT = t + d.gap;
 }

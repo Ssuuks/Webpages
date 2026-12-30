@@ -344,6 +344,7 @@ export const battleContracts = Object.freeze({
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
     bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
+      c02Tempo: opt(obj({ signature: arr(str, 0, 4), spread: num({ min: 0, max: .3 }), rhythmJitter: num({min: 0, max: 4}), weight: num({min: 1, max: 3}), varyOpening: opt(bool) })),
       rhythm: opt(obj({ name: str, ability: str, gaps: arr(num({ count: true, min: 0, max: 2 }), 2, 8),
         cover: opt(num({ min: .1, max: 1 })), reprise: opt(num({ min: 1, max: 60 })), below: opt(num({ min: .1, max: .9 })),
         finale: opt(obj({ pause: num({ min: .1, max: 3 }), beat: num({ min: 1, max: 3 }) })),
@@ -541,6 +542,7 @@ export function compileBattleContent({ profile, l2, battle, affinity }) {
           (r.finale && (r.gaps.length !== 8 || r.finale.beat >= r.beat)) ||
           (r.finale?.beat ?? r.beat) < fairWarn(2 * LANE_W, LANE_W)) fail('bboss', x.id, 'rhythm', 'unfair rhythm lane');
     }
+    if (x.data.c02Tempo && (new Set(x.data.c02Tempo.signature).size !== x.data.c02Tempo.signature.length || x.data.c02Tempo.signature.some(role => !x.data.patterns.some(p => p.role === role && p.quick === undefined)))) fail('bboss',x.id,'c02Tempo.signature','signature must name existing non-filler attacks');
     const roles = new Set(x.data.slots.map(s => s.role));
     for (const p of x.data.patterns) if (!roles.has(p.role) && !x.data.phases.some(ph => ph.slots.some(s => s.role === p.role))) fail('bboss', x.id, 'patterns', 'pattern role has no slot ' + p.role);
     // V1-05 / E05-B telegraph contract: a telegraph fixes its point (and the boss origin, which holds still while a
