@@ -41,13 +41,13 @@ export function arenaBot({react,miss=0,seed=1}){
     return ok.length?ok.reduce((a,b)=>Math.abs(b-target.x)<Math.abs(a-target.x)?b:a):target.x;
   };
 }
-export function runBossStage(content,L,{profile='average',bot='careful',restoreEvery=0,chapter=1,captain=null,hpMul=1}={}){
+export function runBossStage(content,L,{profile='average',bot='careful',restoreEvery=0,chapter=1,captain=null,hpMul=1,run=''}={}){
   const second=chapter===2,growthV3=growthV3Stage(L,chapter);
   const {start,fire,hero:standard}=second?{start:52,fire:20,hero:{id:'mungchi',lv:7,charge:35}}:standardFormations(L,{locked:true}).find(x=>x.profile===profile).loadout;
   const hero=captain&&standard?{...standard,id:captain}:standard;
   const level=second?prepareC02CampaignLevel(L):prepareC01CampaignLevel(L);
   if(hpMul!==1)level.bossHp*=hpMul; // trial multiplier on top of the product tables, for fitting only
-  let s=createCampaignSession({content,level,runId:'boss-duel:'+L,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon:'rifle',growthV3,spitLead:true,troopPromotion:true,...(hero?{hero}:{})});
+  let s=createCampaignSession({content,level,runId:'boss-duel:'+L+run,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon:'rifle',growthV3,spitLead:true,troopPromotion:true,...(hero?{hero}:{})});
   const steer=bot.startsWith('still')?null:arenaBot(bot.startsWith('person')?{react:.5,miss:.25,seed:+bot.slice(6)||1}:{react:.35});
   const o={...(second?{chapter}:{}),L,boss:(second?level.bossId:c1BossDef(L)).slice(6),profile,bot,...(captain?{captain}:{}),troops:0,bossHp:0,seconds:null,left:0,outcome:null,stars:0,acts:0,combos:0,exposed:0,lost:{}};let from=null,stand=0;
   for(let t=0;t<HZ*MAX_S&&!s.result();t++){
