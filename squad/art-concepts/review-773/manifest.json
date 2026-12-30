@@ -1,0 +1,117 @@
+{
+  "status": "APPROVED",
+  "tool": "ImageGen",
+  "root": "squad",
+  "records": [
+    {
+      "id": "wheel",
+      "target": "dawn1_5 26-29",
+      "refs": [
+        {
+          "path": "assets/town/story-town-lit.webp",
+          "size": [
+            941,
+            1672
+          ],
+          "bytes": 431506,
+          "sha256": "70094c6207d10b2ccf7abca6b462f9bf5469af1e23f416c4371023cef52fc03e"
+        },
+        {
+          "path": "assets/town/home-v2-power-night.webp",
+          "size": [
+            781,
+            1006
+          ],
+          "bytes": 297424,
+          "sha256": "4aab258bc8f1a7359176ae10879c467ea139abbb4776493be184bd67c833a4dd"
+        }
+      ],
+      "prompt": "Create one new full-bleed 9:16 portrait VN CG in exactly the reference painted Korean game style. Emotional reveal from INSIDE hillside village at blue night looking out past a warmly glowing little wooden eatery on left edge, cherry blossoms top left, earth lane and wooden stockade overlooking the dark valley. Central visual focus a perfectly legible distant Ferris wheel across the valley slightly right of center, center 39 percent down frame, width 39% of picture, rising clearly against layered blue mountain silhouettes. Electricity just returning: brilliant warm golden bulbs along only HALF the circular rim, other half dark but visible with gondolas. Delicate starlight. Depth, restrained wistful beauty. Lower quarter natural continuation of moonlit dirt lane. No humans, no words, no UI, no paved streets or fortress.",
+      "png": {
+        "path": "art-concepts/review-773/wheel.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2713134,
+        "sha256": "c3c714872052974484fc10db324e9ce922e18c3bf8412ebb1b21e847b25de0e0"
+      },
+      "webp": {
+        "path": "art-concepts/review-773/wheel.webp",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 453392,
+        "sha256": "cd057a8dd5e3abcd9f4ad36e539004f509b57a9944f0c12ea2ea8f85f41efa84"
+      },
+      "review": {
+        "adoption": "APPROVED",
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773",
+        "approvedOn": "2026-12-30",
+        "scope": "사용자 승인: 두 CG 채택 및 서사 연결. 마을/광장·다른 원화 후보 제외."
+      },
+      "productPath": "assets/town/story-c01-p05-wheel-power.webp"
+    },
+    {
+      "id": "breaker",
+      "target": "c02p04_evidence 3-7",
+      "refs": [
+        {
+          "path": "art-concepts/br-character/newt/newt-fullbody-v08-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 1142517,
+          "sha256": "6ec489fde82e144fc40c0b359ebd601f5ff525abb5725f1bc50d1f40639edb72"
+        },
+        {
+          "path": "assets/town/story-p05-control.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 347862,
+          "sha256": "f5a7078837c02cdae68d597dc44ef34baaef26e58dd3e2972b0ecce2bf4e0382"
+        }
+      ],
+      "prompt": "Edit the industrial switch mechanism ONLY. A sliding breaker, with a single perfectly HORIZONTAL straight bar exactly parallel to the bottom edge of the image, like a horizontal minus sign. ZERO slope in screen space. Remove the diagonal lever and remove the round pivot completely. EXTEND the vertical wall slot down and move the wall attachment DOWN to exactly the same height as her gripping hand at 68% of image height. At the very bottom of this long vertical guide rail is a square sliding carriage. From this carriage a rigid red cylindrical handle extends perfectly horizontally LEFT through her gloved fist. The left tip at x=37%, center of her grip x=45%, right attachment x=88% are all EXACTLY at y=68%. She just slid this perfectly level bar vertically down the slot. No diagonal components, no rotating parts, no arrows. Keep the 9:16 illustration, character, hand position, costume, face and expression, background and light exactly the same.",
+      "png": {
+        "path": "art-concepts/review-773/breaker.png",
+        "size": [
+          941,
+          1671
+        ],
+        "bytes": 2461392,
+        "sha256": "23445db144165719ad28352b7e5bffd3e9b38da6e2964e193c700f6da171c735"
+      },
+      "webp": {
+        "path": "art-concepts/review-773/breaker.webp",
+        "size": [
+          900,
+          1600
+        ],
+        "bytes": 398552,
+        "sha256": "d80738ff49e744230199547f0ee51190eb0c3065e848618f842453413ea3ef46"
+      },
+      "source": {
+        "path": "art-concepts/review-773/breaker.png",
+        "size": [
+          941,
+          1671
+        ],
+        "bytes": 2505229,
+        "sha256": "553993cfa578af8078f16f3a7b3bbacc6a14d4d045a0ecf9111326a07ff1d876",
+        "commit": "4dd41e8f8a3b831639ff9dcbd119d6b041bccea1"
+      },
+      "review": {
+        "adoption": "APPROVED",
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773",
+        "approvedOn": "2026-12-30",
+        "scope": "사용자 승인: 두 CG 채택 및 서사 연결. 마을/광장·다른 원화 후보 제외."
+      },
+      "productPath": "assets/town/story-c02-p04-breaker-shutdown.webp"
+    }
+  ]
+}

@@ -726,7 +726,9 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.art-concepts.br-character.eutteum.eutteum-vn-upper-happy-v01": "./art-concepts/br-character/eutteum/eutteum-vn-upper-happy-v01.webp",
   "product.art-concepts.br-character.eutteum.eutteum-vn-upper-sad-v01": "./art-concepts/br-character/eutteum/eutteum-vn-upper-sad-v01.webp",
   "product.art-concepts.br-character.eutteum.eutteum-vn-upper-serious-v01": "./art-concepts/br-character/eutteum/eutteum-vn-upper-serious-v01.webp",
-  "product.art-concepts.br-character.eutteum.eutteum-vn-upper-signature-v01": "./art-concepts/br-character/eutteum/eutteum-vn-upper-signature-v01.webp"
+  "product.art-concepts.br-character.eutteum.eutteum-vn-upper-signature-v01": "./art-concepts/br-character/eutteum/eutteum-vn-upper-signature-v01.webp",
+  "product.assets.town.story-c01-p05-wheel-power": "./assets/town/story-c01-p05-wheel-power.webp",
+  "product.assets.town.story-c02-p04-breaker-shutdown": "./assets/town/story-c02-p04-breaker-shutdown.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {
