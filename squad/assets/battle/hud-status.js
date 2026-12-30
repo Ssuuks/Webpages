@@ -98,8 +98,8 @@ export function mountBattleRewardNotice(root, seconds = 2.8) {
 }
 
 // Actual current auto recovery capacity (periodic regeneration + auto heal pulses).
-// The one-decimal display rounds down, and does not predict total recovery over a future duration.
-const rateText=n=>RATE.format(Math.floor(Math.max(0,n)*10+1e-9)/10)+'명/초';
+// Round down; a positive rate below display precision still means recovery is active.
+const rateText=n=>{const tenths=Math.floor(Math.max(0,n)*10+1e-9);return n>0&&tenths===0?'<0.1명/초':RATE.format(tenths/10)+'명/초';};
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function growthStatusModel(s){
   const g=live(s)&&s.growth;

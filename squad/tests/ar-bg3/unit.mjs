@@ -495,12 +495,34 @@ test('HUD distinguishes real medic healing from periodic hero regeneration',asyn
  assert.ok(b.state().squad.ledger.healed>0,'medic actually restores lost troops');
 });
 
+test('Bori support heals four real combat losses without a medic and HUD never claims zero',async()=>{
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {createBattle}=await import('../../assets/battle/runtime.js');
+  const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
+  const content=await createProductBattleContent();
+  for(const support of [0,2,4,10]){
+    const b=createBattle({content,config:{runId:'bori-small-pool',seed:25,squad:'bsquad:main',mode:{win:'none'},
+      initial:{troops:298,cap:500},stage:{rows:[],foes:[{def:'bfoe:grunt',x:0,z:.55,hp:100}],props:[],speed:0,window:{ahead:120,back:6}},
+      loadout:{specials:[],facilities:[],kitMode:'attack',specialCap:4,referenceTroops:298,
+        hero:'bhero:penguin',supports:support?['bsupport:bori']:[],kitLevels:{'bhero:penguin':5,...(support?{'bsupport:bori':support}:{})}}}});
+    for(let i=0;i<2;i++)b.step({});
+    const p=b.view(),expected=({0:0,2:.06,4:.084,10:.156})[support];
+    assert.equal(p.n,294);assert.equal(p.squad.pool,4);
+    assert.ok(Math.abs(p.squad.autoRecoveryRate-expected)<1e-9);
+    assert.deepEqual(recoveryHudModel({phase:p.phase,squad:{...p.squad,sp:[]}}),
+      {pool:'4명',rate:support===0?null:support===10?'0.1명/초':'<0.1명/초'});
+    let first=null;while(b.view().t<21){b.step({});if(first===null&&b.view().ledger.healed>0)first=b.view().t;}
+    if(!support)assert.equal(first,null);
+    else assert.ok(Math.abs(first-1/expected)<.05);
+  }
+});
 test('recovery line sits under the troop number: count and positive one-decimal rate, hidden when nobody can return',async()=>{
   const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
   const at=(pool,recoveryRate,phase='run',sp=[],autoRecoveryRate)=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp,autoRecoveryRate}});
   assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'0.8명/초'});
   assert.deepEqual(at(3,0),{pool:'3명',rate:null});
-  assert.equal(at(3,.02).rate,'0.0명/초','a trickle is never rounded up');
+  assert.equal(at(3,.02).rate,'<0.1명/초','positive sub-decimal recovery is never displayed as zero or rounded up');
+  assert.equal(at(4,.06).rate,'<0.1명/초');
   assert.equal(at(3,.1).rate,'0.1명/초');
   assert.equal(at(3,.19).rate,'0.1명/초','never overstated');
   assert.equal(at(3,0,'run',[{k:'medic',lv:1}],2.8).rate,'2.8명/초');
