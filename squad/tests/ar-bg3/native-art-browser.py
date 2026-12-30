@@ -124,15 +124,15 @@ with sync_playwright() as pw:
             page.locator('#cv').screenshot(path=str(out/f'{width}px-product-support-cat.png'))
         ctx.close()
         print(width,'gallery 44 + default-rendered native cannon/cart/mole/bomb PASS',flush=True)
-    # Three shipped C02 stage captures, not stand-in drawings. Wait until
+    # Shipped C02 stage captures, not stand-in drawings (original pilot plus newly enabled mid and region boss). Wait until
     # a visibly announced outer safe lane has the boss in the opposite lane,
     # then freeze the actual product renderer on that beat.
-    for L,stage,troops in [(15,"C02-P01:15",150),(70,"C02-P05:15",52),(90,"C02-P06:20",52)]:
+    for L,stage,troops in [(15,"C02-P01:15",150),(16,"C02-P02:1",150),(25,"C02-P02:10",150),(70,"C02-P05:15",52),(90,"C02-P06:20",52)]:
         ctx,page=new_context(browser,390,844)
         launch_lab(page,f"c02Stage={stage}&troops={troops}&fire=10&weapon=shotgun&hero=mungchi&heroLevel=5&auto=1&speed=4")
         page.locator('#pause').click()
         page.wait_for_function("""()=>{const v=window.__bg3Lab?.(), b=v?.view?.boss,c=b?.duel?.counter;
-          if(c?.kind==='barrage' && c.row===1 && c.progress>=.75 && Math.abs(c.x)>3 && Math.abs(b.x-c.x)>5.2){
+          if(c?.kind==='barrage' && c.progress>=.75 && Math.abs(c.x)>3 && Math.abs(b.x-c.x)>5.2){
             document.getElementById('pause').click();return true;
           }return false;
         }""",timeout=90000)

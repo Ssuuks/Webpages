@@ -8,7 +8,7 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {actUpdate,awayFromGap,awayGapPilot,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {actUpdate,awayFromGap,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
@@ -595,11 +595,14 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
 });
 
 test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
-  for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]]){
+  const cases=[[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]];
+  // Every C02 stage maps to one of these 13 rhythm bosses or the L70 moving wall.
+  assert.deepEqual(new Set(Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1).bossId)),new Set([...cases.map(([L])=>L),70].map(L=>prepareC02CampaignLevel(L).bossId)));
+  for(const [L,count] of cases){
     for(const dodge of [true,false]){
       // A deliberately missed full march is lethal for normal formations. L1, L16 and L56 fight their own round first and wear them down.
       const s=rematch(L,{troops:!dodge&&[1,16,56,71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
-      let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between;
+      let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between,prev,awayTicks=0,atTargetTicks=0;
       for(let i=0;i<1700&&!s.result();i++){
         const v=s.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage';
         let tx=c?.kind==='ice'?(c.side===0?-4:4):c?.kind==='spores'?-b.x:b?.x??0;
@@ -608,6 +611,14 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
           assert.deepEqual(lines.map(t=>t.ox),LANES.filter(x=>x!==c.x));
           assert.ok(lines.every(t=>t.shape==='line'&&t.at===lines[0].at));
           assert.equal(c.row,beats+1);
+          if(prev?.row===c.row&&prev.gap===c.x){
+            const expected=awayFromGap(prev.x,c.x,5/60);
+            const dx=b.x-prev.x;
+            assert.ok(Math.abs(dx)<=5/60+1e-8,'no teleport L'+L);
+            if(Math.abs(dx)>1e-8){assert.equal(Math.sign(dx),Math.sign(expected-prev.x),'move away L'+L);awayTicks++;}
+            if(Math.abs(expected-prev.x)<1e-8)atTargetTicks++;
+          }
+          prev={row:c.row,gap:c.x,x:b.x};
           if(!copy){
             interval=lines[0].at-v.t;
             const cp=clone(s.checkpoint());
@@ -637,6 +648,7 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
         }
       }
       assert.equal(beats,count,'L'+L);
+      assert.ok(awayTicks>0||atTargetTicks>60,'actual retreat or already in far lane L'+L);
       assert.equal(loss===0,dodge,'L'+L);
       assert.equal(pause,L===90?48:0);
       if(between)assert.deepEqual(clone(between.checkpoint()),clone(s.checkpoint()));
@@ -733,10 +745,6 @@ test('뽑은 순서는 정해 둔 순서보다 어렵거나 쉽지 않다',()=>{
 
 
 test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이동하고 탈진할 때 실제로 쏠 수 있다',()=>{
-  assert.deepEqual(Array.from({length:90},(_,i)=>i+1).filter(level=>awayGapPilot({kind:'campaign',cycle:2,level})),[15,70,90]);
-  assert.equal(awayGapPilot({kind:'campaign',cycle:1,level:15}),false);
-  assert.equal(awayGapPilot({kind:'raid',cycle:2,level:15}),false);
-  assert.equal(awayGapPilot({kind:'endless',cycle:2,level:15}),false);
   const near=LANES[0],far=LANES[2];
   assert.equal(awayFromGap(0,near,1),1);
   assert.equal(awayFromGap(0,far,1),-1);
