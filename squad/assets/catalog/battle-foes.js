@@ -126,9 +126,9 @@ const RHYTHMS = {
 // C02 fight personalities: vary only the time until an attack, never its warning,
 // damage, hit geometry, or the number of rhythm beats. The named roles are the
 // boss's existing signature attacks, preferred over its common fillers.
-const tempo = (signature, spread, rhythmJitter, weight = 1.6) => ({ c02Tempo: { signature, spread, rhythmJitter, weight } });
+const tempo = (signature, spread, rhythmJitter, weight = 1.6, varyOpening = false) => ({ c02Tempo: { signature, spread, rhythmJitter, weight, ...(varyOpening ? { varyOpening } : {}) } });
 const C02_TEMPO = {
-  'mid-lost-giant': tempo(['charge','slam'], .16, 2.2, 1.6), // close and stomp
+  'mid-lost-giant': tempo(['charge','slam'], .16, 2.2, 1.6, true), // a wandering giant's first approach varies
   'mid-yeti': tempo(['snowball','stamp'], .20, 2.5, 1.8), // roll, then close
   'mid-mycelium': tempo(['split','volley'], .24, 3.2, 2), // decoys and volleys
   'mid-coal': tempo(['coal','stamp'], .22, 2.8, 1.9), // coal / close strike

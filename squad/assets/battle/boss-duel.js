@@ -33,16 +33,18 @@ const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 export const bossTempo = (ctx,d) => ctx.cfg?.mode?.kind==='campaign' && ctx.cfg.mode.cycle===2 ? d.c02Tempo : undefined;
 const tempoDraw = (ctx,role,when) => rand(keyedRng(ctx.cfg.seed,'battle:boss-tempo',ctx.cfg.runId,role,when,Math.round(ctx.st.clock.t/DT)));
 /** Vary the next opportunity, not the telegraph/boss ability cooldown. Close
- * stops and combo internals depend on exact clocks; leave these alone. */
+ * stops and combo internals depend on exact clocks; leave these alone. The
+ * brawler can vary its first attack, otherwise the close-in clash punishes
+ * even an ordinary delayed dodge (C02 L1). */
 export function bossInterval(ctx,d,p,base,when) {
   const profile=bossTempo(ctx,d);
-  if(!profile||!base||p.close||p.kind==='combo')return base;
+  if(!profile||!base||(when==='first'&&!profile.varyOpening)||when==='phase'||p.close||p.kind==='combo')return base;
   const spread=p.quick!==undefined?Math.min(.1,profile.spread):profile.spread;
   return base*(1+(2*tempoDraw(ctx,p.role,when)-1)*spread);
 }
 /** A bounded later opening allows signature acts to play in different orders. */
 export function rhythmDelay(ctx,d,base,when) {
-  const jitter=bossTempo(ctx,d)?.rhythmJitter??0;
+  const jitter=when==='first'?0:bossTempo(ctx,d)?.rhythmJitter??0;
   return base+jitter*(when==='reprise'?.5:1)*(jitter?tempoDraw(ctx,'rhythm',when):0);
 }
 /** 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음). */
