@@ -98,7 +98,7 @@ test('the first cart and finale use their own portrait illustrations and battle 
   }
   const at=id=>scenes.find(s=>s.id===id).frames;
   assert.deepEqual(at('c02p06_cart').slice(0,9).map(f=>f.visual.cg),Array(9).fill('p06-parade-v01'),'the cart stays in view until its last voice');
-  assert.deepEqual(at('parade').filter(f=>f.visual.cg).map(f=>f.visual.cg),['c02-p06-last-parade',...Array(4).fill('p06-parade-v04')]);
+  assert.deepEqual(at('parade').filter(f=>f.visual.cg).map(f=>f.visual.cg),['c02-p06-last-parade',...Array(8).fill('p06-parade-v04')]);
   const {data,w,h}=decodePNG(read('art-concepts/remaster/batches/BT-ART-07/final-boss/parade-final-v04-candidate.png'));
   const {frames,pal}=BOSS_LOOKS[PARADE_BOSS];
   assert.notDeepEqual(frames[0],BOSS_LOOKS[FESTIVAL_CART].frames[0]);

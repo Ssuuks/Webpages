@@ -81,6 +81,9 @@ export const PICK = {
   br_penguin_pair_nabi_02: 'day', br_sprite_pair_bori_01: 'day', br_eutteum_join: 'day', br_click_join: 'day',
   c02p05_guest: 'day', c02p06_bite: 'day', c02p06_late: 'day',
   chief56: 'sad', br_eutteum_progress_c2_03: 'day', br_click_pair_penguin_01: 'day', c02p06_haru: 'sad',
+  /* 지역 중간 단서 장면(2026-12-30) */
+  c02p01_count: 'day', c02p02_roster: 'day', c02p02_snow: 'tense', c02p03_report: 'day', c02p03_mark: 'day', c02p03_tail: 'day',
+  c02p04_line: 'sad', c02p05_mic: 'sad', c02p05_soup: 'sad', c02p06_route: 'sad',
   parade: 'resolve',
   ending2: [['', 'resolve'], ['곰곰이는 문으로 가지 않았다.', 'sad']],
 };

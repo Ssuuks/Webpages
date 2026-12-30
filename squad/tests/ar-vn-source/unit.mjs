@@ -72,7 +72,7 @@ test('approved spoken lines survive parsing and cmd never receives a portrait sl
  assert.deepEqual(frames.filter(f=>f.visual.cg==='prologue-awakening'&&Object.hasOwn(VN_STILLS,f.who)).map(f=>f.who),['mungchi','mungchi']);
  // The night broadcast is a voice, never a person: mid-screen words, nobody standing there (2026-12-28 user decision).
  const heard=[...frames,...C02_PREVIEW_REGIONS.flatMap(r=>r.scenes.flatMap(x=>x.frames))].filter(f=>f.who==='bcast');
- assert.equal(heard.length,13);
+ assert.equal(heard.length,15);
  for(const f of heard)assert.deepEqual([f.type,f.blackout,f.visual.actors??[]],['center_text',false,[]],f.text);
  for(const f of frames)if(!closedDoor.includes(f)&&f.who!=='bcast'&&f.who!=='cmd'&&Object.hasOwn(VN_STILLS,f.who)&&!f.visual.cg)assert.ok(f.visual.actors.some(a=>a.who===f.who),f.who+': '+f.text);
 });
@@ -528,7 +528,8 @@ test('마을 배경은 그 장면 때의 발전 단계를 따른다',()=>{
  assert.deepEqual(used('c1p02_ep0',0,14),['town-camp-soup']);
  assert.deepEqual(used('br_p05_volcano_entry'),['town-lit','town-lane-outage']);   // 전등이 꺼진 다음 줄부터 어둡다
  assert.deepEqual(used('c1p02_town_crater'),['town-training']);   // 과녁이 사라진 장면이라 과녁이 그려진 빈터를 쓰지 않는다
- assert.deepEqual(used('ending2',42,47),['town-memorial','town-square']);
+ const home=defs.find(d=>d.id==='narrative-scene:ending2').data.frames, from=home.findIndex(f=>/추모비를 광장으로/.test(f.text)), to=home.findIndex(f=>/주민 명부에 내 이름/.test(f.text));
+ assert.deepEqual(used('ending2',from,to+1),['town-memorial','town-square']);
 });
 
 test('power return and P06 restore the established lit village backdrop',()=>{

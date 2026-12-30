@@ -28,6 +28,6 @@
 
 - [C02 VN 프리뷰](../../../../testlab/vn-c02.html)는 이 챕터의 장면을 기존 게임 VN 엔진으로 확인하는 검수용이다. 지역 설계와 후보 해금만 표시하고 실제 출격·보상·저장은 호출하지 않는다.
 - C02 전투 배경 버튼은 지역 ID로 현행 전투의 원경·도로·소품을 불러온다. C02 P03 숲·P04 용암·P05 도시가 C01의 같은 P 번호를 상속하지 않는다. 현재 실제 C02도 기존 지역 ID에 연결된다. 미러 전용 원화 후보와 [C02 제품 레벨 배치](../objects/chapters/c02.md)는 구분한다.
-- 이 프리뷰와 별개로 **C02 본편은 90판과 39개 제품 씬이 연결된 상태**다. P06 L90은 [마지막 퍼레이드 차](../encounters/bboss-last-parade.md) 실제 전투이며, 곰곰이와 별개다. [C02 장·P별 실제 데이터](../objects/chapters/c02.md) · [VN 실행](../objects/systems/vn-engine.md).
+- 이 프리뷰와 별개로 **C02 본편은 90판과 모든 C02 제품 씬이 연결된 상태**다. P06 L90은 [마지막 퍼레이드 차](../encounters/bboss-last-parade.md) 실제 전투이며, 곰곰이와 별개다. [C02 장·P별 실제 데이터](../objects/chapters/c02.md) · [VN 실행](../objects/systems/vn-engine.md).
 
 [서사 인물·세계 객체](../objects/narrative-index.md) — 지휘관·촌장·하루·밤 방송·미러월드·사고·침식·기록·현실 기준점에서 정본과 공개 P단위를 바로 찾는다.

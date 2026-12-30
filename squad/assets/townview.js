@@ -49,7 +49,7 @@ export const PAST_TYPES = Object.freeze([{id:'story',label:'본편'},{id:'villag
 const archiveTown = new Set([
   'raid_form','br_p02_chief','c1p03_ep3','c1p03_ep7',
   'br_eutteum_pair_mungchi_01','c02p01_meal','br_click_settle',
-  'c02p03_kong','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
+  'c02p03_report','c02p03_kong','c02p03_tail','c02p04_line','c02p05_mic','br_eutteum_progress_c2_04','br_click_pair_puppy_01',
   'c02p04_half','c02p04_watch','c02p05_guest','br_cat_daily_19',
   'c02p06_bite','c02p06_late','br_click_pair_penguin_01'
 ]);

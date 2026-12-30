@@ -60,7 +60,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 page.goto(base+'?chapter=c02&scene=ending2', wait_until='domcontentloaded')
                 expect(page.locator('#storyVN')).to_contain_text('차가 무너졌다.')
                 for text in ['출구가 열렸습니다', '41', '늦었잖아', '이제 너만 오면 돼', '주민 명부']:
-                    for _ in range(24):
+                    for _ in range(40):
                         if page.locator('#storyVN').get_by_text(text,exact=False).first.is_visible():
                             break
                         page.locator('#storyVN [data-vn="next"]').tap()
