@@ -972,12 +972,16 @@ function runtime(cfg, content, st0, l20, ports) {
         }
         st.clock.epoch++;
         dropDeferred();
-        for (const f of st.foes.active) {
-          ctx.traceFoe?.(cmd.kind === 'enterArena' ? 'arenaClear' : 'segmentClear', f);
-          ctx.drop(f.l2);
+        // Defense is a continuous wave: entering the boss arena must not delete surviving foes.
+        const keepFoes=cmd.kind==='enterArena'&&cfg.mode.kind==='defense';
+        if(!keepFoes){
+          for (const f of st.foes.active) {
+            ctx.traceFoe?.(cmd.kind === 'enterArena' ? 'arenaClear' : 'segmentClear', f);
+            ctx.drop(f.l2);
+          }
+          st.foes.active = [];
         }
         BF.clearSegment(ctx);
-        st.foes.active = [];
         if (st.foes.boss && !st.foes.boss.down && S.l2.body(st.foes.boss.l2)) ctx.drop(st.foes.boss.l2);
         st.foes.boss = null;
         if (stage) {

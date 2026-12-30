@@ -23,7 +23,16 @@ CanvasRenderingContext2D.prototype.drawImage = function(img,...args) {
 
 def launch_lab(page, query):
     page.goto(f"{base}/testlab/index.html?hdArt=1&hold=1&{query}")
-    page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')", timeout=60000)
+    # Normal and C02 launches have distinct ready labels. For C02 require the exact requested stage,
+    # and never treat loading/error, or the wrong paused stage, as a successful launch.
+    from urllib.parse import parse_qs
+    stage = parse_qs(query).get('c02Stage', [None])[0]
+    page.wait_for_function("""stage => {
+      const lab = window.__bg3Lab?.(), status = document.getElementById('status')?.textContent;
+      return !!lab?.paused && (stage
+        ? lab.stageId === stage && status?.startsWith('C02 전투 초안 · ' + stage + ' (')
+        : !lab.stageId && status?.startsWith('실행:'));
+    }""", arg=stage, timeout=60000)
 
 def new_context(browser, width, height, reduced="no-preference"):
     ctx = browser.new_context(viewport={"width":width,"height":height},

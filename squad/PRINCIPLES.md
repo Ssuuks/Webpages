@@ -46,7 +46,7 @@
 | B8 | 산탄총은 짧고 넓은 범위형이다. 길에서는 유리하고 보스에게는 불리하다 | 검사: [ar-gun-choice](tests/ar-gun-choice/unit.mjs) “총의 특성: 산탄총은 무리와 벽” |
 | B9 | 맵 유형은 적고 이름만 들어도 알 수 있게 한다. 유형마다 유불리가 분명하다 | 없음 |
 | B10 | 무한모드는 한 판 6분쯤의 로그라이트다. 어지간하면 1성, 평범하면 2성, 조합이 좋거나 많이 강화했으면 3성 | 없음 |
-| B11 | 방어전은 피할 수 없지만, 지면 피해 감수 혹은 처음 상태에서 재도전을 선택하고 대장을 다시 고를 수 있다. 자동으로 막아도 설계도는 준다 | 검사: [ar-raid-loss](tests/ar-raid-loss/unit.mjs) “지면 고를 때까지 아무것도 잃지 않고” · [ar-m01-m03](tests/ar-m01-m03/unit.mjs) “M03 a night held by the automatic defence gives its blueprint” · [ar-raid-loss](tests/ar-raid-loss/unit.mjs) “방어전 대장은 편성을 건드리지 않고 고르고” · [ar-raid-loss](tests/ar-raid-loss/unit.mjs) “피해 감수는 한 번만 적용되고” |
+| B11 | 방어전은 피할 수 없지만, 지면 피해 감수 혹은 처음 상태에서 재도전을 선택하고 대장을 다시 고를 수 있다. 자동으로 막아도 설계도는 준다. 보스가 등장해도 살아 있는 적은 사라지지 않는다 | 검사: [ar-raid-boss-retain](tests/ar-raid-boss-retain/unit.mjs) · [ar-raid-loss](tests/ar-raid-loss/unit.mjs) “지면 고를 때까지 아무것도 잃지 않고” · [ar-m01-m03](tests/ar-m01-m03/unit.mjs) “M03 a night held by the automatic defence gives its blueprint” · [ar-raid-loss](tests/ar-raid-loss/unit.mjs) “방어전 대장은 편성을 건드리지 않고 고르고” · [ar-raid-loss](tests/ar-raid-loss/unit.mjs) “피해 감수는 한 번만 적용되고” |
 
 ## 전투 화면
 
