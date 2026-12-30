@@ -101,7 +101,7 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES,{heroSheet=false,s
       const onBoss=h.target==='boss'&&!!b, seed=++volley*13, key=kind==='snipeHit'?'snipeHit':'explosion', dur=kind==='snipeHit'?.30:.52;
       if(fx.length>=cap)fx.shift();
       if(onBoss)fx.push({key,boss:true,x:b.x,z:b.z,u:Math.max(-.5,Math.min(.5,(h.x-b.x)/2.3)),v:.42+.2*frac(seed*.755),at:now,size:kind==='shellHit'?.44:kind==='rocketHit'?.38:.40,heavy:true,opt:{seed},duration:dur});
-      else fx.push({key,x:h.x,z:h.z,y:.7,at:now,opt:{seed,scale:key==='explosion'?.62:1,radius:12},duration:dur});
+      else fx.push({key,x:h.x,z:h.z,y:.7+(h.airY??0),at:now,opt:{seed,scale:key==='explosion'?.62:1,radius:12},duration:dur});
       cues.push({t:kind,boss:onBoss,x:onBoss?b.x:h.x,z:onBoss?b.z:h.z});
     }
   }
@@ -148,7 +148,8 @@ export function createVfxBinding(profiles=VFX_OWNER_OVERRIDES,{heroSheet=false,s
       if(o===s.boss){bossHurt=true;continue;}
       const h=hits.find(h=>h.target==='foe'&&h.tgt===o.id);
       if(h&&heavyKind(h))continue;   // 폭발이 따로 그려진다
-      push(o.elite==='shield'?'armorHit':'hit',(h?Math.max(o.x-.35,Math.min(o.x+.35,h.x)):o.x)+(frac(++volley*.618)-.5)*.3,o.z-.3,now,o.elite?.85:.62,.75+.5*frac(volley*.755));
+      const x=o.lpX??o.x,z=o.lpZ??o.z;
+      push(o.elite==='shield'?'armorHit':'hit',(h?Math.max(x-.35,Math.min(x+.35,h.x)):x)+(frac(++volley*.618)-.5)*.3,z-.3,now,o.elite?.85:.62,.75+.5*frac(volley*.755)+(o.lpLift??0));
     }
     if(s.boss){
       const light=bossShots.filter(h=>!heavyKind(h));
