@@ -34,6 +34,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `crackIce` |  |  | The first crack stays open until the wave ends |
 | `createDuel` | 공개 |  | bodies: the size of the bodies this fight's scenes bring, instead of the definition's (an encounter option… |
 | `dealt` |  |  | Damage dealt so far to foes and bosses, from the run's own ledger |
+| `drawOrder` |  |  | The order of this march |
 | `duelView` | 공개 |  | Read-only facts for the screen: what the boss is doing and what the player can do about it |
 | `endSplit` | 공개 |  | The decoys vanish; 'found' = the squad kept its fire on the real one long enough |
 | `exposedNow` | 공개 |  | 보스가 큰 기술 뒤 빈틈을 보이는 중인지 본다 |
@@ -41,7 +42,10 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `gapX` |  |  |  |
 | `holdsStill` | 공개 |  | A warning drawn from the boss's own spot keeps it standing there; a quick throw (a circle on the ground)… |
 | `inBrawl` | 공개 |  | 근접전 보스가 부대와 맞붙은 거리까지 왔는지 본다 |
+| `jumps` |  |  |  |
+| `laneOrders` | 공개 |  | Every order of safe lanes as fair as the authored one: as many beats, a new lane each beat, no more… |
 | `laneStrike` | 공개 |  | 예고선 하나의 판정을 전투 엔진에 넘길 공격 정보로 만든다 |
+| `middles` |  |  |  |
 | `mixOnly` | 공개 |  | Which patterns may start while an act runs: only 'mix' basics, one at a time, with a breather |
 | `nextWallRow` | 공개 |  | R8 uses the same spawn and contact path as a single wall |
 | `noteMix` | 공개 |  | 분신 · 물결 중에 기존 공격을 냈다면 다음 기존 공격까지 간격을 둔다 |
@@ -58,6 +62,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `rhythmStart` | 공개 |  | Parade carts use the same beat clock without a duel style |
 | `rhythmTick` | 공개 |  |  |
 | `rhythmView` | 공개 |  |  |
+| `sameOrder` |  |  |  |
 | `sceneSpawns` | 공개 |  | A summon resolves: returns the spawn payloads |
 | `sized` | 공개 |  | 지금 화력으로 secs초가 걸릴 피해량을 보스 최대 체력의 share 비율 안에서 정한다 |
 | `splitDamage` | 공개 |  | Boss damage while split: true = consumed here (no stagger build-up) |

@@ -113,7 +113,7 @@ const RHYTHMS = {
   'mid-yeti': opened(rhythm('눈사태','patrol',[0,1,2],1.5,11,1.8,4),.4),
   'mid-mycelium': rhythm('균사','forget',[1,0,1],1.4,3,1.8),
   'mid-coal': rhythm('불똥','overwork',[0,2,1],1.6,3,1.8,3.5),
-  'mid-demolition': opened(rhythm('낙석','rewind',[2,0,2],1.6,14,1.8,3.5),.3),
+  'mid-demolition': opened(rhythm('낙석','rewind',[2,0,1],1.6,14,1.8,3.5),.3),
   'mid-conductor': march('행진',[0,1,2,1,0],1.5,.8,2.5,2.5,{ reprise: 5 }),
   desert: rhythm('지진','corner',[0,1,2,0],1.5,4,3.5,2),
   snow: rhythm('빙하','patrol',[0,2,1,0],1.4,3,3.5,2.4),

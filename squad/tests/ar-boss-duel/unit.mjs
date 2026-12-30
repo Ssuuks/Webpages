@@ -8,7 +8,7 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {actUpdate,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {actUpdate,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
@@ -573,7 +573,8 @@ test('와장창은 다섯 박자에 한 칸씩 길을 바꾸고 마지막 벽이
   }
   assert.equal(loss,0);
   assert.deepEqual(beats.map(t=>t-beats[0]),[0,84,168,252,336]);
-  assert.deepEqual(gaps,[gaps[0],0,-gaps[0],0,gaps[0]]);
+  assert.equal(gaps.length,5);
+  assert.ok(gaps.every((x,i)=>!i||Math.abs(Math.abs(x-gaps[i-1])-10/3)<1e-9),'one lane at a time '+gaps);
   assert.equal(restTicks,210);
   assert.ok(restHp>s.view().boss.hp);
   assert.deepEqual(clone(restored.checkpoint()),clone(s.checkpoint()));
@@ -596,8 +597,8 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
 test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
   for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]]){
     for(const dodge of [true,false]){
-      // A deliberately missed full march is lethal for normal formations. L1 and L56 fight their own round first and wear them down.
-      const s=rematch(L,{troops:!dodge&&[1,56,71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
+      // A deliberately missed full march is lethal for normal formations. L1, L16 and L56 fight their own round first and wear them down.
+      const s=rematch(L,{troops:!dodge&&[1,16,56,71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
       let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between;
       for(let i=0;i<1700&&!s.result();i++){
         const v=s.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage';
@@ -668,7 +669,7 @@ test('거인·설인·철거 작업자는 기존 공격을 먼저 하고 연속 
   }
 });
 
-test('지휘자는 두 번째 행진의 방향을 뒤집고 두 위험 칸 경계에서도 한 번만 때린다',()=>{
+test('지휘자는 두 번째 행진을 다른 칸에서 시작하고 두 위험 칸 경계에서도 한 번만 때린다',()=>{
   const s=rematch(76,{troops:5000,hp:900000}),gaps=[];
   let resumed,hits=0;
   for(let i=0;i<2500&&!s.result()&&gaps.length<10;i++){
@@ -684,7 +685,48 @@ test('지휘자는 두 번째 행진의 방향을 뒤집고 두 위험 칸 경�
       resumed=restoreCampaignSession({content,checkpoint:clone(s.checkpoint())});
   }
   assert.equal(hits,1);
-  assert.deepEqual(gaps,[0,1,2,1,0,2,1,0,1,2].map(i=>LANES[i]));
+  assert.equal(gaps.length,10);
+  assert.notEqual(gaps[0],gaps[5]);
+  for(const march of [gaps.slice(0,5),gaps.slice(5)])
+    assert.ok(march.every((x,i)=>!i||Math.abs(Math.abs(x-march[i-1])-10/3)<1e-9),'one lane at a time '+march);
   assert.ok(resumed);
   assert.deepEqual(clone(resumed.checkpoint()),clone(s.checkpoint()));
+});
+
+test('보스의 안전 칸 순서와 분신 자리는 출격마다 달라지고, 같은 출격은 이어서 해도 같다',()=>{
+  const fight=(L,runId)=>{
+    const level=structuredClone(prepareC02CampaignLevel(L));
+    for(const k of EMPTY)level[k]=[];
+    level.arenaZ=8;level.bossHp=900000;
+    const s=createCampaignSession({content,level,runId,biome:level.mapId,bossGap:BOSS_GAP,start:2400,weapon:'rifle'});
+    let lanes='',real='',split=false,copy;
+    for(let i=0;i<1500&&!s.result();i++){
+      const v=s.view(),b=v.boss,c=b?.duel?.counter,n=x=>LANES.indexOf(x);
+      const on=b?.duel?.act==='split';if(on&&!split)real+=n(b.x);split=on;
+      if(c?.kind==='barrage'&&c.row>lanes.length)lanes+=n(c.x);
+      if(i===300)copy=restoreCampaignSession({content,checkpoint:clone(s.checkpoint())});
+      const input={tx:c?.x??0};s.step(input);copy?.step(input);
+    }
+    assert.deepEqual(clone(copy.checkpoint()),clone(s.checkpoint()));
+    return {lanes,real};
+  };
+  for(const L of [1,16,26,41,56,70,75,76,85,90]){
+    const all=Array.from({length:8},(_,i)=>fight(L,'sortie'+i));
+    assert.ok(new Set(all.map(x=>x.lanes)).size>=3,`L${L} ${all.map(x=>x.lanes)}`);
+    assert.deepEqual(fight(L,'sortie0'),all[0]);
+    if(L===26)assert.equal(new Set(all.map(x=>x.real[0])).size,2,all.map(x=>x.real).join());
+  }
+});
+
+test('뽑은 순서는 정해 둔 순서보다 어렵거나 쉽지 않다',()=>{
+  const far=g=>g.filter((x,i)=>i&&Math.abs(x-g[i-1])===2).length,mid=g=>g.filter(x=>x===1).length;
+  for(const [gaps,cover] of [[[1,0,1]],[[2,0,1]],[[0,1,2,1,0],.3],[[0,1,2,0,2,1,0,2],.3]]){
+    const all=laneOrders({gaps,cover});
+    assert.ok(all.some(g=>g.join()===gaps.join()));
+    for(const g of all){
+      assert.equal(g.length,gaps.length);
+      assert.ok(g.every((x,i)=>!i||x!==g[i-1]));
+      assert.ok(far(g)<=Math.max(far(gaps),cover?0:1)&&mid(g)<=mid(gaps)&&mid(g)>=mid(gaps)-1);
+    }
+  }
 });
