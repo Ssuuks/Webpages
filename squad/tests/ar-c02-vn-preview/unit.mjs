@@ -33,7 +33,7 @@ test('unresolved source, duplicate scene, or out-of-order dependency fails close
 });
 test('P03 asks what happened to the staff; P05 proves identity; P06 remembers own choice and closes',()=>{
   // 2026-12-26 사용자 승인: 아무도 모르는 '안전요원 한 사람'을 지문이 먼저 말하지 않는다. 뭉치가 하루를 찾고, 이슬과 쪽지가 아는 만큼만 답한다.
-  assert.match(text('c02p03_memorial'),/마흔하나.*나도 같이 세고 있었다.*하루 이름은 없네.*여긴 놀러 왔던 사람들만 있어.*안전요원도 있었는데.*일하던 사람들은 어떻게 됐을까요.*그 종이가 틀렸네/);
+  assert.match(text('c02p03_memorial'),/마흔하나.*나도 같이 세고 있었다.*하루 이름은 없네.*여긴 놀러 왔던 사람들만 있어.*안전요원도 있었는데.*일하던 사람들은 어떻게 됐을까요.*‘사상자 없음’은 틀렸네/);
   assert.doesNotMatch(text('c02p03_memorial'),/안전요원 한 사람|실종/);
   assert.doesNotMatch(text('c02p03_memorial'),/지휘관님이에요/);
   // 추모비 앞에서는 이름과 ‘사상자 없음’만 맞대 본다. 발전소로 가는 까닭은 떠나는 장면에서 말한다.
@@ -114,7 +114,7 @@ test('chapter two plants each answer in the stages before it, and rescue scenes 
   const at=id=>scenes.indexOf(byId(id));
   // [단서 장면, 단서, 답이 나오는 장면, 답]
   for(const [clue,seen,answer,told] of [
-    ['c02p01_count',/뒤처|다 온 거 보고/,'dawn2_1',/한 분도 안 빠지고요/],
+    ['c02p01_count',/다 온 거 보고/,'dawn2_1',/한 분도 안 빠지고요/],
     ['c02p02_roster',/대장님 글씨.*남으라고 했어.*교대가 온다고/,'dawn2_2',/내가 남으라고 했지.*교대가 바로 올 줄/],
     ['c02p02_snow',/문 앞 눈.*담요 두 장.*순찰 도는 길/,'dawn2_2',/순찰이 남았다/],
     ['c02p03_mark',/나보다 잘하는 사람.*표식 있는 데만/,'c02p03_trace',/언니랑 내가 같이 새긴/],
@@ -133,6 +133,8 @@ test('chapter two plants each answer in the stages before it, and rescue scenes 
   assert.doesNotMatch(text('c02p04_line'),/사상자|제가 쳤/);
   // L25: 알아봄 → 점호에 대답 → 사과 → 임무 교대 → 치료 → 두 사람만 남는 순간
   assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*대장님.*점호. 하나.*둘..*셋!.*다 있군.*미안하다.*교대 왔습니다.*인계한다.*살아 있었다.*보건소.*울어도 돼요/);
+  // 단서 장면은 짧다. 첫 안(12~19컷)은 사용자가 '너무 길어진거같음'이라고 했다.
+  for(const id of ['c02p01_count','c02p02_roster','c02p02_snow','c02p03_report','c02p03_mark','c02p03_tail','c02p04_line','c02p05_mic','c02p05_soup','c02p06_route'])assert.ok(byId(id).frames.length<=11,id);
   // L71은 사진을 본 다음 날의 출발이다.
   assert.match(text('c02p06_slot2'),/내 사진이 놓여.*내가 찾았잖아.*촌장이 뭔가 말하려다 말았다.*셋이 가요/);
 });
@@ -337,7 +339,7 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   assert.match(text('c02p04_evidence'),/화르륵의 불도 꺼졌다\. 다시 켜지지 않았다/);
   assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
   assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
-  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*……언니\?.*언니도 돌아올 수 있지\? 기사님처럼/);
+  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이가 비석 글자 위를 덮고.*……언니\?.*언니도 돌아올 수 있지\? 기사님처럼/);
   // Discovery: nobody knows he is a person before the sand falls, and 모루 recognizes him only from his face.
   assert.doesNotMatch(scenes.slice(0,scenes.indexOf(byId('dawn2_1'))).flatMap(s=>s.frames).map(f=>f.text).join(' '),/기사님|사람이었/);
   assert.match(text('dawn2_1'),/데려가야 해!!.*다 왔다니까! 봐, 한 명도 안 빠졌어!.*그 안에서 사람이 나왔다.*사람이었어\?!.*으응\?\?.*사람들은 괜찮나.*셔틀 기사님\?.*우리 가게로 다 왔어요/);
