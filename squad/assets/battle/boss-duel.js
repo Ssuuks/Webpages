@@ -12,7 +12,7 @@
 // `share` of the boss HP: a weak squad is not walled off, a strong one tears through. Attacks follow the troops that
 // entered the arena (sublinear), so a hit means the same at 30 and at 800 soldiers.
 import { DT } from '../kernel/contracts.js';
-import { rand } from '../kernel/rng.js';
+import { keyedRng, rand } from '../kernel/rng.js';
 import { EDGE, hitHalf, moveTime, radiusWithCap, SQUAD_DEPTH } from './geometry.js';
 import { SQUAD_R_CAP } from './content.js';
 import { aimStrike } from './strike-aim.js';
@@ -28,6 +28,23 @@ export function rematchFor(mode, p) {
 }
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 
+/** C02-only personality. Keyed by the actual sortie and tick, independent from
+ * the existing AI stream that draws safe lanes/decoys. No extra save state. */
+export const bossTempo = (ctx,d) => ctx.cfg?.mode?.kind==='campaign' && ctx.cfg.mode.cycle===2 ? d.c02Tempo : undefined;
+const tempoDraw = (ctx,role,when) => rand(keyedRng(ctx.cfg.seed,'battle:boss-tempo',ctx.cfg.runId,role,when,Math.round(ctx.st.clock.t/DT)));
+/** Vary the next opportunity, not the telegraph/boss ability cooldown. Close
+ * stops and combo internals depend on exact clocks; leave these alone. */
+export function bossInterval(ctx,d,p,base,when) {
+  const profile=bossTempo(ctx,d);
+  if(!profile||!base||p.close||p.kind==='combo')return base;
+  const spread=p.quick!==undefined?Math.min(.1,profile.spread):profile.spread;
+  return base*(1+(2*tempoDraw(ctx,p.role,when)-1)*spread);
+}
+/** A bounded later opening allows signature acts to play in different orders. */
+export function rhythmDelay(ctx,d,base,when) {
+  const jitter=bossTempo(ctx,d)?.rhythmJitter??0;
+  return base+jitter*(when==='reprise'?.5:1)*(jitter?tempoDraw(ctx,'rhythm',when):0);
+}
 /** 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음). */
 export const troopScale = n => Math.min(TROOP_MAX, Math.max(TROOP_MIN, (Math.max(1, n) / TROOP_REF) ** TROOP_EXP));
 /** Damage dealt so far to foes and bosses, from the run's own ledger. */
@@ -79,7 +96,7 @@ export function endSplit(ctx, b, found) {
   const u = b.duel, d = ctx.def(b.def), i = u.split.pat, p = d.patterns[i], fs = ctx.st.foes;
   for (const f of fs.active) if (f.def === p.foe) { ctx.traceFoe?.('contactConsumed', f); if (ctx.l2.body(f.l2)) ctx.drop(f.l2); }
   fs.active = fs.active.filter(f => f.def !== p.foe);
-  b.tele = []; b.rep = null; b.pats[i] = ctx.st.clock.t + (found ? p.rest?.time ?? 0 : 0) + p.every; u.back = u.split.z; u.split = null;
+  b.tele = []; b.rep = null; b.pats[i] = ctx.st.clock.t + (found ? p.rest?.time ?? 0 : 0) + bossInterval(ctx,d,p,p.every,'split-end'); u.back = u.split.z; u.split = null;
   if (found) openRest(ctx, b, p.rest, 'found');
 }
 /** Boss damage while split: true = consumed here (no stagger build-up). */
@@ -130,7 +147,7 @@ export function actUpdate(ctx, b, e, d) {
     if (w.row === r.gaps.length && t + 1e-9 >= w.at + w.row * r.beat &&
         !ctx.st.foes.active.some(f => f.def === p.foe && bodyZ(ctx,f) > sq.z - ctx.def(p.foe).r - SQUAD_DEPTH * SQUAD_R_CAP)) {
       u.wave = null;
-      b.pats[w.pat] = t + r.rest.time + p.every;
+      b.pats[w.pat] = t + r.rest.time + bossInterval(ctx,d,p,p.every,'wall-end');
       openRest(ctx, b, r.rest, 'exhausted');
     }
     return 'hold';
@@ -138,7 +155,7 @@ export function actUpdate(ctx, b, e, d) {
   if (u.wave?.crackSide !== undefined) crackIce(ctx, b, d.patterns[u.wave.pat]);
   if (u.wave && t > u.wave.at + 0.2 && !ahead(ctx)) {
     const i = u.wave.pat, p = d.patterns[i];
-    u.wave = null; b.pats[i] = t + p.rest.time + p.every; openRest(ctx, b, p.rest, 'clear');
+    u.wave = null; b.pats[i] = t + p.rest.time + bossInterval(ctx,d,p,p.every,'wave-end'); openRest(ctx, b, p.rest, 'clear');
     if (style?.trail && t + p.rest.time < u.nextAdv) u.back = sq.z + style.keep; // it followed its bodies: the next ones need the road again
     return 'hold';
   }
@@ -420,8 +437,8 @@ export function recoilPayload(ctx, f, ev) {
 export const laneStrike = (ctx, b, d, x, power = 1) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * power * (b.duel?.k ?? b.rhythm?.scale ?? troopScale(ctx.st.squad.n)), team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
 
 // Parade carts use the same beat clock without a duel style.
-export function rhythmStart(mode, d, t) {
-  return mode?.kind === 'campaign' && mode.cycle === 2 && d.rhythm ? { rhythm: { due: t + d.rhythm.delay } } : {};
+export function rhythmStart(ctx, d, t) {
+  return ctx.cfg.mode?.kind === 'campaign' && ctx.cfg.mode.cycle === 2 && d.rhythm ? { rhythm: { due: t + rhythmDelay(ctx,d,d.rhythm.delay,'first') } } : {};
 }
 export function sweepX(path, move, x) {
   const {edge} = move.sweep;
@@ -449,13 +466,16 @@ export function rhythmTick(ctx, b, e) {
   if (t + 1e-9 < q.due) return false;
   if (q.until !== undefined && t + 1e-9 >= q.until) {
     const {reprise} = ctx.def(b.def).rhythm;
-    if (reprise) b.rhythm = { due: t + reprise, last: q.gaps[0] };
+    if (reprise) b.rhythm = { due: t + rhythmDelay(ctx,ctx.def(b.def),reprise,'reprise'), last: q.gaps[0] };
     else delete b.rhythm;
     return false;
   }
   if (q.at === undefined) {
     if (b.tele.length || b.rep || u?.wave || u?.split || u?.combo || u?.hop || u?.swingAt != null) return false;
     // Drain the previous cast before another throw can claim the next opening.
+    // A volley may have resolved its warning but still be in flight in L2.
+    // Do not advertise a safe lane until the old fixed-area damage has landed.
+    if (ctx.l2.fixedCircleAreas?.(new Set(Object.values(b.slots))).length) return true;
     if (ctx.st.foes.active.some(f => f.origin === 'summon' && bodyZ(ctx,f) > ctx.st.squad.z - 2.5)) return true;
     q.at = t;
     q.row = 0;
@@ -530,7 +550,7 @@ export function verifyDuel(need, d, boss, now, mode) {
   const u = boss.duel, fin = Number.isFinite, at = 'foes.boss.duel', pat = (i, ok) => Number.isInteger(i) && !!d.patterns[i] && ok(d.patterns[i]);
   const q = boss.rhythm, r = d.rhythm;
   if (q !== undefined) {
-    need(q && r && mode?.kind === 'campaign' && mode.cycle === 2 && fin(q.due) && q.due <= now+Math.max(r.delay,r.reprise??0)+1e-9, 'foes.boss.rhythm','beat start');
+    need(q && r && mode?.kind === 'campaign' && mode.cycle === 2 && fin(q.due) && q.due <= now+Math.max(r.delay+(d.c02Tempo?.rhythmJitter??0),(r.reprise??0)+(d.c02Tempo?.rhythmJitter??0)*.5)+1e-9, 'foes.boss.rhythm','beat start');
     if (q.at === undefined) need(Object.keys(q).every(k => k === 'due' || (k === 'last' && r.reprise && LANES[q.last] !== undefined)),'foes.boss.rhythm','waiting');
     else {
       const elapsed = now-q.at, end = beatEnd(r,r.gaps.length-1);

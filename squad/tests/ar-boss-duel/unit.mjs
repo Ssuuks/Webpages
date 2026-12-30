@@ -8,13 +8,14 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {actUpdate,awayFromGap,awayGapPilot,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {actUpdate,awayFromGap,awayGapPilot,bossInterval,bossTempo,rhythmDelay,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
 import {actorRegion} from '../../assets/pix/bg3-native-roster.js';
 import {C1_LEVELS,c1BossDef,isMidBossDef} from '../../assets/c1.js';
 import {arenaBot,runBossStage} from '../../tools/boss-duel-check.mjs';
+import {tempoProbe} from '../../tools/boss-tempo-check.mjs';
 
 const content=await createProductBattleContent(),clone=x=>JSON.parse(JSON.stringify(x));
 const EMPTY=['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones'];
@@ -672,7 +673,9 @@ test('거인·설인·철거 작업자는 기존 공격을 먼저 하고 연속 
 test('지휘자는 두 번째 행진을 다른 칸에서 시작하고 두 위험 칸 경계에서도 한 번만 때린다',()=>{
   const s=rematch(76,{troops:5000,hp:900000}),gaps=[];
   let resumed,hits=0;
-  for(let i=0;i<2500&&!s.result()&&gaps.length<10;i++){
+  // The second march is delayed by the personality clock and any signature act already in progress.
+  // Keep both complete marches and all hit/restore assertions; allow a 50 s observation window.
+  for(let i=0;i<3000&&!s.result()&&gaps.length<10;i++){
     const v=s.view(),c=v.boss?.duel.counter;
     const tx=c?.march?(gaps.length===0?5/3:c.x):v.boss?.x??0;
     s.step({tx});resumed?.step({tx});
@@ -773,5 +776,42 @@ test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이�
     assert.ok(data.length>60&&data.reduce((x,y)=>x+y,0)/data.length>3.4,'separation '+L);
     assert.ok(restDmg>0&&restTicks>0,'earned counterattack '+L);
     assert.deepEqual(clone(copy.checkpoint()),clone(a.checkpoint()),'checkpoint '+L);
+  }
+});
+
+
+test('C02 personality covers every boss and varies the clocks without changing warnings or the C1 path',()=>{
+  const ids=new Set(Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1).bossId));
+  assert.equal(ids.size,14);
+  assert.deepEqual(ids,new Set(content.battle.list('bboss').filter(b=>b.data.c02Tempo).map(b=>b.id)));
+  for(const id of ids){
+    const d=content.battle.require('bboss',id).data,p=d.c02Tempo;
+    const context=(runId,cycle=2)=>({cfg:{mode:{kind:'campaign',cycle},runId,seed:123},st:{clock:{t:12}}});
+    assert.equal(bossTempo(context('same'),d),p);
+    assert.equal(bossTempo(context('same',1),d),undefined);
+    for(const a of d.patterns){
+      const base=a.first??a.every,values=Array.from({length:20},(_,i)=>bossInterval(context('sortie'+i),d,a,base,'first'));
+      assert.ok(values.every(v=>v>=base*(1-p.spread)-1e-9&&v<=base*(1+p.spread)+1e-9));
+      assert.equal(bossInterval(context('same',1),d,a,base,'first'),base);
+      assert.equal(bossInterval(context('same'),d,a,base,'first'),bossInterval(context('same'),d,a,base,'first'));
+      if(base&&!a.close&&a.kind!=='combo')assert.ok(new Set(values).size>1,id+' '+a.role);
+    }
+    if(d.rhythm){
+      const values=Array.from({length:20},(_,i)=>rhythmDelay(context('sortie'+i),d,d.rhythm.delay,'first'));
+      assert.ok(values.every(v=>v>=d.rhythm.delay&&v<=d.rhythm.delay+p.rhythmJitter+1e-9));
+      assert.ok(new Set(values).size>1,id);
+      assert.equal(rhythmDelay(context('same',1),d,d.rhythm.delay,'first'),d.rhythm.delay);
+    }
+  }
+});
+
+test('three product boss personalities actually use different signature attacks and vary their pattern order per sortie',()=>{
+  for(const [L,signature] of [[1,'charge'],[26,'split'],[41,'coal']]){
+    const runs=Array.from({length:3},(_,i)=>tempoProbe(content,L,'tempo-'+i,{restore:i===0}));
+    assert.ok(runs.every(r=>r.exact&&r.beats>0&&r.rest>0),JSON.stringify(runs));
+    assert.ok(runs.some(r=>r.roles[signature]>0),L+' '+signature);
+    assert.ok(new Set(runs.map(r=>r.timeline.map(e=>e[0]).join('|'))).size>1,L+' repeats the same sequence');
+    assert.ok(new Set(runs.map(r=>r.timeline.find(e=>e[0]==='3칸')?.[1])).size>1,L+' fixed rhythm clock');
+    assert.deepEqual(tempoProbe(content,L,'tempo-0',{restore:true}),runs[0]);
   }
 });
