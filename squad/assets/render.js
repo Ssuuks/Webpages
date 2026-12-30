@@ -4402,7 +4402,7 @@ export function createRenderer(cvs, opt = {}) {
     const moving = f.kind !== 'spit' && f.awake && f.lp !== 1 && f.lp !== 2;   // 도약 좀비(46.6)는 웅크리기·뛰기 동안 걸음을 앞질러 그리지 않는다
     const approachingSpit = !!s.raid?.front && f.kind === 'spit' && f.spd > 0;
     const z = moving || approachingSpit ? f.z + f.spd * lag : f.z;
-    const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / 0.35, 0, 1)) * 1.5 : 0;   // 뛰는 동안 포물선
+    const hop = f.lp === 2 ? Math.sin(Math.PI * clamp((s.t - f.lpT) / (f.lpDuration ?? .35), 0, 1)) * 2 : 0;   // 뛰는 동안 포물선
     if (hop > 0 && project(view, f.x, 0, z)) { ctx.fillStyle = bio.shadow; ellipse(P.x, P.y, Math.max(2, f.r * P.s), Math.max(1, f.r * 0.36 * P.s)); }
     const jolt = bg3Fx && !reduce ? heroVfx.joltOf(f.id, time) : null;   // 영웅 주먹에 맞은 몸이 밀렸다 돌아온다(그림만)
     if (!project(view, f.x + (jolt?.x ?? 0), hop, z - (jolt?.y ?? 0))) return;
@@ -4438,7 +4438,7 @@ export function createRenderer(cvs, opt = {}) {
     } else fr = !reduce&&(s.phase==='run'||s.phase==='arena') ? FR.foe.walk[((s.t * 4 + f.seed)|0)&3] : FR.foe.idle[0];
     const pxs = P.x, pys = P.y, ps = P.s;
     ctx.fillStyle = bio.shadow;
-    ellipse(pxs, pys, Math.max(2, f.r * 1.1 * ps), Math.max(1, f.r * 0.4 * ps));
+    if (!hop) ellipse(pxs, pys, Math.max(2, f.r * 1.1 * ps), Math.max(1, f.r * 0.4 * ps));
     if (a < 1) ctx.globalAlpha = a;
     // 질주 좀비 속도선
     if (f.kind === 'runner' && moving && st === 0) {

@@ -149,13 +149,16 @@ function walkRate(ctx, e, d, dist, mates) {
 
 /** Road (m) before a gate that stays free of warnings, for picking a cell. */
 const GATE_ROOM = 8;
+// Keep the committed landing time. The last part of the tell is a real, visible flight.
+export const leapAirTime = warn => Math.min(.35, warn * .5);
+const leapAirStart = (m, warn) => m.at - leapAirTime(warn);
 /** At a barricade (m): how far off its line the first rank stands, how deep the crowd behind it queues, and the room of one body in it. */
 const WALL_GAP = 0.3, WALL_QUEUE = 7, WALL_RANK = 0.9;
 /** R4 movement intent. walk: -z at the L2 effective move speed (stunned/rooted read 0), holding at stopAt.
  *  Optional bounded lateral pursuit is data-driven, only while ordinarily walking ahead of the squad.
  *  charge: at `trigger` distance the direction is fixed (telegraph) for `warn`, then a dash of `length` along it.
- *  leap: the landing point (forward travel only, no lateral tracking) is fixed at the telegraph start; after `warn` the foe lands there (place)
- *  and fires its self ability; a foe that cannot move when the warn ends loses the leap.
+ *  leap: the landing point is fixed at the telegraph start; crouch, then fly continuously to it within the existing warn time.
+ *  Fire the self ability on landing only; a foe restricted in flight loses the leap.
  *  burrow: S8 'building' while underground (still hittable), the original class back on emerge (+ optional ability).
  *  evade: every `every` s a sidestep of dx to a side drawn from the ai stream. windAt(z): lateral push (BF data). */
 export function moveFoes(ctx, windAt = () => 0, pursuit = true, forwardSpeed = 0, walls = [], tear = () => {}) {
@@ -188,11 +191,19 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true, forwardSpeed = 0
           if (m.left <= 1e-9) f.mv = null;
         }
       } else if (m.k === 'leap') {
-        if (t + 1e-9 < m.at) continue;
+        const airStart = leapAirStart(m, mv.warn);
+        if (t + 1e-9 < airStart) continue;
+        if (!canMove) { f.mv = null; out.push({ kind: 'foeAct', act: 'leap', ok: false, reason: 'restricted' }); continue; }
+        if (t + 1e-9 < m.at) {
+          // Remaining-time interpolation is continuous and needs no new checkpoint fields.
+          const prev = Math.max(t - DT, airStart);
+          const step = Math.max(0, Math.min(1, (t - prev) / (m.at - prev)));
+          ctx.l2.move(f.l2, clampX(x + (m.x - x) * step), z + (m.z - z) * step);
+          continue;
+        }
         f.mv = null;
-        if (!canMove) { out.push({ kind: 'foeAct', act: 'leap', ok: false, reason: 'restricted' }); continue; }
-        ctx.l2.place(f.l2, clampX(m.x), m.z);
-        if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'leap', ok: r.ok, reason: r.reason }); }
+        ctx.l2.move(f.l2, clampX(m.x), m.z);
+        if (mv.ability) { const r = ctx.l2.activate(f.l2, mv.ability); out.push({ kind: 'foeAct', act: 'leap', ok: r.ok, reason: r.reason, landing: true, x: clampX(m.x), z: m.z }); }
         continue;
       } else if (m.k === 'burrow') {
         if (t + 1e-9 >= m.at) {
@@ -257,7 +268,7 @@ export function moveFoes(ctx, windAt = () => 0, pursuit = true, forwardSpeed = 0
 export function detectContacts(ctx, R) {
   const sq = ctx.st.squad, hx = hitHalf(R), hz = SQUAD_DEPTH * R, out = [];
   for (const f of ctx.st.foes.active) {
-    if (f.bit || f.mv?.k==='burrow') continue;
+    if (f.bit || f.mv?.k==='burrow' || (f.mv?.k==='leap' && ctx.st.clock.t + 1e-9 >= leapAirStart(f.mv, ctx.def(f.def).move.warn))) continue;
     const e = ctx.l2.body(f.l2);
     if (!e || !e.alive) continue;
     if (touches(e.x - sq.x, e.z - sq.z, hx, hz, e.r, e.r)) {

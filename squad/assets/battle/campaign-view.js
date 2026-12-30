@@ -160,7 +160,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   const hitOf=new Map(screen.duelBodies);
   screen.bossClones=scene.filter(o=>tail(o.def)===DECOY).map(o=>({id:o.id,x:o.x,z:o.z,hp:o.hp,max:o.maxHp,hitT:hitOf.get(o.id).hitT}));
   screen.foes=p.foes.filter(o=>!hitOf.has(o.id)).map(o=>{const id=lookOf(o.def),was=oldFoes.get(o.id),hurt=liveStep&&was&&o.hp<was.hp;if(hurt)foeHits++;return {id:o.id,kind:normal.has(id)?id:'grunt',
-    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
+    ...(normal.has(id)?{}:DUEL_LOOK[id]??{elite:id}),...(id==='mole'?{up:!o.burrowed}:{}),...(o.march?{march:o.march}:{}),...(o.leap?{lp:p.t>=o.leap.at-o.leap.duration-1e-9?2:1,lpT:o.leap.at-o.leap.duration,lpDuration:o.leap.duration}:{}),x:o.x,z:o.z,alive:true,awake:false,hp:o.hp,max:o.maxHp,r:o.r??0.5,spd:o.speed,hitT:hurt?p.t:(liveStep?was?.hitT:undefined)??-9,seed:o.id};});
   // 조명탄·등불로 느려진 적: 제 걸음보다 느린 동안 발밑에 고리가 보인다(방어전)
   if(screen.raid)for(const f of screen.foes){f.top=Math.max(oldFoes.get(f.id)?.top??0,f.spd);f.slowT=f.spd<f.top*.9?p.t+.1:-9;}
   screen.saws=[];screen.props=[];
@@ -321,6 +321,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       } else if(c.kind==='gateFlip'){
         const row=screen.rows[c.row],cell=row?.cells[c.cell];
         if(cell)ev.push({t:'flip',row:row.id,v:c.value,cap:c.cap,x:(cell.x0+cell.x1)/2,x0:cell.x0,x1:cell.x1,z:c.z});
+      } else if(c.kind==='foeAct'&&c.act==='leap'&&c.landing&&c.ok&&liveStep){
+        ev.push({t:'leap',x:c.x,z:c.z});
       } else if(c.kind==='contact'&&c.ok&&liveStep){
         const explosion=explosionCue(c,true);if(explosion)ev.push(explosion);
       } else if(c.kind==='kill'&&c.def?.startsWith('bfoe:')){

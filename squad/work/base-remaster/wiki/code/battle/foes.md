@@ -31,6 +31,8 @@ CD-E04/E05-B BE — enemy spawn window, typed movement intent (walk / charge / l
 | `detectContacts` | 공개 |  | R4: body contact with the squad's legacy rectangle (±hitHalf(R), ±0.55R) vs the foe footprint; one bite each |
 | `drainers` | 공개 |  | Thieves (bfoe.drain): active foes that drain a nearby gate cell this tick (BF applies it: BR R4 after… |
 | `enterArena` | 공개 |  | 보스를 전장에 세우고 패턴 시계와 고유 싸움을 준비한다 |
+| `leapAirStart` |  |  |  |
+| `leapAirTime` | 공개 |  | Keep the committed landing time |
 | `moveFoes` | 공개 |  | R4 movement intent |
 | `moveMul` |  |  | Composed foe.move modifier (multiplies; one reader: BE R4) |
 | `onBossDamage` | 공개 |  | 보스가 받은 피해를 쌓아 비틀거림 · 돌진 저지를 처리한다 |
