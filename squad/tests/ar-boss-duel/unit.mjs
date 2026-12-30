@@ -871,6 +871,80 @@ test('three product boss personalities actually use different signature attacks 
   }
 });
 
+
+test('세 판의 고유 패턴 강화: 설인은 눈덩이 두 개, 균사는 분신 둘, 철거는 같은 빈칸의 벽 두 줄',()=>{
+  const spec=[[16,'bfoe:snowball',2,1],[26,'bfoe:decoy',2,1],[56,'bfoe:wall',4,2]];
+  const make=(L,cycle,hp=900000,troops=2400,runId='strength-0')=>{
+    const l=structuredClone(prepareC02CampaignLevel(L));for(const k of EMPTY)l[k]=[];
+    l.arenaZ=8;l.bossHp=hp;l.cycle=cycle;
+    return createCampaignSession({content,level:l,runId,biome:l.mapId,bossGap:BOSS_GAP,start:troops,weapon:'rifle'});
+  };
+  for(const [L,def,n,old] of spec){
+    for(const cycle of [1,2]){
+      const a=make(L,cycle);let seen=[];
+      for(let i=0;i<900&&!a.result();i++){seen=a.view().foes.filter(f=>f.def===def);if(seen.length)break;a.step({tx:0});}
+      assert.equal(seen.length,cycle===2?n:old,'body count L'+L+' cycle '+cycle);
+      const marked=a.checkpoint().battle.foes.active.filter(f=>f.independentWave);
+      assert.equal(marked.length,cycle===2&&L===16?1:0,'only extra roll is independent');
+      if(marked.length){
+        const primary=seen.find(f=>f.id!==marked[0].id),extra=seen.find(f=>f.id===marked[0].id);
+        assert.equal(primary.x,a.view().squad.x,'original target column');
+        assert.ok(primary.z>extra.z,'the original roll keeps its original distance');
+      }
+      if(cycle===2&&L!==26){
+        const safe=LANES.find(x=>seen.every(f=>Math.abs(f.x-x)>=2.9));
+        assert.ok(safe!==undefined,'a real safe lane remains L'+L);
+        assert.ok(new Set(seen.map(f=>Math.round(f.z*100))).size===2,'two distinct distances');
+        if(L===56)assert.equal(new Set(seen.map(f=>f.x)).size,2,'two rows share the same gap');
+      }
+      const b=restoreCampaignSession({content,checkpoint:clone(a.checkpoint())});
+      for(let i=0;i<120&&!a.result();i++){a.step({tx:0});b.step({tx:0});}
+      assert.deepEqual(clone(a.checkpoint()),clone(b.checkpoint()));
+    }
+  }
+  // A ball and a wall have real contacts, and choosing the remaining lane
+  // leaves both rows behind. No invented damage or fake cue is counted.
+  for(const [L,def] of [spec[0],spec[2]])for(const dodge of [false,true]){
+    const a=make(L,2),seen=new Set();let loss=0,contacts=0,open=0;
+    for(let i=0;i<1800&&!a.result();i++){
+      const v=a.view(),f=v.foes.filter(o=>o.def===def),c=v.boss?.duel?.counter;
+      for(const q of f)seen.add(q.id);
+      let x=0;
+      if(dodge){
+        x=c?.kind==='barrage'?c.x:v.boss?.x??0;
+        if(f.length&&c?.kind!=='barrage'){
+          const lane=LANES.find(x=>f.every(o=>Math.abs(x-o.x)>o.r+1.5));
+          if(lane!==undefined)x=lane;
+        }
+      }
+      a.step({tx:x});
+      for(const q of a.cues()){
+        if(q.kind==='contact'&&q.ok&&q.def===def)contacts++;
+        if(q.kind==='loss'&&q.cause==='foe')loss+=q.amount;
+        if(q.kind==='bossRest')open++;
+      }
+    }
+    assert.ok(seen.size>=2&&open>0,'actual bodies and opening '+L);
+    assert.equal(contacts===0,dodge,'actual target contacts '+L);
+    assert.equal(loss===0,dodge,'actual rolling harm '+L);
+  }
+  // The cloned bodies are a targeting puzzle, not a requirement to take a
+  // contact hit: aim at the real boss to earn the original opening.
+  for(const trueAim of [false,true]){
+    const a=make(26,2,20000,240,'split-strength');let seen=false,found=false,kills=0;
+    for(let i=0;i<600&&!a.result();i++){
+      const v=a.view(),f=v.foes.filter(o=>o.def==='bfoe:decoy'),split=a.checkpoint().battle.foes.boss?.duel?.split;
+      if(split)seen=true;
+      if(seen&&!split)break;
+      a.step({tx:!seen||trueAim?v.boss?.x??0:f[0]?.x??0});
+      if(a.cues().some(c=>c.kind==='bossRest'&&c.why==='found'))found=true;
+      kills+=a.cues().filter(c=>c.kind==='kill'&&c.def==='bfoe:decoy').length;
+    }
+    assert.ok(seen);assert.equal(found,trueAim);
+    if(!trueAim)assert.equal(kills,2);
+  }
+});
+
 test('C02 L1 delayed dodge remains winnable and L85 moving clears after boss lane retreat',()=>{
   for(const L of [1,85]){
     for(const bot of ['person1','careful']){
@@ -879,5 +953,18 @@ test('C02 L1 delayed dodge remains winnable and L85 moving clears after boss lan
     }
     const still=runBossStage(content,L,{chapter:2,bot:'still'});
     assert.equal(still.outcome,'lost',JSON.stringify(still));
+  }
+});
+
+test('C02 signature strengthening keeps the three product stages winnable with movement but not while standing',()=>{
+  for(const [L,stars] of [[16,2],[26,2],[56,3]]){
+    for(const bot of ['careful','person1']){
+      const r=runBossStage(content,L,{chapter:2,bot});
+      assert.equal(r.outcome,'won',JSON.stringify(r));
+      assert.ok(r.stars>=stars,JSON.stringify(r));
+    }
+    const r=runBossStage(content,L,{chapter:2,bot:'still'});
+    assert.ok(r.troops>0,JSON.stringify(r));
+    assert.equal(r.outcome,'lost',JSON.stringify(r));
   }
 });

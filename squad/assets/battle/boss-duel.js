@@ -91,7 +91,9 @@ export function openRest(ctx, b, rest, why) {
   ctx.cue({ kind: 'bossRest', until: u.rest, why });
 }
 const bodyZ = (ctx, f) => ctx.l2.body(f.l2)?.z ?? -Infinity;
-const ahead = ctx => ctx.st.foes.active.some(f => f.origin === 'summon' && bodyZ(ctx, f) > ctx.st.squad.z - 0.5);
+// The extra rematch roll is a separate threat, not another lock on the authored wave or advance.
+// Rhythm safety still checks all summoned bodies.
+const ahead = ctx => ctx.st.foes.active.some(f => f.origin === 'summon' && !f.independentWave && bodyZ(ctx, f) > ctx.st.squad.z - 0.5);
 
 /** The decoys vanish; `found` = the squad kept its fire on the real one long enough. */
 export function endSplit(ctx, b, found) {
@@ -387,22 +389,35 @@ export function sceneSpawns(ctx, b, e, d, x) {
   const p = d.patterns[x.pat], u = b.duel, t = ctx.st.clock.t, hpOf = size => sized(ctx, b, e.maxHp, size) / (ctx.encounterHpScale ?? 1), pick = awayLane(ctx);
   const one = (foe, lane, dz, body) => ({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: LANES[lane], z: e.z - dz, foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label, body });
   const body = (foe, size) => ({ hp: hpOf(u.bodies ?? size), attack: ctx.def(foe).attack * u.k });
-  if (rematchFor(ctx.cfg.mode, p)?.barrage) {
-    u.wave = { pat: x.pat, at: t, row: 0, gaps: drawOrder(ctx, rematchFor(ctx.cfg.mode, p).barrage) };
+  const rematch=rematchFor(ctx.cfg.mode,p);
+  if (rematch?.barrage) {
+    u.wave = { pat: x.pat, at: t, row: 0, gaps: drawOrder(ctx, rematch.barrage) };
     return nextWallRow(ctx, b, e, d);
   }
   if (p.scene === 'wall') {
     u.wave = { pat: x.pat, at: t };
-    return LANES.flatMap((_, i) => (i !== pick ? [one(p.foe, i, 2.5, body(p.foe, p.size))] : p.weak ? [one(p.weak.foe, i, 2.5, body(p.weak.foe, p.weak))] : []));
+    const row=lead=>LANES.flatMap((_, i) => (i !== pick ? [one(p.foe, i, lead, body(p.foe, p.size))] : p.weak ? [one(p.weak.foe, i, lead, body(p.weak.foe, p.weak))] : []));
+    // Two visible rows use the same safe gap. Don't add a row when the boss
+    // is already too close to give a full moment to move.
+    const lead=rematch?.secondLead;
+    return lead&&e.z-2.5-lead>=ctx.st.squad.z+9.5?[...row(2.5+lead),...row(2.5)]:row(2.5);
   }
   if (p.scene === 'split') {
     ctx.l2.move(b.l2, LANES[pick], e.z);
     u.split = { pat: x.pat, until: t + p.life, ...(rematchFor(ctx.cfg.mode, p)?.swapAt ? { swapped: false, spores: 0 } : {}), acc: 0, find: sized(ctx, b, e.maxHp, p.find), z: e.z };
-    return [0, 1, 2].filter(i => i !== pick).slice(0, p.count ?? 2).map(i => one(p.foe, i, 0, body(p.foe, p.size)));
+    return [0, 1, 2].filter(i => i !== pick).slice(0, rematch?.copies ?? p.count ?? 2).map(i => one(p.foe, i, 0, body(p.foe, p.size)));
   }
   if (p.scene === 'roll') {
     u.wave = { pat: x.pat, at: t };
-    return [{ ...one(p.foe, 1, 2, body(p.foe, p.size)), x: clampX(ctx.st.squad.x) }];
+    const first=clampX(ctx.st.squad.x), lead=rematch?.secondLead;
+    const ball=(lane,dz)=>({...one(p.foe,1,dz,body(p.foe,p.size)),x:lane});
+    if (!lead||e.z-2-lead<ctx.st.squad.z+9.5) return [ball(first,2)];
+    // Keep a real squad-width escape. If the selected lane would cover all
+    // three centres, use another lane (or the original column).
+    const valid=LANES.filter(lane=>Math.abs(lane-first)>=LANE_CLEAR&&LANES.some(safe=>Math.abs(safe-first)>=LANE_CLEAR&&Math.abs(safe-lane)>=LANE_CLEAR));
+    const second=valid.includes(LANES[pick])?LANES[pick]:valid[0]??first;
+    const extra=ball(second,2+lead);
+    return [ball(first,2),{...extra,body:{...extra.body,independentWave:true}}];
   }
   const twin = rematchFor(ctx.cfg.mode, p)?.twin;
   const drum = (lane, lead, size = p.size) => one(p.foe, lane, lead, { ...body(p.foe, size), ...(p.recoil ? {

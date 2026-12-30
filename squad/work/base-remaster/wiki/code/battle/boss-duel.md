@@ -14,7 +14,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `advanceDue` | 공개 |  | A boss whose advance is due lets the warnings on the road run out first; a king shows its due combo before… |
 | `advanceOnly` | 공개 |  | Which patterns may start now: 'none' while it walks in (or is about to), 'close' / 'mix' once there, null =… |
 | `advanceTick` | 공개 |  | Start, arrival and end of an advance; called while no act, warning or repeat is running |
-| `ahead` |  |  |  |
+| `ahead` |  |  | The extra rematch roll is a separate threat, not another lock on the authored wave or advance |
 | `awayFromGap` | 공개 |  | The announced safe lane is never the boss's target during a dodge sequence |
 | `awayLane` |  |  |  |
 | `beatEnd` |  |  |  |
