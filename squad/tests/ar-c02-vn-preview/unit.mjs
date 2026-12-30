@@ -121,7 +121,7 @@ test('chapter two plants each answer in the stages before it, and rescue scenes 
     ['c02p03_tail',/지금까진 그랬어.*하나씩은 남아 있었어/,'ending2',/덮어 주는 것만 남아.*기다리던 마음만 남아/],
     ['c02p04_line',/한 줄이요/,'c02p04_evidence',/‘사상자 없음.’ 이 문장, 제가 쳤어요/],
     ['c02p05_mic',/그다음 말이 안 나와/,'ending2',/이제 집으로 돌아가십시오/],
-    ['c02p05_soup',/사진만 내미셨어요/,'deulkkak',/사진 들고 오신 분들/],
+    ['c02p05_soup',/사진만 내미셨어요/,'deulkkak',/사진 들고 가족 찾으러 오신 분들/],
     ['c02p06_route',/공연하는 거야, 혼자서/,'ending2',/둘만의 마지막 퍼레이드/],
   ]){
     assert.match(text(clue),seen,clue);assert.match(text(answer),told,answer);
@@ -133,6 +133,10 @@ test('chapter two plants each answer in the stages before it, and rescue scenes 
   assert.doesNotMatch(text('c02p04_line'),/사상자|제가 쳤/);
   // L25: 알아봄 → 점호에 대답 → 사과 → 임무 교대 → 치료 → 두 사람만 남는 순간
   assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*대장님.*점호. 하나.*둘..*셋!.*다 있군.*미안하다.*교대 왔습니다.*인계한다.*살아 있었다.*보건소.*울어도 돼요/);
+  // 끊긴 마지막 안내는 사고 정본의 말 그대로다. 나가라는 안내는 엔딩에서 처음 온전히 한다.
+  const cutOff='아직 나가지 못한 손님이 계십니다… 돌아오—';
+  assert.ok(readFileSync(new URL('../../work/base-remaster/world-rules/accident.md',import.meta.url),'utf8').includes(cutOff));
+  assert.ok(byId('c02p05_depart').frames.some(f=>f.who==='click'&&f.text.includes(cutOff)));
   // 빙수 그림은 알아봄 · 점호 · 인계의 세 대목에만 뜨고, 대목 안에서는 끊기지 않는다(2026-12-30 독립 검증 의견).
   const relief=byId('dawn2_2').frames,on=f=>f?.visual.cg==='c02-p02-captain-relief';
   assert.deepEqual(relief.filter((f,i)=>on(f)&&!on(relief[i-1])).map(f=>f.text),['얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.','눈은 떴는데 아무도 보고 있지 않았다.','대장님, 교대 왔습니다.']);
