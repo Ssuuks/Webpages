@@ -85,7 +85,9 @@ test('cached sky matches a fresh draw after shake, camera, scale and palette cha
   fitView(view,160*k,284*k,ROAD,0,lensOpt(160,284));
   for(const [b,x,shake] of [[biome,0,0],[biome,0,3],[biome,0,-3],[biome,2,0],[night,2,0]]){
    view.camX=x;view.shakeY=shake;
-   assert.deepEqual(draw(ground,b,k),draw(createGround(),b,k));
+   // 배열째 비교하면 실패했을 때 차이 글을 만드느라 메모리가 바닥난다. 처음 다른 픽셀 자리만 본다.
+   const cached=draw(ground,b,k),fresh=draw(createGround(),b,k);
+   assert.equal(cached.findIndex((c,i)=>c!==fresh[i]),-1,JSON.stringify({k,x,shake,night:b===night}));
   }
  }
 });
