@@ -5,7 +5,7 @@ import {createCampaignSession,restoreCampaignSession} from '../assets/battle/cam
 import {prepareC02CampaignLevel} from '../assets/mode/c02-campaign.js';
 import {BOSS_GAP} from '../assets/core.js';
 const content=await createProductBattleContent();
-for(const L of (process.argv[2]??'1,15,26,55,70,76,85,90').split(',').map(Number))for(const dodge of [true,false]) {
+for(const L of (process.argv[2]??'15,70,90').split(',').map(Number))for(const dodge of [true,false]) {
  const level=structuredClone(prepareC02CampaignLevel(L));for(const k of ['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones'])level[k]=[];
  level.arenaZ=8;level.bossHp=900000;const s=createCampaignSession({content,level,runId:'boss-safe-'+L,biome:level.mapId,bossGap:BOSS_GAP,start:2400,weapon:'shotgun'});let prev,beats=0,dmg=0,loss=0,wallLoss=0,distance=0,gapTime=0,hitDist=0,minReach=Infinity,rest=0,restDamage=0,gaps=[],s0,checkpoint, copy;
  for(let i=0;i<2200&&!s.result();i++){

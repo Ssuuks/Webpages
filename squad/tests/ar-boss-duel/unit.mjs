@@ -8,7 +8,7 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {actUpdate,awayFromGap,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {actUpdate,awayFromGap,awayGapPilot,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
@@ -733,6 +733,10 @@ test('뽑은 순서는 정해 둔 순서보다 어렵거나 쉽지 않다',()=>{
 
 
 test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이동하고 탈진할 때 실제로 쏠 수 있다',()=>{
+  assert.deepEqual(Array.from({length:90},(_,i)=>i+1).filter(level=>awayGapPilot({kind:'campaign',cycle:2,level})),[15,70,90]);
+  assert.equal(awayGapPilot({kind:'campaign',cycle:1,level:15}),false);
+  assert.equal(awayGapPilot({kind:'raid',cycle:2,level:15}),false);
+  assert.equal(awayGapPilot({kind:'endless',cycle:2,level:15}),false);
   const near=LANES[0],far=LANES[2];
   assert.equal(awayFromGap(0,near,1),1);
   assert.equal(awayFromGap(0,far,1),-1);
