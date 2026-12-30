@@ -330,7 +330,26 @@ function awayLane(ctx) {
   const other = [0, 1, 2].filter(i => Math.abs(LANES[i] - ctx.st.squad.x) >= LANE_CLEAR);
   return other[Math.floor(rand(ctx.st.rng.ai) * other.length)];
 }
-const wallGap = (r,w,i) => w.flip ? 2 - r.gaps[i] : r.gaps[i];
+const jumps = g => g.filter((x,i) => i && Math.abs(x - g[i-1]) === 2).length, middles = g => g.filter(x => x === 1).length;
+const orders = new Map();
+/** Every order of safe lanes as fair as the authored one: as many beats, a new lane each beat, no more two-lane runs
+ *  (one is allowed outside a formation) and no more free middles, at most one fewer. */
+export function laneOrders(r) {
+  const key = r.gaps.join('') + (r.cover || r.distance ? 'f' : ''), run = Math.max(jumps(r.gaps), key.endsWith('f') ? 0 : 1), free = middles(r.gaps);
+  if (!orders.has(key)) {
+    let all = [[0],[1],[2]];
+    while (all[0].length < r.gaps.length) all = all.flatMap(g => [0,1,2].filter(x => x !== g.at(-1)).map(x => [...g,x]));
+    orders.set(key, all.filter(g => jumps(g) <= run && middles(g) <= free && middles(g) >= free - 1));
+  }
+  return orders.get(key);
+}
+/** The order of this march. `not`: the lane the last march opened first. */
+function drawOrder(ctx, r, not) {
+  const all = laneOrders(r).filter(g => g[0] !== not);
+  return [...all[Math.floor(rand(ctx.st.rng.ai) * all.length)]];
+}
+const sameOrder = (r,g) => Array.isArray(g) && laneOrders(r).some(x => x.join() === g.join());
+const wallGap = (r,w,i) => w.gaps[i];
 // R8 uses the same spawn and contact path as a single wall. Only the empty lane changes.
 export function nextWallRow(ctx, b, e, d) {
   const w = b.duel.wave, p = d.patterns[w.pat], r = p.rematch.barrage;
@@ -347,7 +366,7 @@ export function sceneSpawns(ctx, b, e, d, x) {
   const one = (foe, lane, dz, body) => ({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: LANES[lane], z: e.z - dz, foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label, body });
   const body = (foe, size) => ({ hp: hpOf(u.bodies ?? size), attack: ctx.def(foe).attack * u.k });
   if (rematchFor(ctx.cfg.mode, p)?.barrage) {
-    u.wave = { pat: x.pat, at: t, row: 0, flip: pick === 2 };
+    u.wave = { pat: x.pat, at: t, row: 0, gaps: drawOrder(ctx, rematchFor(ctx.cfg.mode, p).barrage) };
     return nextWallRow(ctx, b, e, d);
   }
   if (p.scene === 'wall') {
@@ -416,7 +435,7 @@ export function rhythmTick(ctx, b, e) {
   if (t + 1e-9 < q.due) return false;
   if (q.until !== undefined && t + 1e-9 >= q.until) {
     const {reprise} = ctx.def(b.def).rhythm;
-    if (reprise) b.rhythm = { due: t + reprise, flip: !q.flip };
+    if (reprise) b.rhythm = { due: t + reprise, last: q.gaps[0] };
     else delete b.rhythm;
     return false;
   }
@@ -426,7 +445,8 @@ export function rhythmTick(ctx, b, e) {
     if (ctx.st.foes.active.some(f => f.origin === 'summon' && bodyZ(ctx,f) > ctx.st.squad.z - 2.5)) return true;
     q.at = t;
     q.row = 0;
-    q.flip ??= ctx.def(b.def).rhythm.reprise ? false : ctx.st.squad.x > 0;
+    q.gaps = drawOrder(ctx, ctx.def(b.def).rhythm, q.last);
+    delete q.last;
     if (!u) q.scale = troopScale(ctx.st.squad.n);
     if (b.sweep) b.sweep.zones = [];
   }
@@ -492,11 +512,11 @@ export function verifyDuel(need, d, boss, now, mode) {
   const q = boss.rhythm, r = d.rhythm;
   if (q !== undefined) {
     need(q && r && mode?.kind === 'campaign' && mode.cycle === 2 && fin(q.due) && q.due <= now+Math.max(r.delay,r.reprise??0)+1e-9, 'foes.boss.rhythm','beat start');
-    if (q.at === undefined) need(Object.keys(q).every(k => k === 'due' || (k === 'flip' && r.reprise && typeof q.flip === 'boolean')),'foes.boss.rhythm','waiting');
+    if (q.at === undefined) need(Object.keys(q).every(k => k === 'due' || (k === 'last' && r.reprise && LANES[q.last] !== undefined)),'foes.boss.rhythm','waiting');
     else {
       const elapsed = now-q.at, end = beatEnd(r,r.gaps.length-1);
       need(u ? q.scale === undefined : fin(q.scale) && q.scale >= TROOP_MIN && q.scale <= TROOP_MAX, 'foes.boss.rhythm','march strength');
-      need(fin(q.at) && q.at+1e-9>=q.due && elapsed>=0 && typeof q.flip==='boolean' && !boss.tele.length && !boss.rep &&
+      need(fin(q.at) && q.at+1e-9>=q.due && elapsed>=0 && q.last===undefined && sameOrder(r,q.gaps) && !boss.tele.length && !boss.rep &&
         Number.isInteger(q.row) && q.row>=0 && (q.row<r.gaps.length ?
           q.until===undefined && (q.row===0 || elapsed+1e-9>=beatEnd(r,q.row-1)) && elapsed<beatEnd(r,q.row)+1e-9 :
           q.row===r.gaps.length && fin(q.until) && Math.abs(q.until-q.at-end-r.rest.time)<DT+1e-9 && q.until>=now-1e-9 && elapsed+1e-9>=end),
@@ -513,8 +533,8 @@ export function verifyDuel(need, d, boss, now, mode) {
   need(u.split === null || (pat(u.split.pat, p => p.scene === 'split') && ['until', 'acc', 'find', 'z'].every(k => fin(u.split[k]))), at + '.split', 'split');
   if (u.wave) {
     const barrage = rematchFor(mode, d.patterns[u.wave.pat])?.barrage;
-    need(barrage ? typeof u.wave.flip === 'boolean' && Number.isInteger(u.wave.row) && u.wave.row >= 1 && u.wave.row <= barrage.gaps.length &&
-      u.wave.at + (u.wave.row - 1) * barrage.beat <= now + 1e-9 : u.wave.row === undefined, at + '.wave.row', 'wall beat');
+    need(barrage ? sameOrder(barrage,u.wave.gaps) && Number.isInteger(u.wave.row) && u.wave.row >= 1 && u.wave.row <= barrage.gaps.length &&
+      u.wave.at + (u.wave.row - 1) * barrage.beat <= now + 1e-9 : u.wave.row === undefined && u.wave.gaps === undefined, at + '.wave.row', 'wall beat');
     const escort = rematchFor(mode, d.patterns[u.wave.pat])?.escort;
     need(escort ? [-1, 0, 1].includes(u.wave.crackSide) : u.wave.crackSide === undefined, at + '.wave.crackSide', 'ice crack');
   }

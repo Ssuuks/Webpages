@@ -4,7 +4,7 @@
 // statuses are L2's: BE reads entity queries each tick and keeps no copy. No content-ID branches: behaviour comes from
 // typed data (bfoeMove / bdeath / boss patterns); labels are opaque role tails.
 import { DT } from '../kernel/contracts.js';
-import { rand } from '../kernel/rng.js';
+import { keyedRng, rand } from '../kernel/rng.js';
 import { hitHalf, SQUAD_DEPTH, touches, EDGE, radiusWithCap } from './geometry.js';
 import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
@@ -325,6 +325,9 @@ const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx,
 /** 보스를 전장에 세우고 패턴 시계와 고유 싸움을 준비한다. */
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
+  // The road of a level is always the same; its boss in chapter 2 is not. Each sortie draws its own lanes, decoys and routes.
+  // Chapter 1 keeps one fight per level: its tables were fitted to that fight.
+  if (ctx.cfg.mode?.kind === 'campaign' && ctx.cfg.mode.cycle === 2) ctx.st.rng.ai = { rs: keyedRng(ctx.cfg.seed, 'battle:boss', ctx.cfg.runId).rs };
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), maxHp: (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1), x, z, ...shapeOfBody(d.halfX, d.depth, 4),
     attack: (instance.attack ?? d.attack) * (d.style ? troopScale(ctx.st.squad.n) : 1), attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
     abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
