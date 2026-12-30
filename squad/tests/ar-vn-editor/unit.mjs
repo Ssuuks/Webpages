@@ -79,7 +79,7 @@ test('batch follows standard order, unions inside filters and intersects dimensi
   assert.equal(selected.length,12); // 마을 귀환 장면 둘(뭉치·보리) 포함
   assert.equal(selected.reduce((sum,r)=>sum+r.content.frames.length,0),131);
   const c02=selectBatch(items,{from:{C:2}});
-  assert.equal(c02.length,48); // 공원 전후 장면과 선택 대화, 합류를 포함한 2장 묶음
+  assert.equal(c02.length,58); // 공원 전후 장면과 선택 대화, 합류, 지역 중간 단서 장면 열을 포함한 2장 묶음
   for(const [id,region] of [
     ['br_eutteum_progress_c2_01',2],['br_eutteum_progress_c2_02',3],
     ['br_eutteum_progress_c2_04',4],['br_eutteum_progress_c2_05',5],['br_eutteum_progress_c2_03',6],

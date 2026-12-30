@@ -33,10 +33,12 @@ test('unresolved source, duplicate scene, or out-of-order dependency fails close
 });
 test('P03 asks what happened to the staff; P05 proves identity; P06 remembers own choice and closes',()=>{
   // 2026-12-26 사용자 승인: 아무도 모르는 '안전요원 한 사람'을 지문이 먼저 말하지 않는다. 뭉치가 하루를 찾고, 이슬과 쪽지가 아는 만큼만 답한다.
-  assert.match(text('c02p03_memorial'),/마흔하나.*나도 같이 세고 있었다.*하루 이름은 없네.*여긴 놀러 왔던 사람들만 있어.*일하던 사람들은 어떻게 됐을까요/);
+  assert.match(text('c02p03_memorial'),/마흔하나.*나도 같이 세고 있었다.*하루 이름은 없네.*여긴 놀러 왔던 사람들만 있어.*안전요원도 있었는데.*일하던 사람들은 어떻게 됐을까요.*‘사상자 없음’은 틀렸네/);
   assert.doesNotMatch(text('c02p03_memorial'),/안전요원 한 사람|실종/);
   assert.doesNotMatch(text('c02p03_memorial'),/지휘관님이에요/);
-  assert.match(text('c02p03_memorial'),/직원 기록은 회사에 따로 있겠죠.*‘일시적인 전력 이상’으로 행사를 멈췄다고.*발전소부터 확인해 봐요/);
+  // 추모비 앞에서는 이름과 ‘사상자 없음’만 맞대 본다. 발전소로 가는 까닭은 떠나는 장면에서 말한다.
+  assert.doesNotMatch(text('c02p03_memorial'),/전력 이상|발전소/);
+  assert.match(text('c02p04_depart'),/‘일시적인 전력 이상’으로 행사를 멈췄다고/);
   // 1장의 일지는 번져서 날짜가 없다. 사고 난 밤의 기록이라는 것은 발전소에서 날짜를 맞춰 본 뒤에만 말한다.
   assert.match(text('c02p04_depart'),/20시 41분만 남았어요.*사고 난 밤 기록인지/);
   assert.match(text('c02p04_evidence'),/20시 41분이 있어요.*날짜도 사고 난 날이에요/);
@@ -45,7 +47,7 @@ test('P03 asks what happened to the staff; P05 proves identity; P06 remembers ow
   assert.match(text('deulkkak'),/실종 보고서.*마흔한 명.*안전요원 한 명.*사진.*하루야.*나였다.*이거 너잖아/);
   assert.ok(byId('deulkkak').frames.every(f=>f.visual.background==='p03-office'));
   assert.deepEqual(['c02p06_slot2','c02p06_bear','c02p06_chase','c02p06_cart','c02p06_retreat','chief56','parade','ending2'].map(id=>byId(id).after),['deulkkak','deulkkak','c02p06_bear','c02p06_chase','c02p06_cart','c02p06_retreat','chief56','parade']);
-  assert.match(text('c02p01_crossing'),/내려놓았던 자리에서 멈췄다.*탈은 없었다/);
+  assert.match(text('c02p01_crossing'),/내려놓았던 자리에서 멈췄다.*탈은 없었다.*바로 그 자리에 틈이 있었다/);
   assert.match(text('c02p06_cart'),/곰곰이가 줄에 매달려.*저 차에서 나와요.*안에 사람이 있어.*다 살아 있는 거야/);
   assert.match(text('ending2'),/출구를 열었다.*차 안은 비어 있었다.*늦었잖아, 뭉치.*미안. 좀 늦었지/);
   assert.match(text('ending2'),/빙글 돌았다.*곰곰이도 똑같이 돌았다.*둘만의 마지막 퍼레이드/);
@@ -106,6 +108,42 @@ test('light chapter-two beats set up the parade line and the ending, and stay ou
     const f=byId(id).frames.find(f=>f.who==='puppy'&&re.test(f.text));
     assert.equal(f.visual.actors.find(a=>a.who==='puppy').expression,'signature',id);
   }
+});
+// 2026-12-30 사용자 지적: '설정은 있는데 진행에서 대사로 충분히 풀리지 못했고, 마지막에 빨리 설정만 뱉어내고 끝낸 느낌'.
+test('chapter two plants each answer in the stages before it, and rescue scenes keep recognition, answer and handover apart',()=>{
+  const at=id=>scenes.indexOf(byId(id));
+  // [단서 장면, 단서, 답이 나오는 장면, 답]
+  for(const [clue,seen,answer,told] of [
+    ['c02p01_count',/다 온 거 보고/,'dawn2_1',/한 분도 안 빠지고요/],
+    ['c02p02_roster',/대장님 글씨.*남으라고 했어.*교대가 온다고/,'dawn2_2',/내가 남으라고 했지.*교대가 바로 올 줄/],
+    ['c02p02_snow',/문 앞 눈.*담요 두 장.*순찰 도는 길/,'dawn2_2',/순찰이 남았다/],
+    ['c02p03_mark',/나보다 잘하는 사람.*표식 있는 데만/,'c02p03_trace',/언니랑 내가 같이 새긴/],
+    ['c02p03_tail',/지금까진 그랬어.*하나씩은 남아 있었어/,'ending2',/덮어 주는 것만 남아.*기다리던 마음만 남아/],
+    ['c02p04_line',/한 줄이요/,'c02p04_evidence',/‘사상자 없음.’ 이 문장, 제가 쳤어요/],
+    ['c02p05_mic',/그다음 말이 안 나와/,'ending2',/이제 집으로 돌아가십시오/],
+    ['c02p05_soup',/사진만 내미셨어요/,'deulkkak',/사진 들고 가족 찾으러 오신 분들/],
+    ['c02p06_route',/공연하는 거야, 혼자서/,'ending2',/둘만의 마지막 퍼레이드/],
+  ]){
+    assert.match(text(clue),seen,clue);assert.match(text(answer),told,answer);
+    assert.ok(at(clue)<at(answer),clue+' → '+answer);assert.equal(byId(clue).optional,true,clue);
+  }
+  // 플레이어가 먼저 짐작하게 두고, 아무도 답을 앞질러 말하지 않는다.
+  for(const id of ['c02p02_roster','c02p02_snow'])assert.doesNotMatch(text(id),/빙수[^.?!]*대장/,id);
+  assert.doesNotMatch(text('c02p03_mark')+text('c02p03_tail'),/언니|침식/);
+  assert.doesNotMatch(text('c02p04_line'),/사상자|제가 쳤/);
+  // L25: 알아봄 → 점호에 대답 → 사과 → 임무 교대 → 치료 → 두 사람만 남는 순간
+  assert.match(text('dawn2_2'),/사람 얼굴이 있었다.*대장님.*점호. 하나.*둘..*셋!.*다 있군.*미안하다.*교대 왔습니다.*인계한다.*살아 있었다.*보건소.*울어도 돼요/);
+  // 끊긴 마지막 안내는 사고 정본의 말 그대로다. 나가라는 안내는 엔딩에서 처음 온전히 한다.
+  const cutOff='아직 나가지 못한 손님이 계십니다… 돌아오—';
+  assert.ok(readFileSync(new URL('../../work/base-remaster/world-rules/accident.md',import.meta.url),'utf8').includes(cutOff));
+  assert.ok(byId('c02p05_depart').frames.some(f=>f.who==='click'&&f.text.includes(cutOff)));
+  // 빙수 그림은 알아봄 · 점호 · 인계의 세 대목에만 뜨고, 대목 안에서는 끊기지 않는다(2026-12-30 독립 검증 의견).
+  const relief=byId('dawn2_2').frames,on=f=>f?.visual.cg==='c02-p02-captain-relief';
+  assert.deepEqual(relief.filter((f,i)=>on(f)&&!on(relief[i-1])).map(f=>f.text),['얼음이 떨어져 나간 자리에 사람 얼굴이 있었다.','눈은 떴는데 아무도 보고 있지 않았다.','대장님, 교대 왔습니다.']);
+  // 단서 장면은 짧다. 첫 안(12~19컷)은 사용자가 '너무 길어진거같음'이라고 했다.
+  for(const id of ['c02p01_count','c02p02_roster','c02p02_snow','c02p03_report','c02p03_mark','c02p03_tail','c02p04_line','c02p05_mic','c02p05_soup','c02p06_route'])assert.ok(byId(id).frames.length<=11,id);
+  // L71은 사진을 본 다음 날의 출발이다.
+  assert.match(text('c02p06_slot2'),/내 사진이 놓여.*내가 찾았잖아.*촌장이 뭔가 말하려다 말았다.*셋이 가요/);
 });
 test('a close shot holds through the sentences of one line',()=>{
   const f=byId('dawn2_1').frames.filter(f=>/다들 괜찮아요|우리 가게로 다 왔어요/.test(f.text));
@@ -308,7 +346,7 @@ test('C02 main line keeps its reasons and stages approved boss forms and effects
   assert.match(text('c02p04_evidence'),/화르륵의 불도 꺼졌다\. 다시 켜지지 않았다/);
   assert.match(text('c02p05_hq_approach'),/이미 끝났어.*책임자님\?.*네 상사였어/);
   assert.doesNotMatch(text('c02p05_hq_approach'),/제가 쳤/);
-  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이의 잔재.*……언니\?.*언니도 돌아올 수 있지\? 기사님처럼/);
+  assert.match(text('c02p03_trace'),/언니랑 내가 같이 새긴 거야.*뽀글이가 비석 글자 위를 덮고.*……언니\?.*언니도 돌아올 수 있지\? 기사님처럼/);
   // Discovery: nobody knows he is a person before the sand falls, and 모루 recognizes him only from his face.
   assert.doesNotMatch(scenes.slice(0,scenes.indexOf(byId('dawn2_1'))).flatMap(s=>s.frames).map(f=>f.text).join(' '),/기사님|사람이었/);
   assert.match(text('dawn2_1'),/데려가야 해!!.*다 왔다니까! 봐, 한 명도 안 빠졌어!.*그 안에서 사람이 나왔다.*사람이었어\?!.*으응\?\?.*사람들은 괜찮나.*셔틀 기사님\?.*우리 가게로 다 왔어요/);
@@ -423,9 +461,10 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
-  assert.deepEqual(daily.map(s=>s.id),['br_eutteum_pair_mungchi_01','br_click_settle','br_penguin_pair_nabi_02','br_sprite_pair_bori_01','c02p03_kong',
-    'c02p04_half','br_click_pair_puppy_01','c02p04_watch','c02p05_guest','br_cat_daily_19',
-    'c02p06_bite','c02p06_late','br_click_pair_penguin_01','c02p06_haru']);
+  assert.deepEqual(daily.map(s=>s.id),['c02p01_count','br_eutteum_pair_mungchi_01','br_click_settle','c02p02_roster','br_penguin_pair_nabi_02','c02p02_snow',
+    'c02p03_report','br_sprite_pair_bori_01','c02p03_mark','c02p03_kong','c02p03_tail',
+    'c02p04_line','c02p04_half','br_click_pair_puppy_01','c02p04_watch','c02p05_mic','c02p05_guest','br_cat_daily_19','c02p05_soup',
+    'c02p06_bite','c02p06_late','c02p06_route','br_click_pair_penguin_01','c02p06_haru']);
   for(const s of daily){
     assert.ok(!scenes.some(x=>x.after===s.id),s.id);
     const region=regions.find(r=>r.scenes.includes(s)), end=regions.slice(0,regions.indexOf(region)+1).reduce((n,r)=>n+r.provisionalStageCount,0);
