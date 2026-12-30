@@ -5,7 +5,7 @@
      "place": [
        {"scene": "c02p03_memorial", "from": "쪽지가 비석 맨 위를 읽었다."}
      ]},
-    {"no": 2, "title": "사람으로 돌아온 우락이 전신", "need": "필수", "kind": "human", "who": "urak",
+    {"no": 2, "title": "사람으로 돌아온 우락이 전신", "need": "필수", "kind": "human", "who": "urak", "speaker": "dalgu",
      "path": "art-concepts/br-character/urak/urak-fullbody-human-v01-transparent.png",
      "place": [{"scene": "c02p01_meal", "lines": ["배고파서 못 눕겠어.", "곱빼기 달란 말도 안 했는데.", "…내가 사람들 앞길을 막았다며.", "안 온 사람만 보이더라고. 이렇게들 와 있었는데 말이야.", "계산은 다음에……", "기사님이 빈 그릇을 두 손으로 내밀었다."]}]},
     {"no": 3, "title": "우락이 구조", "need": "필수", "kind": "cg", "key": "c02-p01-driver-rescue", "regionId": "C2-P01",

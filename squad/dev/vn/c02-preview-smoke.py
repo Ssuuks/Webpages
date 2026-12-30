@@ -38,7 +38,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, direc
                 page.locator('#region').select_option('C02-P04')
                 expect(page.locator('#rewards')).to_contain_text('부식탄')
                 expect(page.locator('#rewards')).not_to_contain_text('전격탄')
-                for scene, line in [('c02p01_roadblock','우락이가 길을 막아섰다.'), ('c02p02_relay','우락이도 사람이었잖아요. 그럼 빙수도…?'), ('c02p03_approach','3년 전 놀이공원 사고 경위서')]:
+                for scene, line in [('c02p01_roadblock','우락이가 길을 막아섰다.'), ('c02p02_relay','달구 아저씨도 돌아오셨잖아요. 그럼 빙수도…?'), ('c02p03_approach','3년 전 놀이공원 사고 경위서')]:
                     page.goto(base + '?chapter=c02&scene=' + scene, wait_until='domcontentloaded')
                     expect(page.locator('#storyVN')).to_contain_text(line)
                 page.goto(base+'?chapter=c02&scene=deulkkak', wait_until='domcontentloaded')
