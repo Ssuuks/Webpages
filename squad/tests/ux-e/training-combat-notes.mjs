@@ -140,8 +140,12 @@ test('ability descriptions use the catalog for distances, timing, recovery and d
   const horn=trainingCombatNotes('mungchi',1).skill;
   assert.ok(horn.includes(get('l2effect:ally-horn-push').op.distance.value+'m'));
   assert.ok(horn.includes(get('l2effect:ally-horn-stun').duration.value+'초'));
-  const heal=get('l2ability:ally-hero-bori');
-  assert.ok(trainingCombatNotes('bori',1).skill.includes('×'+heal.coefficient));
+  const heal=battle.find(x=>x.id==='bhero:bori').data.actions.find(x=>x.peakHeal).peakHeal;
+  const healNote=trainingCombatNotes('bori',1).skill;
+  assert.ok(healNote.includes('구간 최고 병력의 '+heal.fraction*100+'% 즉시 회복'));
+  assert.ok(healNote.includes('최소 '+heal.minimum+'명'));
+  assert.match(healNote,/전투 손실만/);
+  assert.doesNotMatch(healNote,/공격력 ×/);
   assert.match(trainingCombatNotes('cat',1).skill,/게이트/);
   const def=battle.find(x=>x.id==='bhero:cat').data.defense.actions[0];
   const siege=battle.find(x=>x.id===def.mod).data.effects[0];

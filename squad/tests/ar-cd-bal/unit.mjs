@@ -284,13 +284,14 @@ test('쪽지 support: every other support number grows, the listed exceptions do
   assert.deepEqual([...new Set(left)],['bsupport:eutteum attack.rider'],'a new exception must be named on the screen');
 });
 // 2026-12-23: troop effects are shares, so they keep their worth in a large squad; a support stays below the captain's passive.
-test('보리: periodic recovery is a share of the lost troops, and the support stays below the captain passive at every level',()=>{
+test('보리: periodic recovery reads segment peak, and the support stays below the captain passive at every level',()=>{
   const heal=key=>content.battle.require('bmod','bmod:ally-'+key).data.effects.find(e=>e.kind==='heal.periodic');
   const lead=heal('bori-passive'),support=heal('support-bori');
-  assert.equal(lead.of,'lost');assert.equal(support.of,'lost');
+  assert.equal(lead.of,'segmentPeak');assert.equal(support.of,'segmentPeak');
   for(let i=0;i<10;i++)assert.ok(support.value[i]<lead.value[i]);
-  const def={start:900,nMax:9999},rate=pool=>periodicHealRate({...createSquad(def),recoveryByCause:{contact:pool},pool},def,{at:k=>k==='heal.periodic'?[{v:0.05,e:lead}]:[]});
-  assert.equal(rate(100),5);assert.equal(rate(1000),50);assert.equal(rate(0),0);
+  const def={start:2000,nMax:9999},rate=pool=>periodicHealRate({...createSquad(def),n:2000-pool,recoveryByCause:{contact:pool},pool},def,{at:k=>k==='heal.periodic'?[{v:lead.value[0],e:lead}]:[]});
+  assert.equal(rate(100),5);assert.equal(rate(1000),5);assert.equal(rate(0),0);
+  assert.equal(lead.value[0],.004);assert.equal(lead.value[9],.0103);assert.equal(support.value[1],.0012);assert.equal(support.value[9],.0028);
 });
 test('뭉치 support: +share of what a positive gate gives, whole troops rounded up; a loss gate gives nothing',()=>{
   const cross=(cell,sup)=>{const level=prepareLevel(2);

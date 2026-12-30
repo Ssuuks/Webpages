@@ -7,7 +7,7 @@ import { DT } from '../kernel/contracts.js';
 import { rand } from '../kernel/rng.js';
 import { EDGE, ACCEL, VMAX, TURN, hitHalf, radiusWithCap, SQUAD_DEPTH } from './geometry.js';
 import { applyGateOperation } from './gate.js';
-import { SQUAD_R_CAP, finiteProduct } from './content.js';
+import { SQUAD_R_CAP, finiteProduct, recoveryPeak } from './content.js';
 import { rowCircles } from './l2/geometry.js';
 
 /** Formation radius with the single engine cap SQUAD_R_CAP = 1.4 (§6.15-3, V1-02). */
@@ -212,7 +212,7 @@ export function applyGain(sq, amount, why, def, pipe) {
   return sq.n - before;
 }
 const healAmount = (amount, pipe) => finiteProduct([amount, ...(pipe?.at('heal.mul') ?? []).map(c => c.v)]);
-const periodicRate = (sq, pipe) => { let rate = 0; for (const c of pipe.at('heal.periodic')) rate += c.e?.of === 'lost' ? c.v * sq.pool : c.v; return rate; };
+const periodicRate = (sq, pipe) => { let rate = 0; for (const c of pipe.at('heal.periodic')) rate += c.e?.of === 'segmentPeak' ? c.v * recoveryPeak(sq.segmentPeak) : c.e?.of === 'lost' ? c.v * sq.pool : c.v; return rate; };
 /** Read-only effective periodic recovery capacity per second. Never calls applyHeal. */
 export function periodicHealRate(sq, def, pipe) {
   return sq.wiped || sq.pool <= 0 || sq.n >= def.nMax ? 0 : healAmount(periodicRate(sq, pipe), pipe);
