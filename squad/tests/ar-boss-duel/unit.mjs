@@ -790,29 +790,39 @@ test('C02 personality covers every boss and varies the clocks without changing w
     assert.equal(bossTempo(context('same'),d),p);
     assert.equal(bossTempo(context('same',1),d),undefined);
     for(const a of d.patterns){
-      const base=a.first??a.every,values=Array.from({length:20},(_,i)=>bossInterval(context('sortie'+i),d,a,base,'first'));
+      const base=a.first??a.every,values=Array.from({length:20},(_,i)=>bossInterval(context('sortie'+i),d,a,base,'next'));
+      for(let i=0;i<20;i++)for(const when of ['first','phase'])assert.equal(bossInterval(context('sortie'+i),d,a,base,when),base,id+' deliberate opening');
       assert.ok(values.every(v=>v>=base*(1-p.spread)-1e-9&&v<=base*(1+p.spread)+1e-9));
-      assert.equal(bossInterval(context('same',1),d,a,base,'first'),base);
-      assert.equal(bossInterval(context('same'),d,a,base,'first'),bossInterval(context('same'),d,a,base,'first'));
+      assert.equal(bossInterval(context('same',1),d,a,base,'next'),base);
+      assert.equal(bossInterval(context('same'),d,a,base,'next'),bossInterval(context('same'),d,a,base,'next'));
       if(base&&!a.close&&a.kind!=='combo')assert.ok(new Set(values).size>1,id+' '+a.role);
     }
     if(d.rhythm){
       const values=Array.from({length:20},(_,i)=>rhythmDelay(context('sortie'+i),d,d.rhythm.delay,'first'));
-      assert.ok(values.every(v=>v>=d.rhythm.delay&&v<=d.rhythm.delay+p.rhythmJitter+1e-9));
-      assert.ok(new Set(values).size>1,id);
-      assert.equal(rhythmDelay(context('same',1),d,d.rhythm.delay,'first'),d.rhythm.delay);
+      assert.ok(values.every(v=>v===d.rhythm.delay),id+' authored first rhythm');
+      if(d.rhythm.reprise){
+        const repeats=Array.from({length:20},(_,i)=>rhythmDelay(context('sortie'+i),d,d.rhythm.reprise,'reprise'));
+        assert.ok(repeats.every(v=>v>=d.rhythm.reprise&&v<=d.rhythm.reprise+p.rhythmJitter*.5+1e-9));
+        assert.ok(new Set(repeats).size>1,id+' variable reprises');
+        assert.equal(rhythmDelay(context('same',1),d,d.rhythm.reprise,'reprise'),d.rhythm.reprise);
+      }
     }
   }
 });
 
 test('three product boss personalities actually use different signature attacks and vary their pattern order per sortie',()=>{
   for(const [L,signature] of [[1,'charge'],[26,'split'],[41,'coal']]){
-    const runs=Array.from({length:3},(_,i)=>tempoProbe(content,L,'tempo-'+i,{restore:i===0}));
+    const seconds=L===41?60:32; // slower coal cycle needs its full later attacks
+    const runs=Array.from({length:3},(_,i)=>tempoProbe(content,L,'tempo-'+i,{seconds,restore:i===0}));
     assert.ok(runs.every(r=>r.exact&&r.beats>0&&r.rest>0),JSON.stringify(runs));
     assert.ok(runs.some(r=>r.roles[signature]>0),L+' '+signature);
-    assert.ok(new Set(runs.map(r=>r.timeline.map(e=>e[0]).join('|'))).size>1,L+' repeats the same sequence');
-    assert.ok(new Set(runs.map(r=>r.timeline.find(e=>e[0]==='3칸')?.[1])).size>1,L+' fixed rhythm clock');
-    assert.deepEqual(tempoProbe(content,L,'tempo-0',{restore:true}),runs[0]);
+    assert.equal(new Set(runs.map(r=>JSON.stringify(r.first))).size,1,L+' authored first opportunities');
+    const openings=runs.map(r=>r.timeline.find(e=>e[0]==='3칸')?.[1]);
+    assert.equal(new Set(openings).size,1,L+' authored first rhythm with same input');
+    const after=runs.map(r=>r.timeline.slice(r.timeline.findIndex(e=>e[0]==='탈진')+1));
+    assert.ok(new Set(after.map(xs=>JSON.stringify(xs))).size>1,L+' later opportunities vary');
+    assert.ok(new Set(after.map(xs=>xs.map(e=>e[0]).join('|'))).size>1,L+' later attack roles vary');
+    assert.deepEqual(tempoProbe(content,L,'tempo-0',{seconds,restore:true}),runs[0]);
   }
 });
 
