@@ -39,7 +39,7 @@ import {c02AmmoEvent,c02AmmoUnlocked,c02Playable,c02RegionAt,C02_LEVELS} from '.
 import {c02StageAt,c02StageTag,prepareC02CampaignLevel} from './mode/c02-campaign.js';
 import {C02_GEAR} from './mode/c02-balance.js';
 import {c01News,prepareC01CampaignLevel} from './mode/c01-campaign.js';
-import {GUIDE_TIP,SQUAD_COUNT,nextGuide} from './battle/guides.js';
+import {GUIDE_TIP,SQUAD_COUNT,FOE_GUIDES,nextGuide} from './battle/guides.js';
 const campaignLevel=(L,cycle=1)=>cycle===2?prepareC02CampaignLevel(L):cycle===1&&L<=C1_LEVELS?prepareC01CampaignLevel(L):prepareLevel(L,cycle);
 const campaignBiome=(L,cycle=1)=>cycle===2?(BIOMES.find(b=>b.id===c02RegionAt(L)?.mapId)??biomeOf(L)):biomeOf(L);
 /* 지금 판의 지역: 무한모드는 구간의 mapId(가상 레벨은 지역이 아니다), 나머지는 레벨 */
@@ -2967,6 +2967,18 @@ const lossName = (k) => { const arena = k.endsWith('@boss'); const b = arena ? k
 const srcName = (key) => {
   const k = String(key).replace(/^special:/, '');   // 전투 기록의 특수병 키('special:로켓병')에서 이름만
   if (k.startsWith('hero:')) { const id=k.slice(5); return HEROES[id]?.name || MATES[id]?.name || id || SRC_NAME.hero; }
+  // A foe can damage other foes (e.g. a bomb's death blast). Keep its separate share,
+  // but show the same player-facing name as the battle guide, never the telemetry ID.
+  if (k.startsWith('foe:')) {
+    const id = k.slice(4), guideId = id === 'bomb-dodge' ? 'bomb' : id;
+    const plain = { grunt: '좀비', runner: '질주 좀비', brute: '거구', mob: '무리 좀비',
+      'mob-runner': '무리 질주 좀비', 'rolling-drum': '굴러오는 드럼통', sentry: '얼어붙은 보초',
+      decoy: '분신', wall: '밀려오는 벽', 'wall-weak': '금 간 벽', 'hot-drum': '불붙은 드럼통',
+      'hot-coal': '불붙은 석탄', band: '행진 악대', snowball: '눈덩이' };
+    const name = FOE_GUIDES[guideId]?.head || (Object.hasOwn(plain, id) ? plain[id] : null)
+      || (Object.values(plain).includes(id) ? id : '기타 적');
+    return name + ' 피해';
+  }
   return SRC_NAME[k] || (AMMO[k] ? AMMO[k].name : UNITS[k] ? UNITS[k].name : k);
 };
 function showRecentRuns(expanded) {
