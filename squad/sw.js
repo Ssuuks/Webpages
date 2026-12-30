@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 게임 파일은 네트워크 우선(실패하면 캐시), 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.165.0';
+const VERSION = 'squad-v2.165.6';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   './assets/ui/results/result-victory-blank-v01.png',
@@ -331,6 +331,8 @@ const SHELL = [
   './assets/town/story-p06-parade-v04.webp',
   './assets/town/story-p06-plaza.webp',
   './assets/town/story-p06-reopened.webp',
+  './assets/town/story-c02-p04-breaker-shutdown.webp',
+  './assets/town/story-c01-p05-wheel-power.webp',
   './assets/town/story-c02-p06-exit-morning.webp',
   './assets/town/story-c02-p06-farewell.webp',
   './assets/town/story-c02-p06-last-parade.webp',

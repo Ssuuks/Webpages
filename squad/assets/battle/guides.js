@@ -13,6 +13,8 @@ export const GUIDE_TIP='g:';
 export const GUIDE_AHEAD=30,GUIDE_NEAR=4;
 /** 들어가면 되돌릴 수 없는 길(갈림길 · 행운 길 · 미로)은 자리를 잡을 수 있게 더 일찍 알린다. */
 export const GUIDE_ENTRY=45;
+// 대포는 30m부터 발사할 수 있다. 첫 조우 때는 그 전에 피하는 법을 알려 준다.
+export const CANNON_GUIDE_AHEAD=42;
 /** 안내 사이 최소 시간(초). 급하지 않은 화면 숫자 안내(calm)는 더 띄우고 한 판에 몇 개만. 못 본 것은 다음 판에 나온다. */
 export const GUIDE_GAP=1.5,CALM_GAP=8,HERO_WAIT=3,CALM_CLEAR=14,CALM_MAX=2,GUIDE_MAX=6;
 
@@ -21,7 +23,7 @@ const g=(head,text)=>Object.freeze({head,text});
 export const FOE_GUIDES=Object.freeze({
   shield:g('방패 좀비','산탄총은 40% 덜 들어가요 — 소총과 저격수가 잘 뚫어요'),
   ice:g('얼음 좀비','쓰러지면 옆 좀비가 느려져요 — 방패처럼 단단해 산탄총은 덜 들어가요'),
-  bomb:g('자폭 좀비','부대에 닿으면 터져요 — 먼저 쏘아 잡으면 옆 좀비만 다쳐요'),
+  bomb:g('자폭 좀비','부대에 닿으면 터져요 — 먼저 쓰러뜨리면 옆 좀비만 다쳐요'),
   cart:g('수레 좀비','쓰러지면 그 자리에서 터져요 — 가까이 오기 전에 쏴요'),
   spit:g('독침 좀비','부대 자리로 독침을 쏴요 — 바닥에 표시가 뜨면 옆으로 비켜요'),
   toxic:g('오염 좀비','쓰러지면 독 웅덩이가 남아요 — 멀리서 잡고 웅덩이는 피해요'),
@@ -124,8 +126,12 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
       const c=r.cells.find(x=>x.step>0&&x.v<x.cap&&x.cap>0&&(x.op==='add'||x.op==='mul'));
       if(c)add('gate',RULE_GUIDES.gate,world((c.x0+c.x1)/2,r.z,c.x1-c.x0,2.6),near(r.z));
     }
-    for(const f of s.foes??[])if(f.alive&&ahead(f.z)&&Object.hasOwn(FOE_GUIDES,f.elite??f.kind))
-      add('foe-'+(f.elite??f.kind),FOE_GUIDES[f.elite??f.kind],world(f.x,f.z,2.4,2.6),near(f.z));
+    for(const f of s.foes??[]){
+      const kind=f.elite??f.kind, cannon=kind==='cannon', dist=near(f.z);
+      if(!f.alive||!Object.hasOwn(FOE_GUIDES,kind)||dist<=GUIDE_NEAR||dist>=(cannon?CANNON_GUIDE_AHEAD:GUIDE_AHEAD))continue;
+      // 다른 안내가 많았거나 방금 나왔어도 첫 포격 전에 딱 한 번 알려 준다.
+      add('foe-'+kind,FOE_GUIDES[kind],world(f.x,f.z,2.4,2.6),dist,cannon?{must:1,open:'bottom'}:undefined);
+    }
     for(const p of s.props??[]){
       // 셋 중 하나만 열리는 묶음만 행운 상자로 설명한다. 미로의 상자는 저마다 열리고, 행운 길은 입구에서 이미 알렸다.
       const lucky=p.reward?.type==='lucky';
@@ -135,7 +141,7 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
     }
     for(const w of s.winds??[])if(ahead(w.z))add('road-winds',ROAD_GUIDES.winds,null,near(w.z),{open:'bottom'});
     for(const f of s.flames??[])if(f.road&&ahead(f.z-f.len/2))add('road-flames',ROAD_GUIDES.flames,world(f.x,f.z,f.w,1),near(f.z));
-    const entry=z=>near(z)>GUIDE_NEAR&&near(z)<GUIDE_ENTRY,must={must:true};
+    const entry=z=>near(z)>GUIDE_NEAR&&near(z)<GUIDE_ENTRY,must={must:2};
     for(const d of s.divs??[])if(entry(d.z0)){const type=forkType(d);add('road-'+type,ENTRY_GUIDES[type],world(d.risk?d.risk*2.5:0,d.z0+6,d.risk?4.4:3,2),near(d.z0),must);}
     for(const l of s.lanes??[])if(entry(l.z0)&&!(l.k==='luck'&&s.endless?.relics?.includes('lucky')))add('road-'+l.k,ENTRY_GUIDES[l.k],laneAt(l),near(l.z0),must);
     for(const p of s.pads??[])if(ahead(p.z))add('road-pads',ROAD_GUIDES.pads,world((p.x0+p.x1)/2,p.z+p.len/2,p.x1-p.x0,1),near(p.z));
@@ -147,16 +153,17 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
     else if((s.newTelegraphs??[]).some(t=>{const left=(t.judgeAt??t.at)-s.t;return t.source==='boss'&&t.shape==='line'&&left>.6&&left<1;}))
       add('boss-warn',RULE_GUIDES['boss-warn'],null,0,{open:'top'});
   }
-  // 스킬과 되돌릴 수 없는 길은 수 제한에 밀리지 않는다: 놓치면 모른 채 지나간다.
+  // 스킬, 첫 포격, 되돌릴 수 없는 길은 수 제한에 밀리지 않는다: 놓치면 모른 채 지나간다.
   const h=s.hero,full=count>=GUIDE_MAX;
-  // 되돌릴 수 없는 길은 직전 안내와의 간격도 기다리지 않는다: 후반 속도에서는 그 사이에 입구가 코앞이다.
+  // 첫 포격과 되돌릴 수 없는 길은 직전 안내와의 간격도 기다리지 않는다. 입구 안내가 더 우선이다.
   if(full||since<GUIDE_GAP)out.splice(0,out.length,...out.filter(x=>x.must));
-  if(since<GUIDE_GAP)return out.sort((a,b)=>a.near-b.near)[0]??null;
+  const priority=(a,b)=>(b.must||0)-(a.must||0)||a.near-b.near;
+  if(since<GUIDE_GAP)return out.sort(priority)[0]??null;
   // 자동은 준비되자마자 써 버리므로 차기 조금 전에 알린다.
   if(h?.id&&!(h.act>0)&&!(h.cd>0)&&h.charge>=(manual?1:.85)&&!seen('skill-'+h.id))
     add('skill-'+h.id,heroSkillGuide(h.id,h.lv,{manual,brief:seen('skill'),mode:s.raid?'defense':'attack'}),hud('#skillBtn'),GUIDE_AHEAD,{also:['skill']});
   // 되돌릴 수 없는 길이 먼저다. 더 가까운 좀비 안내에 밀리면 자리를 잡을 거리가 없어진다.
-  if(out.length)return out.sort((a,b)=>!!b.must-!!a.must||a.near-b.near)[0];
+  if(out.length)return out.sort(priority)[0];
   if(full)return null;
 
   // 급하지 않은 것: 앞이 비었을 때 하나씩. 한 판에 몰아서 설명하지 않는다.
@@ -175,7 +182,7 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
     say('promotion',RULE_GUIDES.promotion,'#hud',!!s.troopPromotionCue&&!(s.timedMods??[]).some(m=>m.promotion));
     say('recovery',RULE_GUIDES.recovery,'#hudRecovery',q.pool>=3&&(q.autoRecoveryRate>0||(q.sp??[]).some(u=>u.k==='medic')));
     say('peak',RULE_GUIDES.peak,PEAK_ROW,armed&&gr?.segmentPeak>0&&q.n<gr.segmentPeak*.85);
-    say('stars',RULE_GUIDES.stars,'#hudGoal',s.L>1);
+    say('stars',RULE_GUIDES.stars,'#hudGoal',!s.raid&&s.L>1);
   }
   const pick=out[0];
   if(pick?.id==='promotion')pick.at=null;

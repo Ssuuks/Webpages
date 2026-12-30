@@ -3,13 +3,15 @@ import test from 'node:test';
 import {createProductBattleContent} from '../../assets/battle/product.js';
 import {createCampaignSession,restoreCampaignSession} from '../../assets/battle/campaign-session.js';
 import {prepareLevel} from '../../assets/core.js';
-import {bossLookOf,PARADE_BOSS} from '../../assets/pix/bosses.js';
+import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-view.js';
+import {bossLookOf,PARADE_BOSS,finalParadeFrame} from '../../assets/pix/bosses.js';
 
 const content=await createProductBattleContent();
-const setup=(bossId,bossGap=2)=>{
+const setup=(bossId,bossGap=2,display)=>{
   const p=structuredClone(prepareLevel(115,1));
   const level={...p,L:90,cycle:2,rows:[],foes:[],props:[],saws:[],rocks:[],mines:[],divs:[],lanes:[],pads:[],winds:[],fires:[],
     arenaZ:1,bossHp:100000,battleProfile:{bossId},params:{...p.params,bossWalk:2},tag:'hard'};
+  if(display)Object.assign(display,newCampaignDisplay(level));
   return createCampaignSession({content,level,runId:'parade-probe',bossGap,start:900,biome:'park'});
 };
 test('finale crosses the road and creates only short bounded nonstacking slow patches',()=>{
@@ -100,9 +102,49 @@ test('the first cart and finale use their own portrait illustrations and battle 
   const {data,w,h}=decodePNG(read('art-concepts/remaster/batches/BT-ART-07/final-boss/parade-final-v04-candidate.png'));
   const {frames,pal}=BOSS_LOOKS[PARADE_BOSS];
   assert.notDeepEqual(frames[0],BOSS_LOOKS[FESTIVAL_CART].frames[0]);
-  assert.equal(new Set([0,5,10,15,16].map(i=>frames[i].join(''))).size,5);
+  assert.equal(frames.length,3*12+5);
+  assert.equal(new Set(frames.map(rows=>rows.join(''))).size,frames.length);
+  for(const rows of frames){
+    assert.equal(rows.length,h);
+    assert.ok(rows.every(row=>row.length===w));
+    assert.ok([...rows.join('')].every(c=>c==='.'||pal[c]));
+    assert.ok(rows.slice(102).every(row=>/^\.+$/.test(row)));
+  }
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const p=(y*w+x)*4;
     assert.equal(pal[frames[0][y][x]],data[p+3]?'#'+Buffer.from(data.slice(p,p+3)).toString('hex'):undefined);
   }
+});
+
+test('V04 arms both bells and releases each on its own judgement tick, even on a dodge',()=>{
+  for(const dodge of [false,true]){
+    const s={},run=setup('bboss:last-parade',15,s);
+    const deadlines=new Set(),poses=[],shots=[],hits=[];
+    let losses=0;
+    for(let i=0;i<480;i++){
+      run.step({tx:dodge&&deadlines.size===2?4:0});
+      syncCampaignView(s,run,{events:true});
+      for(const t of s.newTelegraphs)deadlines.add(Math.round(t.judgeAt*60));
+      if(!s.boss)continue;
+      const frame=finalParadeFrame(s,s.boss,0)%12;
+      if(frame>=5 && poses.at(-1)!==frame){
+        poses.push(frame);
+        if(frame===8||frame===10)shots.push(s.tick);
+      }
+      const lost=run.view().ledger.lost;
+      if(lost>losses)hits.push(s.tick);
+      losses=lost;
+    }
+    assert.deepEqual(poses,[5,6,7,8,9,10,11]);
+    assert.deepEqual(shots,[...deadlines]);
+    assert.deepEqual(hits,dodge?[]:shots);
+  }
+});
+
+test('V04 keeps damage through the attack and breaks into five grounded wreck poses',()=>{
+  const s={t:1,newTelegraphs:[{source:'boss',kind:'strike',pat:0,judgeAt:2.8}]};
+  const pose=(hp,t=0,reduced=false)=>finalParadeFrame(s,{hp,max:100,patternRoles:['double']},t,reduced);
+  assert.deepEqual([51,50,20,19].map(hp=>pose(hp)),[5,17,17,29]);
+  assert.deepEqual([0,.16,.35,.5,.7].map(t=>pose(0,t)),[36,37,38,39,40]);
+  assert.equal(pose(0,0,true),40);
 });

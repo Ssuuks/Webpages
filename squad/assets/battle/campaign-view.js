@@ -223,6 +223,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   screen.stats.kills=p.kills;
   const {spPk,kb,down:_,...activity}=p.activity;
   Object.assign(screen.stats,activity,{kb:{...kb},spPk:Object.fromEntries(Object.entries(spPk).map(([id,lv])=>[tail(id),lv]))});
+  const recovered=p.ledger.healed-screen.stats.healed;
   screen.stats.lost=p.ledger.lost;screen.stats.healed=p.ledger.healed;screen.stats.gained=p.ledger.gained;
   screen.stats.lostBy=p.losses;
   screen.stats.coins=p.rewards.reduce((n,r)=>{const x=session.rewardInfo(r.key);return n+(x?.type==='coin'?x.v:x?.type==='lucky'&&x.size===1&&r.claimed?13:0);},0);
@@ -240,6 +241,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
   const end=session.result();
   const ev=[...gateEv];
   if(events){
+    // 실제 복귀한 병력만 표시한다. 복원·재투영 때는 누계를 다시 띄우지 않는다.
+    if(liveStep&&recovered>0)ev.push({t:'recovered',n:recovered});
     if(liveStep)for(const shot of screen.spits)if(shot.shell&&!oldCannon.has(shot.id)&&Number.isFinite(shot.sx))ev.push({t:'foeCannonFire',x:shot.sx,z:shot.sz});
     if(liveStep)for(const g of screen.folk??[])if(g.state==='join'&&g.tick===oldTick)ev.push({t:'folkJoin',n:g.n,x:g.x,z:g.z});
     if(oldPhase==='run'&&p.phase==='arena'&&screen.boss)ev.push({t:'boss',x:screen.boss.x,z:screen.boss.z});

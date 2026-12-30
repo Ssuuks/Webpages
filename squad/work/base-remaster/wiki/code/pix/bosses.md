@@ -18,13 +18,19 @@
 | `box` |  |  |  |
 | `canvas` |  |  | 붓: 팔레트 글자 격자에 그린다 ---------------- F(도형, 색) = 새 부분(바깥 1px 테두리 K + 채우기) |
 | `cap` |  |  | 굵은 선(끝이 둥근 막대): 굵기 r0 → r1 |
+| `cartBell` |  |  |  |
+| `cartDamage` |  |  |  |
 | `cartFrames` |  |  |  |
+| `cartStar` |  |  |  |
+| `cartWheel` |  |  |  |
+| `cartWreck` |  |  |  |
 | `cityCrown` |  |  |  |
 | `club` |  |  | 도깨비 방망이: 손잡이 끝(ax, ay) → 머리(bx, by) |
 | `cut` |  |  |  |
 | `eliteCrown` |  |  |  |
 | `ell` |  |  | 도형: { x0, y0, x1, y1, in(x, y) } — 픽셀 가운데(x + 0.5)로 판단(raster.js ell과 같다) |
-| `finalCart` |  |  | V04 is a single authored cell |
+| `finalCart` |  |  | V04의 바퀴·리본·나팔·턱과 체력별 외피를 원본 격자에 그린다 |
+| `finalParadeFrame` | 공개 |  | 결전 수레의 두 조준선과 실제 발동 신호로 자세를 고른다 |
 | `foreman` |  |  |  |
 | `furCap` |  |  | 털 팔(굵은 막대 + 바깥 가장자리 지그재그 털): 어깨(ax, ay) → 손(bx, by), sd = 바깥쪽 |
 | `fuzz` |  |  | 털 공: 둘레에 뾰족한 털 n개(길이 len), ph = 털 위상(걷기마다 조금씩 돌려 털이 살랑인다) |
@@ -42,7 +48,7 @@
 | `ogreCrown` |  |  |  |
 | `ogreRemaster` |  |  |  |
 | `paradeCart` |  |  |  |
-| `paradeFrame` | 공개 |  | 마지막 퍼레이드 차의 자세와 남은 체력에 맞는 그림 번호 |
+| `paradeFrame` | 공개 |  | 첫 퍼레이드 차는 V01의 다섯 자세를 쓴다 |
 | `plume` |  |  |  |
 | `poly` |  |  |  |
 | `regionalMaterialBoss` |  |  |  |

@@ -122,7 +122,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2322);
+ assert.equal(frames.length,2329);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -702,6 +702,7 @@ test('no condition waits for a scene that does not exist',()=>{
 // Reviewed inclusive frame windows. A still can persist through dialogue, but
 // must not survive a framing cue, scene transition or its depicted action.
 const reviewedCgSpans={
+ 'c01-p05-wheel-power':['dawn1_5',25,28],
  'prologue-awakening':['prologue',1,3],
  'p01-settlement-bag':['p01_settlement',5,7],
  'p02-village-volunteers':['raid_form',22,25],

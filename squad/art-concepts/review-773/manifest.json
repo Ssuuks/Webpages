@@ -1,5 +1,5 @@
 {
-  "status": "CANDIDATE",
+  "status": "APPROVED",
   "tool": "ImageGen",
   "root": "squad",
   "records": [
@@ -44,7 +44,14 @@
         ],
         "bytes": 453392,
         "sha256": "cd057a8dd5e3abcd9f4ad36e539004f509b57a9944f0c12ea2ea8f85f41efa84"
-      }
+      },
+      "review": {
+        "adoption": "APPROVED",
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773",
+        "approvedOn": "2026-12-30",
+        "scope": "사용자 승인: 두 CG 채택 및 서사 연결. 마을/광장·다른 원화 후보 제외."
+      },
+      "productPath": "assets/town/story-c01-p05-wheel-power.webp"
     },
     {
       "id": "breaker",
@@ -97,7 +104,14 @@
         "bytes": 2505229,
         "sha256": "553993cfa578af8078f16f3a7b3bbacc6a14d4d045a0ecf9111326a07ff1d876",
         "commit": "4dd41e8f8a3b831639ff9dcbd119d6b041bccea1"
-      }
+      },
+      "review": {
+        "adoption": "APPROVED",
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773",
+        "approvedOn": "2026-12-30",
+        "scope": "사용자 승인: 두 CG 채택 및 서사 연결. 마을/광장·다른 원화 후보 제외."
+      },
+      "productPath": "assets/town/story-c02-p04-breaker-shutdown.webp"
     }
   ]
 }

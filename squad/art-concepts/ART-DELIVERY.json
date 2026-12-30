@@ -7967,6 +7967,40 @@
       "owner": "A1",
       "status": "READY",
       "notes": "VN 독립 상반신 정지 원화. 전신/허벅지 및 380px UI/모션은 유지. 상반신 단독 프레임 전용."
+    },
+    {
+      "demandId": "demand.scene.c01-p05-wheel-power.cg.main",
+      "assetKey": "scene.c01-p05-wheel-power.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c01-p05-wheel-power",
+      "refs": [
+        "scene:dawn1_5",
+        "source:squad/work/base-remaster/vn-art-slots.json",
+        "source:squad/art-concepts/review-773/manifest.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "마을에서 본 대관람차 점등. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.scene.c02-p04-breaker-shutdown.cg.main",
+      "assetKey": "scene.c02-p04-breaker-shutdown.cg.main",
+      "scope": "V3",
+      "priority": "P2",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c02-p04-breaker-shutdown",
+      "refs": [
+        "scene:c02p04_evidence",
+        "source:squad/work/base-remaster/vn-art-slots.json",
+        "source:squad/art-concepts/review-773/manifest.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "영차의 주 차단기 정지. 장면 연결은 vn-art-slots.json을 따른다."
     }
   ],
   "assets": [
@@ -41681,6 +41715,104 @@
         ],
         "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
       }
+    },
+    {
+      "assetId": "ap-vn.cg.c01-p05-wheel-power.cd057a8dd5e3",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/art-concepts/review-773/manifest.json",
+        "recordId": "wheel",
+        "commit": "433c4ce137f9c7134dc098e9d3c3bab955e9398e"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c01-p05-wheel-power.webp",
+        "mime": "image/webp",
+        "bytes": 453392,
+        "sha256": "cd057a8dd5e3abcd9f4ad36e539004f509b57a9944f0c12ea2ea8f85f41efa84",
+        "gitBlobSha": "3f6e63924d087cb97449bc9a747e3f580280dcdb",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "C1-P05",
+        "regionId": "C1-P05",
+        "sceneId": "dawn1_5",
+        "variant": "c01-p05-wheel-power"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/773"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/review-773/manifest.json",
+            "recordId": "wheel",
+            "commit": "433c4ce137f9c7134dc098e9d3c3bab955e9398e"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p04-breaker-shutdown.d80738ff49e7",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/art-concepts/review-773/manifest.json",
+        "recordId": "breaker",
+        "commit": "433c4ce137f9c7134dc098e9d3c3bab955e9398e"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p04-breaker-shutdown.webp",
+        "mime": "image/webp",
+        "bytes": 398552,
+        "sha256": "d80738ff49e744230199547f0ee51190eb0c3065e848618f842453413ea3ef46",
+        "gitBlobSha": "37144c14947677c0607881cbd17ffc8c47727b80",
+        "width": 900,
+        "height": 1600
+      },
+      "semantic": {
+        "subjectId": "C2-P04",
+        "regionId": "C2-P04",
+        "sceneId": "c02p04_evidence",
+        "variant": "c02-p04-breaker-shutdown"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/773"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/art-concepts/review-773/manifest.json",
+            "recordId": "breaker",
+            "commit": "433c4ce137f9c7134dc098e9d3c3bab955e9398e"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773"
+      }
     }
   ],
   "bindings": [
@@ -44949,6 +45081,22 @@
       "visibilityRef": "actor:eutteum",
       "assetId": "fullbody.eutteum.vn.upper.signature.8a745852d34c",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#vn-상반신-정지-고해상도-정본"
+    },
+    {
+      "demandId": "demand.scene.c01-p05-wheel-power.cg.main",
+      "assetKey": "scene.c01-p05-wheel-power.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:dawn1_5",
+      "assetId": "ap-vn.cg.c01-p05-wheel-power.cd057a8dd5e3",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773"
+    },
+    {
+      "demandId": "demand.scene.c02-p04-breaker-shutdown.cg.main",
+      "assetKey": "scene.c02-p04-breaker-shutdown.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:c02p04_evidence",
+      "assetId": "ap-vn.cg.c02-p04-breaker-shutdown.d80738ff49e7",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/773"
     }
   ],
   "specialArt": {
@@ -48283,6 +48431,14 @@
     {
       "id": "product.art-concepts.br-character.eutteum.eutteum-vn-upper-signature-v01",
       "source": "delivery:fullbody.eutteum.vn.upper.signature.8a745852d34c"
+    },
+    {
+      "id": "product.assets.town.story-c01-p05-wheel-power",
+      "source": "delivery:ap-vn.cg.c01-p05-wheel-power.cd057a8dd5e3"
+    },
+    {
+      "id": "product.assets.town.story-c02-p04-breaker-shutdown",
+      "source": "delivery:ap-vn.cg.c02-p04-breaker-shutdown.d80738ff49e7"
     }
   ]
 }
