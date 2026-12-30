@@ -56,7 +56,7 @@ export function runBossStage(content,L,{profile='average',bot='careful',restoreE
     else{
       if(from===null){from=v.tick;stand=bot.length>5&&bot.startsWith('still')?+bot.slice(5):v.squad.x;o.troops=v.n;o.bossHp=Math.round(v.boss?.maxHp??0);}
       s.step({tx:steer?steer(v):stand,skill:true});
-      for(const c of s.cues()){if(c.kind==='loss')o.lost[c.cause]=(o.lost[c.cause]??0)+c.amount;else if(c.kind==='pattern'&&c.ok)o.acts++;else if(c.kind==='bossCombo')o.combos++;else if(c.kind==='bossRest')o.exposed++;}
+      for(const c of s.cues()){if(c.kind==='loss')o.lost[c.cause]=(o.lost[c.cause]??0)+c.amount;else if(c.kind==='bossBeat'||(c.kind==='pattern'&&c.ok))o.acts++;else if(c.kind==='bossCombo')o.combos++;else if(c.kind==='bossRest')o.exposed++;}
       if(restoreEvery&&t%restoreEvery===0&&!s.result())s=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
     }
   }

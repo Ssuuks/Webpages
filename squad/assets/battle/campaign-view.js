@@ -298,6 +298,8 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
         ev.push({t:'troopPromotion',threshold:c.threshold,name:c.name,pct:c.pct,x:q.x,z:q.z});
       }else if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
         screen.growthFlashUntil=p.t+0.8;
+      } else if(c.kind==='bossBeat'){
+        ev.push({t:'bossCast',role:c.ability.endsWith('corner')?'charge':c.ability.endsWith('overwork')?'firespray':'slam'});
       } else if(c.kind==='pattern'&&c.ok&&Number.isInteger(c.pat)&&c.pat>=0&&p.boss&&!p.boss.down){
         screen.bossPatternFired[c.pat]=p.t+0.35;
         ev.push({t:'bossCast',role:p.boss.patternRoles?.[c.pat]??'slam'});

@@ -99,9 +99,27 @@ const pattern = {
   drumroll: { role: 'drumroll', every: 7, warn: 1.2, kind: 'summon', foe: F('rolling-drum'), count: 3, spread: 4, line: { gaps: 1 } },
   firespray: { role: 'firespray', every: 8, warn: 1.6 },
 };
+// Each chapter-two encounter has one lane sequence. City already sends solid wall bodies.
+const rhythm = (name, role, gaps, beat, delay, time = 3.5, power = 1) =>
+  ({ rhythm: { name, ability: A(role), gaps, beat, delay, power, rest: { time, exposed: 1.6 } } });
+const RHYTHMS = {
+  'mid-lost-giant': rhythm('발구르기','corner',[0,1],1.6,.7,1.5),
+  'mid-yeti': rhythm('눈사태','patrol',[0,1,2],1.5,3,1.8),
+  'mid-mycelium': rhythm('균사','forget',[1,0,1],1.4,3,1.8),
+  'mid-coal': rhythm('불똥','overwork',[0,2,1],1.5,3,1.8),
+  'mid-demolition': rhythm('낙석','rewind',[1,0,2],1.4,3,1.8),
+  'mid-conductor': rhythm('행진','spotlight',[0,1,2,1],1.3,3,2),
+  desert: rhythm('지진','corner',[0,1,2,0],1.5,4,3.5,2),
+  snow: rhythm('빙하','patrol',[0,2,1,0],1.4,3,3.5,2.4),
+  forest: rhythm('포자','forget',[1,0,1,2,1],1.3,3),
+  lava: rhythm('분화','overwork',[0,2,1,0,2],1.5,4),
+  park: rhythm('발도장','spotlight',[1,0,2,1,2,0],1.25,2,3.5,1.9),
+  parade: rhythm('차륜','rewind',[0,1,2,1,0],1.25,8.1),
+  'last-parade': rhythm('피날레','spotlight',[0,1,2,0,2,1,0],1.2,8.1,4),
+};
 const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
   const slots = [...roles, 'clash'].map(role => ({ role, ability: A(role), auto: false }));
-  return d('bboss', key, { ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
+  return d('bboss', key, { ...RHYTHMS[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
     move: { speed: 0.6, approach: 1.3 }, clash: 'clash', stagger: { damage: hp * 0.15, time: 1.3, push: 2, contactOnly: true },
     slots, phases: [{ below: 0.5, slots, defense: 'large', depth: 0.8, rate: 1.25, moveRate: 1.25 }],
     patterns: roles.map(role => pattern[role]), ...extra });
@@ -174,7 +192,7 @@ const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance
   acts = acts.map(act => ({ ...act, roles: [act.roles[0], 'jab', ...act.roles.slice(1)] })); // every duel boss throws while it walks
   const styleOf = act => ({ ...STYLE[act.style], ...(act.advance ? { advance: { ...ADVANCE[act.advance], ...advance } } : {}) });
   const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: styleOf(act) });
-  return d('bboss', key, { ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
+  return d('bboss', key, { ...RHYTHMS[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
     stagger: STAGGER, style: styleOf(acts[0]), slots: slotsOf(acts[0].roles),
     phases: acts.length > 1 ? acts.slice(1).map((act, i) => phase(act, 1 - (i + 1) / acts.length, 1)) : [phase(acts[0], 0.5, 1.25)],
     patterns: [...new Set(acts.flatMap(act => act.roles))].map(role => Object.fromEntries(Object.entries({ ...ACT[role], ...lite[role] }).filter(([, v]) => v !== undefined))), ...extra });

@@ -401,11 +401,11 @@ test('real stages: an average formation sees the fight and wins it; finals show 
   }
 });
 
-function rematch(L,{troops=120,hp=20000,cycle=2}={}){
+function rematch(L,{troops=120,hp=20000,cycle=2,weapon='rifle'}={}){
   const level=structuredClone(prepareC02CampaignLevel(L));
   for(const k of EMPTY)level[k]=[];
   level.arenaZ=8;level.bossHp=hp;level.cycle=cycle;
-  return createCampaignSession({content,level,runId:'rematch',biome:level.mapId,bossGap:BOSS_GAP,start:troops,weapon:'rifle'});
+  return createCampaignSession({content,level,runId:'rematch',biome:level.mapId,bossGap:BOSS_GAP,start:troops,weapon});
 }
 
 test('2장 지역 보스는 같은 보스의 1장 전투와 다른 첫 기술과 대응 안내를 보여 준다',()=>{
@@ -591,4 +591,52 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
   for(let i=0;i<240&&!original.view().foes.length;i++)original.step({tx:0});
   assert.ok(original.view().foes.some(f=>f.def==='bfoe:wall-weak'));
   assert.equal(original.view().boss.duel.counter,undefined);
+});
+
+test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
+  for(const [L,count] of [[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,4],[75,6],[85,5],[90,7]]){
+    for(const dodge of [true,false]){
+      const s=rematch(L,{troops:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
+      let beats=0,loss=0,hp,rest=0,copy,interval;
+      for(let i=0;i<1700&&!s.result();i++){
+        const v=s.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage';
+        let tx=c?.kind==='ice'?(c.side===0?-4:4):c?.kind==='spores'?-b.x:b?.x??0;
+        if(active){
+          const lines=v.telegraphs.filter(t=>t.source==='boss');
+          assert.deepEqual(lines.map(t=>t.ox),LANES.filter(x=>x!==c.x));
+          assert.ok(lines.every(t=>t.shape==='line'&&t.at===lines[0].at));
+          assert.equal(c.row,beats+1);
+          if(!copy){
+            interval=lines[0].at-v.t;
+            const cp=clone(s.checkpoint());
+            copy=restoreCampaignSession({content,checkpoint:cp});
+            cp.battle.foes.boss.rhythm.row=count;
+            assert.throws(()=>restoreCampaignSession({content,checkpoint:cp}));
+          }
+          if(c.progress<1e-6)assert.ok(Math.abs(lines[0].at-v.t-interval)<1e-6);
+          tx=dodge?c.x:lines[0].ox;
+        }else if(c?.kind==='exhausted'){
+          if(!rest)hp=b.hp;
+          assert.ok(b.z-v.squad.z<=13.01);
+          rest++;
+          assert.ok(!v.telegraphs.some(t=>t.source==='boss'));
+          assert.ok(b.duel.rest>0);
+        }else if(rest)break;
+        s.step({tx});copy?.step({tx});
+        for(const e of s.cues()){
+          if(e.kind==='bossBeat')beats++;
+          if(e.kind==='loss'&&active)loss+=e.amount;
+          if(c?.kind==='exhausted')assert.ok(!['loss','pattern','bossBeat'].includes(e.kind));
+        }
+      }
+      assert.equal(beats,count,'L'+L);
+      assert.equal(loss===0,dodge,'L'+L);
+      assert.equal(rest,L===90?240:L===1?90:L===71?120:[16,26,41,56].includes(L)?108:210);
+      assert.ok(s.view().boss.hp<hp);
+      assert.deepEqual(clone(copy.checkpoint()),clone(s.checkpoint()));
+    }
+    const first=rematch(L,{cycle:1});
+    for(let i=0;i<120&&!first.view().boss;i++)first.step({tx:0});
+    assert.equal(first.checkpoint().battle.foes.boss.rhythm,undefined);
+  }
 });

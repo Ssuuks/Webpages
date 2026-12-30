@@ -56,6 +56,11 @@ CD-E04 BC — BattleContent assembly (CD-E03 §8.1, §6.15)
 | `weaponAbilities` | 공개 |  | Every L2 ability a body weapon can install (all profiles x shot tiers) |
 | `weaponTemplates` | 공개 |  | Profile-axis templates of a body weapon: the base template first, then each profile (§6.4) |
 
+### `compileBattleContent` 안의 함수
+
+- `ab`
+- `maxLv`
+
 ## 값
 
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |

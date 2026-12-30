@@ -54,7 +54,8 @@ export const paceOf = (b, e) => e.canMove === false ? 0 : b.duel.walk > 0 ? e.mo
 const phaseOf = (d, b) => (b.phase ? d.phases[b.phase - 1] : null);
 export const bossStyle = (d, b) => phaseOf(d, b)?.style ?? d.style ?? null;
 /** Damage multiplier on an exposed boss (BA reads it as a base-attack multiplier of every allied source). */
-export const bossExposed = ctx => { const b = ctx.st.foes?.boss; return b?.duel && !b.down && b.duel.rest > ctx.st.clock.t + 1e-9 ? b.duel.exposed : 1; };
+export const bossExposed = ctx => { const b = ctx.st.foes?.boss; if (b?.rhythm?.until > ctx.st.clock.t + 1e-9 && !b.down) return ctx.def(b.def).rhythm.rest.exposed;
+  return b?.duel && !b.down && b.duel.rest > ctx.st.clock.t + 1e-9 ? b.duel.exposed : 1; };
 /** 보스가 큰 기술 뒤 빈틈을 보이는 중인지 본다. */
 export const exposedNow = (ctx, b) => !!b.duel && ctx.st.clock.t + 1e-9 < b.duel.rest;
 /** 보스가 쉬며 더 아프게 맞는 빈틈을 연다. */
@@ -388,11 +389,88 @@ export function recoilPayload(ctx, f, ev) {
   return { kind: 'event', epoch: ctx.st.clock.epoch, x: e.x, z: e.z, ability: d.patterns[f.recoil.pat].recoil.ability, attack: f.recoil.damage, team: 'ally', role, def: b.def };
 }
 /** 예고선 하나의 판정을 전투 엔진에 넘길 공격 정보로 만든다. */
-export const laneStrike = (ctx, b, d, x) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * b.duel.k, team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
+export const laneStrike = (ctx, b, d, x, power = 1) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * power * (b.duel?.k ?? troopScale(ctx.st.squad.n)), team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
+
+// A single interlude between attacks. The parade carts use the same clock without a duel style.
+export function rhythmStart(mode, d, t) {
+  return mode?.kind === 'campaign' && mode.cycle === 2 && d.rhythm ? { rhythm: { due: t + d.rhythm.delay } } : {};
+}
+export function sweepX(path, move, x) {
+  const {edge} = move.sweep;
+  if (x >= edge-1e-9) path.dir = -1;
+  else if (x <= -edge+1e-9) path.dir = 1;
+  return Math.max(-edge, Math.min(edge, x + path.dir * move.speed * DT));
+}
+export function rhythmTick(ctx, b, e) {
+  const q = b.rhythm, u = b.duel, t = ctx.st.clock.t;
+  if (!q || t + 1e-9 < q.due) return false;
+  if (q.until !== undefined && t + 1e-9 >= q.until) { delete b.rhythm; return false; }
+  if (q.at === undefined) {
+    if (b.tele.length || b.rep || u?.wave || u?.split || u?.combo || u?.hop || u?.swingAt != null) return false;
+    // Drain the previous cast before another throw can claim the next opening.
+    if (ctx.st.foes.active.some(f => f.origin === 'summon' && bodyZ(ctx,f) > ctx.st.squad.z - 2.5)) return true;
+    q.at = t;
+    q.row = 0;
+    q.flip = ctx.st.squad.x > 0;
+    if (b.sweep) b.sweep.zones = [];
+  }
+  // Advance behind the warning so even the shortest weapon can reach the resting boss.
+  const limit = ctx.st.squad.z + 13;
+  if (q.until === undefined) {
+    // The cart keeps crossing the road, but leaves no slow patches between beats.
+    const x = b.sweep ? sweepX(b.sweep,ctx.def(b.def).move,e.x) : e.x;
+    if (x !== e.x || e.z > limit) ctx.l2.move(b.l2, x, Math.min(e.z, Math.max(limit, e.z - 5 * DT)));
+  }
+  if (u) u.calm = t;
+  return true;
+}
+const gapX = (r,q,i) => LANES[wallGap(r,q,i)];
+// Both the warning and the damage read the same two lanes and the same expiry.
+export function rhythmLines(st, b, d) {
+  const q = b?.rhythm;
+  if (q?.at === undefined || q.until !== undefined || b.down) return [];
+  const r = d.rhythm, z = st.squad.z, at = q.at + (q.row + 1) * r.beat;
+  return LANES.filter(x => x !== gapX(r,q,q.row)).map(x => ({
+    kind:'lane', ability:r.ability, x, z, ox:x, oz:z+14, dx:0, dz:-1, at
+  }));
+}
+export function rhythmHits(ctx,b,d) {
+  const lines = rhythmLines(ctx.st,b,d), t = ctx.st.clock.t;
+  if (!lines.length || t + 1e-9 < lines[0].at) return [];
+  const q = b.rhythm, r = d.rhythm;
+  ctx.cue({kind:'bossBeat', ability:r.ability});
+  if (++q.row === r.gaps.length) {
+    q.until = t + r.rest.time;
+    b.gapT = Math.max(b.gapT, q.until + AFTER_REST);
+    ctx.cue({kind:'bossRest', until:q.until, why:'exhausted'});
+  }
+  return lines.map(x => laneStrike(ctx,b,d,x,r.power));
+}
+export function rhythmView(st,b,d) {
+  const q = b.rhythm, r = d.rhythm, t = st.clock.t;
+  if (q?.at === undefined) return {};
+  if (q.until !== undefined) return { counter:{kind:'exhausted'}, rest:Math.max(0,q.until-t) };
+  return {counter:{kind:'barrage', name:r.name, theme:r.ability.split('-').at(-1), row:q.row+1, total:r.gaps.length,
+    x:gapX(r,q,q.row), next:q.row+1<r.gaps.length ? gapX(r,q,q.row+1) : null,
+    progress:Math.max(0,Math.min(1,(t-q.at)/r.beat-q.row))}, rest:0};
+}
 
 // ---------------- checkpoint ----------------
 export function verifyDuel(need, d, boss, now, mode) {
   const u = boss.duel, fin = Number.isFinite, at = 'foes.boss.duel', pat = (i, ok) => Number.isInteger(i) && !!d.patterns[i] && ok(d.patterns[i]);
+  const q = boss.rhythm, r = d.rhythm;
+  if (q !== undefined) {
+    need(q && r && mode?.kind === 'campaign' && mode.cycle === 2 && fin(q.due) && q.due <= now+r.delay+1e-9, 'foes.boss.rhythm','beat start');
+    if (q.at === undefined) need(Object.keys(q).length === 1,'foes.boss.rhythm','waiting');
+    else {
+      const elapsed = now-q.at, end = r.gaps.length*r.beat;
+      need(fin(q.at) && q.at+1e-9>=q.due && elapsed>=0 && typeof q.flip==='boolean' && !boss.tele.length && !boss.rep &&
+        Number.isInteger(q.row) && q.row>=0 && (q.row<r.gaps.length ?
+          q.until===undefined && Math.floor((elapsed+1e-9)/r.beat)===q.row :
+          q.row===r.gaps.length && fin(q.until) && Math.abs(q.until-q.at-end-r.rest.time)<DT+1e-9 && q.until>=now-1e-9 && elapsed+1e-9>=end),
+        'foes.boss.rhythm','beat timing');
+    }
+  }
   if (!d.style) { need(u === undefined, at, 'boss has no duel style'); return; }
   need(!!u && fin(u.walk) && u.walk >= 0 && [u.k, u.t0, u.dealt0, u.rest, u.exposed, u.need, u.nextHop, u.mixAt, u.calm].every(fin) && u.calm <= now + 1e-9, at, 'duel clocks');
   need(u.bodies === undefined || (Object.keys(u.bodies).sort().join() === 'secs,share' && bodySize(u.bodies)), at + '.bodies', 'body size');

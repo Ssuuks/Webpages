@@ -35,6 +35,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `endSplit` | 공개 |  | The decoys vanish; 'found' = the squad kept its fire on the real one long enough |
 | `exposedNow` | 공개 |  | 보스가 큰 기술 뒤 빈틈을 보이는 중인지 본다 |
 | `firepower` | 공개 |  | This squad's fire (HP per second) since the arena opened; a floor keeps a run that has not hit yet sane |
+| `gapX` |  |  |  |
 | `holdsStill` | 공개 |  | A warning drawn from the boss's own spot keeps it standing there; a quick throw (a circle on the ground)… |
 | `inBrawl` | 공개 |  | 근접전 보스가 부대와 맞붙은 거리까지 왔는지 본다 |
 | `laneStrike` | 공개 |  | 예고선 하나의 판정을 전투 엔진에 넘길 공격 정보로 만든다 |
@@ -49,6 +50,11 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `quickDue` | 공개 |  | Index of the quick pattern that may start now, or -1 |
 | `recoilPayload` | 공개 |  | A thrown body broken near the boss hurts the boss: one ally payload on its position |
 | `rematchFor` | 공개 |  |  |
+| `rhythmHits` | 공개 |  |  |
+| `rhythmLines` | 공개 |  | Both the warning and the damage read the same two lanes and the same expiry |
+| `rhythmStart` | 공개 |  | A single interlude between attacks |
+| `rhythmTick` | 공개 |  |  |
+| `rhythmView` | 공개 |  |  |
 | `sceneSpawns` | 공개 |  | A summon resolves: returns the spawn payloads |
 | `sized` | 공개 |  | 지금 화력으로 secs초가 걸릴 피해량을 보스 최대 체력의 share 비율 안에서 정한다 |
 | `splitDamage` | 공개 |  | Boss damage while split: true = consumed here (no stagger build-up) |
@@ -56,6 +62,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `startPounce` | 공개 |  | 보스가 예고한 자리로 뛰어드는 움직임을 시작한다 |
 | `stopOf` |  |  | advance: the boss leaves its line, attacks from middle and close distance, walks back |
 | `styleMove` | 공개 |  | Movement of a styled boss that is neither acting nor warning |
+| `sweepX` | 공개 |  |  |
 | `troopScale` | 공개 |  | 병력 수에 따라 보스 공격이 얼마나 세지는지의 배수(위아래 한도 있음) |
 | `ventCounter` | 공개 |  | Resolve the vent against the same locked point and squad width as the quick throw |
 | `verifyDuel` | 공개 |  | checkpoint |

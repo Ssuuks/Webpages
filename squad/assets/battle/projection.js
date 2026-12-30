@@ -1,6 +1,6 @@
 // 전투 상태를 화면이 읽는 모양으로 바꾼다(읽기 전용, 저장하지 않음).
 import {activeSweepZones,beatAt} from './foes.js';
-import {duelView} from './boss-duel.js';
+import {duelView,rhythmView,rhythmLines} from './boss-duel.js';
 import { activeTroopPromotion, growthFacts } from './growth.js';
 import {DT} from '../kernel/contracts.js';
 import {EDGE} from './geometry.js';
@@ -123,14 +123,16 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
       })})),
       ...(promotion?[{mod:'troop-promotion',owner:'growth',src:'body',left:(st.growth.promotion.untilTick-st.clock.tick)*DT,
         promotion, effects:[{kind:'attack.mul',src:['body'],targetIds:[]}]}]:[])] : [],
-    telegraphs: [...(b ? b.tele.map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
+    telegraphs: [...(b ? [...b.tele,...rhythmLines(st,b,def(b.def))].map(t => telegraphShape(content, t)) : []), ...fieldTelegraphs(st, def).map(t => telegraphShape(content, t))],
     facilities: st.raidFac.list.map((f, index) => ({ index, def: f.def, x: f.x, z: f.z, state: f.state, dur: f.dur, durMax:f.durMax,level:f.lv,...(f.state==='BROKEN'&&def(f.def).behavior?.rebuild!==undefined?{rebuilt:Math.max(0,Math.min(1,1-(f.next-st.clock.t)/def(f.def).behavior.rebuild))}:{}),contribution:{damage:f.c.damage,absorbed:f.c.absorbed,returned:f.c.healed,activations:f.c.acts} })),
     gates: st.field.gates.map(g => ({ id: g.id, row: g.row, cell: g.cell, value: g.v })),
     gatePreviews,
     // Thief drain per add cell ('row:cell' -> drained amount; the cell applies floor(value - drained)).
     drain: { ...st.field.drain },
     boss: be ? {depth:def(b.def).phases[b.phase-1]?.depth??def(b.def).depth,def:b.def,id:b.id,x:be.x,z:be.z,hp:be.hp,maxHp:be.maxHp,speed:be.moveSpeed,down:b.down, phase:b.phase, patternRoles:def(b.def).patterns.map(p=>p.role),
-      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null, ...(b.duel ? { look: def(b.def).look ?? null, duel: duelView(st, l2, def, b, mode, content) } : {}) } : null,
+      chargeInterrupt:!b.down&&def(b.def).stagger?.contactOnly&&b.tele.some(x=>x.kind==='charge')?{damage:b.acc,need:chargeInterruptNeed(def(b.def),star3Troops,encounterHpScale)}:null, staggerUntil:b.stun > st.clock.t ? b.stun : null, ...(b.duel || b.rhythm?.at !== undefined ? { look: def(b.def).look ?? null, duel: {
+        ...(b.duel ? duelView(st, l2, def, b, mode, content) : {air:null,swing:null,push:null,act:null}),
+        ...rhythmView(st,b,def(b.def)) } } : {}) } : null,
     ...(flameZones.length ? { flameZones } : {}),
     ...(toxicZones.length ? { toxicZones } : {}),
     ...(enemyFireZones.length ? { enemyFireZones } : {}),

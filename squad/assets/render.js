@@ -4678,6 +4678,7 @@ export function createRenderer(cvs, opt = {}) {
     if (b.air !== null) return 3;
     const { windup, blow } = bossActFrames(b.def);
     if (b.counter?.kind === 'barrage') {
+      if (b.counter.theme) return b.counter.progress>.7 ? windup : b.counter.progress<.16 ? blow : 0;
       if (b.counter.progress < .18) return blow;
       if (b.counter.next !== null && b.counter.progress > .7) return windup;
     }
@@ -6545,13 +6546,22 @@ export function createRenderer(cvs, opt = {}) {
     }
     return c;
   }
+  // The crest travels down each warned lane. Its tip meets the squad on the hit tick.
+  const beatArt = {
+    corner: ['#FFD07A',[24,48,126,12,24,48,96,64]],
+    patrol: ['#99EAFF',[24,90,60,255,255,60,90,24]],
+    forget: ['#E5AEFF',[60,126,219,255,24,24,60,0]],
+    overwork: ['#FFB954',[8,12,78,110,255,219,153,126]],
+    rewind: ['#FFD864',[60,102,219,189,189,219,102,60]],
+    spotlight: ['#FFB4E1',[24,24,255,126,60,126,102,66]],
+  };
   // Project the devices into their lanes. Draw underneath warning fills and actors.
   function drawCounter(s) {
     const c = s.boss?.counter;
     if (!c || s.phase !== 'arena' || s.boss.dead) return;
     const z = s.squad.z, ink = '#132139', ice = '#70EBFF', mint = '#6CFFBF', gold = '#FFDC69';
-    const stamp = (x, color, glyph, amount) => {
-      if (!project(view, x, 0.04, z + 3.4)) return;
+    const stamp = (x, color, glyph, amount, dz = 3.4) => {
+      if (!project(view, x, 0.04, z + dz)) return;
       const size = Math.max(1, Math.round(2.7 / cssPer * pixelScale) / pixelScale);
       ctx.save();
       ctx.translate(Math.round(P.x), Math.round(P.y));
@@ -6575,6 +6585,20 @@ export function createRenderer(cvs, opt = {}) {
     };
     ctx.save();
     if (c.kind==='barrage') {
+      if (c.theme && beatArt[c.theme]) {
+        const [color, glyph] = beatArt[c.theme], dz = reduce ? 5 : 14*(1-c.progress);
+        for (const t of s.newTelegraphs ?? []) {
+          if (t.source!=='boss' || t.kind!=='lane') continue;
+          ctx.fillStyle=color;
+          for (let i=0;i<3;i++){
+            ctx.globalAlpha=.95-i*.25;
+            const half=1.4-i*.22, front=z+dz+i*.42;
+            groundQuad(t.ox-half,t.ox+half,front,front+.22);
+          }
+          ctx.globalAlpha=1;
+          stamp(t.ox,color,glyph,undefined,dz+1.6);
+        }
+      }
       // The chevrons stay in the current opening until the wall has passed.
       ctx.fillStyle='#77FFCA33';
       groundQuad(c.x-1.48,c.x+1.48,z-1,z+13);
