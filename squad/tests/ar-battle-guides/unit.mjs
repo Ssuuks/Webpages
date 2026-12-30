@@ -210,7 +210,10 @@ test('첫 줄은 작은 화면에서도 한 줄, 할 일은 두 줄 안',()=>{
 });
 
 test('전투 화면은 이 모듈로만 고르고, 울리지 않는 옛 신호에 안내를 걸지 않는다',()=>{
-  assert.match(main,/import \{GUIDE_TIP,SQUAD_COUNT,nextGuide\} from '\.\/battle\/guides\.js'/);
+  const guideImport=main.match(/import\s*\{([^}]+)\}\s*from\s*'\.\/battle\/guides\.js'/);
+  assert.ok(guideImport,'battle/guides.js import');
+  const guideBindings=guideImport[1].split(',').map(x=>x.trim());
+  for(const name of ['GUIDE_TIP','SQUAD_COUNT','nextGuide'])assert.ok(guideBindings.includes(name),name);
   assert.equal(GUIDE_TIP,'g:');
   // 전투 엔진이 내지 않는 신호. 여기에 건 안내는 영영 뜨지 않는다.
   for(const t of ['heroReady','spitFire','split','fork','learn','obstacle','leapWarn','drain','drumHit','bossPat','lanes','gaunt'])
