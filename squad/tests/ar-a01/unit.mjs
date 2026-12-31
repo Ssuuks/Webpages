@@ -1213,3 +1213,23 @@ test('ignore-system-motion default OFF, old saves safe and toggling leaves campf
   for(const key of ['progress','roster','wallet','defense','village','relationship','scene','notice'])
     assert.deepEqual(reopened.game()[key],before[key]);
 });
+
+test('successful checkpoint clears a previous storage failure without changing the active run',async()=>{
+  let fault=null;
+  const adapter=createMemoryAdapter({fault:()=>{const f=fault;fault=null;return f;}});
+  const app=await boot({adapter});
+  ok(await app.dispatch({type:'app.settings',key:'sound',value:true}));
+  ok(await app.dispatch({type:'run.launch',runId:'resume-fault',source:'campaign',mode:'campaign',active:battleActive('resume-fault'),
+    day:{expectedDay:app.game().village.town.day}}));
+  const events=[];app.subscribe(e=>events.push(e.why));
+  fault='QuotaExceededError';
+  const next={...battleActive('resume-fault'),payload:{v:2}};
+  assert.equal((await app.checkpoint(next)).code,'quota');
+  assert.equal(app.saveFault,'quota');
+  assert.equal(app.active().payload.v,1);
+  ok(await app.checkpoint(next));
+  assert.equal(app.saveFault,null);
+  assert.equal(app.active().payload.v,2);
+  assert.deepEqual(events,['save-failed','save-recovered']);
+  assert.equal((await adapter.read()).active.payload.v,2);
+});
