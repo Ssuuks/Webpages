@@ -73,6 +73,9 @@ export const C02_VN_PLAN = {
     daily(10,castScene('click','br_click_settle','우리 동네 좋다','safeReturn','c02p01_return','town-plaza',[
       authored(0,'narr',null,{beats:{0:show('click'),1:show('resident')}}), authored(1,'click'), authored(4,'narr',null,show('click')), authored(5,'click',null,close('upper','click:happy')),
     ])),
+    daily(12,castScene('click','br_click_pair_penguin_01','방송과 무전','safeReturn','c02p01_return','town-broadcast',[
+      authored(0,'penguin',null,show('penguin','click')), authored(1,'click',null,show('penguin','click')), authored(2,'narr',null,show('penguin','click')), authored(3,'click',null,show('penguin','click')), authored(4,'penguin',null,show('penguin:happy','click')), authored(5,'click',null,close('upper','click:happy')),
+    ])),
     scene('c02p01_roadblock','정류장 앞','preBoss','c02p01_crossing','p01-shuttle',[
       f('**결전 직전.** 우락이가','우락이가 길을 막아섰다.','narr',null,{actors:['urak!king'],cue:fx(shake())}),
       f('**결전 직전.** 우락이가',0,'mungchi',null,show('mungchi:serious')),
@@ -541,9 +544,6 @@ export const C02_VN_PLAN = {
       f('나비: “…그 순서, 끝에',0,'nabi',null,show('nabi:serious','mungchi:serious')),
       f('뭉치: “꽃수레. 마지막은',0,'mungchi',null,close('upper','mungchi:serious')),
     ])),
-    daily(13,castScene('click','br_click_pair_penguin_01','방송과 무전','safeReturn','deulkkak','town-broadcast',[
-      authored(0,'penguin',null,show('penguin','click')), authored(1,'click',null,show('penguin','click')), authored(2,'narr',null,show('penguin','click')), authored(3,'click',null,show('penguin','click')), authored(4,'penguin',null,show('penguin:happy','click')), authored(5,'click',null,close('upper','click:happy')),
-    ])),
     // 마지막 출격 직전, 뭉치가 하루를 두고 흔들리는 밤. 엔딩을 본 저장에서 뒤늦게 나오지 않도록 지역이 끝나면 닫히는 daily로 둔다.
     afterStage(15,scene('c02p06_cart','꽃수레','preBoss','c02p06_chase','p06-entrance',[
       f('지문: “불붙은 꽃수레가 ',0,'narr',null,{cg:'p06-parade-v01'}),
@@ -579,7 +579,7 @@ export const C02_VN_PLAN = {
       f('딸깍: “기다리라고 방송한',0,'click',null,show('click:sad')),
       f('뭉치: “하루를 두고 나온',0,'mungchi',null,show('mungchi:sad')),
       f('촌장: “용서해 달라고는 ',0,'chief',null,show('chief:serious')),
-      f('촌장: “나오는 사람들 이',0,'chief',null,show('chief:serious')),
+      f('촌장: “이번엔 내가 출구',0,'chief',null,show('chief:serious')),
       f('뭉치: “그 방송은 우리가',0,'mungchi',null,show('mungchi:serious')),
       f('뭉치: “끝내고, 다 구해',0,'mungchi',null,show('mungchi:serious')),
     ])),
@@ -598,7 +598,7 @@ export const C02_VN_PLAN = {
       f('방울: “무전기는 두 대씩',0,'penguin','town-plaza',show('penguin:happy')),
       f('으뜸: “유도등 여분이야.',0,'eutteum','town-plaza',show('eutteum:serious')),
       f('보리: “오래 기다리셨으면',0,'bori','town-plaza',show('bori:serious')),
-      f('이슬: “이름은 나도 다 ',0,'sprite','town-plaza',show('sprite:serious')),
+      f('이슬: “비석 이름 적어 ',0,'sprite','town-plaza',show('sprite:serious')),
       f('짤랑: “오늘은 표 안 팔',0,'puppy','town-plaza',show('puppy:signature')),
       f('딸깍: “나가라는 방송은 ',0,'click','town-plaza',show('puppy:signature','click:serious')),
       f('촌장: “내가 닫은 문이여',0,'chief','town-plaza',show('chief:serious')),
@@ -632,8 +632,8 @@ export const C02_VN_PLAN = {
       f('딸깍: “출구가 열렸습니다',0,'click',null,show('click:serious')),
       f('딸깍: “손님 여러분, 이',0,'click',null,show('click:serious')),
       f('지문: “작은 빛이 하나씩',0,'narr',null,show()),
-      f('지문: “촌장이 이름을 읽',0,'narr',null,show('chief:serious','sprite:sad')),
-      f('지문: “이슬이 한 번 멈',0,'narr',null,show('chief:serious','sprite:sad')),
+      f('지문: “구한 사람을 확인',0,'narr',null,show('chief:serious','sprite:sad')),
+      f('지문: “이슬이 따라 부르',0,'narr',null,show('chief:serious','sprite:sad')),
       f('지문: “한 사람씩 셌다.',0,'narr',null,show()),
       f('지문: “1, 2, 3… ',0,'narr',null,{cue:{type:'center_text',blackout:false,emphasis:true}}),
       f('지문: “보리가 가져온 의',0,'narr',null,show()),
