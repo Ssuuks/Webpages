@@ -696,15 +696,16 @@ test('2장 행진은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>
   }
 });
 
-test('2장 거인과 설인은 체력 경계를 지나도 행진으로 전환하지 않는다',()=>{
+test('2장 거인·설인·철거 작업자는 체력 경계를 지나도 행진으로 전환하지 않는다',()=>{
   for(const L of [1,16,56]){
-    const s=rematch(L,{troops:900,hp:6000});
+    const s=rematch(L,{troops:900,hp:6000}), steer=arenaBot({react:.35});
     let second=false;
     for(let i=0;i<1500&&!s.result();i++){
       const b=s.view().boss;
       if(b?.phase)second=true;
       if(b)assert.notEqual(b.duel.counter?.kind,'barrage');
-      s.step({tx:b?.x??0});
+      // Aim through the safe lane so the wall does not block the phase transition.
+      s.step({tx:b?steer(s.view()):0});
     }
     assert.ok(second,'L'+L);
   }
