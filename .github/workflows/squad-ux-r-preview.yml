@@ -73,15 +73,17 @@ jobs:
           done
           # Run the focused QA browser checks when their test scripts are introduced/changed.
           # The general review remains unchanged for unrelated product edits.
-          export SQUAD_URL=http://127.0.0.1:8024/squad/ RESULT_SHOTS="$UX_REVIEW_DIR"
+          export SQUAD_URL=http://127.0.0.1:8024/squad/
+          # Keep extra focused evidence out of the bounded standard gallery.
+          QA_FOCUSED_DIR="$RUNNER_TEMP/qa-focused-screens"
           export UXP_BEFORE_URL=http://127.0.0.1:8025/squad/ UXP_AFTER_URL="$SQUAD_URL"
           export UXP_BASE_ROOT="$PWD/uxp-base"
           export CHROMIUM_PATH="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
-          mkdir -p "$UX_REVIEW_DIR"
+          mkdir -p "$UX_REVIEW_DIR" "$QA_FOCUSED_DIR"
           qa_status=0
           for smoke in squad/dev/ux-p/qa-raid-contribution-smoke.py squad/dev/ux-p/qa-c02-retry-smoke.py squad/dev/ux-p/qa-battle-readability-smoke.py squad/tests/ar-hero-auto/guide-mobile.py; do
             if [[ -f "$smoke" ]] && ! cmp -s "$smoke" "uxp-base/$smoke"; then
-              python "$smoke" || qa_status=1
+              UX_REVIEW_DIR="$QA_FOCUSED_DIR" RESULT_SHOTS="$QA_FOCUSED_DIR" python "$smoke" || qa_status=1
             fi
           done
           python squad/dev/ux-p/capture.py || qa_status=1
@@ -99,9 +101,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: qa-focused-screens
-          path: |
-            ${{ runner.temp }}/ux-r-review/*-qa-*.png
-            ${{ runner.temp }}/ux-r-review/guide-*.png
+          path: ${{ runner.temp }}/qa-focused-screens/*.png
           if-no-files-found: ignore
           retention-days: 7
   gallery:
