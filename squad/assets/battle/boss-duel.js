@@ -62,7 +62,7 @@ export const chapterFight = (mode, id) => {
   if (id === 'bboss:mid-coal' && mode.level === 50) return heavyCoal;
   if (id === 'bboss:mid-lost-giant' && (mode.level === 6 || mode.level === 9)) return softerSlam;
   if (id === 'bboss:mid-coal' && coalStages.has(mode.level)) return lighterCoal;
-  if (id === 'bboss:mid-conductor' && (mode.level === 83 || mode.level === 88)) return lighterBeat;
+  if (id === 'bboss:mid-conductor' && (mode.level === 78 || mode.level === 83 || mode.level === 88)) return lighterBeat;
   if (id === 'bboss:mid-demolition' && mode.level === 56) return lighterWall;
   return fights[id];
 };
