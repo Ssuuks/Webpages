@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<title>동료 전신 · 허벅지 · 상반신 비교</title>
+<link rel="stylesheet" href="../../assets/vn-player.css">
+<style>
+body{margin:0;background:#101923;color:#ffe7bf;font:24px system-ui}
+section{display:flex;gap:4px;margin-bottom:4px}
+b{width:120px;align-self:center;text-align:center}
+.vn{width:360px;height:640px;min-height:0;flex:none}
+.vn:before,.vn:after{display:none}
+.vn .vn-stage{background:linear-gradient(#31445c,#788397)}
+.vn>:not(.vn-stage){display:none}
+</style>
+<script type="module">
+import {mountVN} from '../../assets/vn-player.js';
+import {poseVisual,resolvePoseArt} from '../../assets/vn-pose.js';
+const names={fox:'모루',newt:'영차',nabi:'나비',mungchi:'뭉치',eutteum:'으뜸',bori:'보리',click:'딸깍',cat:'쪽지',penguin:'방울',puppy:'짤랑',sprite:'이슬'};
+const mood=new URLSearchParams(location.search).get('mood')||'base';
+for(const [who,label] of Object.entries(names)){
+  const row=document.createElement('section');
+  row.id=who;
+  document.body.append(row);
+  const name=document.createElement('b');name.textContent=label;row.append(name);
+  for(const framing of ['full','thigh','upper']){
+    const root=document.createElement('div');
+    row.append(root);
+    const frame={who,framing,expression:mood,text:label,visual:{actors:[{who,art:who,slot:'center'}]}};
+    mountVN(root,{read:()=>({frame,cursor:0,length:1}),name:()=>label,transformVisual:poseVisual,
+      resolve:key=>{const path=resolvePoseArt(key);return path&&'../../'+path},lowMotion:()=>true});
+  }
+}
+</script>
+<body></body></html>

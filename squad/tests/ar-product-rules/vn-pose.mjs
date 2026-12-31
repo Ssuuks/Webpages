@@ -314,3 +314,22 @@ test('Puppy VN presentation keeps the approved fullbody and join originals and s
   assert.deepEqual(slot.dimensions,[1024,1536]);
  }
 });
+
+test('standing height carries into thigh crops and leaning portraits stay shorter',async()=>{
+  const {vnPortraitScale:scale}=await import('../../assets/vn-player.js');
+  for(const id of Object.keys(VN_UPPER_ART)){
+    assert.equal(scale(id),scale('fullbody.'+id+'.vn.normal'));
+    for(const mood of Object.keys(VN_UPPER_ART[id])){
+      const full=scale('fullbody.'+id+'.vn.'+mood);
+      assert.ok(full>0 && full<=1);
+      assert.equal(scale('pose:'+id+':'+mood),full);
+      assert.ok(scale('upper:'+id+':'+mood)<=1);
+    }
+  }
+  for(const id of ['bori','penguin','sprite']){
+    assert.ok(scale('pose:'+id+':signature')<scale('clean:'+id));
+    assert.ok(scale('upper:'+id+':signature')<scale('upper:'+id+':base'));
+  }
+  assert.equal(scale('fullbody.urak.vn.king'),1);
+  assert.equal(scale('fullbody.fox.vn.human'),1);
+});
