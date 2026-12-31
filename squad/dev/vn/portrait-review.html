@@ -12,7 +12,7 @@ b{width:120px;align-self:center;text-align:center}
 .vn>:not(.vn-stage){display:none}
 </style>
 <script type="module">
-import {mountVN} from '../../assets/vn-player.js';
+import {mountVN,vnHeights} from '../../assets/vn-player.js';
 import {poseVisual,resolvePoseArt} from '../../assets/vn-pose.js';
 const names={fox:'모루',newt:'영차',nabi:'나비',mungchi:'뭉치',eutteum:'으뜸',bori:'보리',click:'딸깍',cat:'쪽지',penguin:'방울',puppy:'짤랑',sprite:'이슬'};
 const mood=new URLSearchParams(location.search).get('mood')||'base';
@@ -20,7 +20,7 @@ for(const [who,label] of Object.entries(names)){
   const row=document.createElement('section');
   row.id=who;
   document.body.append(row);
-  const name=document.createElement('b');name.textContent=label;row.append(name);
+  const name=document.createElement('b');name.textContent=label+" "+vnHeights[who][0];row.append(name);
   for(const framing of ['full','thigh','upper']){
     const root=document.createElement('div');
     row.append(root);

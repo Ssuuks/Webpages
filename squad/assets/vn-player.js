@@ -145,13 +145,13 @@ export function vnCommandErrorMessage(result) {
     default: return '진행하지 못했어요. 다시 시도해 주세요.';
   }
 }
-// Relative standing height. Full and square art already include different margins.
-// [target, approximate full silhouette %, approximate upper silhouette %].
-const vnHeights = {
-  fox:     [98,98,92], newt:    [98,97,93], nabi:   [96,96,89],
-  mungchi: [95,97,88], eutteum: [94,95,96], bori:   [93,98,92],
-  click:   [92,94,90], cat:     [91,96,91], penguin:[90,93,91],
-  puppy:   [89,94,90], sprite:  [88,92,88],
+// Trial height in cm, then canvas calibration for full and square art.
+// Estimate stature from eyes, shoulders, hips and soles, excluding headwear and hair.
+export const vnHeights = {
+  fox:     [175,1, .99], newt:    [175,1, .98], nabi:   [171,1, 1.02],
+  mungchi: [169,1,1.03], eutteum: [162,1.025, .97], bori:   [165,1,1],
+  click:   [168,1.04,1.03], cat:  [167,1.02,1.01], penguin:[165,1.05,1.02],
+  puppy:   [164,1.07,1.06], sprite:[157,1.05,1.04],
 };
 // Shortening relative to the same actor standing. Only compensate poses
 // whose original canvas was filled back up after leaning or bending.
@@ -168,7 +168,7 @@ export function vnPortraitScale(key){
   const who=match[1]||match[2]||match[4], mood=match[3]||match[5];
   if(!Object.hasOwn(vnHeights,who))return 1;
   const [height,full,upper]=vnHeights[who];
-  const standing=key.startsWith('upper:') ? .93*height/upper : height/full;
+  const standing=height/175*(key.startsWith('upper:') ? upper : full);
   return Math.min(1,standing)*(vnLeans[who]?.[mood]??1);
 }
 

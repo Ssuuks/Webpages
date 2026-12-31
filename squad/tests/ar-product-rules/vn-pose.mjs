@@ -333,3 +333,15 @@ test('standing height carries into thigh crops and leaning portraits stay shorte
   assert.equal(scale('fullbody.urak.vn.king'),1);
   assert.equal(scale('fullbody.fox.vn.human'),1);
 });
+
+test('roster height trial reduces Eutteum and raises four companions in both source formats',async()=>{
+  const {vnPortraitScale:scale}=await import('../../assets/vn-player.js');
+  for(const [id,target,full,upper] of [
+    ['eutteum',94,95,96],['click',92,94,90],['cat',91,96,91],
+    ['penguin',90,93,91],['puppy',89,94,90],
+  ]){
+    const direction=id==='eutteum' ? -1 : 1;
+    assert.ok(direction*(scale(id)-target/full)>0,id);
+    assert.ok(direction*(scale('upper:'+id+':base')-.93*target/upper)>0,id);
+  }
+});

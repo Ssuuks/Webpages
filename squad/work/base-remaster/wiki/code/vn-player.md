@@ -57,3 +57,4 @@
 | 이름 | 공개 | 게임 사용 | 설명 (코드 주석) |
 | --- | --- | --- | --- |
 | `CLIP_CUT` | 공개 |  | 움직이는 컷(animated WebP) 재생기: 생성 영상 하단의 쓸 수 없는 띠(원본 640px당 120px)를 잘라 보여 준다 |
+| `vnHeights` | 공개 |  | Trial height in cm, then canvas calibration for full and square art |
