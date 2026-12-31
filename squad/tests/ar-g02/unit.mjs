@@ -127,3 +127,63 @@ test('a region ammo is absent from new expeditions until its story opens it, the
     assert.ok(b.endless.ammo.includes(id),id);assert.equal(b.ammo,id);assert.ok(b.endless.fx[id]>0);
   }
 });
+
+test('endless cage, boss offer and next segment use the strict persistent checkpoint without changing the resumed run',async()=>{
+  const {createRepository}=await import('../../assets/persistence/repository.js');
+  const {canonical}=await import('../../assets/persistence/envelope.js');
+  const {identity}=await import('../ar-p01/fixtures.mjs');
+  let stored;
+  const repo=createRepository({writerId:'qa',identity,newLineage:()=> 'qa-endless',adapter:{
+    read:async()=>structuredClone(stored),
+    compareAndSwap:async(old,next)=>{assert.equal(old?.integrity,stored?.integrity);stored=structuredClone(next);return {applied:true};}
+  }});
+  const runId='endless-checkpoint',seed=1,start=64,fire=10,hero={id:'mungchi',lv:7,charge:35};
+  let p=makeEndlessProduct({content,runId,screen:newEndless({seed,start,fire,hero,build:2,unl:3,gun:'rifle',ammoOpen:['pierce','rapid','frost']}),growthV3:true,troopPromotion:true});
+  const active=()=>{const cp=p.checkpoint();return {kind:'battle',runId,source:'endless',rng:cp.battle.rng,payload:{v:3,mode:'endless',id:runId,L:p.screen.L,seed,start,fire,support:0,hero,state:cp}};};
+  let r=await repo.create({coins:0});assert.equal(r.ok,true);
+  r=await repo.start(r.token,active());assert.equal(r.ok,true,JSON.stringify(r));let token=r.token;
+  async function saveRestore(){
+    const a=active();canonical(a);
+    r=await repo.checkpoint(token,a);assert.equal(r.ok,true,JSON.stringify(r));token=r.token;
+    const read=await repo.read();assert.equal(read.ok,true);
+    const before=p.checkpoint(),q=makeEndlessProduct({content,checkpoint:read.envelope.active.payload.state,runId});
+    assert.deepEqual(q.checkpoint(),before);assert.deepEqual(q.facts(),p.facts());
+    p=q;
+  }
+  // The real cage event has absent ammo and quantity metadata; this previously failed on tick 1440.
+  for(let i=0;i<1440;i++)p.step(campaignBotInput(p.screen));
+  assert.ok(p.checkpoint().mode.events.some(e=>e.t==='cageOpen'&&e.k==='rocket'));
+  await saveRestore();
+  for(let i=0;i<5000&&p.facts().phase!=='offer';i++)p.step(campaignBotInput(p.screen));
+  assert.equal(p.facts().phase,'offer');
+  assert.ok(p.checkpoint().mode.events.some(e=>e.t==='bossDead'));
+  await saveRestore();
+  assert.equal(p.choose(0,undefined,p.offerToken()),true);
+  assert.equal(p.screen.endless.seg,2);
+  await saveRestore();
+});
+
+test('save notifications keep the battle canvas intact and failed save-and-quit leaves the run on screen',async()=>{
+  const vm=await import('node:vm');
+  const source=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
+  let settings=0,title=0,quit=0,saved={ok:false},durable=true,owned=true;const notices=[],handlers={};
+  const g=vm.createContext({mode:'play',applySettings(){settings++},renderTitle(){title++},
+    on(id,fn){handlers[id]=fn},sfx:{click(){}},isRaid:()=>false,saveRunNow:()=>Promise.resolve(saved),
+    storageMode:()=>saved.ok&&durable?'ok':'off',run:{id:'r'},ownsRun:()=>owned,presettled:()=>true,goTitle(){quit++},toast:msg=>notices.push(msg)});
+  const slice=(a,b)=>source.slice(source.indexOf(a),source.indexOf(b,source.indexOf(a)));
+  vm.runInContext(slice('function onAppChange(','const storageText')+slice("on('pSaveQuit'","/* 못 본 깬 뒤"),g);
+  for(const why of ['save-failed','save-recovered'])g.onAppChange(why);
+  assert.equal(settings,0);assert.equal(title,0);
+  g.mode='title';for(const why of ['save-failed','save-recovered'])g.onAppChange(why);
+  assert.equal(settings,0);assert.equal(title,2);
+  g.onAppChange('other');assert.equal(settings,1);
+  g.mode='pause';handlers.pSaveQuit();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(g.mode,'pause');assert.equal(quit,0);assert.match(notices.at(-1),/다시 시도/);
+  saved={ok:true};handlers.pSaveQuit();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(quit,1);assert.match(notices.at(-1),/저장했어요/);
+  // No durable storage (blocked IndexedDB) or a run taken over by another tab: retrying never helps, so the player can still leave.
+  durable=false;handlers.pSaveQuit();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(quit,2);assert.match(notices.at(-1),/저장하지 못했어요/);
+  durable=true;owned=false;saved={ok:false};handlers.pSaveQuit();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(quit,3);assert.match(notices.at(-1),/저장하지 못했어요/);
+});

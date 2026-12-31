@@ -173,7 +173,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     const g0=guard();if(g0)return g0;
     if(env?.active?.kind!==a.kind||env.active.runId!==a.runId||env.active.source!==a.source)return {ok:false,code:'active-mismatch'};
     const r=await repo.checkpoint(token,a);
-    if(r.ok){env=r.envelope;token=r.token;return {ok:true};}
+    if(r.ok){env=r.envelope;token=r.token;if(saveFault!==null){saveFault=null;emit('save-recovered');}return {ok:true};}
     return failed(r);
   }
 
@@ -182,7 +182,7 @@ export async function createApp({adapter,catalog=appCatalog,identity=null,writer
     get code(){return code;},
     get readOnly(){return readOnly;},
     get fresh(){return fresh;},
-    /** last storage failure code since the last successful commit (quota, permission, ...) */
+    /** last storage failure code since the last successful commit or checkpoint (quota, permission, ...) */
     get saveFault(){return saveFault;},
     get durable(){return adapter.durable!==false;},
     get writerId(){return writerId;},
