@@ -27,3 +27,19 @@ node squad/tools/combat-balance-matrix.mjs summary matrix.jsonl > summary.md
 - 2cb846da 공식 ar-light 1616/1617, 유일 실패는 이 전수 기록 교체 전의 옛 수치가 비교되는 표 테스트. 실기기/사람의 재미 미검증. 이전 20개 고강화 정지 비교는 15승으로 B7 일부 미충족.
 
 원칙 B3 정상 성장 ★1 경로와 B7 정지 보스 패배는 새 본편 경로로 별도 검증한다. 실패를 단순히 기대값만 바꾸어 없애지 않는다.
+
+## 새 본편 C01 경로 회귀 대조 (2026-12-31)
+
+[GitHub 8분할 원자료](https://github.com/Ssuuks/Webpages/actions/runs/52907137184), [132개 실행 결과](product-regression.jsonl). 기존 매트릭스 승→패 66개 조건을 기준 main `2a408d0a393845b7637fb5a4e86730e499ff7840`와 후보 코드 `2cb846da6b3810c73cae33128effdfc647526fde`에서 각각 실행했다. 66쌍 모두 시작 병력·총기 강화·영웅 레벨·시드 동일 확인. 최신 제품 `createProductBattleContent`와 `playStage`를 사용했다. 이전 자동 정책을 그대로 재현한 것은 아니며 greedy 표시는 시드 1, sloppy 표시는 시드 2에 대응한다. 표준 소총·의무병, 이동(`hold:null`) 기준이다.
+
+- 승수: **66/66 → 66/66**, 승→패 0, 패→승 0.
+- 별 합계 182→184, 하락 0, 상승 2(L25 방울 보통/유리 greedy ★2→★3).
+- 생존 병력 합계 28,061→27,540(−1.86%).
+- 기존 자동 봇 매트릭스의 신규 패배를 그대로 현행 본편의 진행 차단으로 해석할 근거는 없다. 단, 이 실험은 66개 표본 및 표준 소총·의무병 이동 정책의 범위이며 전체 편성, 정지 B7 완전 충족, 실제 폰 손맛을 증명하지 않는다. 역사적 매트릭스 변화는 위에 그대로 보존한다.
+
+재현: 각 기록에서 hero, L, start, fire, heroLv, seed를 읽고 각 revision에서 다음 호출을 실행한다.
+```js
+const content = await createProductBattleContent();
+playStage(content, L, {chapter:1, hero, start, fire, heroLv, seed, weapon:'rifle', unit:'medic', hold:null});
+```
+두 함수의 출처는 각각 `squad/assets/battle/product.js`, `squad/tools/map-type-check.mjs`이다. 8개 작업 모두 성공했다. 임시 실행 workflow는 제품에 남기지 않는다.
