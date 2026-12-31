@@ -9,7 +9,7 @@ const TUNING=Object.freeze({
   'C02-P04:5':{sourceLevel:81,gates:[{z:64,from:-19,to:-14}]}, // L45: V3 formations fell at the -17 gate before the reinforcements
   'C02-P06:15':{sourceLevel:110,gates:[{z:162,from:-25,to:8},{z:310,from:-20,to:45},{z:310,from:40,to:70}]}, // L85: preserve risk but remove the lethal late lane
   // Sweep makes the same park road costlier than C01. L90: one wrong first cell met the dense wave at 120 m with a third of the squad.
-  'C02-P06:20':{sourceLevel:115,gates:[{z:64,from:-10,to:8},{z:306,from:100,to:185}]},
+  'C02-P06:20':{sourceLevel:115,gates:[{z:64,from:-10,to:8},{z:306,from:100,to:300}]},
 });
 
 /** The squad C02 is fitted to (CD-BAL §3.18). Upgrades open to step 20 and captains to Lv7 the moment C02 opens (ENDGAME §57), and a first

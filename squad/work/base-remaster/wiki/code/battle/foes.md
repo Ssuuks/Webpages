@@ -19,6 +19,7 @@ CD-E04/E05-B BE — enemy spawn window, typed movement intent (walk / charge / l
 | `bossPhase` |  |  | boss |
 | `bossRate` | 공개 |  | Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply) |
 | `bossReach` |  |  | Legacy front contact distance: squad depth plus the current boss body's front extent |
+| `bossSlot` |  |  | Strength belongs to a specific, telegraphed attack |
 | `bossStaggerNeed` | 공개 |  | 보스를 비틀거리게 하는 데 필요한 누적 피해(돌진을 막을 때는 따로 정한 값) |
 | `bossUpdate` | 공개 |  | 보스의 단계 전환 · 이동 · 예고 · 공격을 한 틱 진행한다 |
 | `canStart` |  |  | A telegraph is a promise (§6.10): it starts only when its ability will be ready at the judge time (slot… |

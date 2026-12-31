@@ -14,7 +14,7 @@ import { eventShape, BATTLE_RULES_VERSION, variantId, requiredAhead, profileTemp
 import * as BS from './squad.js';
 import * as BA from './forces.js';
 import * as BE from './foes.js';
-import { verifyDuel, bodySize } from './boss-duel.js';
+import { chapterFight, verifyDuel, bodySize } from './boss-duel.js';
 import * as BF from './field.js';
 import * as BD from './facilities.js';
 import { buildView, freezeCues } from './projection.js';
@@ -315,6 +315,9 @@ export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
   const l2 = restoreL2Session({ catalog: content.l2, snapshot: snap });
   const rt = runtime(cfg, content, rest, l2, ports);
   rt.verify();
+  // Validate legacy saves first. Finish a visible march, discard only unstarted beats.
+  const boss = rest.foes.boss;
+  if (boss?.rhythm && boss.rhythm.at === undefined && !chapterFight(cfg.mode, boss.def)?.beat) delete boss.rhythm;
   return rt.api;
 }
 

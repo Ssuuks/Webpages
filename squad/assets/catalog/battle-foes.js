@@ -123,7 +123,7 @@ const RHYTHMS = {
   lava: rhythm('분화','overwork',[0,2,1,0,2],1.5,4),
   park: rhythm('발도장','spotlight',[1,0,2,1,2,0],1.25,2,3.5,1.9),
   parade: march('퍼레이드',[0,1,2,1,0,2,1,2],1.25,8.1,3.5,6),
-  'last-parade': march('피날레',[0,1,2,0,2,1,0,2],1.5,8.1,4,5,{ finale: { pause: .8, beat: 1.2 } }),
+  'last-parade': march('피날레',[0,1,2,0,2,1,0,2],1.5,8.1,4,5,{ reprise: 1.2, finale: { pause: .8, beat: 1.2 } }),
 };
 // C02 fight personalities: vary only the time until an attack, never its warning,
 // damage, hit geometry, or the number of rhythm beats. The named roles are the
@@ -217,7 +217,7 @@ const STAGGER = { damage: 90, time: 1.2, push: 9, contactOnly: true, brawl: { se
 const slotsOf = roles => [...roles.map(role => ({ role, ability: A(role), auto: false })), { role: 'clash', ability: A('club'), auto: false }];
 /** acts: one per phase; a single act repeats faster below half HP. `lite` replaces parts of an act (midbosses). */
 const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance = {}, ...extra } = {}) => {
-  acts = acts.map(act => ({ ...act, roles: [act.roles[0], 'jab', ...act.roles.slice(1)] })); // every duel boss throws while it walks
+  // Preserve the order of authored slots: saved casts refer to pattern indices.
   const styleOf = act => ({ ...STYLE[act.style], ...(act.advance ? { advance: { ...ADVANCE[act.advance], ...advance } } : {}) });
   const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: styleOf(act) });
   return d('bboss', key, { hpMul: BOSS_HP_MUL, ...RHYTHMS[key], ...C02_TEMPO[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
@@ -238,23 +238,23 @@ const REMATCH = {
   lava: { throw: { rematch: { cycle: 2, level: 55, twin: { lead: 4, share: 0.06, ventShare: 0.05, first: { secs: 0.25, share: 0.01 } } } } },
 };
 const DUELS = [
-  ['desert', '우락이', 850, 8, 'brawl', ['charge', 'slam'], 'corner', ['tank', 'melee'], 85, 93],
-  ['snow', '빙수', 950, 5.5, 'rear', ['rollcall', 'double', 'slam', 'sweep'], 'patrol', ['tank', 'melee', 'summon'], 86, 94, 'melee'],
-  ['city', '와장창', 1100, 8, 'rear', ['wall', 'slam', 'wide', 'crush'], 'rewind', ['tank', 'melee', 'area', 'summon'], 87, 96, 'heavy'],
-  ['forest', '뽀글이', 1000, 5.4, 'near', ['split', 'volley', 'line'], 'forget', ['tank', 'ranged', 'summon'], 88, 97, 'step'],
-  ['lava', '화르륵', 1200, 6.8, 'far', ['throw', 'slam', 'wide', 'pound'], 'overwork', ['tank', 'area', 'ranged'], 91, 99, 'melee'],
-  ['park', '곰곰이', 1150, 6.2, 'hop', ['hug', 'slam', 'double'], 'spotlight', ['tank', 'melee', 'summon'], 90, 98, 'step'],
+  ['desert', '우락이', 850, 8, 'brawl', ['charge', 'jab', 'slam'], 'corner', ['tank', 'melee'], 85, 93],
+  ['snow', '빙수', 950, 5.5, 'rear', ['rollcall', 'jab', 'double', 'slam', 'sweep'], 'patrol', ['tank', 'melee', 'summon'], 86, 94, 'melee'],
+  ['city', '와장창', 1100, 8, 'rear', ['wall', 'jab', 'slam', 'wide', 'crush'], 'rewind', ['tank', 'melee', 'area', 'summon'], 87, 96, 'heavy'],
+  ['forest', '뽀글이', 1000, 5.4, 'near', ['split', 'jab', 'volley', 'line'], 'forget', ['tank', 'ranged', 'summon'], 88, 97, 'step'],
+  ['lava', '화르륵', 1200, 6.8, 'far', ['throw', 'jab', 'slam', 'wide', 'pound'], 'overwork', ['tank', 'area', 'ranged'], 91, 99, 'melee'],
+  ['park', '곰곰이', 1150, 6.2, 'hop', ['hug', 'jab', 'slam', 'double'], 'spotlight', ['tank', 'melee', 'summon'], 90, 98, 'step'],
 ];
 const MID_BASICS = { jab: { every: 1.9, quick: 0.6 }, slam: { every: 5, first: 4 }, double: { every: 7, first: 4 }, volley: { every: 6.5, first: 4 } };
 const LIGHTER = { every: 2.6, quick: 0.8 }; // their thrown bodies and bands already ask for aim
 const MIDS = [
-  ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'slam'], {}, ['tank', 'melee'], 77],
-  ['mid-yeti', '설인', 460, 4, 'rear', ['snowball', 'slam', 'stamp'], { snowball: { size: { secs: 2.2, share: 0.13 }, rematch: { cycle: 2, level: 16, secondLead: 4 } }, jab: LIGHTER }, ['tank', 'area', 'summon'], 78, 'melee'],
+  ['mid-lost-giant', '길 잃은 거인', 400, 4, 'brawl', ['charge', 'jab', 'slam'], {}, ['tank', 'melee'], 77],
+  ['mid-yeti', '설인', 460, 4, 'rear', ['snowball', 'jab', 'slam', 'stamp'], { snowball: { size: { secs: 2.2, share: 0.13 }, rematch: { cycle: 2, level: 16, secondLead: 4 } }, jab: LIGHTER }, ['tank', 'area', 'summon'], 78, 'melee'],
   // Two walls and an open lane instead of a weak wall to break. Chapter one's main road brings thicker ones (c01-campaign MID_BODIES).
-  ['mid-demolition', '철거 작업자', 480, 5, 'rear', ['wall', 'slam', 'stamp'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 }, rematch: { cycle: 2, level: 56, secondLead: 4 } }, jab: { every: 1.35, quick: 0.35 } }, ['tank', 'area', 'summon'], 79, 'melee'],
-  ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'volley'], { split: { every: 9, count: 1, life: 5, rematch: { cycle: 2, level: 26, copies: 2 } } }, ['tank', 'ranged', 'summon'], 80, 'step'],
-  ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['coal', 'slam', 'stamp'], { coal: { every: 4 }, jab: LIGHTER }, ['tank', 'ranged', 'melee'], 82, 'melee'],
-  ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'slam'], { march: { every: 5 }, jab: LIGHTER }, ['tank', 'melee', 'summon'], 84, 'step'],
+  ['mid-demolition', '철거 작업자', 480, 5, 'rear', ['wall', 'jab', 'slam', 'stamp'], { wall: { every: 9, weak: undefined, size: { secs: 5, share: 0.3 }, rematch: { cycle: 2, level: 56, secondLead: 4 } }, jab: { every: 1.35, quick: 0.35 } }, ['tank', 'area', 'summon'], 79, 'melee'],
+  ['mid-mycelium', '균사 거인', 430, 4, 'near', ['split', 'jab', 'volley'], { split: { every: 9, count: 1, life: 5, rematch: { cycle: 2, level: 26, copies: 2 } } }, ['tank', 'ranged', 'summon'], 80, 'step'],
+  ['mid-coal', '석탄 노동 거인', 500, 5, 'far', ['coal', 'jab', 'slam', 'stamp'], { coal: { every: 4 }, jab: LIGHTER }, ['tank', 'ranged', 'melee'], 82, 'melee'],
+  ['mid-conductor', '악단 지휘자', 450, 4, 'far', ['march', 'jab', 'slam'], { march: { every: 5 }, jab: LIGHTER }, ['tank', 'melee', 'summon'], 84, 'step'],
 ];
 const NAMED_ATTACK = 1.6, KING_ATTACK = 1.9, MID_ATTACK = 1.2;
 const policy = (key, lossUnit, threat, cause, share, each) => d('bpolicy', 'c-' + key, { ability: A(key), lossUnit, threat, cause, ...(share ? { share } : {}), ...(each ? { each } : {}) });
@@ -342,7 +342,7 @@ export const battle = [
   ...DUELS.map(([key, label, hp, attack, style, roles, sign, tags, , priority, advance]) => duel(key + '-king', { tier: 5, targetPriority: priority, tags }, label, hp, attack * KING_ATTACK, [{ style, roles: [...roles, sign], advance }], { advance: KING_ADVANCE, lite: NAMED_LITE[key] })),
   // Endless great king (every sixth segment): three fights in one, changing at each third of its HP.
   duel('grand', { tier: 5, targetPriority: 75, tags: ['tank', 'melee', 'summon'] }, '대왕', 1200, 9.5, [
-    { style: 'far', roles: ['rollcall', 'double', 'sweep', 'patrol'], advance: 'melee' }, { style: 'near', roles: ['split', 'volley', 'forget'], advance: 'step' }, { style: 'brawl', roles: ['charge', 'corner'] },
+    { style: 'far', roles: ['rollcall', 'jab', 'double', 'sweep', 'patrol'], advance: 'melee' }, { style: 'near', roles: ['split', 'jab', 'volley', 'forget'], advance: 'step' }, { style: 'brawl', roles: ['charge', 'jab', 'corner'] },
   ], { look: 'desert-king' }),
   // Regional midbosses.
   // The region boss's own fight, scaled down: smaller act, slower and weaker blows, no combo.

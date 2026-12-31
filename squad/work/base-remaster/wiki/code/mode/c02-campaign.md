@@ -12,6 +12,7 @@ C02 progress is never indexed by the donor stage's C01 L
 | --- | --- | --- | --- |
 | `c02StageAt` | 공개 |  | 2회차 레벨 번호의 배치 정보 |
 | `c02StageTag` | 공개 |  | Named regional climaxes are elite; a reused king road never makes its C02 midboss a king |
+| `finaleRoad` |  |  | The final road is a full-length approach, not the short C01 finale donor |
 | `onward` |  |  | 2장은 1장 마지막 판의 걸음에서 시작해 끝까지 더 빨라진다(사용자 2026-12-29: "1.7배에서 시작해서 더 빠르거 해도 되겠다", "밸런싱 자체가 1장마지막보다 올라가야한다") |
 | `prepareC02CampaignLevel` | 공개 |  | 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다 |
 

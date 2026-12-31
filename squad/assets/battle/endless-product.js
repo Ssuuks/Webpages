@@ -85,10 +85,12 @@ function modeDiff(content,mode,s,view,activeMods,{id,allowStage=true}={}){
   if(mod.command)commands.push(mod.command);
   if(prep)commands.push({kind:'beginSegment',stage:prep.stage});
   const offer=offerOf(s,id??mode.offer?.id??('boss:'+mode.segment));
+  // Display events have optional fields (cageOpen, bossDead); omit only absent fields.
+  // Keep the strict save contract and all actual event data.
   return {commands,next:{...mode,segment:e.seg,policy:modeOf(s),gunStars:s.squad.tier,n:s.squad.n,
     bossT:s.stats.bossT,segs:s.stats.segs,luck:s.stats.luck,crateCoins:s.stats.coins,
     ...(prep?{visual:visualOf(s),arena:arenaOf(s),rewards:prep.rewards}:{}),offer,
-    issued:mod.issued,slotCap,unmapped:mod.unmapped,events:copy(s.ev)}};
+    issued:mod.issued,slotCap,unmapped:mod.unmapped,events:s.ev.map(e=>copy(Object.fromEntries(Object.entries(e).filter(([,v])=>v!==undefined))))}};
 }
 
 // Opt-in calibrated pilot; this is a fixed reference, never current/run-start N.
