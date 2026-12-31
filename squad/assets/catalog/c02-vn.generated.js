@@ -9940,14 +9940,14 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "narr",
-            "text": "마지막 출격 날, 다들 뭔가 하나씩 들고 나왔다.",
+            "text": "갇힌 손님들을 구하러 가는 날, 다들 짐을 챙겨 나왔다.",
             "visual": {
               "background": "town-plaza"
             }
           },
           {
             "who": "newt",
-            "text": "출구 경첩에 기름을 쳐 두겠네.",
+            "text": "3년이나 닫힌 문일세. 잘 열리게 경첩에 기름을 치겠네.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -9966,7 +9966,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "fox",
-            "text": "안 열리면 제가 부술게요!",
+            "text": "그래도 안 열리면 제가 부술게요!",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10007,22 +10007,21 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "penguin",
-            "text": "무전기는 두 대씩 챙겼어요! 오버!",
+            "text": "그날은 무전이 끊겼다면서요. 두 대씩 챙겼어요, 오버!",
             "visual": {
               "background": "town-plaza",
               "actors": [
                 {
                   "who": "penguin",
                   "art": "penguin",
-                  "slot": "center",
-                  "expression": "happy"
+                  "slot": "center"
                 }
               ]
             }
           },
           {
             "who": "eutteum",
-            "text": "유도등 여분이야. 이번엔 전기가 끊겨도 안 꺼져.",
+            "text": "나가는 길을 비출 등이야. 전기가 끊겨도 안 꺼져.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10037,7 +10036,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "bori",
-            "text": "오래 기다리셨으면 다리 아프실 거예요. 의자도 챙겼어요.",
+            "text": "오래 갇혀 계셨으니 나오면 앉으셔야죠. 의자 챙겼어요.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10052,7 +10051,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "비석 이름 적어 왔어. 나온 사람마다 촌장님이 확인할 거야.",
+            "text": "비석 이름 적어 왔어. 다 나왔는지 촌장님이 확인할 거야.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10118,7 +10117,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "nabi",
-            "text": "……뒤는 내가 볼게. 다들 앞만 봐.",
+            "text": "……뒤에서 오는 놈은 내가 막을게. 다들 문만 봐.",
             "visual": {
               "background": "town-plaza",
               "actors": [

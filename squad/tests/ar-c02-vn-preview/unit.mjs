@@ -75,7 +75,7 @@ test('late chapter two keeps the order in which people learn things, and Haru st
   // 2026-12-31 사용자 지시: 엔딩을 아는 작가의 시점으로 쓰지 않는다. 결전 전의 명단은 구한 사람을 확인하려는 것이고, 배웅은 차가 빈 것을 본 뒤에만 한다.
   const park=regions.find(r=>r.mapId==='park').scenes, waiting=park.slice(0,park.indexOf(byId('ending2'))).flatMap(s=>s.frames).map(f=>f.text).join(' ');
   assert.doesNotMatch(waiting,/이름[^.?!]*(부를|불러|부르)|배웅|추모/);
-  assert.match(text('parade'),/비석 이름 적어 왔어. 나온 사람마다 촌장님이 확인할 거야/);
+  assert.match(text('parade'),/비석 이름 적어 왔어. 다 나왔는지 촌장님이 확인할 거야/);
   assert.match(text('ending2'),/차 안은 비어 있었다.*마음만 남아.*집으로 돌아가십시오.*구한 사람을 확인하려던 명단으로, 촌장이 이름을 불렀다.*이슬이 따라 부르다 한 번 멈췄다가.*1, 2, 3… 41/);
   // 방송과 무전의 일상은 딸깍이 자책하기 전에 나온다. 퍼레이드 순서와 꽃수레 사이에는 일상 장면이 없다.
   assert.deepEqual([byId('br_click_pair_penguin_01').after,byId('br_click_pair_penguin_01').afterStage],['c02p01_return',12]);
