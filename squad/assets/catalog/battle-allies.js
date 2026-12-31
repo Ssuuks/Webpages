@@ -6,6 +6,8 @@ const def = (namespace, key, data, anchor) => ({ namespace, id: namespace + ':' 
   source: 'catalog/battle-allies.js; roster.js#' + anchor, data });
 const A = key => 'l2ability:ally-' + key, E = key => 'l2effect:ally-' + key, B = key => 'bmod:ally-' + key;
 const projectile = (speed, dist, maxTargets = 1, retain = 1) => ({ kind: 'projectile', speed: { value: speed, unit: 'MPerSec' }, radius: M(0.1), maxDistance: M(dist), pierce: { maxTargets, retain } });
+// Automatically aimed bombardment retain full damage against ordinary targets.
+const aimedBossDamage = { bossDamageMul: 0.8 };
 const instant = { kind: 'instant' };
 const near = mode => ({ mode, select: 'nearest' });
 const circle = (radius, maxTargets = 8) => ({ kind: 'circle', radius: M(radius), maxTargets });
@@ -94,11 +96,11 @@ export const l2 = [
   aimed('hero-nabi', 'sniper', 8, 1, 40, { burst: { count: 8, interval: S(0.35), reaim:true }, delivery: projectile(120, 40) }, 'HEROES'),
   // CD-HR2 2026-12-21: 모루 keeps the push only. The stun is removed from the captain strike.
   cone('hero-fox', 9, 5, 'HEROES', ['l2effect:direct', E('fox-finisher-push')]),
-  ability('hero-penguin', { ...atk('heavy'), coefficient: 4, range: M(35), targeting: { ...near('point'), lead: true }, delivery: area(0.5, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
+  ability('hero-penguin', { ...aimedBossDamage, ...atk('heavy'), coefficient: 4, range: M(35), targeting: { ...near('point'), lead: true }, delivery: area(0.5, 6, 0.15), shape: circle(2.4, 12) }, 'HEROES'),
   // A single hit per selected enemy; keep the nominal previous seven-hit damage ceiling (0.85 × 7).
-  ability('hero-sprite', { ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
+  ability('hero-sprite', { ...aimedBossDamage, ...atk('heavy'), coefficient: 5.95, range: M(20), targeting: near('point'), delivery: instant, shape: circle(3.3, 12),
     effects: ['l2effect:direct', E('root-snare-captain')] }, 'HEROES'),
-  ability('hero-sprite-defense', { ...atk('heavy'), coefficient: 0.8, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55),
+  ability('hero-sprite-defense', { ...aimedBossDamage, ...atk('heavy'), coefficient: 0.8, range: M(20), targeting: near('point'), delivery: area(0.35, 7, 0.55),
     shape: circle(3.3, 12), effects: ['l2effect:direct', E('frost')] }, 'HEROES'),
   // CD-HR2 main-hero basics. Existing passive/active/support kits remain intact.
   effect('root-snare', { targetLabels:['foe'], op:{kind:'restrict',move:true,attack:false}, ...status(0.5) }, 'HEROES'),
@@ -115,10 +117,10 @@ export const l2 = [
     shape:{kind:'cone',radius:M(9),angleDeg:100,maxTargets:8},effects:['l2effect:direct',E('fox-basic-push')]},'HEROES'),
   aimed('basic-bori','light',0.28,0.36,22,{delivery:projectile(55,22)},'HEROES'),
   aimed('basic-nabi','sniper',4,2.3,40,{delivery:projectile(125,40)},'HEROES'),
-  ability('basic-penguin',{...atk('heavy'),coefficient:1.7,period:S(1.6),range:M(30),
+  ability('basic-penguin', { ...aimedBossDamage, ...atk('heavy'),coefficient:1.7,period:S(1.6),range:M(30),
     targeting:near('point'),delivery:area(0.45,1,0),shape:circle(1.55,5)},'HEROES'),
   aimed('basic-cat','rifle',1.2,1.4,28,{delivery:projectile(40,28,3,0.6)},'HEROES'),
-  ability('basic-sprite',{...atk('rifle'),coefficient:0.75,period:S(1.3),range:M(26),
+  ability('basic-sprite', { ...aimedBossDamage, ...atk('rifle'),coefficient:0.75,period:S(1.3),range:M(26),
     targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid-vine'),E('root-snare')]},'HEROES'),
   ability('basic-newt',{...atk('heavy'),coefficient:2.1,period:S(1.6),range:M(10),
     shape:{kind:'cone',radius:M(10),angleDeg:140,maxTargets:8},effects:['l2effect:direct',E('spanner-push')]},'HEROES'),

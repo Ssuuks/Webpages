@@ -51,7 +51,7 @@ function planAbility(d, effects) {
   const effs = x.effects.map(id => effects.get(id));
   const by = t => Object.freeze(effs.filter(e => e.trigger === t));
   return Object.freeze({
-    id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
+    id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, bossDamageMul: x.bossDamageMul ?? 1, period: x.period.value, range: x.range.value,
     autoTrigger: x.autoTrigger ?? 'onTarget',
     mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value, reaim: x.burst.reaim === true,
@@ -454,6 +454,7 @@ function runtime(catalog, plans, state) {
         // strongest/refresh, events, ledger). hp bodies (pa null) and 'l2' ports keep the #297 affinity arithmetic.
         if (op.mode === 'damage' && rec.pa !== 'none') {
           const row = AFF.get(ctx.at);
+          if (rec.label === 'boss') v *= plan(ctx.ab).bossDamageMul;
           v *= row.basePower * (row.labels.get(rec.label) ?? row[rec.defense]);
         }
         if (f.duration !== null) addStatus(rec, f, ctx, v); else changeHp(rec, op.mode, v, ctx, 'hit');

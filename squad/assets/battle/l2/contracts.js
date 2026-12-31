@@ -240,7 +240,7 @@ export const l2Contracts = Object.freeze({
     },
     l2ability: {
       fields: {
-        attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor,
+        attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor, bossDamageMul: opt(factor),
         period: q('Sec'), range: len(),
         targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)), lead: opt({ type: 'boolean' }) }),
         autoTrigger: opt(enm(['continuous', 'onTarget'])),

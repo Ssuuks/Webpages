@@ -344,7 +344,7 @@ export const battleContracts = Object.freeze({
     // Floor zone (fire / poison fog / floor): while the squad centre is inside the stage rectangle, the zone source
     // activates its target ability on the squad body every `every` s (L2 owns damage/status).
     bzone: { fields: { label: str, ability: str, attack: pos(MAX_MAGNITUDE), every: num({ min: 0.1, max: 60 }) } },
-    bboss: { fields: { ...targetFields, label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
+    bboss: { fields: { ...targetFields, hpMul: opt(num({ min: 0.1, max: 10 })), label: str, defense: enm(DEFENSE_TYPES), hp: pos(MAX_MAGNITUDE), halfX: pos(8), depth: pos(8), attack: pos(MAX_MAGNITUDE),
       c02Tempo: opt(obj({ signature: arr(str, 0, 4), spread: num({ min: 0, max: .3 }), rhythmJitter: num({min: 0, max: 4}), weight: num({min: 1, max: 3}), varyOpening: opt(bool) })),
       rhythm: opt(obj({ name: str, ability: str, gaps: arr(num({ count: true, min: 0, max: 2 }), 2, 8),
         cover: opt(num({ min: .1, max: 1 })), reprise: opt(num({ min: 1, max: 60 })), below: opt(num({ min: .1, max: .9 })),

@@ -32,6 +32,14 @@ function play(id,{seconds=45,bot='careful',each=()=>{},...o}={}){
 const NAMED=['desert','snow','city','forest','lava','park'],duels=content.battle.list('bboss').filter(b=>b.data.style);
 const roles=id=>content.battle.require('bboss','bboss:'+id).data.patterns.map(p=>p.role);
 
+test('arena HP scales once at entry for duels and parade carts',()=>{
+  for(const id of ['park','parade','mid-coal','mid-lost-giant']){
+    const {s}=arena(id,{hp:20000});
+    for(let i=0;i<300&&!s.view().boss;i++)s.step({tx:0});
+    assert.equal(s.view().boss.maxHp,21000,id);
+  }
+});
+
 test('six named bosses open different fights; each king keeps that fight and adds its own combo',()=>{
   assert.equal(duels.length,19); // 6 named, 6 finals, 6 midbosses, the endless great king
   assert.equal(new Set(NAMED.map(id=>roles(id)[0])).size,6);

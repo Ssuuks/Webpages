@@ -503,6 +503,19 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
  }
 });
 
+test('aimed area attacks reduce only boss damage, including the defense skill',()=>{
+ for(const key of ['basic-penguin','hero-penguin','basic-sprite','hero-sprite','hero-sprite-defense']){
+  const s=makeL2(2),ability='l2ability:ally-'+key;
+  const target=label=>s.spawn(unitSpec({label,defense:'large',x:0,z:3,hp:1000,maxHp:1000}));
+  const boss=target('boss'),foe=target('foe');
+  const src=s.spawn(unitSpec({label:'hero',team:'ally',x:0,z:0,abilities:[{ability,auto:false}]}));
+  assert.ok(s.activate(src,ability,{x:0,z:3}).ok);
+  for(let i=0;i<60&&hp(s,foe)===1000;i++)s.step();
+  const base=1000-hp(s,foe);
+  assert.ok(base>0&&Math.abs(1000-hp(s,boss)-base*.8)<1e-6,key);
+ }
+});
+
 // APPROVED-DIFF: 저격 계열 전체(나비 포함) 일반형 1배, 상성은 소수 첫째 자리, 정지 승리를 줄이도록 보스 별도 조정.
 test('sniper base power uses rounded road affinities and bosses override defense for Nabi and specialists',()=>{
  const attack='l2attack:sniper';
