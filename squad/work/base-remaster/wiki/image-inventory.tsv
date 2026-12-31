@@ -2643,11 +2643,12 @@ file:squad/assets/vn-ui/divider.svg	product.assets.vn-ui.divider	product-export	
 file:squad/assets/vn-ui/record-card.svg	product.assets.vn-ui.record-card	product-export	56a691d0001591b93c95f0887a8a694a018cac77	current:assets/vn-ui/record-card.svg
 file:squad/assets/vn-ui/speaker-plate.svg	product.assets.vn-ui.speaker-plate	product-export	64045efe7c7fb253747e6185da14be2194d9fede	current:assets/vn-ui/speaker-plate.svg
 file:squad/dev/vn/fixture-cg.svg		other-repository	a370bcaf8a168241bf7da89583e741fc3867d92a	-
-file:squad/dev/vn/height-after.png		other-repository	fa3264105ea959e057bc37d2ca149f26e48a3f9c	-
-file:squad/dev/vn/height-before.png		other-repository	6b845ed5cba3e46d176cc7826191181b006368a8	-
+file:squad/dev/vn/height-after.png		other-repository	2a84808ab8a02ca1711ba33aa0f2bba52bb5bf60	-
+file:squad/dev/vn/height-before.png		other-repository	fa3264105ea959e057bc37d2ca149f26e48a3f9c	-
 file:squad/dev/vn/newt-idle-preview-still.webp		other-repository	bcf4e930f23d592274a869ae80a68a7d9dc64806	-
 file:squad/dev/vn/newt-preview-sheet.webp		other-repository	e4d810d02d6f375b93997a87040ad1afeb6d0262	-
-file:squad/dev/vn/puppy-comparison.jpg		other-repository	565e3e1919f64c5c9a0bdecc5354ef243574ef0f	-
+file:squad/dev/vn/puppy-comparison.jpg		other-repository	2a66fe43d26fbed0555018748a1b937c880af4ca	-
+file:squad/dev/vn/upper-line.png		other-repository	92b182c619de8d6659c9b88a8d496f86604b1745	-
 file:squad/testlab/bg3-candidates/p03-demolition-review.webp		other-repository	d1cda70df342a87e13e9e461e2121aa1974bfc99	-
 file:squad/testlab/bg3-field/combat-review.webp		other-repository	f5d72ff7006daf9e5576c86b47137b30802bfe97	-
 file:squad/testlab/bg3-field/defense-review.webp		other-repository	f9d2ce949a9847fa83912626737cb41096fe5363	-
