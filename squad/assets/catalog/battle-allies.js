@@ -7,7 +7,9 @@ const def = (namespace, key, data, anchor) => ({ namespace, id: namespace + ':' 
 const A = key => 'l2ability:ally-' + key, E = key => 'l2effect:ally-' + key, B = key => 'bmod:ally-' + key;
 const projectile = (speed, dist, maxTargets = 1, retain = 1) => ({ kind: 'projectile', speed: { value: speed, unit: 'MPerSec' }, radius: M(0.1), maxDistance: M(dist), pierce: { maxTargets, retain } });
 // Automatically aimed bombardment retain full damage against ordinary targets.
-const aimedBossDamage = { bossDamageMul: 0.8 };
+const aimedBossDamage = { bossDamageMul: 0.6 };
+// Sniper shots already use their own 0.6 boss affinity.
+const targetedBossDamage = { bossDamageMul: 0.9 };
 const instant = { kind: 'instant' };
 const near = mode => ({ mode, select: 'nearest' });
 const circle = (radius, maxTargets = 8) => ({ kind: 'circle', radius: M(radius), maxTargets });
@@ -84,7 +86,7 @@ export const l2 = [
   ...[2.4, 2.2, 2].map((p, i) => aimed('special-rocket' + (i ? '-lv' + (i + 1) : ''), 'heavy', 2.5, p, 30,
     { delivery: projectile(25, 30), shape: circle(2.2 + i * 0.4) }, 'UNITS')),
   ...[1, 1.2, 1.4].map((radius, i) => ability('special-flame' + (i ? '-lv' + (i + 1) : ''), {
-    ...atk('heavy'), coefficient: 0.55, period: S(3), range: M(20), targeting: near('point'),
+    ...targetedBossDamage, ...atk('heavy'), coefficient: 0.55, period: S(3), range: M(20), targeting: near('point'),
     delivery: area(0, 5, 0.5), shape: circle(radius + 1, 12)
   }, 'UNITS')),
   // Main-kit attacks. Ability/visual IDs are content metadata; no character switch in Battle Runtime.
@@ -115,11 +117,11 @@ export const l2 = [
   aimed('basic-mungchi','light',1.25,1.1,22,{delivery:projectile(55,22)},'HEROES'),
   ability('basic-fox',{...atk('shotgun'),coefficient:0.6,period:S(0.32),range:M(9),
     shape:{kind:'cone',radius:M(9),angleDeg:100,maxTargets:8},effects:['l2effect:direct',E('fox-basic-push')]},'HEROES'),
-  aimed('basic-bori','light',0.28,0.36,22,{delivery:projectile(55,22)},'HEROES'),
+  aimed('basic-bori','light',0.28,0.36,22,{...targetedBossDamage,delivery:projectile(55,22)},'HEROES'),
   aimed('basic-nabi','sniper',4,2.3,40,{delivery:projectile(125,40)},'HEROES'),
   ability('basic-penguin', { ...aimedBossDamage, ...atk('heavy'),coefficient:1.7,period:S(1.6),range:M(30),
     targeting:near('point'),delivery:area(0.45,1,0),shape:circle(1.55,5)},'HEROES'),
-  aimed('basic-cat','rifle',1.2,1.4,28,{delivery:projectile(40,28,3,0.6)},'HEROES'),
+  aimed('basic-cat','rifle',1.2,1.4,28,{...targetedBossDamage,delivery:projectile(40,28,3,0.6)},'HEROES'),
   ability('basic-sprite', { ...aimedBossDamage, ...atk('rifle'),coefficient:0.75,period:S(1.3),range:M(26),
     targeting:near('point'),shape:circle(1.2,4),effects:['l2effect:direct',E('acid-vine'),E('root-snare')]},'HEROES'),
   ability('basic-newt',{...atk('heavy'),coefficient:2.1,period:S(1.6),range:M(10),
@@ -127,7 +129,7 @@ export const l2 = [
   ability('basic-puppy',{...atk('light'),coefficient:0.35,period:S(2.5),range:M(24),
     targeting:near('point'),targetLabels:['foe'],delivery:area(0.2,3,0.4),shape:circle(2.5,8),
     effects:['l2effect:direct',E('trap-pull')]},'HEROES'),
-  aimed('basic-eutteum','rifle',0.6,1,32,{delivery:projectile(64,32),
+  aimed('basic-eutteum','rifle',0.6,1,32,{...targetedBossDamage,delivery:projectile(64,32),
     effects:['l2effect:direct',E('personal-impact')]},'HEROES'),
   ability('basic-click',{...atk('rifle'),coefficient:1.2,period:S(1.5),range:M(18),
     shape:{kind:'cone',radius:M(18),angleDeg:100,maxTargets:12},effects:['l2effect:direct',E('sonic-push')]},'HEROES'),

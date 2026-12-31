@@ -503,6 +503,23 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
  }
 });
 
+test('targeted shots scale only on bosses and self-centered flames retain their damage',()=>{
+ const hit=(key,label)=>{
+  const s=makeL2(2),ability='l2ability:'+key;
+  const t=s.spawn(unitSpec({label,defense:'large',x:0,z:2,hp:1000,maxHp:1000}));
+  const src=s.spawn(unitSpec({label:'hero',team:'ally',x:0,z:0,abilities:[{ability,auto:false}]}));
+  assert.ok(s.activate(src,ability,key==='var-special-flame-10'?undefined:{targetId:t,x:0,z:2}).ok,key);
+  for(let i=0;i<60&&hp(s,t)===1000;i++)s.step();
+  return 1000-hp(s,t);
+ };
+ for(const key of ['ally-basic-mungchi','ally-basic-bori','ally-basic-cat','ally-basic-eutteum',
+   'ally-special-rocket','var-special-rocket-5','var-special-rocket-10','ally-special-flame','var-special-flame-5','var-special-flame-10']){
+  const normal=hit(key,'foe'),boss=hit(key,'boss');
+  const mul=['ally-basic-bori','ally-basic-cat','ally-basic-eutteum','ally-special-flame','var-special-flame-5'].includes(key)?0.9:1;
+  assert.ok(normal>0&&Math.abs(boss-normal*mul)<1e-6,key+' '+normal+' '+boss);
+ }
+});
+
 test('aimed area attacks reduce only boss damage, including the defense skill',()=>{
  for(const key of ['basic-penguin','hero-penguin','basic-sprite','hero-sprite','hero-sprite-defense']){
   const s=makeL2(2),ability='l2ability:ally-'+key;
@@ -512,7 +529,7 @@ test('aimed area attacks reduce only boss damage, including the defense skill',(
   assert.ok(s.activate(src,ability,{x:0,z:3}).ok);
   for(let i=0;i<60&&hp(s,foe)===1000;i++)s.step();
   const base=1000-hp(s,foe);
-  assert.ok(base>0&&Math.abs(1000-hp(s,boss)-base*.8)<1e-6,key);
+  assert.ok(base>0&&Math.abs(1000-hp(s,boss)-base*.6)<1e-6,key);
  }
 });
 
