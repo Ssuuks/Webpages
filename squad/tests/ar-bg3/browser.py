@@ -1,6 +1,7 @@
 """BG3-01: same real BR session and exact ticks, product versus code atlas.
 No product boot or saved-game writes. Screenshots are evidence, not visual approval."""
 import os
+import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -8,6 +9,60 @@ out=Path(os.environ.get("BG3_REVIEW_DIR","bg3-review"))
 out.mkdir(parents=True,exist_ok=True)
 base=os.environ.get("SQUAD_URL","http://127.0.0.1:8060/squad/").rstrip("/")
 errors=[]
+# Actual renderer before/after evidence for the raised count row.
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    for w,h in [(320,568),(360,640),(390,844)]:
+        for n in [30,205,1000]:
+            states={}
+            for before in [True,False]:
+                mode='before' if before else 'after'
+                ctx=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=2,
+                    is_mobile=True,has_touch=True,service_workers="block")
+                page=ctx.new_page()
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                page.route("https://fonts.googleapis.com/**",lambda r:r.fulfill(status=200,content_type="text/css",body=""))
+                if before:
+                    # Compare only the previous fixed row; every other byte of the product renderer is current.
+                    def old_row(route):
+                        res=route.fetch()
+                        source=res.text()
+                        assert source.count('floor*.78-11')==1
+                        route.fulfill(response=res,body=source.replace('floor*.78-11','floor*.82-11',1),content_type='text/javascript')
+                    page.route("**/assets/render.js",old_row)
+                page.goto(f"{base}/testlab/index.html?scenario=empty&troops={n}&hero=bori&support=nabi&heroLevel=7&hold=1")
+                page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')",timeout=60000)
+                # Test-only full-screen frame, with reserved bottom HUD space.
+                page.add_style_tag(content=f'#frame{{width:{w}px!important;height:{h}px!important;max-width:none!important;position:fixed!important;left:0;top:0;z-index:9999}}')
+                page.wait_for_function("([w,h])=>{const r=document.querySelector('#frame').getBoundingClientRect();return r.width===w && r.height===h}",arg=[w,h])
+                page.evaluate("""h=>{const r=window.__squadRenderer;
+                    r.setLiveHud(true);r.setFormationHudTop(h-60);
+                    for(let i=0;i<30;i++)document.getElementById('step').click();
+                }""",h)
+                page.wait_for_function("window.__squadRenderer?.countHudAnchor && window.__bg3Lab()?.display.tick===30")
+                state=page.evaluate("""()=>{const r=window.__squadRenderer, info=r.info, v=window.__bg3Lab();
+                    return {view:v.view,display:v.display,anchor:r.countHudAnchor,
+                         members:info.squad.members,cssPer:info.cssPer,graphics:info.graphics};
+                }""")
+                assert state['graphics']=='hd3' and state['members'],state
+                assert state['anchor']['left']>=0 and state['anchor']['right']<=w+1,state['anchor']
+                states[mode]=state
+                page.locator('#frame').screenshot(path=str(out/f'badge-{w}-{n}-{mode}.png'))
+                ctx.close()
+            a,b=states['before'],states['after']
+            assert a['view']==b['view'],(w,n,'combat state changed')
+            assert b['anchor']['top']<a['anchor']['top'],(w,n,a['anchor'],b['anchor'])
+            assert a['anchor']['side']==b['anchor']['side'],(w,n,a['anchor'],b['anchor'])
+            front=min(m['foot'] for m in b['members'])*b['cssPer']
+            # The badge's lower edge should meet the front sprites, not float
+            # far above them in the bullet lane. The foot is below their heads.
+            assert 8 <= front-b['anchor']['y'] <= 60,(w,n,front,b['anchor'])
+            print('BADGE_PAIR '+json.dumps(dict(width=w,height=h,troops=n,front=front,before=a['anchor'],after=b['anchor'])),flush=True)
+    browser.close()
+assert not errors,errors
+print("BADGE_RENDERER 9 same-tick before/after pairs PASS",flush=True)
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     for w,h in [(320,568),(360,640),(390,844)]:
