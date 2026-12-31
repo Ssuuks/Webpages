@@ -10,7 +10,7 @@ import { rowCircles } from './l2/geometry.js';
 import { aimStrike } from './strike-aim.js';
 import { MAX_MAGNITUDE } from './l2/engine.js';
 import { admitSwap, finiteProduct, SQUAD_R_CAP } from './content.js';
-import { sweepX, bossTempo, bossInterval, rhythmStart, rhythmTick, rhythmHits, nextWallRow, ventCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
+import { chapterFight, sweepX, bossTempo, bossInterval, rhythmStart, rhythmTick, rhythmHits, nextWallRow, ventCounter, rematchFor, actUpdate, advanceOnly, advanceTick, closeMissed, phaseAdvance, brawlTick, BRAWL_GAP, comboUpdate, createDuel, exposedNow, holdsStill, inBrawl, laneStrike, mixOnly, noteMix, noteStop, quickDue, openRest, recoilPayload, sceneSpawns, sized, splitDamage, startCombo, startPounce, styleMove, troopScale } from './boss-duel.js';
 
 /** 적과 보스가 없는 처음 상태를 만든다. */
 export function createFoes() { return { next: 0, active: [], boss: null }; }
@@ -326,6 +326,12 @@ const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
 const atClash = (ctx, d, b, e) => d.clash !== undefined && e.z <= bossReach(ctx, d, b) + 1e-9;
+// Strength belongs to a specific, telegraphed attack. Summons, contact and
+// other abilities keep their own coefficients and the ordinary stage scaling.
+function bossSlot(fight, slot, attack) {
+  const power = fight?.[slot.role]?.power;
+  return { ability: slot.ability, auto: slot.auto, ...(power ? { attack: attack * power } : {}) };
+}
 /** 보스를 전장에 세우고 패턴 시계와 고유 싸움을 준비한다. */
 export function enterArena(ctx, def, x, z, instance = {}) {
   const d = ctx.def(def);
@@ -333,15 +339,18 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   // Chapter 1 keeps one fight per level: its tables were fitted to that fight.
   if (ctx.cfg.mode?.kind === 'campaign' && ctx.cfg.mode.cycle === 2) ctx.st.rng.ai = { rs: keyedRng(ctx.cfg.seed, 'battle:boss', ctx.cfg.runId).rs };
   const hp = (instance.hp ?? d.hp) * (ctx.encounterHpScale ?? 1) * (d.hpMul ?? 1);
+  const fight = chapterFight(ctx.cfg.mode, def);
+  const attack = (instance.attack ?? d.attack) * (d.style ? troopScale(ctx.st.squad.n) : 1);
   const l2 = ctx.l2.spawn({ label: 'boss', targetMeta: { definitionId: def, ...(d.tags ? { tags: d.tags } : {}), ...(d.tier !== undefined ? { tier: d.tier } : {}) }, team: 'enemy', defense: d.defense, vitals: 'hp', hp, maxHp: hp, x, z, ...shapeOfBody(d.halfX, d.depth, 4),
-    attack: (instance.attack ?? d.attack) * (d.style ? troopScale(ctx.st.squad.n) : 1), attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
-    abilities: d.slots.map(s => ({ ability: s.ability, auto: s.auto })), reactions: [] });
+    attack, attackSpeed: 1, moveSpeed: instance.speed ?? d.move?.approach ?? 0, killable: false, displaceable: false, hittable: true, guidance: 'full',
+    abilities: d.slots.map(s => bossSlot(fight, s, attack)), reactions: [] });
   const id = ctx.newId();
   ctx.link(l2, { role: 'boss:' + d.label, def, kind: 'boss', id });
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
-  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p => ctx.st.clock.t + bossInterval(ctx,d,p,p.first ?? p.every,'first')),
-    ...rhythmStart(ctx,d,ctx.st.clock.t),
+  ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p =>
+      ctx.st.clock.t + bossInterval(ctx, d, p, fight?.[p.role]?.first ?? p.first ?? p.every, 'first')),
+    ...rhythmStart(ctx,d,ctx.st.clock.t,def),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
     ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0, d.style, instance.bodies) } : {}),
     ...(d.move?.sweep?{sweep:{dir:1,next:ctx.st.clock.t,zones:[]}}:{}) };
@@ -443,7 +452,15 @@ export function bossUpdate(ctx) {
     const ph = d.phases[b.phase++];
     const roleOf = new Map([...Object.entries(b.slots).map(([r, a]) => [a, r]), ...ph.slots.map(s => [s.ability, s.role])]);
     const current = Object.values(b.slots);
-    const next = ph.slots.map(s => { const old = b.slots[s.role]; return old !== undefined && old !== s.ability ? { ability: s.ability, auto: s.auto, from: old } : { ability: s.ability, auto: s.auto }; });
+    const installed = ctx.l2.slots(b.l2);
+    const next = ph.slots.map(s => {
+      const old = b.slots[s.role];
+      const slot = { ability: s.ability, auto: s.auto };
+      const attack = installed.find(x => x.ability === s.ability)?.attack;
+      if (attack !== undefined) slot.attack = attack;
+      if (old !== undefined && old !== s.ability) slot.from = old;
+      return slot;
+    });
     admitSwap(a => roleOf.get(a), current, next);
     ctx.l2.setAbilities(b.l2, { abilities: next, reactions: [] }); // S2
     ctx.l2.setDefense(b.l2, ph.defense); // S8
@@ -517,21 +534,23 @@ export function bossUpdate(ctx) {
   const join = act === 'back' ? 'none' : b.duel ? mixOnly(ctx, b, d) ?? advanceOnly(ctx, b, d) : null; // while an act or an advance runs: only what may join it
   // What is still in the air: a throw blocks nothing but the starts that need an empty road.
   const waits = p => alone(p) && (p.close ? holdsStill(b) : b.tele.length > 0);
+  const fight = chapterFight(ctx.cfg.mode, b.def), roles = fight?.roles;
   const start = i => {
     const p = d.patterns[i], rate = bossRate(ctx, b);
     if (p.kind === 'combo') { if (!b.rep && !b.tele.length) { startCombo(ctx, b, i, rate); comboUpdate(ctx, b, ee, d); } return; }
     if (b.rep || charging() || waits(p) || !startTele(ctx, b, ee, i)) return;
     if (p.kind === 'pounce') startPounce(ctx, b, ee, p);
     if (b.duel) { if (p.quick === undefined) noteMix(ctx, b); noteStop(b); }
-    b.pats[i] = t + bossInterval(ctx,d,p,p.every / rate,'next');
+    b.pats[i] = t + bossInterval(ctx,d,p,(fight?.[p.role]?.every ?? p.every) / rate,'next');
     if (p.repeat) b.rep = { pat: i, left: p.repeat.count - 1, next: t + p.repeat.gap };
   };
-  const due = join === 'none' ? [] : d.patterns.map((p, i) => i).filter(i => d.patterns[i].quick === undefined && (join ? d.patterns[i][join] : !d.patterns[i].close) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
+  const due = join === 'none' ? [] : d.patterns.map((p, i) => i).filter(i => (!roles || roles.includes(d.patterns[i].role)) && d.patterns[i].quick === undefined && (join ? d.patterns[i][join] : !d.patterns[i].close) && b.slots[d.patterns[i].role] !== undefined && t + 1e-9 >= b.pats[i]);
   const left = Math.max(0, b.gapT - t), turn = due.some(i => alone(d.patterns[i])) ? left : due.length && !left ? 0 : Infinity;
   // A generic quick throw may fill real downtime, but must not steal the
   // upcoming turn of a signature attack that is already eligible in this act.
   const profile=bossTempo(ctx,d),signature=p=>profile?.signature.includes(p.role);
-  let quick=b.duel?quickDue(ctx,b,d,turn):-1;
+  const canThrow = !roles || (roles.includes('jab') && b.duel.vent);
+  let quick = b.duel && canThrow ? quickDue(ctx, b, d, turn) : -1;
   if(quick>=0&&profile&&join!=='none'&&!b.rep&&!b.tele.length&&!b.duel?.wave&&!b.duel?.split){
     const warn=d.patterns[quick].warn;
     if(d.patterns.some((p,i)=>signature(p)&&!p.close&&(join?p[join]:true)&&b.slots[p.role]!==undefined&&Math.max(left,b.pats[i]-t,0)<warn&&canStart(ctx,b,ee,i)))quick=-1;

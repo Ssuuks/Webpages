@@ -28,6 +28,27 @@ export function rematchFor(mode, p) {
 }
 const clampX = x => Math.max(-EDGE, Math.min(EDGE, x));
 
+// The shared catalog keeps its slot indices for C1, endless and saved casts.
+// In C2 only the listed roles may start. A vent shot belongs to the lava
+// counter, not the idle-time attack used in the other campaigns.
+const fights = {
+  'bboss:mid-lost-giant': { roles: ['charge', 'slam'], slam: { first: 2.6, every: 2.9, power: 1.5 } },
+  'bboss:desert': { roles: ['charge', 'slam'], charge: { first: 3.5 } },
+  'bboss:mid-yeti': { roles: ['snowball', 'stamp'], stamp: { power: 2.3 }, roll: { secs: 2.35, share: .18 } },
+  'bboss:snow': { roles: ['rollcall', 'sweep'], sweep: { power: 2.1 } },
+  'bboss:mid-mycelium': { roles: ['split', 'volley'] },
+  'bboss:forest': { roles: ['split', 'line', 'volley'] },
+  'bboss:mid-coal': { roles: ['coal', 'stamp'], stamp: { power: 2.4 }, coal: { secs: 1.4, share: .08 } },
+  'bboss:lava': { roles: ['throw', 'pound', 'jab'] },
+  'bboss:mid-demolition': { roles: ['wall'], advance: false, wall: { every: 3.4, impact: 2.1, speed: 5, size: { secs: 14, share: 1 } } },
+  'bboss:city': { roles: ['wall', 'crush'], wall: { exposed: 1.9 } },
+  'bboss:mid-conductor': { roles: ['march'], advance: false, beat: 1.9 },
+  'bboss:park': { roles: ['hug'], hug: { first: 1, every: 3.3, power: 2.4 } },
+  'bboss:parade': { roles: [], beat: 1 },
+  'bboss:last-parade': { roles: ['double'], beat: 1 },
+};
+export const chapterFight = (mode, id) => mode?.kind === 'campaign' && mode.cycle === 2 ? fights[id] : undefined;
+
 /** C02-only personality. Keyed by the actual sortie and tick, independent from
  * the existing AI stream that draws safe lanes/decoys. No extra save state. */
 export const bossTempo = (ctx,d) => ctx.cfg?.mode?.kind==='campaign' && ctx.cfg.mode.cycle===2 ? d.c02Tempo : undefined;
@@ -152,14 +173,17 @@ export function actUpdate(ctx, b, e, d) {
         !ctx.st.foes.active.some(f => f.def === p.foe && bodyZ(ctx,f) > sq.z - ctx.def(p.foe).r - SQUAD_DEPTH * SQUAD_R_CAP)) {
       u.wave = null;
       b.pats[w.pat] = t + r.rest.time + bossInterval(ctx,d,p,p.every,'wall-end');
-      openRest(ctx, b, r.rest, 'exhausted');
+      openRest(ctx, b, { ...r.rest, exposed: chapterFight(ctx.cfg.mode, b.def)?.wall?.exposed ?? r.rest.exposed }, 'exhausted');
     }
     return 'hold';
   }
   if (u.wave?.crackSide !== undefined) crackIce(ctx, b, d.patterns[u.wave.pat]);
   if (u.wave && t > u.wave.at + 0.2 && !ahead(ctx)) {
     const i = u.wave.pat, p = d.patterns[i];
-    u.wave = null; b.pats[i] = t + p.rest.time + bossInterval(ctx,d,p,p.every,'wave-end'); openRest(ctx, b, p.rest, 'clear');
+    const every = chapterFight(ctx.cfg.mode, b.def)?.[p.role]?.every ?? p.every;
+    u.wave = null;
+    b.pats[i] = t + p.rest.time + bossInterval(ctx,d,p,every,'wave-end');
+    openRest(ctx, b, p.rest, 'clear');
     if (style?.trail && t + p.rest.time < u.nextAdv) u.back = sq.z + style.keep; // it followed its bodies: the next ones need the road again
     return 'hold';
   }
@@ -236,7 +260,7 @@ export function quickDue(ctx, b, d, free) {
 const stopOf = (style, v) => style?.advance?.routes[v.route]?.[v.stop];
 const comboDue = (ctx, b, d) => d.patterns.some((p, i) => p.kind === 'combo' && b.slots[p.role] !== undefined && ctx.st.clock.t + 1e-9 >= b.pats[i]);
 /** A boss whose advance is due lets the warnings on the road run out first; a king shows its due combo before it leaves. */
-export const advanceDue = (ctx, b, d) => !b.duel.adv && !!bossStyle(d, b)?.advance && ctx.st.clock.t + 1e-9 >= b.duel.nextAdv && !comboDue(ctx, b, d);
+export const advanceDue = (ctx, b, d) => chapterFight(ctx.cfg.mode, b.def)?.advance !== false && !b.duel.adv && !!bossStyle(d, b)?.advance && ctx.st.clock.t + 1e-9 >= b.duel.nextAdv && !comboDue(ctx, b, d);
 /** Which patterns may start now: 'none' while it walks in (or is about to), 'close' / 'mix' once there, null = its own fight. */
 export function advanceOnly(ctx, b, d) {
   const u = b.duel, a = bossStyle(d, b)?.advance;
@@ -264,6 +288,12 @@ export function advanceTick(ctx, b, e, d) {
     return;
   }
   const v = u.adv, stop = stopOf(st, v);
+  // Pass through intermediate stops when this boss has no ranged attack.
+  const roles = chapterFight(ctx.cfg.mode, b.def)?.roles;
+  if (roles && !stop.close && !d.patterns.some(p => p.mix && roles.includes(p.role))) {
+    v.at = t;
+    v.left = 0;
+  }
   if (v.at === null && Math.abs(e.z - ctx.st.squad.z - stop.keep) <= ARRIVED) { v.at = t; b.gapT = Math.min(b.gapT, t); }
   if (!(v.at !== null && v.left <= 0) && t < v.from + STOP_MAX) return;
   if (v.stop + 1 < a.routes[v.route].length) { v.stop++; Object.assign(v, { from: t, at: null, left: a.routes[v.route][v.stop].hits }); return; }
@@ -388,7 +418,8 @@ export function nextWallRow(ctx, b, e, d) {
 export function sceneSpawns(ctx, b, e, d, x) {
   const p = d.patterns[x.pat], u = b.duel, t = ctx.st.clock.t, hpOf = size => sized(ctx, b, e.maxHp, size) / (ctx.encounterHpScale ?? 1), pick = awayLane(ctx);
   const one = (foe, lane, dz, body) => ({ kind: 'spawn', epoch: ctx.st.clock.epoch, x: LANES[lane], z: e.z - dz, foe, count: 1, spread: 0, role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label, body });
-  const body = (foe, size) => ({ hp: hpOf(u.bodies ?? size), attack: ctx.def(foe).attack * u.k });
+  const fight = chapterFight(ctx.cfg.mode, b.def);
+  const body = (foe, size) => ({ hp: hpOf(u.bodies ?? size), attack: ctx.def(foe).attack * u.k * (fight?.[p.role]?.impact ?? 1), ...(fight?.[p.role]?.speed ? { speed: fight[p.role].speed } : {}) });
   const rematch=rematchFor(ctx.cfg.mode,p);
   if (rematch?.barrage) {
     u.wave = { pat: x.pat, at: t, row: 0, gaps: drawOrder(ctx, rematch.barrage) };
@@ -396,7 +427,7 @@ export function sceneSpawns(ctx, b, e, d, x) {
   }
   if (p.scene === 'wall') {
     u.wave = { pat: x.pat, at: t };
-    const row=lead=>LANES.flatMap((_, i) => (i !== pick ? [one(p.foe, i, lead, body(p.foe, p.size))] : p.weak ? [one(p.weak.foe, i, lead, body(p.weak.foe, p.weak))] : []));
+    const row=lead=>LANES.flatMap((_, i) => (i !== pick ? [one(p.foe, i, lead, body(p.foe, fight?.wall?.size ?? p.size))] : p.weak ? [one(p.weak.foe, i, lead, body(p.weak.foe, p.weak))] : []));
     // Two visible rows use the same safe gap. Don't add a row when the boss
     // is already too close to give a full moment to move.
     const lead=rematch?.secondLead;
@@ -410,7 +441,7 @@ export function sceneSpawns(ctx, b, e, d, x) {
   if (p.scene === 'roll') {
     u.wave = { pat: x.pat, at: t };
     const first=clampX(ctx.st.squad.x), lead=rematch?.secondLead;
-    const ball=(lane,dz)=>({...one(p.foe,1,dz,body(p.foe,p.size)),x:lane});
+    const ball=(lane,dz)=>({...one(p.foe,1,dz,body(p.foe,fight?.roll ?? p.size)),x:lane});
     if (!lead||e.z-2-lead<ctx.st.squad.z+9.5) return [ball(first,2)];
     // Keep a real squad-width escape. If the selected lane would cover all
     // three centres, use another lane (or the original column).
@@ -423,7 +454,12 @@ export function sceneSpawns(ctx, b, e, d, x) {
   const drum = (lane, lead, size = p.size) => one(p.foe, lane, lead, { ...body(p.foe, size), ...(p.recoil ? {
     recoil: { pat: x.pat, damage: (twin?.share ?? p.recoil.share) * e.maxHp, within: p.recoil.within }
   } : {}) });
-  if (!twin) return [drum(pick, 1.5)];
+  if (!twin) {
+    if (fight?.coal) {
+      return [{ ...drum(1, 1.5, fight.coal), x: clampX(ctx.st.squad.x) }];
+    }
+    return [drum(pick, 1.5)];
+  }
   // One vent stays put until a successful bait. A new pair never moves a live target.
   u.vent ??= { pat: x.pat, x: LANES[pick] };
   // The first rolls down the squad's column. The second starts farther back, on a different lane.
@@ -454,8 +490,8 @@ export function recoilPayload(ctx, f, ev) {
 export const laneStrike = (ctx, b, d, x, power = 1) => ({ kind: 'event', epoch: ctx.st.clock.epoch, x: x.ox, z: x.oz, ability: x.ability, attack: d.attack * power * (b.duel?.k ?? b.rhythm?.scale ?? troopScale(ctx.st.squad.n)), team: 'enemy', role: 'boss:' + d.label, def: b.def, creditRole: 'boss:' + d.label });
 
 // Parade carts use the same beat clock without a duel style.
-export function rhythmStart(ctx, d, t) {
-  return ctx.cfg.mode?.kind === 'campaign' && ctx.cfg.mode.cycle === 2 && d.rhythm ? { rhythm: { due: t + rhythmDelay(ctx,d,d.rhythm.delay,'first') } } : {};
+export function rhythmStart(ctx, d, t, id) {
+  return chapterFight(ctx.cfg.mode, id)?.beat && d.rhythm ? { rhythm: { due: t + rhythmDelay(ctx,d,d.rhythm.delay,'first') } } : {};
 }
 export function sweepX(path, move, x) {
   const {edge} = move.sweep;
@@ -543,7 +579,7 @@ export function rhythmHits(ctx,b,d) {
   if (r.cover) {
     const x = ctx.st.squad.x;
     const nearest = lines.reduce((a,b) => Math.abs(a.x-x) <= Math.abs(b.x-x) ? a : b);
-    return [laneStrike(ctx,b,d,nearest,r.power)];
+    return [laneStrike(ctx,b,d,nearest,r.power * (chapterFight(ctx.cfg.mode, b.def)?.beat ?? 1))];
   }
   return lines.map(x => laneStrike(ctx,b,d,x,r.power));
 }
