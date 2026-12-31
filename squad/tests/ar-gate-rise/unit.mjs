@@ -1,5 +1,5 @@
 // Number gates of chapter one (user decision 2026-12-25, CD-BAL-DESIGN §3.15): every number cell rises while it is shot, the end is fixed per
-// stage but the colour that ends higher is not predictable, a full cell lets shots through, and each rise is seen and heard.
+// stage but the colour that ends higher is not predictable, every cell lets shots through, and each rise is seen and heard.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProductBattleContent} from '../../assets/battle/product.js';
@@ -41,25 +41,41 @@ const start=(cell,weapon)=>{
 };
 const wallHp=s=>s.view().field.props.find(p=>p.def==='bprop:wall')?.hp;
 /** Damage that reaches the wall behind the gate, before and after the cell is full. */
-function shoot(cell,{weapon,restore=false}={}){
+function shoot(cell,{weapon,restore=false,oldCheckpoint=false}={}){
   let {session:s}=start(cell,weapon),full=null,before=0,after=0,last=null;
+  let restored=false;
   while(!s.result()&&s.view().squad.z<39){
     s.step({tx:0,skill:false});
     const g=s.view().gates[0],hp=wallHp(s);
     if(last!==null&&hp!==undefined){if(full===null)before+=last-hp;else after+=last-hp;}
     last=hp??last;
-    if(full===null&&g?.value===cell.cap){full=s.view().squad.z;if(restore)s=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});}
+    if(full===null&&g?.value===cell.cap)full=s.view().squad.z;
+    if(restore&&!restored&&g?.value>cell.v0&&g.value<cell.cap){
+      const checkpoint=JSON.parse(JSON.stringify(s.checkpoint()));
+      if(oldCheckpoint){
+        // Remove only the newly added gate flag from a checkpoint to model
+        // an active run made before the user changed this rule.
+        const walk=o=>{if(o&&typeof o==='object'){delete o.projectileThrough;Object.values(o).forEach(walk);}};
+        walk(checkpoint);
+      }
+      s=restoreCampaignSession({content,checkpoint});restored=true;
+    }
   }
-  return {full,before,after,value:s.view().gates[0]?.value};
+  return {full,before,after,value:s.view().gates[0]?.value,restored};
 }
-test('a cell that still rises stops shots; once full it lets them through to what stands behind, also after a restore',()=>{
-  for(const restore of [false,true]){
-    const r=shoot({v0:-20,step:4,cap:30},{restore});
-    assert.ok(r.full!==null&&r.full<30,'filled on the way');assert.equal(r.value,30);
-    assert.equal(r.before,0);assert.ok(r.after>0);
+test('number cells pass shots before and after filling while their value still rises, including restored active runs',()=>{
+  const cell={v0:-20,step:4,cap:30};
+  const baseline=shoot(cell);
+  assert.ok(baseline.full!==null&&baseline.full<30,'filled on the way');
+  assert.equal(baseline.value,30);
+  assert.ok(baseline.before>0&&baseline.after>0);
+  for(const oldCheckpoint of [false,true]){
+    const r=shoot(cell,{restore:true,oldCheckpoint});
+    assert.ok(r.restored);
+    assert.deepEqual({...r,restored:false},baseline);
   }
   const rising=shoot({v0:-20,step:4,cap:1e6});
-  assert.equal(rising.full,null);assert.equal(rising.before,0);
+  assert.equal(rising.full,null);assert.ok(rising.before>0);assert.ok(rising.value>-20);
 });
 test('each rise flashes, clicks and sparks; the turn and the full cell are told once; a restored screen repeats nothing',()=>{
   const {level,session}=start({v0:-20,step:4,cap:30}),screen=newCampaignDisplay(level,{fire:5}),cell=screen.rows[0].cells[0],seen=[];
