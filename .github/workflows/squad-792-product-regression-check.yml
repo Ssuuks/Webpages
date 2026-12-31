@@ -1,0 +1,50 @@
+name: squad-792-product-regression-check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: squad-792-product-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  product:
+    if: github.event.pull_request.number == 792
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        hero: [bori, mungchi, nabi, penguin]
+        revision: [2a408d0a393845b7637fb5a4e86730e499ff7840, 2cb846da6b3810c73cae33128effdfc647526fde]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            squad/assets
+            squad/tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare actual C01 product route on flagged inputs
+        env:
+          HERO: ${{ matrix.hero }}
+          REV: ${{ matrix.revision }}
+          CASES: '[{"hero":"bori","L":25,"profile":"favorable","policy":"greedy","start":26,"fire":7,"heroLv":3,"seed":1},{"hero":"bori","L":25,"profile":"average","policy":"greedy","start":24,"fire":6,"heroLv":3,"seed":1},{"hero":"bori","L":30,"profile":"average","policy":"greedy","start":26,"fire":6,"heroLv":3,"seed":1},{"hero":"bori","L":40,"profile":"average","policy":"greedy","start":28,"fire":7,"heroLv":4,"seed":1},{"hero":"bori","L":45,"profile":"favorable","policy":"greedy","start":30,"fire":9,"heroLv":4,"seed":1},{"hero":"bori","L":45,"profile":"average","policy":"greedy","start":28,"fire":8,"heroLv":4,"seed":1},{"hero":"bori","L":50,"profile":"average","policy":"greedy","start":30,"fire":8,"heroLv":4,"seed":1},{"hero":"bori","L":71,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"bori","L":71,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"bori","L":115,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"bori","L":115,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"nabi","L":10,"profile":"average","policy":"greedy","start":20,"fire":3,"heroLv":1,"seed":1},{"hero":"nabi","L":25,"profile":"favorable","policy":"greedy","start":26,"fire":7,"heroLv":3,"seed":1},{"hero":"nabi","L":35,"profile":"favorable","policy":"greedy","start":28,"fire":8,"heroLv":3,"seed":1},{"hero":"nabi","L":71,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"nabi","L":71,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"nabi","L":100,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"nabi","L":100,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"nabi","L":106,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"nabi","L":106,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"penguin","L":5,"profile":"favorable","policy":"greedy","start":18,"fire":3,"heroLv":2,"seed":1},{"hero":"penguin","L":10,"profile":"favorable","policy":"greedy","start":22,"fire":5,"heroLv":2,"seed":1},{"hero":"penguin","L":10,"profile":"average","policy":"greedy","start":20,"fire":3,"heroLv":1,"seed":1},{"hero":"penguin","L":20,"profile":"favorable","policy":"greedy","start":24,"fire":6,"heroLv":3,"seed":1},{"hero":"penguin","L":25,"profile":"favorable","policy":"greedy","start":26,"fire":7,"heroLv":3,"seed":1},{"hero":"penguin","L":25,"profile":"average","policy":"greedy","start":24,"fire":6,"heroLv":3,"seed":1},{"hero":"penguin","L":35,"profile":"favorable","policy":"greedy","start":28,"fire":8,"heroLv":3,"seed":1},{"hero":"penguin","L":45,"profile":"favorable","policy":"greedy","start":30,"fire":9,"heroLv":4,"seed":1},{"hero":"penguin","L":50,"profile":"average","policy":"greedy","start":30,"fire":8,"heroLv":4,"seed":1},{"hero":"penguin","L":70,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"penguin","L":70,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"penguin","L":74,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"penguin","L":74,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"penguin","L":106,"profile":"favorable","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"penguin","L":106,"profile":"average","policy":"greedy","start":32,"fire":10,"heroLv":5,"seed":1},{"hero":"bori","L":10,"profile":"average","policy":"sloppy","start":20,"fire":3,"heroLv":1,"seed":2},{"hero":"bori","L":30,"profile":"average","policy":"sloppy","start":26,"fire":6,"heroLv":3,"seed":2},{"hero":"bori","L":40,"profile":"average","policy":"sloppy","start":28,"fire":7,"heroLv":4,"seed":2},{"hero":"bori","L":45,"profile":"average","policy":"sloppy","start":28,"fire":8,"heroLv":4,"seed":2},{"hero":"bori","L":50,"profile":"average","policy":"sloppy","start":30,"fire":8,"heroLv":4,"seed":2},{"hero":"bori","L":115,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"bori","L":115,"profile":"average","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"mungchi","L":5,"profile":"average","policy":"sloppy","start":16,"fire":2,"heroLv":1,"seed":2},{"hero":"mungchi","L":50,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":4,"seed":2},{"hero":"nabi","L":25,"profile":"average","policy":"sloppy","start":24,"fire":6,"heroLv":3,"seed":2},{"hero":"nabi","L":35,"profile":"favorable","policy":"sloppy","start":28,"fire":8,"heroLv":3,"seed":2},{"hero":"nabi","L":50,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":4,"seed":2},{"hero":"nabi","L":106,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"nabi","L":106,"profile":"average","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":10,"profile":"favorable","policy":"sloppy","start":22,"fire":5,"heroLv":2,"seed":2},{"hero":"penguin","L":25,"profile":"average","policy":"sloppy","start":24,"fire":6,"heroLv":3,"seed":2},{"hero":"penguin","L":35,"profile":"favorable","policy":"sloppy","start":28,"fire":8,"heroLv":3,"seed":2},{"hero":"penguin","L":45,"profile":"favorable","policy":"sloppy","start":30,"fire":9,"heroLv":4,"seed":2},{"hero":"penguin","L":50,"profile":"average","policy":"sloppy","start":30,"fire":8,"heroLv":4,"seed":2},{"hero":"penguin","L":56,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":56,"profile":"average","policy":"sloppy","start":30,"fire":9,"heroLv":5,"seed":2},{"hero":"penguin","L":70,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":70,"profile":"average","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":71,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":71,"profile":"average","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":73,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":73,"profile":"average","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":74,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":74,"profile":"average","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":106,"profile":"favorable","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2},{"hero":"penguin","L":106,"profile":"average","policy":"sloppy","start":32,"fire":10,"heroLv":5,"seed":2}]'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REV"
+          node --experimental-default-type=module --input-type=module <<'JS'
+          import {createProductBattleContent} from './squad/assets/battle/product.js';
+          import {playStage} from './squad/tools/map-type-check.mjs';
+          const content=await createProductBattleContent();
+          const cases=JSON.parse(process.env.CASES).filter(c=>c.hero===process.env.HERO);
+          for(const c of cases){
+            const result=playStage(content,c.L,{chapter:1,hero:c.hero,start:c.start,fire:c.fire,heroLv:c.heroLv,seed:c.seed,weapon:'rifle',unit:'medic',hold:null});
+            console.log('DOT_CASE '+JSON.stringify({revision:process.env.REV,...c,won:result.won,stars:result.stars,left:result.left,troops:result.troops,seconds:result.seconds,lost:result.lost}));
+          }
+          console.log('DOT_COUNT '+cases.length);
+          JS
