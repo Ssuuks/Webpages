@@ -23,13 +23,14 @@ test('hold x and side when the formation moves away; switch only when the chosen
   place(out,bounds(65,110));const first={...out};
   place(out,bounds(95,140));assert.deepEqual(out,first);
   place(out,bounds(50,100));assert.deepEqual(out,first);
-  place(out,bounds(10,55));assert.deepEqual(out,first);
-  place(out,bounds(3,48));assert.equal(out.side,1);assert.equal(out.y,first.y);
+  // APPROVED-DIFF 2026-12-31(사용자): 폰에서 부대가 끝까지 가면 숫자판이 병사를 가리지 않게 반대쪽으로 옮긴다.
+  place(out,bounds(43,88));assert.deepEqual(out,first,'절반까지는 그대로');
+  place(out,bounds(35,80));assert.equal(out.side,1);assert.equal(out.y,first.y);
+  assert.ok(out.x>=80+4,'옮긴 자리는 부대와 겹치지 않는다');
   const right={...out};
   place(out,bounds(50,55));assert.deepEqual(out,right);
   place(out,bounds(100,150));assert.deepEqual(out,right);
-  place(out,bounds(140,190));assert.deepEqual(out,right);
-  place(out,bounds(142,192));assert.equal(out.side,-1);assert.equal(out.y,first.y);
+  place(out,bounds(125,170));assert.equal(out.side,-1);assert.equal(out.y,first.y);
 });
 
 test('wide formation remains on the same row and on-screen with the recovery tag',()=>{
@@ -81,28 +82,26 @@ test('normal centre travel and formation growth cannot move the anchored badge',
   place(out,bounds(145,193));assert.equal(out.side,-1);
 });
 
-test('full-width sweeps flip only inside a six CSS px screen edge at every mobile viewport',()=>{
+test('full-width sweeps flip once per lane end, only when the squad is under half of the badge',()=>{
   for(const width of [160,180,195]){
     for(const bodyWidth of [30,50,80,100]){
-      const out={side:0};
+      const out={side:0},go=left=>{place(out,bounds(left,left+bodyWidth),{width});return left;};
       const centre=Math.floor((width-bodyWidth)/2);
-      place(out,bounds(centre,centre+bodyWidth),{width});
-      assert.equal(out.side,-1);
-      const original={...out};
-      for(let left=centre;left>3;left--){
-        place(out,bounds(left,left+bodyWidth),{width});
-        assert.deepEqual(out,original,`width=${width} left=${left}`);
-      }
-      // Wide formations may leave no viable opposite lane; no forced flip.
-      place(out,bounds(3,3+bodyWidth),{width});
-      assert.equal(out.side,1);
-      const right={...out};
-      for(let left=4;left+bodyWidth<width-3;left++){
-        place(out,bounds(left,left+bodyWidth),{width});
-        assert.deepEqual(out,right,`width=${width} right=${left+bodyWidth}`);
-      }
-      place(out,bounds(width-3-bodyWidth,width-3),{width});
-      assert.equal(out.side,-1);
+      go(centre);assert.equal(out.side,-1);
+      let flips=0,covered=0;
+      const sweep=(from,to)=>{for(let left=from;left!==to;left+=Math.sign(to-from)){
+        const old={...out};go(left);
+        if(out.side!==old.side){flips++;
+          const mid=old.x+17;
+          assert.ok(old.side<0?left<mid:left+bodyWidth>mid,`too early width=${width} body=${bodyWidth} left=${left}`);
+          assert.ok(out.side<0?out.x+34<left:out.x>left+bodyWidth,'the new side is clear');
+        } else assert.deepEqual(out,old,`width=${width} left=${left}`);
+        if(out.side<0?left<out.x+17:left+bodyWidth>out.x+17)covered++;
+      }};
+      sweep(centre,3);assert.equal(flips,1);
+      sweep(3,width-3-bodyWidth);assert.equal(flips,2);
+      sweep(width-3-bodyWidth,centre);assert.equal(flips,2,'returning to the centre stays put');
+      if(bodyWidth<=80)assert.equal(covered,0,`width=${width} body=${bodyWidth}`);
     }
   }
 });

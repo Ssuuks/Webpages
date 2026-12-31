@@ -285,7 +285,7 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
   const prev=out.side===-1||out.side===1?out.side:0;
   const desired=side=>side<0?Math.floor(left-gap-w):Math.ceil(right+gap);
   // Hold an existing screen anchor even when the formation's edge moves.
-  // Only reaching the lane's screen edge can justify flipping the pointer.
+  // Only the lane's end or a covered squad can justify flipping the pointer.
   // A temporary, very wide formation must not force alternating sides.
   const fits=side=>clear(desired(side),side);
   const rail=side=>{
@@ -299,9 +299,13 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
   const target=side=>wide?desired(side):side<0?Math.min(rail(side),desired(side)):Math.max(rail(side),desired(side));
   const keep=prev&&Number.isFinite(out.x)&&clear(out.x,prev);
   // A hypothetical adjacent pill can stop fitting while the actors still
-  // have ample screen space. Only the visible formation edge itself reaching
-  // the screen padding permits a side change (unless the HUD blocks the pill).
-  const edge=prev&&(prev<0?left<=pad:right>=viewW-pad);
+  // have ample screen space. Only the visible formation reaching the screen
+  // padding or the pill itself permits a side change (unless the HUD blocks it).
+  // A phone squad stops well inside the screen, so its lane end counts too:
+  // once it slides under half of the pill, the clear side reads better.
+  const mid=out.x+w/2;
+  const covered=!wide&&(prev<0?left<mid:right>mid);
+  const edge=prev&&(covered||(prev<0?left<=pad:right>=viewW-pad));
   if(keep&&(!edge||!fits(-prev))){
     Object.assign(out,{y});return true;
   }
