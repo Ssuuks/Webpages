@@ -266,7 +266,7 @@ export function drawMungchiTracer(ctx,x,y) {
 }
 // Screen-space count: one fixed row, independent of formation depth and boss
 // camera. Keep the previous horizontal position and side while they fit.
-export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill, gate) {
+export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill, gate, roadW=viewW) {
   if (!(cssPer>0 && viewW>0 && floor>0)) return false;
   const gap=Math.ceil(8/cssPer), pad=Math.ceil(6/cssPer);
   // Reserve the largest pill/tier and recovery tag even when they are absent.
@@ -293,7 +293,10 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
     const x=side<0?Math.round(viewW*.13):Math.round(viewW*.87-w);
     return clamp(x,min,Math.max(min,max));
   };
-  const target=side=>side<0?Math.min(rail(side),desired(side)):Math.max(rail(side),desired(side));
+  // The desktop canvas has broad margins outside the playable road; do not
+  // pin a new/repositioned label there. Its existing anchor stays fixed.
+  const wide=viewW-roadW>Math.ceil(24/cssPer);
+  const target=side=>wide?desired(side):side<0?Math.min(rail(side),desired(side)):Math.max(rail(side),desired(side));
   const keep=prev&&Number.isFinite(out.x)&&clear(out.x,prev);
   // A hypothetical adjacent pill can stop fitting while the actors still
   // have ample screen space. Only the visible formation edge itself reaching
@@ -329,6 +332,23 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
   }
   Object.assign(out,{x,y,side});
   return true;
+}
+
+// Keep only the part of the drawn target that is not covered by later foe
+// sprites. Completely hidden targets have no honest spotlight.
+export function visibleFoeGuideBox(rects,id,viewW,viewH){
+  const at=rects.findIndex(r=>r.id===id);if(at<0)return null;
+  const a=rects[at],area=r=>Math.max(0,r.right-r.left)*Math.max(0,r.bottom-r.top);
+  let pieces=[{left:Math.max(0,a.left),right:Math.min(viewW,a.right),top:Math.max(0,a.top),bottom:Math.min(viewH,a.bottom)}];
+  for(const b of rects.slice(at+1)){
+    pieces=pieces.flatMap(r=>{
+      const l=Math.max(r.left,b.left),t=Math.max(r.top,b.top),q=Math.min(r.right,b.right),d=Math.min(r.bottom,b.bottom);
+      if(l>=q||t>=d)return [r];
+      return [{...r,bottom:t},{...r,top:d},{...r,top:t,bottom:d,right:l},{...r,top:t,bottom:d,left:q}];
+    }).filter(r=>r.right-r.left>8&&r.bottom-r.top>8).sort((a,b)=>area(b)-area(a)).slice(0,16);
+    if(!pieces.length)return null;
+  }
+  return pieces.filter(r=>r.right-r.left>8&&r.bottom-r.top>8).sort((a,b)=>area(b)-area(a))[0]??null;
 }
 
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
@@ -1569,6 +1589,8 @@ export function createRenderer(cvs, opt = {}) {
   const font = createFont(atlas);
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
+  const foeGuideRects=[];let trackFoeGuide=false;
+  function foeGuideBox(id){return visibleFoeGuideBox(foeGuideRects,id,cssW,cssH);}
   let liveHud=false,bossHudAnchor=null,countHudAnchor=null;   // countHudAnchor: 부대 숫자 칸의 CSS 자리(되살릴 병력을 그 밑에 붙인다)
   /** 길 위의 자리(가운데 x·z, 폭 w, 키 h — m)가 지금 화면에서 차지하는 네모(CSS px). 카메라 밖이면 null. */
   function screenBox({x,z,w=1,h=1}){
@@ -4493,6 +4515,12 @@ export function createRenderer(cvs, opt = {}) {
     }
     const rr = rollingArt || (pxFoe ? atlas.draw(ctx,pxFoe,spitRecoil?4:nativeFoeFrame,pxs,pys,0,white?'white':'',1)
       : atlas.draw(ctx, sheet, fr, pxs, pys, 0, white ? 'white' : ALT3[f.seed % 3], scale));
+    if(trackFoeGuide&&a>.2){
+      // The actual atlas rectangle, not the physical metre box, follows
+      // the painted sprite and the elite marker above its head.
+      const x=Math.round(pxs),y=Math.round(pys);
+      foeGuideRects.push({id:f.id,left:(x-rr.ax)*cssPer,right:(x-rr.ax+rr.w)*cssPer,top:(y-rr.ay-(f.elite?7:0))*cssPer,bottom:(y-rr.ay+rr.h)*cssPer});
+    }
     if (f.elite==='leap' && f.lp) leapDrawn.push({id:f.id,tick:s.tick,phase:f.lp,frame:nativeFoeFrame,sheet:pxFoe||sheet,x:f.x,z,lift:hop,px:pxs,py:pys});
     if (spitRecoil && !reduce) ctx.restore();
     if (spitRecoil) {
@@ -5637,7 +5665,7 @@ export function createRenderer(cvs, opt = {}) {
     const extra = pt ? pw+2 : 0;
     let x = Math.round(P.x - w / 2), y = Math.round(P.y - 20 - h / 2), side = 0;
     const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
-    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss,gateNear&&selLbl.on?selLbl:null)) {
+    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss,gateNear&&selLbl.on?selLbl:null,screen.col/cssPer)) {
       ({x,y,side}=badgePos);
     } else {
       // Invalid view geometry only; ordinary wide formations stay on the fixed row.
@@ -7727,6 +7755,7 @@ export function createRenderer(cvs, opt = {}) {
     prepareMuzzles(s, qx, R);
     const nOrd = sortItems();
     badgeBody.left=Infinity; badgeBody.right=-Infinity; badgeBody.front=Infinity; badgeBody.rear=-Infinity; escortRearY=-Infinity; escortDrawn.length=0; leapDrawn.length=0;
+    foeGuideRects.length=0;trackFoeGuide=s.foes.some(f=>f.alive&&f.elite==='cannon');
     // 길가 소품은 먼저(가까운 나무가 게이트 숫자를 가리지 않게)
     for (let j = 0; j < nOrd; j++) { const it = items[sortKeys[j] & 1023]; if (it.k === 10) drawScenery(it.o, it.i, it.x, it.z, bio.terrainArt); }
     for (let j = 0; j < nOrd; j++) {
@@ -7929,7 +7958,7 @@ export function createRenderer(cvs, opt = {}) {
     get hd() { return { on: atlas.hdOn, density: atlas.density, enabled: hdSrc.enabled, sheets: hdSrc.names(), loaded: hdSrc.loaded, failed: hdSrc.failed, baked: hdSrc.names().filter((n) => atlas.isHD(n)) }; },
     get bossIntroActive() { return bossCut !== null; },
     get skillIntroActive() { return cut !== null; },
-    screenBox,setLiveHud,setSkillAvoidRect,setFormationHudTop,get countHudAnchor(){return countHudAnchor;},get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
+    screenBox,foeGuideBox,setLiveHud,setSkillAvoidRect,setFormationHudTop,get countHudAnchor(){return countHudAnchor;},get bossHudAnchor(){return bossHudAnchor?{...bossHudAnchor}:null;},
     portrait, petFace, icon, ready, prepBiome, prepBoss, prepareEntryArt, burst: burstCompat, float: floatCompat,
     get info() {
       return {

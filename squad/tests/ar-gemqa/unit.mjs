@@ -23,6 +23,14 @@ test('charge warning explicitly identifies the action and the remaining interrup
 });
 
 
+test('보스 행진 중에는 현재와 다음 방향이 공격이 아닌 안전 칸이라고 표시한다',()=>{
+  const boss={hp:100,patternRoles:[],counter:{kind:'barrage',name:'행진',row:1,total:5,x:-3.3,next:0}};
+  const show=counter=>bossHudModel({phase:'arena',t:1,boss:{...boss,counter}})[0].label;
+  assert.equal(show(boss.counter),'행진 1/5 · 안전 왼쪽 → 가운데');
+  assert.equal(show({...boss.counter,row:5,x:3.3,next:null}),'행진 5/5 · 안전 오른쪽 · 마지막!');
+  assert.equal(show({kind:'intermission',x:0}),'다음 더 빠름 · 안전 가운데');
+});
+
 test('boss HUD reserves skill space only at collision and keeps the Lab anchor', t => {
   const el=()=>({dataset:{},style:{},children:[],classList:{add(){}},
     append(n){this.children.push(n);},replaceChildren(...a){this.children=a;},

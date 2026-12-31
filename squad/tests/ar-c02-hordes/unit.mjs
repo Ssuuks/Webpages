@@ -206,6 +206,19 @@ test('시험판(testlab/play): a valid chapter 2 game for every pick, kept in me
   assert.equal(pick('?stage=90').stage,90);
 });
 
+test('시험판의 2장 패배 재도전만 같은 레벨로 바로 출격한다',async()=>{
+  const {retryCampaign}=await import('../../testlab/play.js');
+  const calls=[],event={preventDefault:()=>calls.push('prevent'),stopImmediatePropagation:()=>calls.push('stop')};
+  const state={L:56,cyc:2,phase:'lost'},lab={mode:'result',state,app:{active:()=>null},startLevel:(...args)=>calls.push(args)};
+  assert.equal(retryCampaign(event,lab),true);
+  assert.deepEqual(calls,['prevent','stop',[56,{quick:true,cycle:2}]]);
+  calls.length=0;
+  for(const st of [{...state,phase:'won'},{...state,cyc:1},{...state,raid:{}},{...state,endless:{}}])assert.equal(retryCampaign(event,{...lab,state:st}),false);
+  assert.equal(retryCampaign(event,{...lab,mode:'pause'}),false);
+  assert.equal(retryCampaign(event,{...lab,app:{active:()=>({})}}),false);
+  assert.deepEqual(calls,[]);
+});
+
 test('모래 고개 세 길은 첫 증원 뒤 서로 다른 선두와 피할 수 있는 함정을 만난다',()=>{
   for(const [L,leaders] of [[1,['leap','shield']],[2,['bomb','shield']],[6,['leap','bomb','shield']]]){
     const level=prepareC02CampaignLevel(L);

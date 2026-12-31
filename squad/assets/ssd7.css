@@ -583,6 +583,12 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 #scrRaidRes .sheet #rrBody li{margin-bottom:6px}
 #scrRaidRes .sheet #rrBody ul{padding-left:20px}
 #scrRaidRes .sheet #rrBody li:first-child{color:#ffdf91;font-weight:700}
+#scrRaidRes .raid-contribution{border-bottom:1px solid #d9ecff30}
+#scrRaidRes .raid-contribution summary{min-height:48px;box-sizing:border-box;padding:10px 0;color:#dce8f7;cursor:pointer}
+#scrRaidRes .raid-contribution-name{font-weight:750;color:#a9ddff;display:inline-block;margin-right:6px}
+#scrRaidRes .raid-contribution-value{font-size:14px;white-space:normal;font-variant-numeric:tabular-nums}
+#scrRaidRes .raid-contribution[open] .raid-contribution-name{color:#ffdf91}
+#scrRaidRes .sheet #rrBody .raid-contribution li:first-child{color:inherit;font-weight:400}
 @media(max-height:620px){
   #scrResult{--result-head:38dvh}
   #scrResult.screen .sheet #resTitle{width:min(84%,235px)}

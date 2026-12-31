@@ -109,6 +109,7 @@
 | `traceBattleGroundCircle` |  |  | BR 바닥 위험 영역은 실제 월드 원을 투영한다 |
 | `traceBattleGroundPatch` |  |  | Irregular, deterministic interior pigment; never expands the actual hazard radius |
 | `troopBoost` | 공개 |  | 지금 켜져 있는 병사 강화 효과(없으면 null) |
+| `visibleFoeGuideBox` | 공개 |  | Keep only the part of the drawn target that is not covered by later foe sprites |
 | `walkBobDots` | 공개 |  |  |
 
 ### `createRenderer` 안의 함수
@@ -228,6 +229,7 @@
 - `flipOf`
 - `float`
 - `floatCompat`
+- `foeGuideBox`
 - `foeLook`
 - `foePixel`
 - `fx`

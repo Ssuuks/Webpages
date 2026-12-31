@@ -106,3 +106,14 @@ test('full-width sweeps flip only inside a six CSS px screen edge at every mobil
     }
   }
 });
+
+
+test('desktop wide canvas starts by the squad instead of the outer screen rail, then holds',()=>{
+  const out={side:0},put=(left,right)=>squadCountBadge(out,bounds(left,right),455,302,34,20,0,0,3,null,null,194);
+  assert.ok(put(205,249));assert.equal(out.side,-1);
+  assert.ok((205-out.x-34)*3>=8&&(205-out.x-34)*3<=12,'initial physical gap');
+  const left={...out};
+  for(const [l,r] of [[167,211],[250,294],[151,195]]){put(l,r);assert.deepEqual(out,left);}
+  put(2,46);assert.equal(out.side,1);assert.equal(out.y,left.y);
+  const right={...out};put(200,244);assert.deepEqual(out,right);
+});

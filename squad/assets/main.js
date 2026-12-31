@@ -72,17 +72,17 @@ const SKILL_FACE_SOURCE = Object.freeze({
 // not a reliable head measure. Keep the source art and 128px canvas; only framing differs.
 // Main cranial/head scale is kept comparable while retaining recognizable hair and headwear.
 const SKILL_FACE_CROP = Object.freeze({
-  "mungchi": [0.5, 0.115, 0.305],
-  "fox": [0.51, 0.022, 0.285],
-  "bori": [0.49, 0, 0.29],
-  "penguin": [0.495, 0.007, 0.27],
-  "nabi": [0.49, 0.005, 0.27],
-  "cat": [0.5, 0.02, 0.27],
-  "sprite": [0.53, 0.03, 0.275],
-  "newt": [0.53, 0.063, 0.285],
-  "puppy": [0.5, 0.022, 0.28],
-  "eutteum": [0.47, 0.072, 0.31],
-  "click": [0.5, 0.043, 0.27]
+  "mungchi": [0.48, 0.14, 0.27],
+  "fox": [0.53, 0.039, 0.257],
+  "bori": [0.49, 0.012, 0.3],
+  "penguin": [0.5, 0.018, 0.25],
+  "nabi": [0.49, 0.022, 0.248],
+  "cat": [0.5, 0.024, 0.23],
+  "sprite": [0.505, 0.005, 0.33],
+  "newt": [0.53, 0.072, 0.255],
+  "puppy": [0.5, 0.007, 0.31],
+  "eutteum": [0.475, 0.087, 0.268],
+  "click": [0.5, 0.042, 0.285]
 });
 import { upgState, heroLimitOf, townPop, townPopInfo, townStageInfo, dayPhase } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
@@ -4709,13 +4709,14 @@ function tip(key, text, first = false, head = '', icon = '', point = null) {
   tipQueue.splice(i, 0, t);
 }
 /* 안내 멈춤: 안내가 뜨면 판을 멈추고(frame이 step을 돌리지 않는다) 눌러야 이어진다. 실시간으로 화면을 가리며 지나가던 안내를 읽을 수 있게 */
-let guideHold = false, guideAt = 0, guidePoint = null;
+let guideHold = false, guideAt = 0, guidePoint = null, guideTap = null;
 function showGuide(text, head = '안내', icon = '', point = null) {
   $('guideHead').textContent = head;
   if (icon) { const w = document.createElement('span'); w.className = 'guide-ic'; w.appendChild(iconEl(icon, 3)); $('guideHead').prepend(w); }   // 새 보스 패턴: 이름표 아이콘과 같은 그림(23.5)
   $('guideText').textContent = text.replace(/ — /g, '\n');   // 사실 한 줄 · 할 일 한 줄
   $('guide').hidden = false;
   guidePoint = point;
+  guideTap = null;
   placeGuide();
   guideHold = true;
   guideAt = performance.now();
@@ -4732,7 +4733,9 @@ function hudBox(selector) {
 /* 설명하는 것을 밝게 뚫어 보여 주고, 글은 그것을 가리지 않는 쪽에 둔다. 짚을 것이 없으면 예전처럼 가운데 */
 function placeGuide() {
   const el = $('guide'), spot = $('guideSpot'), at = guidePoint?.at, W = innerWidth, H = innerHeight;
-  const pad = at?.hud ? 6 : 4, raw = at?.hud ? hudBox(at.hud) : at ? renderer.screenBox(at) : null;
+  // The first skill lesson explains TWO separate controls; reveal both without moving their hitboxes.
+  const pad = at?.hud ? 6 : at?.foeId!==undefined ? 0 : 4;
+  const raw = at?.hud ? hudBox(at.hud === '#skillBtn' ? '#skillBtn,#skillMode' : at.hud) : at?.foeId!==undefined ? renderer.foeGuideBox(at.foeId) : at ? renderer.screenBox(at) : null;
   const l = raw && Math.max(6, raw.left - pad), r = raw && Math.min(W - 6, raw.right + pad), t = raw && Math.max(6, raw.top - pad), b = raw && Math.min(H - 6, raw.bottom + pad);
   const box = raw && r - l > 8 && b - t > 8;
   spot.hidden = !box;
@@ -4743,15 +4746,49 @@ function placeGuide() {
 }
 addEventListener('resize', () => { if (guideHold) requestAnimationFrame(placeGuide); });
 function closeGuide() {
-  if (!guideHold || performance.now() - guideAt < 250) return;   // 움직이던 손가락이 바로 닫지 않게
+  if (!guideHold || performance.now() - guideAt < 250) return false;   // 움직이던 손가락이 바로 닫지 않게
   $('guide').hidden = true;
   guideHold = false;
   guidePoint = null;
+  guideTap = null;
   acc = 0;
   sfx.click();
+  return true;
 }
-$('guide').addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); });
-$('guide').addEventListener('click', (e) => { e.stopPropagation(); unlock(); closeGuide(); });
+// A spotlight is still a modal. Only a deliberate tap on the two explained skill
+// controls may also perform that control's normal action; no other guide can do so.
+function skillGuideControl(e) {
+  if (!guideHold || guidePoint?.at?.hud !== '#skillBtn' || e.target !== $('guide')) return null;
+  for (const id of ['skillMode', 'skillBtn']) {
+    const el = $(id);
+    if (el.hidden || el.disabled || !el.getClientRects().length) continue;
+    const r = el.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom) return id;
+  }
+  return null;
+}
+$('guide').addEventListener('pointerdown', (e) => {
+  e.preventDefault(); e.stopPropagation();
+  const id = e.isPrimary && e.button === 0 && performance.now() - guideAt >= 250 && skillGuideControl(e);
+  guideTap = id ? { id, pointerId:e.pointerId, x:e.clientX, y:e.clientY, done:false } : null;
+});
+$('guide').addEventListener('pointermove', (e) => {
+  if (guideTap && e.pointerId === guideTap.pointerId && Math.hypot(e.clientX-guideTap.x,e.clientY-guideTap.y) > 12) guideTap = null;
+});
+$('guide').addEventListener('pointerup', (e) => {
+  if (guideTap && e.pointerId === guideTap.pointerId && skillGuideControl(e) === guideTap.id &&
+      Math.hypot(e.clientX-guideTap.x,e.clientY-guideTap.y) <= 12) guideTap.done = true;
+  else guideTap = null;
+});
+$('guide').addEventListener('pointercancel', () => { guideTap = null; });
+$('guide').addEventListener('click', (e) => {
+  e.stopPropagation(); unlock();
+  const id = e.detail > 0 && guideTap?.done && skillGuideControl(e) === guideTap.id ? guideTap.id : null;
+  guideTap = null;
+  if (!closeGuide()) return;
+  if (id === 'skillMode') void toggleSkillMode();
+  else if (id === 'skillBtn') pressSkill();
+});
 /* 안내는 플레이 중에만 넘기고, 실제로 보여 준 것만 '봤음'으로 저장한다 */
 function updateTips(now) {
   const el = $('tip');

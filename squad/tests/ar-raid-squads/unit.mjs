@@ -12,6 +12,8 @@ import {syncCampaignView,campaignBotInput} from '../../assets/battle/campaign-vi
 import {SQUAD_FLARE,SQUAD_WALL_REBUILD} from '../../assets/catalog/battle-facilities.js';
 import {CLASSES,crewResultStats} from '../../assets/guard.js';
 
+import {raidContributionGroups} from '../../assets/raidview.js';
+
 const content=await createProductBattleContent();
 /** 한 판. units = 분대, tx = 서 있을 자리(없으면 자동 조작) */
 function play({k=8,c=1,size=1,units=[],tx,facilities},seen=()=>{}){
@@ -84,6 +86,31 @@ test('특수병을 데려가는 분대의 피해와 되살린 병사도 결과�
   assert.ok(by.sniper.share>0&&by.sniper.share+by.heavy.share<1);
   assert.ok(by.medic.healed>0&&by.medic.healed<=r.troops.healed);
   for(const c of CLASSES)assert.equal(!!RAID_SP[c.id],!!c.sp,c.id);
+});
+
+test('직접 방어 결과의 네 역할은 실제 피해만 합산하고 회복·내구도는 별도 기록한다',()=>{
+  const {s,r}=play({c:2,k:10,units:[{cls:'sniper',grade:2},{cls:'heavy',grade:2},{cls:'medic',grade:2},{cls:'engineer',grade:1}],facilities:[{id:'tower',level:2,active:true},{id:'mortar',level:2,active:true},{id:'barricade',level:1,active:true},{id:'infirmary',level:2,active:true}]});
+  assert.ok(r);
+  const groups=raidContributionGroups(s);
+  assert.deepEqual(groups.map(g=>g.id),['body','heroes','crew','facilities']);
+  const sumRoles=re=>Object.entries(s.stats.dmg).filter(([key])=>re.test(key)).reduce((n,[,v])=>n+v,0);
+  assert.equal(groups[0].damage,s.stats.dmg.squad);
+  assert.equal(groups[1].damage,sumRoles(/^(hero|support):/));
+  assert.equal(groups[2].damage,sumRoles(/^special:|^facility:(공병조|정찰조)$/));
+  assert.equal(groups[3].damage,sumRoles(/^facility:(?!공병조|정찰조)/));
+  for(const g of groups)assert.ok(g.damage>0&&g.summary.includes(Math.round(g.damage).toLocaleString('ko')),g.id);
+  assert.equal(groups.reduce((n,g)=>n+g.percent,0),100);
+  assert.match(groups[1].rows.join(' '),/대장 뭉치/);
+  assert.match(groups[2].rows.join(' '),/의무조.*되살림|의무조.*되살린 병사 없음/);
+  assert.match(groups[3].rows.join(' '),/바리케이드.*내구도|바리케이드.*작동 기록 없음|바리케이드.*길 막음 기록 없음/);
+  const empty=raidContributionGroups({stats:{dmg:{'foe:졸개':100,'boss:우두머리':200},healed:40}});
+  assert.ok(empty.every(g=>g.damage===0&&g.summary==='공격 피해 기록 없음'));
+  assert.doesNotMatch(empty.flatMap(g=>g.rows).join(' '),/40명/,'기록되지 않은 회복 출처를 추정하지 않는다');
+  const healing=raidContributionGroups({stats:{dmg:{squad:1,'hero:보리':1,'special:저격수':1},healedBy:{'special:의무병':4}},raid:{crew:{medic:1},facilities:[{id:'infirmary',level:1,contribution:{returned:3,activations:1}}]}});
+  assert.deepEqual(healing.map(g=>g.percent),[34,33,33,0]);
+  assert.match(healing[2].summary,/되살림 4명/);
+  assert.match(healing[3].summary,/복귀 3명/);
+  assert.doesNotMatch(healing[3].summary,/공격 피해 기록 없음/);
 });
 
 test('부서진 채로 저장했다 열어도 같은 때에 다시 선다. rebuild가 없는 것은 부서진 채 남는다',async()=>{

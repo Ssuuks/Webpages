@@ -12,6 +12,7 @@ import {l2 as common} from '../../assets/catalog/battle-common.js';
 import {C1_LEVELS} from '../../assets/c1.js';
 import {C02_LEVELS} from '../../assets/c02.js';
 import {buildSegment} from '../../assets/core.js';
+import {visibleFoeGuideBox} from '../../assets/render.js';
 import {prepareCampaignStageDefinition} from '../../assets/mode/campaign-stage-definition.js';
 
 const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
@@ -279,4 +280,16 @@ test('first and brief skill guides use the current battle kit',()=>{
     if(id!=='newt')assert.ok(!raid.text.includes(attack),raid.text);
     assert.ok(normal.text.includes(attack)&&!normal.text.includes(defense),normal.text);
   }
+});
+
+
+test('대포 안내는 실제 그린 대포 ID의 가림 없는 영역만 밝힌다',()=>{
+  const cannon={...foe('cannon',25),id:71},bomb={...foe('bomb',24),id:72};
+  const guide=nextGuide(screen({foes:[bomb,cannon]}),never);
+  assert.equal(guide.id,'foe-cannon');assert.equal(guide.at.foeId,71);
+  const a={id:71,left:100,right:145,top:100,bottom:160},b={id:72,left:100,right:140,top:121,bottom:165};
+  assert.deepEqual(visibleFoeGuideBox([a,b],71,320,568),{left:100,right:145,top:100,bottom:121});
+  assert.deepEqual(visibleFoeGuideBox([b,a],71,320,568),{left:100,right:145,top:100,bottom:160});
+  assert.equal(visibleFoeGuideBox([a,{...b,left:95,right:150,top:95}],71,320,568),null);
+  assert.equal(visibleFoeGuideBox([b],71,320,568),null);
 });

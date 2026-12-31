@@ -42,6 +42,68 @@ const bpFrom = (d, id) => {
   return `${BP[id].name} 설계도 필요 — ${how}`;
 };
 
+// 직접 방어의 실제 피해 기록만 네 역할로 나눈다. 공병/정찰의 임시 장비는 마을 시설이 아니다.
+const crewText = (c) => c.cls === 'medic' ? (c.healed ? `병사 ${c.healed}명 되살림` : '되살린 병사 없음')
+    : c.cls === 'engineer' ? (`${wallResultText(c.saved)}${c.rebuilt ? ` · 바리케이드 ${c.rebuilt}번 다시 세움` : ''}`)
+      : c.cls === 'scout' ? `조명탄 ${c.flares}번 · 보스 체력 −${Math.round(RAID.flare * c.grade * 100)}%`
+        : `피해 ${fmt(Math.round(c.damage))} (전체의 ${Math.round(c.share * 100)}%)`;
+export function raidContributionGroups(s) {
+  const dmg = s.stats?.dmg ?? {}, healed = s.stats?.healedBy ?? {};
+  const roleOf = (key) => key === 'squad' ? 'body'
+    : /^(hero|support):/.test(key) ? 'heroes'
+      : /^special:/.test(key) || ['facility:공병조', 'facility:정찰조'].includes(key) ? 'crew'
+        : /^facility:/.test(key) ? 'facilities' : null;
+  const groups = [
+    { id: 'body', title: '본대', rows: [] },
+    { id: 'heroes', title: '대장·동료', rows: [] },
+    { id: 'crew', title: '지원분대', rows: [] },
+    { id: 'facilities', title: '시설', rows: [] },
+  ];
+  const sum = (obj, id) => Object.entries(obj).reduce((a, [key, n]) => a + (roleOf(key) === id ? n : 0), 0);
+  const total = groups.reduce((a, g) => a + sum(dmg, g.id), 0);
+  for (const g of groups) {
+    g.damage = sum(dmg, g.id);
+    g.exactShare = total > 0 ? g.damage / total * 100 : 0;
+    g.percent = Math.floor(g.exactShare);
+  }
+  // Display shares add to exactly 100%; ties follow the fixed group order.
+  if (total > 0) {
+    const ranked = [...groups].sort((a, b) => (b.exactShare - b.percent) - (a.exactShare - a.percent));
+    const left = 100 - groups.reduce((n, g) => n + g.percent, 0);
+    for (let i = 0; i < left; i++) ranked[i].percent++;
+  }
+  const damageText = (n, percent = total > 0 ? Math.round(n / total * 100) : 0) => n > 0 ? `피해 ${fmt(Math.round(n))} (전체의 ${percent}%)` : '공격 피해 기록 없음';
+  const rowText = key => [damageText(dmg[key] ?? 0), healed[key] > 0 && `병사 ${fmt(healed[key])}명 되살림`].filter(Boolean).join(' · ');
+  groups[0].rows.push(rowText('squad'));
+  const heroKeys = [...new Set([...Object.keys(dmg), ...Object.keys(healed)].filter(key => roleOf(key) === 'heroes'))];
+  for (const key of heroKeys) {
+    const [kind, id] = key.split(':');
+    groups[1].rows.push(`${kind === 'hero' ? '대장' : '지원'} ${MATES[id]?.name ?? id} · ${rowText(key)}`);
+  }
+  if (!heroKeys.some(key => key.startsWith('hero:')) && s.hero?.id)
+    groups[1].rows.unshift(`대장 ${MATES[s.hero.id]?.name ?? s.hero.id} · 공격 피해 기록 없음`);
+  const crew = crewResultStats(s), facilities = getFacilityResultStats(s);
+  for (const c of crew)
+    groups[2].rows.push(`${CLASS[c.cls].name} ${c.grade}등급 · ${crewText(c.damage === undefined ? c : {...c, share: total > 0 ? c.damage / total : 0})}`);
+  for (const f of facilities) {
+    const items = [f.damage > 0 && '피해 ' + fmt(Math.round(f.damage)), f.absorbed > 0 && (f.id === 'barricade' ? wallResultText(f.absorbed) : '흡수 ' + f.absorbed + '명'), f.returned > 0 && '복귀 ' + f.returned + '명', f.activations > 0 && '작동 ' + f.activations + '회'].filter(Boolean);
+    groups[3].rows.push(`${FAC[f.id].name} ${f.level}단계 · ${items.join(' · ') || '작동 기록 없음'}${f.state === 'BROKEN' ? ' · 파손 (다음 방어전 자동 복구)' : ''}`);
+  }
+  const crewUtility = crew.some(c => c.saved > 0 || c.rebuilt > 0 || c.flares > 0);
+  const facUtility = facilities.some(f => f.absorbed > 0 || f.activations > 0);
+  const returned = facilities.reduce((n, f) => n + (f.returned ?? 0), 0);
+  return groups.map(({exactShare, ...g}) => {
+    const restored = g.id === 'facilities' ? returned : sum(healed, g.id);
+    const utility = g.id === 'crew' ? crewUtility : g.id === 'facilities' ? facUtility : false;
+    const items = [
+      g.damage > 0 && damageText(g.damage, g.percent),
+      restored > 0 && `${g.id === 'facilities' ? '복귀' : '되살림'} ${fmt(restored)}명`,
+      utility && g.damage === 0 && '지원 작동',
+    ].filter(Boolean);
+    return {...g, summary: items.join(' · ') || '공격 피해 기록 없음'};
+  });
+}
+
 /** 밤 행렬 경보 · 마을 방어 · 방어 결과 화면을 만든다. */
 export function createRaidView(ctx) {
   /* ctx: { data(), defense(command) → M03, purchaseFacility(id, lv), storyFirst(feature), settleAuto(alert), sfx, vibe(p), toast(t, ms), success(t, ms), story, open(mode, screenId),
@@ -443,10 +505,21 @@ export function createRaidView(ctx) {
   }
 
   /* ---------- 방어전 결과 ---------- */
-  const crewText = (c) => c.cls === 'medic' ? (c.healed ? `병사 ${c.healed}명 되살림` : '되살린 병사 없음')
-    : c.cls === 'engineer' ? (`${wallResultText(c.saved)}${c.rebuilt ? ` · 바리케이드 ${c.rebuilt}번 다시 세움` : ''}`)
-      : c.cls === 'scout' ? `조명탄 ${c.flares}번 · 보스 체력 −${Math.round(RAID.flare * c.grade * 100)}%`
-        : `피해 ${fmt(Math.round(c.damage))} (전체의 ${Math.round(c.share * 100)}%)`;
+  function contributionGroups(s) {
+    const groups = raidContributionGroups(s);
+    const box = $('rrBody');
+    box.append(el('h3', '', '전투 기여'));
+    for (const g of groups) {
+      const detail = el('details', 'raid-contribution');
+      detail.dataset.role = g.id;
+      const summary = el('summary');
+      summary.append(el('span', 'raid-contribution-name', g.title), el('span', 'raid-contribution-value', g.summary));
+      const rows = el('ul', 'facility-results');
+      for (const row of g.rows.length ? g.rows : ['참여 기록 없음']) li(rows, row);
+      detail.append(summary, rows);
+      box.append(detail);
+    }
+  }
   function finish(s, run, res) {
     const won = s.phase === 'won', ul = resultBox(won);
     if (won) {
@@ -460,21 +533,7 @@ export function createRaidView(ctx) {
       li(ul, fellText(res.fall));
       choices(res.fall);
     }
-    const crew = crewResultStats(s);
-    if (crew.length) {
-      const rows = el('ul', 'facility-results');
-      $('rrBody').append(el('h3', '', '분대의 활약'), rows);
-      for (const c of crew) li(rows, `${CLASS[c.cls].name} ${c.grade}등급 · ${crewText(c)}`);
-    }
-    const stats = getFacilityResultStats(s);
-    if (stats.length) {
-      const rows = el('ul', 'facility-results');
-      $('rrBody').append(el('h3', '', '시설의 전투 기여'), rows);
-      for (const f of stats) {
-        const items = [f.damage > 0 && '피해 ' + fmt(Math.round(f.damage)), f.absorbed > 0 && (f.id === 'barricade' ? wallResultText(f.absorbed) : '흡수 ' + f.absorbed + '명'), f.returned > 0 && '복귀 ' + f.returned + '명', f.activations > 0 && '작동 ' + f.activations + '회'].filter(Boolean);
-        li(rows, `${FAC[f.id].name} ${f.level}단계 · ${items.join(' · ') || '작동 기록 없음'}${f.state === 'BROKEN' ? ' · 파손 (다음 방어전 자동 복구)' : ''}`);
-      }
-    }
+    contributionGroups(s);
     showResult(won ? null : res.fall);
   }
 
