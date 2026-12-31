@@ -591,8 +591,8 @@ export const C02_VN_PLAN = {
       f('- **뭉치와 나.**','밤이 깊을 때까지 같이 앉아 있었다.','narr',null,show()),
     ])),
     scene('parade','이번에는 맨 뒤에서','preBoss','chief56','p06-entrance',[
-      f('지문: “갇힌 손님들을 구',0,'narr','town-plaza'),
-      f('영차: “3년이나 닫힌 문',0,'newt','town-plaza',show('fox','newt')),
+      f('지문: “퍼레이드 차에 갇',0,'narr','town-plaza'),
+      f('영차: “3년이나 닫힌 출',0,'newt','town-plaza',show('fox','newt')),
       f('모루: “그래도 안 열리면',0,'fox','town-plaza',show('fox:signature','newt')),
       f('영차: “…그럼 기름은 왜',0,'newt','town-plaza',show('fox:signature','newt:serious')),
       f('방울: “그날은 무전이 끊',0,'penguin','town-plaza',show('penguin')),

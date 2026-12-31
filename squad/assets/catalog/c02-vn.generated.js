@@ -9940,14 +9940,14 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "narr",
-            "text": "갇힌 손님들을 구하러 가는 날, 다들 짐을 챙겨 나왔다.",
+            "text": "퍼레이드 차에 갇힌 사람들을 구하러, 다들 짐을 챙겨 나왔다.",
             "visual": {
               "background": "town-plaza"
             }
           },
           {
             "who": "newt",
-            "text": "3년이나 닫힌 문일세. 잘 열리게 경첩에 기름을 치겠네.",
+            "text": "3년이나 닫힌 출구일세. 잘 열리게 경첩에 기름을 치겠네.",
             "visual": {
               "background": "town-plaza",
               "actors": [
