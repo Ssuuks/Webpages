@@ -49,11 +49,21 @@ const fights = {
 };
 // These encounters give the squad enough firepower to skip the signature threat.
 const earlySlam = { ...fights['bboss:mid-lost-giant'], slam: { first: 1.6, every: 2.6, power: 1.9 } };
-const heavyCoal = { ...fights['bboss:mid-coal'], stamp: { power: 3.2 }, coal: { secs: 2, share: .2, speed: 6, impact: 2 } };
+const heavyCoal = { ...fights['bboss:mid-coal'], stamp: { power: 2 }, coal: { secs: 2, share: .2, speed: 6, impact: 1.45 } };
+// Lower the cost of missed warnings only in the affected encounters.
+const softerSlam = { ...fights['bboss:mid-lost-giant'], slam: { first: 2.6, every: 3.6, power: 1 } };
+const coalStages = new Set([43, 44, 46, 47, 48, 49, 54]);
+const lighterCoal = { ...fights['bboss:mid-coal'], stamp: { power: 1.65 }, coal: { secs: 1.4, share: .08, every: 5, impact: .45 } };
+const lighterBeat = { ...fights['bboss:mid-conductor'], beat: 1.15 };
+const lighterWall = { ...fights['bboss:mid-demolition'], wall: { ...fights['bboss:mid-demolition'].wall, impact: 1 } };
 export const chapterFight = (mode, id) => {
   if (mode?.kind !== 'campaign' || mode.cycle !== 2) return;
   if (id === 'bboss:mid-lost-giant' && (mode.level === 5 || mode.level === 8)) return earlySlam;
   if (id === 'bboss:mid-coal' && mode.level === 50) return heavyCoal;
+  if (id === 'bboss:mid-lost-giant' && (mode.level === 6 || mode.level === 9)) return softerSlam;
+  if (id === 'bboss:mid-coal' && coalStages.has(mode.level)) return lighterCoal;
+  if (id === 'bboss:mid-conductor' && (mode.level === 83 || mode.level === 88)) return lighterBeat;
+  if (id === 'bboss:mid-demolition' && mode.level === 56) return lighterWall;
   return fights[id];
 };
 
@@ -524,7 +534,7 @@ export function rhythmTick(ctx, b, e) {
   if (t + 1e-9 < q.due) return false;
   if (q.until !== undefined && t + 1e-9 >= q.until) {
     const {reprise} = ctx.def(b.def).rhythm;
-    if (reprise) b.rhythm = { due: t + rhythmDelay(ctx,ctx.def(b.def),reprise,'reprise'), last: q.gaps[0] };
+    if (reprise && chapterFight(ctx.cfg.mode, b.def)?.beat) b.rhythm = { due: t + rhythmDelay(ctx,ctx.def(b.def),reprise,'reprise'), last: q.gaps[0] };
     else delete b.rhythm;
     return false;
   }

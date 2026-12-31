@@ -964,6 +964,7 @@ test('C02 signature strengthening keeps the three product stages winnable with m
     const r=runBossStage(content,L,{chapter:2,bot:'still'});
     assert.ok(r.troops>0,JSON.stringify(r));
     assert.equal(r.outcome,'lost',JSON.stringify(r));
+    if(L===56)assert.ok(r.seconds>10,JSON.stringify(r));
   }
 });
 
@@ -975,4 +976,22 @@ test('C02 early slam and heavy coal punish standing while both dodge timings cle
       assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
     }
   }
+});
+
+test('C02 restore retires pending legacy marches without changing the source save',()=>{
+  for(const L of [1,26,71]){
+    const s=rematch(L,{troops:900,hp:900000});
+    while(!s.view().boss && s.view().tick<120)s.step({tx:0});
+    const cp=clone(s.checkpoint()), b=cp.battle.foes.boss;
+    b.rhythm ??= {due:cp.battle.clock.t+1};
+    const copy=restoreCampaignSession({content,checkpoint:cp});
+    assert.ok(b.rhythm);
+    assert.deepEqual(copy.checkpoint().battle.foes.boss.rhythm,L===71?b.rhythm:undefined);
+  }
+});
+
+test('C02 L50 survives a missed stamp on the second dodge seed',()=>{
+  const r=runBossStage(content,50,{chapter:2,bot:'person2'});
+  assert.equal(r.outcome,'won',JSON.stringify(r));
+  assert.ok(r.lost.boss>0,JSON.stringify(r));
 });
