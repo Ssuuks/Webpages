@@ -96,9 +96,9 @@
   "upperSlots": {
     "base": {
       "assetKey": "fullbody.cat.vn.upper.base",
-      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-base-v01.webp",
-      "sha256": "bb0f129b0849cc667608e9a0e75f6565d2f5174fb08bedf36761387f14902ad7",
-      "bytes": 228918,
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-base-v02-roster.webp",
+      "sha256": "0123f8807be0b97df82f078a6286f6c9e89099acb179368ac47bc052ccfe1a83",
+      "bytes": 614324,
       "dimensions": [
         1024,
         1024
@@ -114,21 +114,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        211,
-        22,
-        903,
+        232,
+        92,
+        876,
         1022
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-base-v01.webp",
+        "sha256": "bb0f129b0849cc667608e9a0e75f6565d2f5174fb08bedf36761387f14902ad7",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.93
     },
     "happy": {
       "assetKey": "fullbody.cat.vn.upper.happy",
-      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-happy-v01.webp",
-      "sha256": "48123a0b56dbafc30bdb916fd1d59a70e754f8782cd1edda867135329eba0137",
-      "bytes": 255652,
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-happy-v02-roster.webp",
+      "sha256": "ac902ba5d11278e0640e75f4275745573b56ddea223f0fc842ad7480f7ee48f9",
+      "bytes": 669626,
       "dimensions": [
         1024,
         1024
@@ -144,21 +150,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        34,
-        13,
-        950,
-        1015
+        67,
+        84,
+        919,
+        1016
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-happy-v01.webp",
+        "sha256": "48123a0b56dbafc30bdb916fd1d59a70e754f8782cd1edda867135329eba0137",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.93
     },
     "sad": {
       "assetKey": "fullbody.cat.vn.upper.sad",
-      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-sad-v01.webp",
-      "sha256": "c41d2a17ee578b2fc6ccc250a8356497a7f4ba6aa2c7238ad0e7b65f169732aa",
-      "bytes": 189198,
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-sad-v02-roster.webp",
+      "sha256": "a2250354ef16c0610a5ae025699039c8da90aef21ef40f4e1215f033473973af",
+      "bytes": 524566,
       "dimensions": [
         1024,
         1024
@@ -174,21 +186,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        248,
-        29,
-        767,
+        266,
+        99,
+        749,
         1015
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-sad-v01.webp",
+        "sha256": "c41d2a17ee578b2fc6ccc250a8356497a7f4ba6aa2c7238ad0e7b65f169732aa",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.93
     },
     "serious": {
       "assetKey": "fullbody.cat.vn.upper.serious",
-      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-serious-v01.webp",
-      "sha256": "91b23364c952e5a848abe44814a932d525df483ba123b3a60b931060eb4c16c4",
-      "bytes": 242924,
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-serious-v02-roster.webp",
+      "sha256": "795bffe61fc79e26d74a09f0a5983cee39672f6ba3330a5463d9248c51b04cb5",
+      "bytes": 647208,
       "dimensions": [
         1024,
         1024
@@ -204,21 +222,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        108,
-        25,
-        932,
+        136,
+        95,
+        903,
         1024
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-serious-v01.webp",
+        "sha256": "91b23364c952e5a848abe44814a932d525df483ba123b3a60b931060eb4c16c4",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.93
     },
     "signature": {
       "assetKey": "fullbody.cat.vn.upper.signature",
-      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-signature-v01.webp",
-      "sha256": "7dddb2bd78fc69e7de2bcaabd51e5bff3427385ed2ec1370ae61a98a0d6aa79c",
-      "bytes": 219538,
+      "path": "squad/art-concepts/br-character/cat/cat-vn-upper-signature-v02-roster.webp",
+      "sha256": "c215d8f14014cf6652cbb654dedd8b23cd8b8b47f677acfa1bdb62620e8f4fd8",
+      "bytes": 601848,
       "dimensions": [
         1024,
         1024
@@ -234,15 +258,21 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        132,
-        27,
-        923,
-        1010
+        159,
+        97,
+        894,
+        1011
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/cat/cat-vn-upper-signature-v01.webp",
+        "sha256": "7dddb2bd78fc69e7de2bcaabd51e5bff3427385ed2ec1370ae61a98a0d6aa79c",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.93
     }
   }
 }

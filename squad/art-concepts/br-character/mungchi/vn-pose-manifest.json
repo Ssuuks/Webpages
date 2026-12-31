@@ -150,5 +150,167 @@
         ]
       }
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.mungchi.vn.upper.base",
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-vn-base-v02-standard.webp",
+      "sourceSha256": "e100dd560f42563bad9ce0418397db244433b376ff6f8ebaa9f27f20a80aa090",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "mungchi-vn-upper-base-existing.png",
+      "originalPngSha256": "957477ffe17dc1c6c5719f955408ea8c42aaa657e991b0a6c330a96384acf800",
+      "originalDimensions": [
+        1024,
+        1024
+      ],
+      "method": "new-native-upper-imagegen-uniform-canvas",
+      "originalLibraryArchive": "libfile_05da3fb2164881918a2032cc33e8f47a",
+      "presentationScale": 1,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-upper-base-v02-roster.webp",
+      "sha256": "cd1713957d55180c7c18e068e88530cd17419be3b984c4f9c7d646dbd595e885",
+      "bytes": 301886,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        46,
+        133,
+        984,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.mungchi.vn.upper.happy",
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-happy-v02-standard.webp",
+      "sourceSha256": "b0eb34983e26be253c64415d44de30702de3d317af7a616fd93138b4e04ec1d2",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "mungchi-vn-upper-happy-v01.png",
+      "originalPngSha256": "801aaff12c36e643f2232963acecef25f53c2a02f53358db46b36859ac0179f2",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-uniform-canvas",
+      "originalLibraryArchive": "libfile_05da3fb2164881918a2032cc33e8f47a",
+      "presentationScale": 0.888671875,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-upper-happy-v02-roster.webp",
+      "sha256": "c32cf3977b86d50f3fbfabdfada28ca5ce8eed04c9da1e291242800033308d6c",
+      "bytes": 281722,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        67,
+        133,
+        891,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.mungchi.vn.upper.sad",
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-sad-v02-standard.webp",
+      "sourceSha256": "560ab0ef56cd65aa66ac13c9a0fe588ac1f7b4acfc1cffeaa0686311d7de4ca8",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "mungchi-vn-upper-sad-v01.png",
+      "originalPngSha256": "fa2aff4474a3aea939247af95d5b295ce17999d559c5f5d2ea62edc2b732a1d2",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-uniform-canvas",
+      "originalLibraryArchive": "libfile_05da3fb2164881918a2032cc33e8f47a",
+      "presentationScale": 0.8779296875,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-upper-sad-v02-roster.webp",
+      "sha256": "a8fa3a0e2873ae0878b1becdb715c39cc80b91ee7e461118b781cc3d4fa4b441",
+      "bytes": 233814,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        84,
+        133,
+        821,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.mungchi.vn.upper.serious",
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-serious-v02-standard.webp",
+      "sourceSha256": "cf7baf3979a6819318cf04d33005bf1c476583ef2f8c990937292525a5d354ee",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "mungchi-vn-upper-serious-v01.png",
+      "originalPngSha256": "07bb498015893c7e1284621da835f38bc79bfd4a0251219e1cffb27ae017d4d9",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-uniform-canvas",
+      "originalLibraryArchive": "libfile_05da3fb2164881918a2032cc33e8f47a",
+      "presentationScale": 0.8857421875,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-upper-serious-v02-roster.webp",
+      "sha256": "a6e06e22c04f580ef946bf418d204aca90c63c8d87694c6c555a82e72cfd7653",
+      "bytes": 262502,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        63,
+        133,
+        903,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.mungchi.vn.upper.signature",
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/mungchi/mungchi-vn-pose-signature-v02-standard.webp",
+      "sourceSha256": "93229536cd078a69b26c023ebd268ce5b04fd4a262d171130f1ca79c7ddb402d",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "mungchi-vn-upper-signature-v01.png",
+      "originalPngSha256": "8270993fd5900e767bb123480bca93b0eb6b7138aa71b42adaa03cd899b2075d",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-uniform-canvas",
+      "originalLibraryArchive": "libfile_05da3fb2164881918a2032cc33e8f47a",
+      "presentationScale": 0.8759765625,
+      "path": "squad/art-concepts/br-character/mungchi/mungchi-vn-upper-signature-v02-roster.webp",
+      "sha256": "bf564cbb4583459d5dfa1aa02f1631dee6cdfb3e3d93ccde6a3c72e41d2b6683",
+      "bytes": 278520,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        68,
+        133,
+        956,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    }
   }
 }
