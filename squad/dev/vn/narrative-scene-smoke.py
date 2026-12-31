@@ -301,7 +301,14 @@ try:
                             assert actor.evaluate("img => img.naturalWidth === img.naturalHeight && img.naturalWidth >= 1024")
                             bounds, clip_bounds = actor.bounding_box(), stage.bounding_box()
                             # A close-up fills most of the stage height, centred; hands may leave the sides.
-                            assert bounds and clip_bounds and bounds["height"] >= clip_bounds["height"] * .7
+                            assert bounds and clip_bounds
+                            ratio = bounds["height"] / clip_bounds["height"]
+                            # Check the three wider compositions, including puppy’s leaning pose.
+                            target = {"cat": .84, "puppy": .84 * .96, "sprite": .87}.get(step["actor"])
+                            if target:
+                                assert abs(ratio - .84 * target) < .005, (case["name"], ratio)
+                            else:
+                                assert ratio >= .7
                             assert abs(bounds["x"] + bounds["width"] / 2 - clip_bounds["x"] - clip_bounds["width"] / 2) <= 1
                             assert bounds["y"] >= clip_bounds["y"] - 1
                             assert bounds["y"] + bounds["height"] <= clip_bounds["y"] + clip_bounds["height"] + 1

@@ -149,9 +149,9 @@ export function vnCommandErrorMessage(result) {
 // portraits have different facial proportions and margins from the full art.
 const vnPortraitScales = {
   fox:     [1,1],     newt:    [1,.96],    nabi:   [.99,.99],
-  mungchi: [.98,.98], eutteum: [.94,.90],  bori:   [.94,.94],
-  click:   [.98,.975], cat:     [.99,.91], penguin:[1,.95],
-  puppy:   [.966,.905],sprite:  [.94,.94],
+  mungchi: [.98,.98], eutteum: [.94,.90],  bori:   [.97,.94],
+  click:   [1,.975], cat:     [.99,.84], penguin:[1,.95],
+  puppy:   [.966,.84], sprite:  [.94,.87],
 };
 // Shortening relative to the same actor standing. Only compensate poses
 // whose original canvas was filled back up after leaning or bending.

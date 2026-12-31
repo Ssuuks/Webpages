@@ -129,3 +129,7 @@
 /* Keep the visible lower edge fixed when the feet are outside the frame. */
 .vn-actor.vn-thigh{transform-origin:center 64%}
 .vn-actor.vn-upper:not(.vn-upper-native){transform-origin:center 44%}
+/* Keep the eyes near the previous line as these close-ups pull back. */
+.vn-upper-native:is([data-actor="cat"],[data-actor="puppy"],[data-actor="sprite"]){
+  transform-origin:center 75%;
+}
