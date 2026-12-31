@@ -10163,7 +10163,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "그날도 이 방송이 나왔다.",
+            "text": "3년 전 그날, 나도 이 방송을 들었다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10171,7 +10171,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "먼저 나가라는 말을 들었다.",
+            "text": "누군가 나에게 먼저 나가라고 했다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10179,7 +10179,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "그런데 내 뒤에 아직 사람이 있었다.",
+            "text": "하지만 내 뒤에는 아직 못 나간 손님들이 있었다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10187,7 +10187,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "다들 무서워해서, 같이 숫자를 셌다.",
+            "text": "다들 무서워해서, 숫자를 같이 세며 기다렸다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10195,7 +10195,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "마흔하나까지 세고, 또 처음부터 셌다.",
+            "text": "마흔하나까지 다 세면, 하나부터 다시 셌다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10203,7 +10203,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "그래서 남았다.",
+            "text": "손님들만 두고 갈 수 없어서, 나도 남았다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
