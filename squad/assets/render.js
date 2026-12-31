@@ -351,6 +351,21 @@ export function visibleFoeGuideBox(rects,id,viewW,viewH){
   return pieces.filter(r=>r.right-r.left>8&&r.bottom-r.top>8).sort((a,b)=>area(b)-area(a))[0]??null;
 }
 
+// The taught foe can stand behind another one while a sibling is in plain view.
+// Point at whichever foe of the same kind shows the most, and at all of it once a third is clear.
+export function clearestFoeGuideBox(rects,id,viewW,viewH){
+  const elite=rects.find(r=>r.id===id)?.elite;if(!elite)return null;
+  let best=null,size=0;
+  for(const r of rects){
+    if(r.elite!==elite)continue;
+    const box=visibleFoeGuideBox(rects,r.id,viewW,viewH),n=box?(box.right-box.left)*(box.bottom-box.top):0;
+    if(n<=size)continue;
+    const whole={left:Math.max(0,r.left),right:Math.min(viewW,r.right),top:Math.max(0,r.top),bottom:Math.min(viewH,r.bottom)};
+    best=n*3>=(whole.right-whole.left)*(whole.bottom-whole.top)?whole:box;size=n;
+  }
+  return best;
+}
+
 export function battlePixelScale(quality) { return quality === 'low' ? 1 : 2; }
 export function groundPixelView(view, scale, out = {}) {
   Object.assign(out, view);
@@ -1590,7 +1605,7 @@ export function createRenderer(cvs, opt = {}) {
   const ground = createGround();
   let BW = 0, BH = 0, VW = 0, VH = 0, K = 1, dpr = 1, cssPer = 1, cssW = 0, cssH = 0;
   const foeGuideRects=[];let trackFoeGuide=false;
-  function foeGuideBox(id){return visibleFoeGuideBox(foeGuideRects,id,cssW,cssH);}
+  function foeGuideBox(id){return clearestFoeGuideBox(foeGuideRects,id,cssW,cssH);}
   let liveHud=false,bossHudAnchor=null,countHudAnchor=null;   // countHudAnchor: 부대 숫자 칸의 CSS 자리(되살릴 병력을 그 밑에 붙인다)
   /** 길 위의 자리(가운데 x·z, 폭 w, 키 h — m)가 지금 화면에서 차지하는 네모(CSS px). 카메라 밖이면 null. */
   function screenBox({x,z,w=1,h=1}){
@@ -4519,7 +4534,7 @@ export function createRenderer(cvs, opt = {}) {
       // The actual atlas rectangle, not the physical metre box, follows
       // the painted sprite and the elite marker above its head.
       const x=Math.round(pxs),y=Math.round(pys);
-      foeGuideRects.push({id:f.id,left:(x-rr.ax)*cssPer,right:(x-rr.ax+rr.w)*cssPer,top:(y-rr.ay-(f.elite?7:0))*cssPer,bottom:(y-rr.ay+rr.h)*cssPer});
+      foeGuideRects.push({id:f.id,elite:f.elite,left:(x-rr.ax)*cssPer,right:(x-rr.ax+rr.w)*cssPer,top:(y-rr.ay-(f.elite?7:0))*cssPer,bottom:(y-rr.ay+rr.h)*cssPer});
     }
     if (f.elite==='leap' && f.lp) leapDrawn.push({id:f.id,tick:s.tick,phase:f.lp,frame:nativeFoeFrame,sheet:pxFoe||sheet,x:f.x,z,lift:hop,px:pxs,py:pys});
     if (spitRecoil && !reduce) ctx.restore();

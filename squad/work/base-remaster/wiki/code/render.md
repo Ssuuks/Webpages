@@ -35,6 +35,7 @@
 | `brittle` |  |  | 병사를 다 잃고 한 명 더 잃으면(가장 작은 합친 병사를 줄줄이 나눠) keep을 넘는가 — 그때 나누기 하나가 합치기까지 부르지 않게 |
 | `capOf` |  |  |  |
 | `clamp` |  |  |  |
+| `clearestFoeGuideBox` | 공개 |  | The taught foe can stand behind another one while a sibling is in plain view |
 | `compCount` | 공개 |  |  |
 | `compSum` | 공개 |  |  |
 | `compWidth` | 공개 |  |  |
