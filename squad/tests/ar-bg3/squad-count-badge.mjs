@@ -4,7 +4,7 @@ import {squadCountBadge} from '../../assets/render.js';
 
 const place=(out, bounds, opts={})=>squadCountBadge(out,bounds,
   opts.width??195,opts.floor??396,opts.w??34,opts.h??20,opts.tier??5,opts.extra??0,2,opts.skill??null);
-// APPROVED-DIFF 2026-12-31(사용자 '숫자는 가능한 붙여서'): 가로 자리를 붙들지 않고 부대 바로 옆을 따라간다. 높이는 그대로 고정이다.
+// APPROVED-DIFF 2026-12-31(사용자 '숫자는 가능한 붙여서'): 가로 자리를 붙들지 않고 부대 바로 옆을 따라간다. 높이는 2026-12-31 추가 요청으로 선두 근처에 올리되 고정한다.
 const gapOf=(out,l,r,w=34)=>out.side<0?l-out.x-w:out.x-r;
 const bounds=(left,right,front=332,rear=378)=>({left,right,front,rear});
 
@@ -54,7 +54,7 @@ test('wide formation remains on the same row and on-screen with the recovery tag
 test('skill button is avoided horizontally',()=>{
   const out={side:0};
   place(out,bounds(65,110));const first={...out};
-  const skill={left:0,right:150,top:600,bottom:730};
+  const skill={left:0,right:150,top:510,bottom:620};
   assert.equal(place(out,bounds(65,110),{skill}),true);
   assert.equal(out.y,first.y);assert.equal(out.side,1);
   assert.ok(out.x*2>=skill.right+8);
@@ -66,6 +66,8 @@ test('fixed row remains inside the HUD at 320/360/390 viewport sizes and on empt
     assert.equal(place(out,bounds(Infinity,-Infinity),{width,floor,h:22}),true);
     const y=out.y;
     assert.ok(y>=8&&y+22+3<floor);
+    assert.equal(y,Math.round(floor*.70-11),'leading-rank fixed row');
+    assert.ok(y < Math.round(floor*.82-11),'raised from former centre-height row');
     place(out,bounds(10,width-10),{width,floor,h:20});
     assert.equal(out.y,y);
   }
