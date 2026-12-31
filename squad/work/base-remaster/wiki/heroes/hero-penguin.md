@@ -56,11 +56,11 @@ hd3_status: "제품 HD3 등록"
 ## C02 제품 서사 근거
 
 실제 등록된 C02 프레임의 화자·배우를 조회했다. 등장 수와 소유 조건은 별개이며, 선택적 장면은 발동 조건을 갖는다.
-- [C02-P01](../objects/phases/c02-p01.md) (2장면) · `prologue2` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P01](../objects/phases/c02-p01.md) (3장면) · `prologue2` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P02](../objects/phases/c02-p02.md) (6장면) · `c02p02_relay` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P03](../objects/phases/c02-p03.md) (1장면) · `c02p03_report` · [원고](../../../../lore/SCENARIO.md)
 - [C02-P05](../objects/phases/c02-p05.md) (2장면) · `c02p05_mic` · [원고](../../../../lore/SCENARIO.md)
-- [C02-P06](../objects/phases/c02-p06.md) (6장면) · `c02p06_slot2` · [원고](../../../../lore/SCENARIO.md)
+- [C02-P06](../objects/phases/c02-p06.md) (5장면) · `c02p06_slot2` · [원고](../../../../lore/SCENARIO.md)
 
 [동료·편성·지원](../objects/systems/formation-roster.md) · [자동 발동](../objects/systems/hero-automation.md)
 
