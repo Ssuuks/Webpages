@@ -5,8 +5,9 @@ At 390px also check first direct skill tap, not a synthetic guide event.
 """
 import ast
 import os
+import time
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright
 
 base = os.getenv("SQUAD_URL", "http://127.0.0.1:8060/squad/").rstrip("/") + "/"
 # Reuse the existing L2 owner fixture without importing and running its different smoke.
@@ -100,6 +101,22 @@ def assert_spot(page):
         for k in ("right","bottom"):assert info["guide"][k]>=info[id][k]-1,info
     assert info["face"]["top"]>=info["mode"]["bottom"],info
 
+def wait_mode(page, enabled):
+    # The battle clock stays frozen; the real settings transaction can still
+    # complete asynchronously (IndexedDB). Poll by wall time, not simulated RAF.
+    deadline=time.monotonic()+8
+    while time.monotonic()<deadline:
+        info=page.evaluate("""() => ({auto:__squad.data.set.autoSkill,
+            pressed:document.getElementById('skillMode').getAttribute('aria-pressed'),
+            busy:document.getElementById('skillMode').disabled})""")
+        if info=={"auto":enabled,"pressed":str(enabled).lower(),"busy":False}:return
+        time.sleep(.05)
+    raise AssertionError(f"mode not committed: expected {enabled}, got {info}")
+
+def tap_control(page, selector):
+    box=page.locator(selector).bounding_box()
+    page.touchscreen.tap(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ["CHROMIUM_PATH"],args=["--no-sandbox","--disable-dev-shm-usage"])
     for w,h,action in [(320,568,"mode"),(360,640,"mode"),(390,844,"mode"),(390,844,"skill")]:
@@ -110,19 +127,31 @@ with sync_playwright() as pw:
         page.on("pageerror",lambda e:errors.append(str(e)))
         enter(page);wait_skill_guide(page,context);assert_spot(page)
         capture(page,"before-"+action)
+        # Freeze while the guide already holds battle. Otherwise auto can
+        # correctly cast during Playwright's asynchronous assertion window.
+        page.clock.pause_at(page.evaluate("Date.now()/1000")+1)
         before=page.evaluate("({uses:__squad.state.stats.heroUses,t:__squad.state.t})")
-        box=page.locator("#skillMode" if action=="mode" else "#skillBtn").bounding_box()
-        # Coordinate tap is intentional: the guide owns hit testing, not the button underneath.
-        page.touchscreen.tap(box["x"]+box["width"]/2,box["y"]+box["height"]/2)
-        expect(page.locator("#guide")).to_be_hidden()
+        # Coordinate tap is intentional: the guide owns hit testing.
+        tap_control(page,"#skillMode" if action=="mode" else "#skillBtn")
+        assert page.locator("#guide").is_hidden()
         if action=="mode":
-            page.wait_for_function("__squad.data.set.autoSkill")
-            expect(page.locator("#skillMode")).to_have_attribute("aria-pressed","true")
+            wait_mode(page,True)
+            assert page.evaluate("({uses:__squad.state.stats.heroUses,t:__squad.state.t})")==before
+            # Turn auto back off before any battle tick. A wrongly queued
+            # manual cast from the initial mode tap would now fire even in manual.
+            tap_control(page,"#skillMode")
+            wait_mode(page,False)
+            page.clock.run_for(160)
             assert page.evaluate("__squad.state.stats.heroUses")==before["uses"]
+            assert page.evaluate("__squad.state.t")>before["t"]
+            # Restore auto using the real button for the after capture.
+            tap_control(page,"#skillMode")
+            wait_mode(page,True)
         else:
             assert not page.evaluate("__squad.data.set.autoSkill")
             page.clock.run_for(160)
             assert page.evaluate("__squad.state.stats.heroUses")==before["uses"]+1
+        page.clock.resume()
         capture(page,"after-"+action)
         assert not errors,errors
         print(f"PASS {w}x{h} first guide {action}",flush=True)

@@ -70,19 +70,19 @@ const SKILL_FACE_SOURCE = Object.freeze({
 // Authored HUD face framing: [head center x, crop top y, square side], all normalized to source width.
 // The upper silhouette includes hats, ponytails, raised hands and tools, so its width is
 // not a reliable head measure. Keep the source art and 128px canvas; only framing differs.
-// Keep head scale comparable, with a real neck/shoulder extending to the bottom arc.
+// Align the eye line near 44% of the circle; keep the central lower arc filled by real neck/shoulder.
 const SKILL_FACE_CROP = Object.freeze({
-  "mungchi": [0.49, 0.176, 0.302],
-  "fox": [0.505, 0.099, 0.298],
-  "bori": [0.49, 0.048, 0.345],
-  "penguin": [0.49, 0.018, 0.265],
-  "nabi": [0.49, 0.022, 0.278],
-  "cat": [0.475, 0.024, 0.23],
-  "sprite": [0.505, 0.005, 0.37],
-  "newt": [0.52, 0.072, 0.27],
-  "puppy": [0.5, 0.019, 0.347],
-  "eutteum": [0.46, 0.147, 0.311],
-  "click": [0.525, 0.102, 0.353]
+  "mungchi": [0.49, 0.133, 0.302],
+  "fox": [0.505, 0.044, 0.322],
+  "bori": [0.49, 0.037, 0.325],
+  "penguin": [0.49, 0.039, 0.257],
+  "nabi": [0.49, 0.026, 0.278],
+  "cat": [0.475, 0.059, 0.231],
+  "sprite": [0.505, 0.029, 0.34],
+  "newt": [0.52, 0.09, 0.27],
+  "puppy": [0.5, 0.042, 0.335],
+  "eutteum": [0.46, 0.121, 0.319],
+  "click": [0.525, 0.049, 0.339]
 });
 import { upgState, heroLimitOf, townPop, townPopInfo, townStageInfo, dayPhase } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
