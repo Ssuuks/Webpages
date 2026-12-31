@@ -246,8 +246,8 @@ test('Kongi ships as a small standee, only where the text has her awake, and kee
 });
 
 
-test('45 separately generated solo upper portraits are distinct, approved, and exported',()=>{
- const actors=['cat','click','eutteum','fox','nabi','newt','penguin','puppy','sprite'];
+test('55 separately generated solo upper portraits are distinct, approved, and exported',()=>{
+ const actors=['bori','cat','click','eutteum','fox','mungchi','nabi','newt','penguin','puppy','sprite'];
  assert.deepEqual(Object.keys(VN_UPPER_ART).sort(),actors);
  const sw=read('squad/sw.js').toString('utf8'), hashes=new Set();
  for(const who of actors){
@@ -286,11 +286,7 @@ test('45 separately generated solo upper portraits are distinct, approved, and e
    assert.deepEqual(poseVisual(withMotion,{...frame,framing:'upper'}),withMotion);
   }
  }
- assert.equal(hashes.size,45);
- for(const who of ['mungchi','bori']){
-  const v={actors:[{who,art:'clean:'+who,slot:'center'}]};
-  assert.deepEqual(poseVisual(v,{who,expression:'happy',framing:'upper'}),poseVisual(v,{who,expression:'happy'}));
- }
+ assert.equal(hashes.size,55);
  assert.equal(resolvePoseArt('upper:cmd:base'),null);
  const pair={actors:[{who:'nabi',art:'clean:nabi',slot:'left'},{who:'click',art:'clean:click',slot:'right'}]};
  assert.deepEqual(poseVisual(pair,{who:'nabi',expression:'happy',framing:'upper'}),poseVisual(pair,{who:'nabi',expression:'happy'}));
@@ -298,4 +294,23 @@ test('45 separately generated solo upper portraits are distinct, approved, and e
  assert.equal(poseVisual(explicit,{who:'nabi',framing:'upper'}).actors[0].art,'upper:nabi:sad');
  const other={actors:[{who:'nabi',art:'some-explicit-cg',slot:'center'}]};
  assert.deepEqual(poseVisual(other,{who:'nabi',framing:'upper'}),other);
+});
+
+
+test('Puppy VN presentation keeps the approved fullbody and join originals and scales all five fullbody slots consistently', async()=>{
+ const {JOIN_ART}=await import('../../assets/join-art.js');
+ const manifest=JSON.parse(read('squad/art-concepts/br-character/puppy/vn-pose-manifest.json'));
+ const {normal,slots}=manifest;
+ assert.equal(sha(read(normal.path)),normal.sha256);
+ assert.equal(normal.vnDerived.scale,.96);
+ assert.equal(normal.vnDerived.sourcePath,normal.path);
+ assert.equal(sha(read(normal.vnDerived.path)),normal.vnDerived.sha256);
+ assert.equal(VN_DIALOGUE_BASE_ART.puppy,'./'+normal.vnDerived.path.slice(6));
+ assert.equal(JOIN_ART.puppy.still,'./'+normal.path.slice(6));
+ for(const [pose,slot] of Object.entries(slots)){
+  assert.equal(slot.normalizedFrom.scale,.96);
+  assert.equal(sha(read(slot.normalizedFrom.path)),slot.normalizedFrom.sha256);
+  assert.equal(VN_POSE_ART.puppy[pose],'./'+slot.path.slice(6));
+  assert.deepEqual(slot.dimensions,[1024,1536]);
+ }
 });

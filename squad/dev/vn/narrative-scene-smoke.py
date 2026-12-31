@@ -157,11 +157,25 @@ cases.extend([
 cases.extend([
     {"name": "native-upper-cat", "scene": "narrative-scene:boss_p03_l10", "sizes": all_sizes, "steps": [
         {"text": "…저한테요.", "background": "p03-street", "actor": "cat", "framing": "upper",
-         "file": "cat-vn-upper-base-v01.webp", "native_upper": True, "count": 1},
+         "file": "cat-vn-upper-base-v02-roster.webp", "native_upper": True, "count": 1},
     ]},
     {"name": "native-upper-sprite", "scene": "narrative-scene:boss_p04_l10", "sizes": all_sizes, "steps": [
         {"text": "이슬은 이 일을 기억할 것입니다.", "background": "p04-forest", "actor": "sprite", "framing": "upper",
-         "file": "sprite-vn-upper-serious-v01.webp", "native_upper": True, "count": 1},
+         "file": "sprite-vn-upper-serious-v02-roster.webp", "native_upper": True, "count": 1},
+    ]},
+])
+cases.extend([
+    {"name": "native-upper-mungchi", "scene": "prologue", "sizes": all_sizes, "steps": [
+        {"text": "좋아, 너 오늘부터 지휘관!", "background": "p01-dawn", "actor": "mungchi", "framing": "upper",
+         "file": "mungchi-vn-upper-base-v02-roster.webp", "native_upper": True, "count": 1},
+    ]},
+    {"name": "native-upper-bori", "scene": "narrative-scene:c1p01_town_clinic", "sizes": all_sizes, "steps": [
+        {"text": "어머, 정말 나으셨네!", "background": "town-infirmary", "actor": "bori", "framing": "upper",
+         "file": "bori-vn-upper-happy-v02-roster.webp", "native_upper": True, "count": 1},
+    ]},
+    {"name": "native-upper-puppy", "scene": "narrative-scene:c1p06_ep3", "sizes": all_sizes, "steps": [
+        {"text": "역시 단골손님이 최고예요~", "background": "p06-entrance", "actor": "puppy", "framing": "upper",
+         "file": "puppy-vn-upper-signature-v02-roster.webp", "native_upper": True, "count": 1},
     ]},
 ])
 selection = os.environ.get("VN_SCENE_CASES")
