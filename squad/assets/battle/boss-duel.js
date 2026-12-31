@@ -45,7 +45,7 @@ const fights = {
   'bboss:mid-conductor': { roles: ['march'], advance: false, beat: 1.9 },
   'bboss:park': { roles: ['hug'], hug: { first: 1, every: 3.3, power: 2.4 } },
   'bboss:parade': { roles: [], beat: 1 },
-  'bboss:last-parade': { roles: ['double'], beat: 1 },
+  'bboss:last-parade': { roles: ['double'], beat: .42, marchCover: 1, continuous: true, double: { first: 2.5, every: 6.5 } },
 };
 // These encounters give the squad enough firepower to skip the signature threat.
 const earlySlam = { ...fights['bboss:mid-lost-giant'], slam: { first: 1.6, every: 2.6, power: 1.9 } };
@@ -116,7 +116,7 @@ export const bossExposed = ctx => {
   const b = ctx.st.foes?.boss;
   if (b?.rhythm?.at !== undefined && !b.down) {
     const r = ctx.def(b.def).rhythm;
-    if (b.rhythm.until === undefined) return r.cover ?? 1;
+    if (b.rhythm.until === undefined) return chapterFight(ctx.cfg?.mode,b.def)?.marchCover ?? r.cover ?? 1;
     if (b.rhythm.until > ctx.st.clock.t + 1e-9) return r.rest.exposed;
   }
   return b?.duel && !b.down && b.duel.rest > ctx.st.clock.t + 1e-9 ? b.duel.exposed : 1; };
@@ -588,9 +588,19 @@ export function rhythmHits(ctx,b,d) {
   const q = b.rhythm, r = d.rhythm;
   ctx.cue({kind:'bossBeat', ability:r.ability});
   if (++q.row === r.gaps.length) {
-    q.until = t + r.rest.time;
-    b.gapT = Math.max(b.gapT, q.until + AFTER_REST);
-    ctx.cue({kind:'bossRest', until:q.until, why:'exhausted'});
+    if(chapterFight(ctx.cfg.mode,b.def)?.continuous){
+      // The finale has no idle/exposed phase. Alternate the complete march
+      // with the existing aimed-strike pattern before the next march; a
+      // repeat may be declined by the ordinary fair-warning check.
+      b.rhythm={due:t+r.reprise,last:q.gaps[0]};
+      const pair=d.patterns.findIndex(p=>p.role==='double');
+      if(pair>=0)b.pats[pair]=t;
+      b.gapT=t;
+    }else{
+      q.until = t + r.rest.time;
+      b.gapT = Math.max(b.gapT, q.until + AFTER_REST);
+      ctx.cue({kind:'bossRest', until:q.until, why:'exhausted'});
+    }
   }
   // The squad is a single target. Both columns have the same width and depth,
   // so the nearer column covers every hit, including a squad straddling the seam.
