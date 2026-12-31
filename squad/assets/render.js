@@ -267,13 +267,13 @@ export function drawMungchiTracer(ctx,x,y) {
 // Screen-space count: one fixed row, independent of formation depth and boss
 // camera. It stays right beside the squad and changes side only when that side
 // has no room left on screen.
-export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill) {
+export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill, raid = false) {
   if (!(cssPer>0 && viewW>0 && floor>0)) return false;
   const gap=Math.ceil(6/cssPer), pad=Math.ceil(6/cssPer), avoid=Math.ceil(8/cssPer);
   // Reserve the largest pill/tier and recovery tag even when they are absent.
   // Its row does not bounce with countPop, tier changes or growing ranks.
-  // Align the fixed row with the leading ranks rather than the squad centre.
-  const y=clamp(Math.round(floor*.78-11),pad+5,Math.max(pad+5,Math.floor(floor)-pad-22-Math.ceil(18/cssPer)));
+  // The fixed defence camera places the body higher than the runner camera.
+  const y=clamp(Math.round(raid ? floor*.63-11 : floor*.78-11),pad+5,Math.max(pad+5,Math.floor(floor)-pad-22-Math.ceil(18/cssPer)));
   const left=Number.isFinite(bounds.left)?bounds.left:viewW/2;
   const right=Number.isFinite(bounds.right)?bounds.right:viewW/2;
   const limits=side=>[pad+(side<0?extra:0),viewW-pad-w-(side>0?extra:0)];
@@ -5667,7 +5667,7 @@ export function createRenderer(cvs, opt = {}) {
     const extra = pt ? pw+2 : 0;
     let x = Math.round(P.x - w / 2), y = Math.round(P.y - 20 - h / 2), side = 0;
     const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
-    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss)) {
+    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss,s.mode === 'raid')) {
       ({x,y,side}=badgePos);
     } else {
       // Invalid view geometry only; ordinary wide formations stay on the fixed row.

@@ -63,6 +63,80 @@ assert not errors,errors
 print("BADGE_RENDERER 9 same-tick before/after pairs PASS",flush=True)
 
 
+# Fixed-front raid uses the very same production BR session and renderer, with
+# real authored facilities. A separate canvas keeps the normal Lab RAF from
+# advancing the comparison. The only before/after difference is the raid row.
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    for w,h in [(320,568),(360,640),(390,844)]:
+        for night in [1,12]:
+            states={}
+            for before in [True,False]:
+                mode='before' if before else 'after'
+                ctx=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=2,
+                    is_mobile=True,has_touch=True,service_workers="block")
+                page=ctx.new_page()
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                page.route("https://fonts.googleapis.com/**",lambda r:r.fulfill(status=200,content_type="text/css",body=""))
+                if before:
+                    def old_raid_row(route):
+                        res=route.fetch()
+                        source=res.text()
+                        assert source.count('floor*.63-11')==1
+                        route.fulfill(response=res,body=source.replace('floor*.63-11','floor*.78-11',1),content_type='text/javascript')
+                    page.route("**/assets/render.js",old_raid_row)
+                page.goto(f"{base}/testlab/index.html?scenario=empty&hold=1")
+                page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')",timeout=60000)
+                state=page.evaluate("""async ({w,h,night})=>{
+                    const root=new URL('../',location.href);
+                    const core=await import(new URL('assets/core.js',root).href);
+                    const {biomeOf}=await import(new URL('assets/roster.js',root).href);
+                    const {createRaidSession}=await import(new URL('assets/battle/raid-session.js',root).href);
+                    const {syncCampaignView}=await import(new URL('assets/battle/campaign-view.js',root).href);
+                    const {createProductBattleRenderer}=await import(new URL('assets/pix/bg3-source.js',root).href);
+                    const {labContent}=await import(new URL('testlab/encounter.js',root).href);
+                    const row=core.raidRow(2,night),level=core.buildRaid(night,2);
+                    const ids=['barricade','tower','bell','lamp','infirmary','magazine',
+                        ...(night>=3?['mg_tower']:[]),...(night>=9?['mortar']:[])];
+                    const screen=core.newRaid({k:night,c:2,n:row.n,gun:row.gun,armor:row.armor,units:row.units,
+                        lead:{id:'mungchi',lv:7},fixedFront:true,facilities:ids.map(id=>({id,level:2,active:true}))});
+                    const session=createRaidSession({content:labContent,level,screen,runId:'raid-count-proof',
+                        biome:biomeOf(level.L).id,bossGap:core.BOSS_GAP,armorPerLevel:core.RAID.armor});
+                    syncCampaignView(screen,session);
+                    const cv=document.createElement('canvas');cv.id='raid-proof';
+                    cv.style.cssText='position:fixed;left:0;top:0;z-index:99999';document.body.append(cv);
+                    const r=createProductBattleRenderer(cv); await r.ready;
+                    r.resize(w,h,2);r.setLiveHud(true); r.setFormationHudTop(h);
+                    r.setSkillAvoidRect({left:w-84,right:w-8,top:h*.56,bottom:h*.56+94});
+                    r.setRaidGate(1,{});r.prepBiome(biomeOf(level.L).id);
+                    await r.prepareEntryArt(screen);
+                    for(let i=0;i<30;i++){
+                        session.step({dir:0,tx:0,skill:false});
+                        syncCampaignView(screen,session,{events:true});r.events(screen,screen.ev);
+                        r.draw(screen,1,core.DT,screen.squad.z);
+                    }
+                    r.setFrozen(true);r.draw(screen,1,0,screen.squad.z);
+                    const info=r.info;
+                    return {view:structuredClone(session.view()),anchor:r.countHudAnchor,
+                        members:info.squad.members,cssPer:info.cssPer,graphics:info.graphics,facilities:info.raidFacilities.drawn};
+                }""",dict(w=w,h=h,night=night))
+                assert state['graphics']=='hd3' and state['members'] and state['facilities'],state
+                assert state['anchor']['left']>=0 and state['anchor']['right']<=w+1,state['anchor']
+                states[mode]=state
+                page.locator('#raid-proof').screenshot(path=str(out/f'raid-badge-{w}-night{night}-{mode}.png'))
+                ctx.close()
+            a,b=states['before'],states['after']
+            assert a['view']==b['view'],(w,night,'combat state changed')
+            assert a['facilities']==b['facilities'],(w,night,'facilities changed')
+            assert b['anchor']['top']<a['anchor']['top'],(w,night,a['anchor'],b['anchor'])
+            front=min(m['foot'] for m in b['members'])*b['cssPer']
+            assert abs(front-b['anchor']['y'])<abs(front-a['anchor']['y']),(w,night,front,a['anchor'],b['anchor'])
+            print('RAID_BADGE_PAIR '+json.dumps(dict(width=w,height=h,night=night,front=front,before=a['anchor'],after=b['anchor'])),flush=True)
+    browser.close()
+assert not errors,errors
+print("RAID_BADGE_RENDERER 6 same-tick before/after pairs PASS",flush=True)
+
+
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     for w,h in [(320,568),(360,640),(390,844)]:

@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import {squadCountBadge} from '../../assets/render.js';
 
 const place=(out, bounds, opts={})=>squadCountBadge(out,bounds,
-  opts.width??195,opts.floor??396,opts.w??34,opts.h??20,opts.tier??5,opts.extra??0,2,opts.skill??null);
+  opts.width??195,opts.floor??396,opts.w??34,opts.h??20,opts.tier??5,opts.extra??0,2,opts.skill??null,opts.raid??false);
 // APPROVED-DIFF 2026-12-31(사용자 '숫자는 가능한 붙여서'): 가로 자리를 붙들지 않고 부대 바로 옆을 따라간다. 높이는 2026-12-31 추가 요청으로 선두 근처에 올리되 고정한다.
 const gapOf=(out,l,r,w=34)=>out.side<0?l-out.x-w:out.x-r;
 const bounds=(left,right,front=332,rear=378)=>({left,right,front,rear});
@@ -100,4 +100,23 @@ test('desktop wide canvas keeps the badge by the squad too',()=>{
     assert.ok(put(l,r));assert.equal(out.side,-1);assert.ok(gapOf(out,l,r)*3<=12,'physical gap');
   }
   put(2,46);assert.equal(out.side,1);
+});
+
+
+test('defence uses its own higher fixed row without changing the runner row or horizontal policy',()=>{
+  for(const [width,floor] of [[160,284],[180,320],[195,422]]){
+    const raid={side:0},runner={side:0},opts={width,floor};
+    place(runner,bounds(60,100),opts);
+    place(raid,bounds(60,100),{...opts,raid:true});
+    assert.equal(raid.y,Math.round(floor*.63-11));
+    assert.equal(runner.y,Math.round(floor*.78-11));
+    assert.ok(raid.y<runner.y);
+    const y=raid.y;
+    for(const [left,right] of [[65,105],[90,130],[30,70],[0,40],[60,100],[width-45,width-5]]){
+      place(raid,bounds(left,right,175,240),{...opts,raid:true});
+      assert.equal(raid.y,y);
+      assert.ok(raid.x>=3&&raid.x+34<=width-3);
+      assert.ok(gapOf(raid,left,right)>=3);
+    }
+  }
 });
