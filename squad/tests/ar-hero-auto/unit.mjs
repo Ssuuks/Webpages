@@ -246,18 +246,18 @@ test('Puppy grants before a division gate ahead, and not when that gate is far',
 // L32: 2026-12-30 user requested Bangul attack only forward. The old 160/160
 // parity relied on the rear-target basic. Now the manual press spends one empty cast
 // while contextual holds 1.967s for a forward aim. Both still win two stars and
-// use exactly three casts. Pin each new measured outcome (do not lower star/health or remove the auto test).
+// use four casts after #792 boss HP/targeted-damage changes. Pin measured outcomes and preserve two stars and zero empty auto casts.
 test('방울 L32 regression: forward-only manual and contextual both win two stars with no empty auto cast',async()=>{
   const options=parseArgs(['--heroes','penguin','--stages','32-32','--profiles','average',
     '--timings','immediate,contextual','--squad','base']);
-  for(const [o,immTroops,autoTroops] of [[{...options,spitLead:false},152,126],[options,149,124]]){
+  for(const [o,immTroops,autoTroops] of [[{...options,spitLead:false},138,124],[options,135,121]]){
     const rows=await runSweep(o,content);
     assert.equal(rows.length,4);
     for(const policy of ['greedy','sloppy']){
       const imm=rows.find(r=>r.policy===policy&&r.skillTiming==='immediate');
       const ctx=rows.find(r=>r.policy===policy&&r.skillTiming==='contextual');
-      assert.deepEqual([imm.won,imm.stars,imm.troops,imm.act,imm.wasted],[true,2,immTroops,3,1],policy);
-      assert.deepEqual([ctx.won,ctx.stars,ctx.troops,ctx.act,ctx.wasted],[true,2,autoTroops,3,0],policy);
+      assert.deepEqual([imm.won,imm.stars,imm.troops,imm.act,imm.wasted],[true,2,immTroops,4,1],policy);
+      assert.deepEqual([ctx.won,ctx.stars,ctx.troops,ctx.act,ctx.wasted],[true,2,autoTroops,4,0],policy);
     }
   }
 });

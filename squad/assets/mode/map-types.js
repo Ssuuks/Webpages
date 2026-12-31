@@ -131,7 +131,7 @@ export const MAP_HP_SCALE = Object.freeze({40: 0.314286, 45: 0.339867, 50: 0.372
 export const mapHpScale = troops => MAP_HP_SCALE[Math.min(150, troops)];
 /** The rising cells of one gate row: n = expected troops, up = gain of the good cell, [from, to] = the blue cell's start and end, luck = the
  *  row's own seeded numbers. hp = seconds of fire -> HP. Each entry is [op, value, {step, cap}]. */
-function shotCells(n, up, [from, to], luck, hp) {
+export function shotCells(n, up, [from, to] = [BLUE_CELL.from, BLUE_CELL.to], luck, hp) {
   const between = ([a, b]) => a + (b - a) * luck(), around = (x, k) => x * (1 - k + 2 * k * luck());
   const redEnd = Math.max(1, Math.round(up * to * between(luck() < .5 ? RED_CELL.win : RED_CELL.lose)));
   const rise = (v, end, cap, secs) => ['add', v, {step: hp(n * secs / (end - v)), cap}];

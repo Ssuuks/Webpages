@@ -108,8 +108,10 @@ const march = (name, gaps, beat, delay, rest, power, extra = {}) => {
   const {rhythm: score} = rhythm(name, 'spotlight', gaps, beat, delay, rest, power);
   return { rhythm: { ...score, cover: 0.3, ...extra } };
 };
+const BOSS_HP_MUL = 1.05;
 const RHYTHMS = {
-  'mid-lost-giant': opened(rhythm('발구르기','corner',[0,1],1.6,10,1.5,4),.4),
+  // Keep the giant's stomp after the same damage as before. A later stomp lets a melee stagger cancel its attack in C02 L14.
+  'mid-lost-giant': opened(rhythm('발구르기','corner',[0,1],1.6,10,1.5,4),1 - .6 / BOSS_HP_MUL),
   'mid-yeti': opened(rhythm('눈사태','patrol',[0,1,2],1.5,11,1.8,4),.4),
   'mid-mycelium': rhythm('균사','forget',[1,0,1],1.4,3,1.8),
   'mid-coal': rhythm('불똥','overwork',[0,2,1],1.6,3,1.8,3.5),
@@ -145,7 +147,7 @@ const C02_TEMPO = {
 };
 const boss = (key, classification, label, hp, attack, roles, extra = {}) => {
   const slots = [...roles, 'clash'].map(role => ({ role, ability: A(role), auto: false }));
-  return d('bboss', key, { ...RHYTHMS[key], ...C02_TEMPO[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
+  return d('bboss', key, { hpMul: BOSS_HP_MUL, ...RHYTHMS[key], ...C02_TEMPO[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 0.8,
     move: { speed: 0.6, approach: 1.3 }, clash: 'clash', stagger: { damage: hp * 0.15, time: 1.3, push: 2, contactOnly: true },
     slots, phases: [{ below: 0.5, slots, defense: 'large', depth: 0.8, rate: 1.25, moveRate: 1.25 }],
     patterns: roles.map(role => pattern[role]), ...extra });
@@ -218,7 +220,7 @@ const duel = (key, classification, label, hp, attack, acts, { lite = {}, advance
   acts = acts.map(act => ({ ...act, roles: [act.roles[0], 'jab', ...act.roles.slice(1)] })); // every duel boss throws while it walks
   const styleOf = act => ({ ...STYLE[act.style], ...(act.advance ? { advance: { ...ADVANCE[act.advance], ...advance } } : {}) });
   const phase = (act, below, rate) => ({ below, slots: slotsOf(act.roles), defense: 'large', depth: 0.8, rate, style: styleOf(act) });
-  return d('bboss', key, { ...RHYTHMS[key], ...C02_TEMPO[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
+  return d('bboss', key, { hpMul: BOSS_HP_MUL, ...RHYTHMS[key], ...C02_TEMPO[key], ...classification, label, hp, attack, defense: 'large', halfX: 1.8, depth: 0.8, gap: 1.7, move: { speed: 0.6, approach: 1.3 }, clash: 'clash',
     stagger: STAGGER, style: styleOf(acts[0]), slots: slotsOf(acts[0].roles),
     phases: acts.length > 1 ? acts.slice(1).map((act, i) => phase(act, 1 - (i + 1) / acts.length, 1)) : [phase(acts[0], 0.5, 1.25)],
     patterns: [...new Set(acts.flatMap(act => act.roles))].map(role => Object.fromEntries(Object.entries({ ...ACT[role], ...lite[role] }).filter(([, v]) => v !== undefined))), ...extra });

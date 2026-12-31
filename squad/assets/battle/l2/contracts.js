@@ -156,6 +156,7 @@ function semanticAbility(a, { get, fail }) {
   const d = a.delivery.kind, sh = a.shape.kind, mode = a.targeting.mode;
   if (!tickOk(a.period.value)) fail('period.value', 'RANGE', 'period must be at least one step');
   if (new Set(a.effects).size !== a.effects.length) fail('effects', 'DUPLICATE_REF', 'the same effect may be referenced once per ability');
+  if (a.damageLabels && new Set(a.damageLabels.map(x => x.label)).size !== a.damageLabels.length) fail('damageLabels', 'DUPLICATE_REF', 'label listed twice');
   if (!(a.range.value > 0)) fail('range.value', 'RANGE', 'positive range required');
   if ((mode === 'target' || mode === 'point') !== Object.hasOwn(a.targeting, 'select'))
     fail('targeting.select', 'COMBINATION', 'select is required for target/point and forbidden otherwise');
@@ -222,7 +223,7 @@ function semanticAbility(a, { get, fail }) {
 
 export const l2Contracts = Object.freeze({
   schemas: {
-    l2attack: { fields: {} },
+    l2attack: { fields: { basePower: opt(factor) } },
     l2affinity: { fields: { rows: { type: 'array', min: 1, max: 32, items: affinityRow } }, semantic: semanticAffinity },
     l2effect: {
       fields: {
@@ -240,7 +241,7 @@ export const l2Contracts = Object.freeze({
     },
     l2ability: {
       fields: {
-        attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor,
+        attackType: opt({ type: 'ref', namespace: 'l2attack' }), coefficient: factor, damageLabels: opt({ type: 'array', min: 0, max: 8, items: obj({ label: { type: 'string' }, value: factor }) }),
         period: q('Sec'), range: len(),
         targeting: obj({ mode: enm(TARGETING_MODES), select: opt(enm(SELECTS)), lead: opt({ type: 'boolean' }) }),
         autoTrigger: opt(enm(['continuous', 'onTarget'])),

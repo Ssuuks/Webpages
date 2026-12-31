@@ -51,7 +51,7 @@ function planAbility(d, effects) {
   const effs = x.effects.map(id => effects.get(id));
   const by = t => Object.freeze(effs.filter(e => e.trigger === t));
   return Object.freeze({
-    id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, period: x.period.value, range: x.range.value,
+    id: d.id, attackType: x.attackType ?? null, coef: x.coefficient, damageLabels: new Map((x.damageLabels ?? []).map(x => [x.label, x.value])), period: x.period.value, range: x.range.value,
     autoTrigger: x.autoTrigger ?? 'onTarget',
     mode: x.targeting.mode, select: x.targeting.select ?? null, filter: x.filter, targetLabels: x.targetLabels ? Object.freeze([...x.targetLabels]) : null,
     volley: x.volley.count, spread: x.volley.spreadDeg, burst: x.burst.count, burstInterval: x.burst.interval.value, reaim: x.burst.reaim === true,
@@ -80,7 +80,11 @@ function buildPlans(catalog) {
 }
 function affinityTable(catalog, id) {
   const d = catalog.require('l2affinity', id).data;
-  return new Map(d.rows.map(r => [r.attack, Object.freeze({ ...Object.fromEntries(DEFENSE_TYPES.map(k => [k, r[k]])), labels: new Map((r.labels ?? []).map(x => [x.label, x.value])) })]));
+  return new Map(d.rows.map(r => [r.attack, Object.freeze({
+    basePower: catalog.require('l2attack', r.attack).data.basePower ?? 1,
+    ...Object.fromEntries(DEFENSE_TYPES.map(k => [k, r[k]])),
+    labels: new Map((r.labels ?? []).map(x => [x.label, x.value]))
+  })]));
 }
 function admitCatalog(catalog) {
   if (catalog.rulesVersion !== L2_RULES_VERSION || catalog.schemaVersion !== L2_SCHEMA_VERSION) bad('catalog.rulesVersion', 'L2 rules/schema version ' + L2_RULES_VERSION + ' required');
@@ -448,7 +452,11 @@ function runtime(catalog, plans, state) {
         let v = amountOf(f, ctx, rec);
         // S7: a port body spawned with portAffinity 'none' takes the pre-affinity value everywhere (direct, DoT snapshot,
         // strongest/refresh, events, ledger). hp bodies (pa null) and 'l2' ports keep the #297 affinity arithmetic.
-        if (op.mode === 'damage' && rec.pa !== 'none') { const row = AFF.get(ctx.at); v *= row.labels.get(rec.label) ?? row[rec.defense]; }
+        if (op.mode === 'damage' && rec.pa !== 'none') {
+          const row = AFF.get(ctx.at);
+          v *= plan(ctx.ab).damageLabels.get(rec.label) ?? 1;
+          v *= row.basePower * (row.labels.get(rec.label) ?? row[rec.defense]);
+        }
         if (f.duration !== null) addStatus(rec, f, ctx, v); else changeHp(rec, op.mode, v, ctx, 'hit');
         break;
       }

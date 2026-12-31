@@ -183,7 +183,8 @@ test('gun affinity belongs to the chosen guns only: heroes, arcs and everything 
   const row=t=>{const {attack,...r}=content.l2.require('l2affinity',content.affinity).data.rows.find(r=>r.attack==='l2attack:'+t);return JSON.parse(JSON.stringify(Object.values(r)));};
   assert.deepEqual(row('rifle'),[1,1.2,1.2,1]);assert.deepEqual(row('shotgun'),[1.5,.7,1,1.5]);
   assert.deepEqual(row('body-rifle'),[.9,1.8,1.6,.85,[{label:'boss',value:1.1}]]);assert.deepEqual(row('body-shotgun'),[2.1,.6,.9,2.2,[{label:'boss',value:1.8}]]);
-  for(const t of ['light','heavy','sniper'])assert.equal(row(t).length,4,t);   // only the two chosen guns count a boss apart
+  for(const t of ['light','heavy'])assert.equal(row(t).length,4,t);
+  assert.deepEqual(row('sniper'),[1,1.3,1.1,.4,[{label:'boss',value:.6}]]); // APPROVED-DIFF: sniper's own boss affinity, no change to shared rifle/shotgun
   for(const a of content.l2.list('l2ability'))if(String(a.data.attackType).startsWith('l2attack:body-'))
     assert.ok(content.battle.list('bweapon').some(w=>[w.data.template,...w.data.profiles.map(p=>p.template)].includes(a.id.split('~')[0])),a.id);   // ~xN = the same gun split for a large squad
   for(const w of ['bweapon:shotgun','bweapon:rifle'])for(const t of [content.battle.require('bweapon',w).data].flatMap(d=>[d.template,...d.profiles.map(p=>p.template)]))

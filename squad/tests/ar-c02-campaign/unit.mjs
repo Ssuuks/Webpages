@@ -55,7 +55,10 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
         }
         same(kept.filter(f=>!changedIds.has(f.id)),scaled.filter(f=>!changedIds.has(f.id)).map(thin));
       }
-      assert.deepEqual(level.rows,donor.rows);
+      // APPROVED-DIFF 2026-12-30 (user: 병력을 막판 x2 대신 중후반부에 달성하고 유지): the donor's gates keep their cells and order and move up the road; holding gates follow (ar-c02-hordes).
+      const gates=level.rows.filter(r=>r.id<donor.nextId);
+      assert.deepEqual(gates.map(({z,...r})=>r),[...donor.rows].sort((a,b)=>a.z-b.z||a.id-b.id).map(({z,...r})=>r));
+      assert.ok(gates.every(r=>r.z<=donor.rows.find(o=>o.id===r.id).z+14));
     }
     // APPROVED-DIFF (2026-12-22/23, user): twelve stages are drawn by map type instead of a donor road (ar-map-types).
     if(!C02_MAP_TYPES[profile.id]){
@@ -64,7 +67,7 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       const pathIdentity=x=>[x.id,x.x,x.z,x.kind];
       const kept=level.foes.filter(f=>f.id<donor.nextId);
       assert.deepEqual(kept.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity));
-      assert.deepEqual(level.rows.map(x=>[x.id,x.z,x.cells.length]),donor.rows.map(x=>[x.id,x.z,x.cells.length]));
+      assert.deepEqual(level.rows.filter(x=>x.id<donor.nextId).map(x=>[x.id,x.cells.length]),donor.rows.map(x=>[x.id,x.cells.length]));
       assert.deepEqual(level.props,donor.props);
     }
     assert.equal(newCampaignDisplay(level).mapId,profile.mapId);
@@ -125,7 +128,7 @@ test('C02 targeted tuning changes only declared encounters and preserves donor g
     assert.equal(level.arenaZ,base.arenaZ);
     const kept=level.foes.filter(f=>f.id<base.nextId); // hordes are added behind the donor's ids (CD-BAL §3.27)
     assert.equal(kept.length,base.foes.length);
-    assert.equal(level.rows.length,base.rows.length);
+    assert.equal(level.rows.filter(r=>r.id<base.nextId).length,base.rows.length); // holding gates come behind them (c02-growth.js)
     if(+L===44)assert.ok(kept.some((f,i)=>f.elite&&f.hp<Math.round(base.foes[i].hp*c02RoadHp(44))));
   }
   assert.equal(prepareLevel(110,1).bossHp,10596);

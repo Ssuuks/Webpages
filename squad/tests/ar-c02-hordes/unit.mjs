@@ -62,6 +62,42 @@ test('무리는 게이트 앞에 선다: 게이트를 지난 직후 22m에는 �
   }
   assert.ok(guarded/gates>.8,`${guarded}/${gates}`);
 });
+// 사용자 2026-12-30: "마지막에 병력이 x2로 증가한다던지 크게 증가하는데 오히려 중후반부에 달성하고 유지하게하는 방식이 적합하다고 봄" (CD-BAL §3.33)
+test('병력은 길의 3분의 2에서 다 자라고, 그 뒤 게이트는 잃은 만큼만 채운다',()=>{
+  let red=0;
+  for(const l of roads){
+    const donor=mainStoryLevel(prepareDonorLevel(l.sourceLevel)),rows=l.rows.filter(r=>r.z<l.arenaZ),hold=rows.filter(r=>r.id>=donor.nextId),grow=rows.filter(r=>r.id<donor.nextId);
+    const last=Math.max(...grow.map(r=>r.z));
+    assert.equal(last,l.peakZ,'L'+l.L);assert.ok(last>=l.arenaZ*.6&&last<=l.arenaZ*.7,`L${l.L} grows until ${Math.round(100*last/l.arenaZ)}%`);
+    assert.ok(hold.length>=1&&hold.every(r=>r.z>last),'L'+l.L);
+    for(const r of hold){
+      const best=Math.max(...r.cells.map(c=>c.cap));
+      assert.ok(r.cells.every(c=>c.op==='add'&&c.cap>c.v&&c.step>0),`L${l.L} ${r.z}`);                 // every number still rises while it is shot
+      assert.ok(best<=Math.max(8,l.par*.17),`L${l.L} ${r.z} +${best} of ${l.par}`);
+      if(r.cells.some(c=>c.v<0))red++;
+    }
+    // Room for the horde in front of a gate: 46 m, or what the donor road had where two gates stood closer. A trap in the way moves a gate on, never nearer to the one before.
+    const zs=[...new Set(rows.map(r=>r.z))].sort((a,b)=>a-b),from=z=>donor.rows.find(o=>o.id===rows.find(r=>r.z===z&&r.id<donor.nextId)?.id)?.z;
+    for(let i=1;i<zs.length;i++){const was=zs[i]>last?46:from(zs[i])-from(zs[i-1]);assert.ok(zs[i]-zs[i-1]>=Math.min(46,was),`L${l.L} gates ${zs[i-1]} and ${zs[i]}, ${was} m apart in the donor`);}
+    for(const r of rows){                                                                              // room to pick a cell
+      assert.ok(!l.props.some(p=>p.z>r.z-6&&p.z<r.z+2),`L${l.L} ${r.z} prop`);
+      for(const k of ['saws','rocks','mines'])assert.ok(!(l[k]??[]).some(h=>h.z>r.z-7&&h.z<r.z),`L${l.L} ${r.z} ${k}`);
+    }
+    assert.ok(l.foes.some(f=>f.z>last+20&&f.z<l.arenaZ),'L'+l.L);
+  }
+  assert.ok(red>=60,red+' red cells to turn');
+});
+test('길의 75%를 지난 뒤 병력이 1.5배로 뛰지 않는다',async()=>{
+  const game=await loadGame();
+  for(const L of [2,10,40,71,85]){
+    const level=game.level(L,2),G=GEAR.high,s=game.create({content:game.content,level,runId:'hold:'+L,biome:level.mapId,bossGap:game.core.BOSS_GAP,star3Troops:game.core.starGoals(game.core.parFor(level),level).three,
+      start:G.start,fire:G.fire,weapon:'rifle',growthV3:game.growthV3Stage(L,2),spitLead:true,troopPromotion:true,hero:{id:'mungchi',lv:G.lv,charge:35}});
+    let tx=0,at=0;
+    while(!s.result()&&s.view().phase!=='arena'&&s.view().tick<60*200){const v=s.view();if(v.tick%15===0)tx=roadX(level,v,'medic');if(!at&&v.squad.z>=level.arenaZ*.75)at=v.n;s.step({tx,autoSkill:true});}
+    const end=s.view().n;
+    assert.equal(s.view().phase,'arena','L'+L);assert.ok(end<at*1.5,`L${L} ${at} at three quarters, ${end} at the boss`);
+  }
+});
 test('2장은 1장 마지막 판의 속도에서 시작해 점점 빨라지고, 종류마다 속도 규칙이 하나다',()=>{
   const speeds=l=>new Map(l.foes.filter(f=>f.z<l.arenaZ&&f.spd>0).map(f=>[f.elite??f.kind,f.spd]));
   const end=speeds(prepareC01CampaignLevel(115)),last=prepareC01CampaignLevel(115);let before=0;
@@ -169,6 +205,38 @@ test('stages the first version took away are won again',async()=>{
     }
   }
 });
+// 독립검증 2026-12-31: a road that brings the full squad must not make a boss that beat a still squad (B7) lose to one. These were lost on main and won on the first version of CD-BAL §3.33.
+test('2장 L14 방울 소총 편성은 정지하면 지고 회피하면 별 둘을 받는다',async()=>{
+  const game=await loadGame(),opts={gear:'high',team:'strong',hero:'penguin',weapon:'marksman',seed:2};
+  const still=runEncounter(game,14,{...opts,hold:0}),moving=runEncounter(game,14,opts);
+  assert.ok(still.bossS>0&&still.left===0&&!still.won);
+  assert.equal(still.arrive,moving.arrive);
+  assert.ok(moving.won&&moving.stars>=2);
+});
+
+test('2장 L22 방울 포격 편성은 보스 앞에서 회피해야 이긴다',async()=>{
+  const game=await loadGame(),opts={gear:'high',team:'strong',hero:'penguin',weapon:'rifle',seed:2};
+  const still=runEncounter(game,22,{...opts,hold:0}),moving=runEncounter(game,22,opts);
+  assert.ok(still.bossS>0&&still.left===0&&!still.won);
+  assert.equal(still.arrive,moving.arrive);
+  assert.ok(moving.won&&moving.stars>=1);
+});
+
+test('2장 L14 나비 저격 편성은 보스 앞에 멈추면 지고 회피하면 이긴다',async()=>{
+  const game=await loadGame(),opts={gear:'high',team:'strong',hero:'nabi',weapon:'rifle',seed:2};
+  const still=runEncounter(game,14,{...opts,hold:0}),moving=runEncounter(game,14,opts);
+  assert.ok(still.bossS>0&&still.left===0&&!still.won);
+  assert.equal(still.arrive,moving.arrive);
+  assert.ok(moving.won&&moving.stars>=1);
+});
+
+test('일찍 다 자란 표준 부대도 보스 앞에 가만히 서 있으면 진다',async()=>{
+  const content=await createProductBattleContent();
+  for(const [L,weapon] of [[11,'shotgun'],[12,'rifle'],[12,'marksman'],[20,'rifle'],[41,'rifle'],[56,'shotgun'],[60,'rifle'],[72,'shotgun']]){
+    const t=await runTrial({stageId:L,policy:'greedy',loadout:{start:52,fire:20,hero:{id:'mungchi',lv:7,charge:35},weapon,experimental:true},growthV3:true,traceFoes:false,restoreTick:0},content,prepareC02CampaignLevel(L),{campaignChapter:2,skillTiming:'contextual'});
+    assert.ok(t.bossS!==null&&t.outcome==='lost',`L${L} ${weapon} ${t.outcome} with ${t.current}`);
+  }
+});
 test('방어전: a town with only a tower and a barricade is not saved by a strong captain alone',async()=>{
   // APPROVED-DIFF 2026-12-29(사용자: 방어전 적이 너무 튼튼하다, 바리케이드가 길을 막게): the last night is held now, with less than half of the guard left.
   const g=await loadRaid();assert.equal(runRaid(g,2,5,{town:'few',hero:'fox',lv:7}).won,false,'2-5');
@@ -240,7 +308,7 @@ test('도약 예고는 전진할 곳에 고정된다. 직진하면 맞고 옆으
   for(const dodge of [false,true]){
     const s=g.create({content:g.content,level,runId:'leap',biome:level.mapId,bossGap:g.core.BOSS_GAP,
       start:52,fire:20,weapon:'rifle',growthV3:g.growthV3Stage(1,2),troopPromotion:true,hero:{id:'mungchi',lv:7,charge:35}});
-    let tx=0,loss=0,landings=0;
+    let tx=0,loss=0,landings=0,side=0;
     const targets=new Map();
     while(!s.result()&&s.view().phase!=='arena'&&s.view().tick<3600){
       const v=s.view(),marks=v.telegraphs.filter(t=>t.kind==='leap');
@@ -252,7 +320,7 @@ test('도약 예고는 전진할 곳에 고정된다. 직진하면 맞고 옆으
         }
         assert.deepEqual(mark,targets.get(mark.at));
       }
-      if(marks.length)tx=dodge?(marks[0].x>0?-4:4):v.squad.x; // one that walks straight on, whatever the next gate asks
+      if(!marks.length)side=0;else tx=dodge?side||=marks[0].x>0?-4:4:v.squad.x; // one that walks straight on, whatever the next gate asks; one that dodges keeps its side until the last of them has landed
       s.step({tx,autoSkill:true});
       const due=marks.some(t=>Math.abs(t.at-v.t)<.02);
       for(const c of s.cues()){

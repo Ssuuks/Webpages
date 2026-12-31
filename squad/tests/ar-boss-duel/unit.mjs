@@ -32,6 +32,14 @@ function play(id,{seconds=45,bot='careful',each=()=>{},...o}={}){
 const NAMED=['desert','snow','city','forest','lava','park'],duels=content.battle.list('bboss').filter(b=>b.data.style);
 const roles=id=>content.battle.require('bboss','bboss:'+id).data.patterns.map(p=>p.role);
 
+test('arena HP scales once at entry for duels and parade carts',()=>{
+  for(const id of ['park','parade','mid-coal','mid-lost-giant']){
+    const {s}=arena(id,{hp:20000});
+    for(let i=0;i<300&&!s.view().boss;i++)s.step({tx:0});
+    assert.equal(s.view().boss.maxHp,21000,id);
+  }
+});
+
 test('six named bosses open different fights; each king keeps that fight and adds its own combo',()=>{
   assert.equal(duels.length,19); // 6 named, 6 finals, 6 midbosses, the endless great king
   assert.equal(new Set(NAMED.map(id=>roles(id)[0])).size,6);
@@ -700,7 +708,10 @@ test('거인·설인·철거 작업자는 기존 공격을 먼저 하고 연속 
     }
     return null;
   };
-  for(const [L,delay,below] of [[1,10,.4],[16,11,.4],[56,14,.3]]){
+  // APPROVED-DIFF: +5% max HP, same damage to trigger the giant's stomp (0.60 / 1.05 = 4/7).
+  const giant=content.battle.require('bboss','bboss:mid-lost-giant').data;
+  assert.ok(Math.abs(giant.hpMul*(1-giant.rhythm.below)-.6)<1e-10);
+  for(const [L,delay,below] of [[1,10,3/7],[16,11,.4],[56,14,.3]]){
     const slow=start(L,900000);
     assert.ok(slow&&slow.at>=delay-1e-6&&slow.own>0,`L${L} ${JSON.stringify(slow)}`);
     const fast=[2000,4000,6000,8000].map(hp=>start(L,hp)).find(r=>r&&r.at<delay-.1);

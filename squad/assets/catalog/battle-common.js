@@ -2,6 +2,8 @@
 // (CD-E01 fixtures INITIAL_AFFINITY; CD-E03 direction), not TEST_AFFINITY or final balance.
 const source = 'catalog/battle-common.js';
 const def = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source, data });
+// Move the old human bonus into base power. Round defense multipliers to tenths.
+const sniperPower = 1.2;
 const affinity = [
   ['light', 1.1, 0.9, 1.0, 1.0],
   ['rifle', 1.0, 1.2, 1.2, 1.0],
@@ -12,11 +14,11 @@ const affinity = [
   ['body-rifle', 0.9, 1.8, 1.6, 0.85, 1.1],
   ['body-shotgun', 2.1, 0.6, 0.9, 2.2, 1.8],
   ['heavy', 0.8, 1.2, 1.5, 1.5],
-  ['sniper', 1.2, 1.5, 1.3, 0.5],
+  ['sniper', 1.0, 1.3, 1.1, 0.4, 0.6],
 ];
 export const AFFINITY_ID = 'l2affinity:initial';
 export const l2 = [
-  ...affinity.map(([key]) => def('l2attack', key, {})),
+  ...affinity.map(([key]) => def('l2attack', key, key === 'sniper' ? { basePower: sniperPower } : {})),
   def('l2affinity', 'initial', { rows: affinity.map(([key, human, shield, large, building, boss]) =>
     ({ attack: 'l2attack:' + key, human, shield, large, building, ...(boss === undefined ? {} : { labels: [{ label: 'boss', value: boss }] }) })) }),
   def('l2effect', 'direct', { trigger: 'hit', to: 'target', op: { kind: 'hp', mode: 'damage', basis: 'unit', factor: 1 } }),

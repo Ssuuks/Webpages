@@ -49,6 +49,7 @@ test('catalog: invalid data, references and forbidden variable combinations are 
   rejects((ds, a) => { a('pistol').attackType = 'l2attack:laserbeam'; }, 'REF_MISSING', 'ability with an unregistered class');
   rejects((ds) => { rowOf(ds, 'heavy').large = 101; }, 'RANGE', 'affinity cell bound');
   rejects((ds, a) => { a('pistol').coefficient = NaN; }, 'INVALID_VALUE', 'nonfinite');
+  rejects((ds, a) => { a('pistol').damageLabels = [{label:'new',value:0.5},{label:'new',value:0.9}]; }, 'DUPLICATE_REF', 'damage label listed twice');
   rejects((ds, a) => { a('pistol').delivery = { kind: 'homing' }; }, 'RULE_KIND', 'unregistered delivery');
   rejects((ds, a) => { a('pistol').unknown = 1; }, 'UNKNOWN_FIELD', 'unknown field');
   rejects((ds, a, e) => { delete e('execute').when; }, 'COMBINATION', 'execute without condition');
@@ -113,6 +114,22 @@ test('5x4 affinity: every attack/defense cell (20) is applied at hit from the in
   }
   assert.notDeepEqual(INITIAL_AFFINITY.rifle, INITIAL_AFFINITY.sniper);
   assert.ok(INITIAL_AFFINITY.sniper.building < INITIAL_AFFINITY.rifle.building, 'sniper deals less to buildings (user decision)');
+});
+
+test('ability damage label modifiers use data rather than a special enemy name', () => {
+  const extra = [ability('novel-label-hit', { attackType: 'light', targeting: tgt, delivery: instant,
+    effects: ['l2effect:direct'], damageLabels:[{label:'custom-target',value:0.6}] })];
+  const hit = label => {
+    const s = session(extra);
+    const t = s.spawn(dummy({label,defense:'human',hp:1000,maxHp:1000,z:5}));
+    const src = spawnShooter(s,'novel-label-hit',{auto:false});
+    assert.ok(s.activate(src,'l2ability:novel-label-hit',{targetId:t}).ok);
+    return 1000-s.entity(t).hp;
+  };
+  const normal=hit('other-target');
+  assert.ok(normal>0);
+  assert.ok(Math.abs(hit('custom-target')-normal*0.6)<1e-8);
+  assert.equal(hit('boss'),normal);
 });
 
 test('attack and attack speed are independent; period = period/attackSpeed, damage = attack x coefficient', () => {

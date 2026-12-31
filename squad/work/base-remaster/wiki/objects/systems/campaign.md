@@ -13,6 +13,8 @@ C01 <!--fact:c01.levels-->115판<!--/fact-->, C02 <!--fact:c02.levels-->90판<!-
 
 2장 길은 지역별 무리 선두와 추가 함정의 순서를 달리한다. 첫 증원 전에는 추가 무리를 두지 않고, 기존 위험물 밀도가 높은 길에는 더 얹지 않는다. 생성기 맵도 기존 유형을 유지하면서 적·함정 조합을 다르게 고른다.
 
+2장에서 1장 길을 빌린 78판은 마지막 큰 게이트를 길의 3분의 2로 당겨 병력을 일찍 다 모으고, 남은 길에는 잃은 만큼 채우는 게이트와 더 오래 버티는 무리를 둔다(`growEarly`, [CD-BAL §3.33](../../../../combat-design/CD-BAL-DESIGN.md)).
+
 2장 L13의 생성 기준 병력은 대포 공격 복원으로 진행이 막히지 않도록 190에서 230으로 조정했다. 다른 맵의 난도·별 기준은 이 변경에서 일괄 조정하지 않는다.
 
 2장 공원은 지역 표의 encounters에서 5판 곰곰이와 15판 퍼레이드 차를 읽는다. 길은 그대로 쓰고 보스 체력과 공격을 따로 맞춘다. 20판만 진보스다.
@@ -26,6 +28,7 @@ C01 <!--fact:c01.levels-->115판<!--/fact-->, C02 <!--fact:c02.levels-->90판<!-
 - [assets/battle/stage-routes.js](../../../../../assets/battle/stage-routes.js)
 - [assets/mode/c01-campaign.js](../../../../../assets/mode/c01-campaign.js)
 - [assets/mode/c02-balance.js](../../../../../assets/mode/c02-balance.js)
+- [assets/mode/c02-growth.js](../../../../../assets/mode/c02-growth.js)
 - [assets/mode/c02-hordes.js](../../../../../assets/mode/c02-hordes.js)
 - [assets/battle/growth.js](../../../../../assets/battle/growth.js)
 

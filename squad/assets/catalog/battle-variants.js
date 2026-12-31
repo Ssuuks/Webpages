@@ -169,7 +169,7 @@ export const specialPatches=[
   ['sniper',10,{coefficient:T.sniperTwo,effects:['l2effect:direct',id('l2effect','sniper-hunt'),id('l2effect','sniper-burst')]}],
   ['rocket',5,{burst:{count:2,interval:S(0.25)}}],['rocket',10,{burst:{count:2,interval:S(0.25)},effects:['l2effect:direct',id('l2effect','rocket-embers')]}],
   ['flame',5,{delivery:{kind:'area',delay:S(0),pulses:T.sea.n,interval:S(T.sea.tick),anchor:'fixed'}}],
-  ['flame',10,{delivery:{kind:'area',delay:S(0),pulses:T.follow.n,interval:S(T.follow.tick),anchor:'source'},targeting:{mode:'self'},range:M(T.follow.r),shape:{kind:'circle',radius:M(T.follow.r),maxTargets:12}}],
+  ['flame',10,{damageLabels:[],delivery:{kind:'area',delay:S(0),pulses:T.follow.n,interval:S(T.follow.tick),anchor:'source'},targeting:{mode:'self'},range:M(T.follow.r),shape:{kind:'circle',radius:M(T.follow.r),maxTargets:12}}],
 ];
 for(const [key,level] of specialPatches) bindings['spevo'+(level===5?1:2)+':'+key]=[id('l2ability','special-'+key+'-'+level)];
 add('spevo1:medic',[val('loss.reduce',T.quarantine,{causes:['toxin','fog']})]);
