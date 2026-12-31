@@ -133,3 +133,13 @@
 .vn-upper-native:is([data-actor="cat"],[data-actor="puppy"],[data-actor="sprite"]){
   transform-origin:center 75%;
 }
+/* Standing eye lines relative to Moru and Yeongcha on a 360 x 640 stage.
+   Keep the same vertical correction for every expression, including leans. */
+.vn-upper-native[data-actor="nabi"]{margin-top:1.5cqh}
+.vn-upper-native[data-actor="mungchi"]{margin-top:-2cqh}
+.vn-upper-native[data-actor="eutteum"],
+.vn-upper-native[data-actor="bori"]{margin-top:1cqh}
+.vn-upper-native[data-actor="click"],
+.vn-upper-native[data-actor="penguin"]{margin-top:4cqh}
+.vn-upper-native[data-actor="cat"]{margin-top:-3.5cqh}
+.vn-upper-native[data-actor="puppy"]{margin-top:-3cqh}

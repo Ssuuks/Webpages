@@ -150,7 +150,7 @@ export function vnCommandErrorMessage(result) {
 const vnPortraitScales = {
   fox:     [1,1],     newt:    [1,.96],    nabi:   [.99,.99],
   mungchi: [.98,.98], eutteum: [.94,.90],  bori:   [.97,.94],
-  click:   [1,.975], cat:     [.99,.84], penguin:[1,.95],
+  click:   [1,.975], cat:     [.945,.84], penguin:[1,.95],
   puppy:   [.966,.84], sprite:  [.94,.87],
 };
 // Shortening relative to the same actor standing. Only compensate poses

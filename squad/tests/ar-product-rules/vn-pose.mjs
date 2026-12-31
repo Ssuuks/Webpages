@@ -344,5 +344,8 @@ test('native close-ups keep a comparable apparent eye spacing across the cast',a
   const widths=Object.entries(distances).map(([id,d])=>d*scale('upper:'+id+':base'));
   assert.ok(Math.max(...widths)/Math.min(...widths)<1.23);
   assert.ok(scale('puppy')>scale('eutteum'));
-  assert.ok(scale('cat')>scale('puppy'));
+  // Eye-to-floor spans in the default art at scale 1 (360×640 stage).
+  const eyes={fox:482,cat:483,puppy:458};
+  const height=id=>eyes[id]*scale(id);
+  assert.ok(height('fox')>height('cat') && height('cat')>height('puppy'));
 });
