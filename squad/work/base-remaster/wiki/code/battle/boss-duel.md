@@ -28,6 +28,7 @@ BE — boss duels: a boss whose definition has a 'style' fights in its own way (
 | `bossStyle` | 공개 |  |  |
 | `bossTempo` | 공개 |  | C02-only personality |
 | `brawlTick` | 공개 |  | In contact: the push-back need is fixed when contact starts and fills a little by itself, so a squad cut… |
+| `chapterFight` | 공개 |  |  |
 | `clampX` |  |  |  |
 | `closeMissed` | 공개 |  | A close strike opens the boss only when it hits nothing: the squad (at its real width) left the drawn shape |
 | `comboDue` |  |  |  |
