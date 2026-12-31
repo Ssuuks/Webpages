@@ -888,7 +888,7 @@ compactFallback: "보리, 나 이거 바르면 더 예뻐질까?"
 
 ```yaml
 sceneID: "br_click_pair_penguin_01"
-placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"L","anchor":"later_context","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","After deulkkak, real external communication and actual tower."]}
+placement: {"state":"draft","kind":"pair","role":"TOWN_OPTIONAL","review":"cross_review_inherited_placement_first_pass","band":"W","anchor":"after_settle_next_phase","notes":["Both actual resident/ownership status and present, safe facility; retain original guard and #204 overlay.","2026-12-31 user: moved from C2 L83 to L12, after br_click_settle and before the L58 broadcast scene."]}
 owner: "click"
 status: "proposed"
 runtimeMapping: "신규 공동 생활 사건; 상대 cast 교차 검수"
