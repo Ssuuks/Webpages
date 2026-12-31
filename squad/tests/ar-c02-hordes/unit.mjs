@@ -62,7 +62,7 @@ test('무리는 게이트 앞에 선다: 게이트를 지난 직후 22m에는 �
   }
   assert.ok(guarded/gates>.8,`${guarded}/${gates}`);
 });
-// 사용자 2026-12-30: "마지막에 병력이 x2로 증가한다던지 크게 증가하는데 오히려 중후반부에 달성하고 유지하게하는 방식이 적합하다고 봄" (CD-BAL §3.32)
+// 사용자 2026-12-30: "마지막에 병력이 x2로 증가한다던지 크게 증가하는데 오히려 중후반부에 달성하고 유지하게하는 방식이 적합하다고 봄" (CD-BAL §3.33)
 test('병력은 길의 3분의 2에서 다 자라고, 그 뒤 게이트는 잃은 만큼만 채운다',()=>{
   let red=0;
   for(const l of roads){
@@ -76,6 +76,9 @@ test('병력은 길의 3분의 2에서 다 자라고, 그 뒤 게이트는 잃�
       assert.ok(best<=Math.max(8,l.par*.17),`L${l.L} ${r.z} +${best} of ${l.par}`);
       if(r.cells.some(c=>c.v<0))red++;
     }
+    // Room for the horde in front of a gate: 46 m, or what the donor road had where two gates stood closer. A trap in the way moves a gate on, never nearer to the one before.
+    const zs=[...new Set(rows.map(r=>r.z))].sort((a,b)=>a-b),from=z=>donor.rows.find(o=>o.id===rows.find(r=>r.z===z&&r.id<donor.nextId)?.id)?.z;
+    for(let i=1;i<zs.length;i++){const was=zs[i]>last?46:from(zs[i])-from(zs[i-1]);assert.ok(zs[i]-zs[i-1]>=Math.min(46,was),`L${l.L} gates ${zs[i-1]} and ${zs[i]}, ${was} m apart in the donor`);}
     for(const r of rows){                                                                              // room to pick a cell
       assert.ok(!l.props.some(p=>p.z>r.z-6&&p.z<r.z+2),`L${l.L} ${r.z} prop`);
       for(const k of ['saws','rocks','mines'])assert.ok(!(l[k]??[]).some(h=>h.z>r.z-7&&h.z<r.z),`L${l.L} ${r.z} ${k}`);
@@ -202,6 +205,14 @@ test('stages the first version took away are won again',async()=>{
     }
   }
 });
+// 독립검증 2026-12-31: a road that brings the full squad must not make a boss that beat a still squad (B7) lose to one. These were lost on main and won on the first version of CD-BAL §3.33.
+test('일찍 다 자란 표준 부대도 보스 앞에 가만히 서 있으면 진다',async()=>{
+  const content=await createProductBattleContent();
+  for(const [L,weapon] of [[11,'shotgun'],[12,'rifle'],[12,'marksman'],[20,'rifle'],[41,'rifle'],[56,'shotgun'],[60,'rifle'],[72,'shotgun']]){
+    const t=await runTrial({stageId:L,policy:'greedy',loadout:{start:52,fire:20,hero:{id:'mungchi',lv:7,charge:35},weapon,experimental:true},growthV3:true,traceFoes:false,restoreTick:0},content,prepareC02CampaignLevel(L),{campaignChapter:2,skillTiming:'contextual'});
+    assert.ok(t.bossS!==null&&t.outcome==='lost',`L${L} ${weapon} ${t.outcome} with ${t.current}`);
+  }
+});
 test('방어전: a town with only a tower and a barricade is not saved by a strong captain alone',async()=>{
   // APPROVED-DIFF 2026-12-29(사용자: 방어전 적이 너무 튼튼하다, 바리케이드가 길을 막게): the last night is held now, with less than half of the guard left.
   const g=await loadRaid();assert.equal(runRaid(g,2,5,{town:'few',hero:'fox',lv:7}).won,false,'2-5');
@@ -237,6 +248,19 @@ test('시험판(testlab/play): a valid chapter 2 game for every pick, kept in me
   }
   assert.deepEqual(pick('?stage=999&night=0&gear=x&hero=y'),{stage:0,night:0,gear:'high',hero:'mungchi'});
   assert.equal(pick('?stage=90').stage,90);
+});
+
+test('시험판의 2장 패배 재도전만 같은 레벨로 바로 출격한다',async()=>{
+  const {retryCampaign}=await import('../../testlab/play.js');
+  const calls=[],event={preventDefault:()=>calls.push('prevent'),stopImmediatePropagation:()=>calls.push('stop')};
+  const state={L:56,cyc:2,phase:'lost'},lab={mode:'result',state,app:{active:()=>null},startLevel:(...args)=>calls.push(args)};
+  assert.equal(retryCampaign(event,lab),true);
+  assert.deepEqual(calls,['prevent','stop',[56,{quick:true,cycle:2}]]);
+  calls.length=0;
+  for(const st of [{...state,phase:'won'},{...state,cyc:1},{...state,raid:{}},{...state,endless:{}}])assert.equal(retryCampaign(event,{...lab,state:st}),false);
+  assert.equal(retryCampaign(event,{...lab,mode:'pause'}),false);
+  assert.equal(retryCampaign(event,{...lab,app:{active:()=>({})}}),false);
+  assert.deepEqual(calls,[]);
 });
 
 test('모래 고개 세 길은 첫 증원 뒤 서로 다른 선두와 피할 수 있는 함정을 만난다',()=>{

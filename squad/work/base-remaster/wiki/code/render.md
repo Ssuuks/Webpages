@@ -35,6 +35,7 @@
 | `brittle` |  |  | 병사를 다 잃고 한 명 더 잃으면(가장 작은 합친 병사를 줄줄이 나눠) keep을 넘는가 — 그때 나누기 하나가 합치기까지 부르지 않게 |
 | `capOf` |  |  |  |
 | `clamp` |  |  |  |
+| `clearestFoeGuideBox` | 공개 |  | The taught foe can stand behind another one while a sibling is in plain view |
 | `compCount` | 공개 |  |  |
 | `compSum` | 공개 |  |  |
 | `compWidth` | 공개 |  |  |
@@ -109,6 +110,7 @@
 | `traceBattleGroundCircle` |  |  | BR 바닥 위험 영역은 실제 월드 원을 투영한다 |
 | `traceBattleGroundPatch` |  |  | Irregular, deterministic interior pigment; never expands the actual hazard radius |
 | `troopBoost` | 공개 |  | 지금 켜져 있는 병사 강화 효과(없으면 null) |
+| `visibleFoeGuideBox` | 공개 |  | Keep only the part of the drawn target that is not covered by later foe sprites |
 | `walkBobDots` | 공개 |  |  |
 
 ### `createRenderer` 안의 함수
@@ -228,6 +230,7 @@
 - `flipOf`
 - `float`
 - `floatCompat`
+- `foeGuideBox`
 - `foeLook`
 - `foePixel`
 - `fx`

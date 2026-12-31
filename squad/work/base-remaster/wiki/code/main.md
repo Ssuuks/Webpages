@@ -353,6 +353,7 @@
 | `showTownNews` |  |  |  |
 | `showUnlocks` |  |  |  |
 | `showZone` |  |  |  |
+| `skillGuideControl` |  |  | A spotlight is still a modal |
 | `slow` |  |  |  |
 | `sortieAlerts` |  |  |  |
 | `spDesc` |  |  |  |

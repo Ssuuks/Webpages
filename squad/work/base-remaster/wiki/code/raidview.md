@@ -13,8 +13,10 @@
 | `$` |  |  |  |
 | `bpFrom` |  |  | 설계도를 얻을 다음 밤 |
 | `createRaidView` | 공개 |  | 밤 행렬 경보 · 마을 방어 · 방어 결과 화면을 만든다 |
+| `crewText` |  |  | 직접 방어의 실제 피해 기록만 네 역할로 나눈다 |
 | `fmt` |  |  |  |
 | `price` |  |  |  |
+| `raidContributionGroups` | 공개 |  |  |
 | `rewardText` |  |  |  |
 | `shortfall` |  |  |  |
 | `wallResultText` | 공개 |  | Barricades now lose durability against walking enemies, not absorbed soldiers |
@@ -30,7 +32,7 @@
 - `build`
 - `card`
 - `choices`
-- `crewText`
+- `contributionGroups`
 - `drawGate`
 - `due`
 - `el`

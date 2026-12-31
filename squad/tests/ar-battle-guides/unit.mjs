@@ -12,6 +12,7 @@ import {l2 as common} from '../../assets/catalog/battle-common.js';
 import {C1_LEVELS} from '../../assets/c1.js';
 import {C02_LEVELS} from '../../assets/c02.js';
 import {buildSegment} from '../../assets/core.js';
+import {clearestFoeGuideBox,visibleFoeGuideBox} from '../../assets/render.js';
 import {prepareCampaignStageDefinition} from '../../assets/mode/campaign-stage-definition.js';
 
 const main=readFileSync(new URL('../../assets/main.js',import.meta.url),'utf8');
@@ -279,4 +280,28 @@ test('first and brief skill guides use the current battle kit',()=>{
     if(id!=='newt')assert.ok(!raid.text.includes(attack),raid.text);
     assert.ok(normal.text.includes(attack)&&!normal.text.includes(defense),normal.text);
   }
+});
+
+
+test('대포 안내는 실제 그린 대포 ID의 가림 없는 영역만 밝힌다',()=>{
+  const cannon={...foe('cannon',25),id:71},bomb={...foe('bomb',24),id:72};
+  const guide=nextGuide(screen({foes:[bomb,cannon]}),never);
+  assert.equal(guide.id,'foe-cannon');assert.equal(guide.at.foeId,71);
+  const a={id:71,left:100,right:145,top:100,bottom:160},b={id:72,left:100,right:140,top:121,bottom:165};
+  assert.deepEqual(visibleFoeGuideBox([a,b],71,320,568),{left:100,right:145,top:100,bottom:121});
+  assert.deepEqual(visibleFoeGuideBox([b,a],71,320,568),{left:100,right:145,top:100,bottom:160});
+  assert.equal(visibleFoeGuideBox([a,{...b,left:95,right:150,top:95}],71,320,568),null);
+  assert.equal(visibleFoeGuideBox([b],71,320,568),null);
+});
+
+test('안내할 대포가 다른 적 뒤에 숨으면 옆에 보이는 대포를 밝힌다',()=>{
+  const box=(id,elite,left,right,top,bottom)=>({id,elite,left,right,top,bottom});
+  // 실제 2장 L13, 360×800: 3번 대포 앞을 5번 폭탄 좀비가 가리고 4번 대포는 보인다.
+  const hidden=box(3,'cannon',96,130,286,344),open=box(4,'cannon',140,174,286,344),bomb=box(5,'bomb',96,148,298,364);
+  assert.deepEqual(clearestFoeGuideBox([hidden,open,bomb],3,360,800),{left:140,right:174,top:286,bottom:344},'삼분의 일 넘게 보이면 대포 전체를 밝힌다');
+  assert.ok(clearestFoeGuideBox([hidden,open,bomb],3,360,800).left>=140,'가려진 대포의 이름표 조각을 짚지 않는다');
+  assert.equal(clearestFoeGuideBox([hidden,{...bomb,top:280}],3,360,800),null,'보이는 대포가 없으면 다른 적을 짚지 않는다');
+  const half={...open,right:200},wide={...bomb,right:192,top:290};
+  assert.deepEqual(clearestFoeGuideBox([hidden,half,wide],3,360,800),visibleFoeGuideBox([hidden,half,wide],4,360,800),'많이 가리면 보이는 부분만');
+  assert.equal(clearestFoeGuideBox([bomb],3,360,800),null);
 });

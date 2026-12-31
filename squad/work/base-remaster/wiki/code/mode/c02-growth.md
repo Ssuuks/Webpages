@@ -12,7 +12,7 @@ C02 growth: when a road brings the squad to full size, and what stands on the re
 | --- | --- | --- | --- |
 | `blocked` |  |  | Room a gate row needs, against everything that does not move with it |
 | `growEarly` | 공개 |  | 마지막 큰 게이트를 길의 3분의 2로 당기고, 남은 길에 지키는 게이트를 놓는다 |
-| `place` |  |  | The clear place nearest to z, not before 'from'; z itself when there is none within reach |
+| `place` |  |  | The clear place nearest to z, not before 'from'; past 'from' the next clear one, however far |
 | `q` |  |  |  |
 
 ## 값

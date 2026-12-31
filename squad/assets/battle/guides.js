@@ -95,7 +95,7 @@ export function heroGrowthGuide(id,kind,{first=false,brief=false,moved=false}={}
 export function heroSkillGuide(id,level,{manual=true,brief=false,mode='attack'}={}){
   const n=HEROES[id]&&trainingCombatNotes(id,level,1,mode);if(!n?.skill)return null;
   if(brief)return Object.freeze({text:`${n.skillName} · ${n.leadSummary}`,brief:true});
-  return g('대장 스킬',`대장마다 스킬이 하나 있어요 — ${n.skillName}: ${n.leadSummary}\n${manual?'얼굴을 눌러 써요. ‘수동’을 누르면 자동':'지금은 자동이라 알아서 써요'}`);
+  return g('대장 스킬',`대장마다 스킬이 하나 있어요 — ${n.skillName}: ${n.leadSummary}\n${manual?'얼굴을 눌러 써요. ‘수동’을 누르면 자동으로 바뀌어요.':'지금은 자동이라 알아서 써요'}`);
 }
 
 const world=(x,z,w,h)=>({x,z,w,h});
@@ -130,7 +130,7 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
       const z=f.lpZ??f.z, x=f.lpX??f.x, kind=f.elite??f.kind, cannon=kind==='cannon', dist=near(z);
       if(!f.alive||!Object.hasOwn(FOE_GUIDES,kind)||dist<=GUIDE_NEAR||dist>=(cannon?CANNON_GUIDE_AHEAD:GUIDE_AHEAD))continue;
       // 다른 안내가 많았거나 방금 나왔어도 첫 포격 전에 딱 한 번 알려 준다.
-      add('foe-'+kind,FOE_GUIDES[kind],world(x,z,2.4,2.6),dist,cannon?{must:1,open:'bottom'}:undefined);
+      add('foe-'+kind,FOE_GUIDES[kind],cannon&&f.id!==undefined?{...world(x,z,2.4,2.6),foeId:f.id}:world(x,z,2.4,2.6),dist,cannon?{must:1,open:'bottom'}:undefined);
     }
     for(const p of s.props??[]){
       // 셋 중 하나만 열리는 묶음만 행운 상자로 설명한다. 미로의 상자는 저마다 열리고, 행운 길은 입구에서 이미 알렸다.

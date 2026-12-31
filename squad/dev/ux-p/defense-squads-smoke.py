@@ -77,9 +77,12 @@ with sync_playwright() as pw:
             once('6-flare', f['acts'] > 0)
             once('7-slowed', slow > 1)
     p.wait_for_timeout(900)
-    lines = p.locator('#rrBody .facility-results').first.locator('li').all_inner_texts()
+    assert p.locator('#rrBody .raid-contribution').count() == 4
+    group = p.locator('#rrBody .raid-contribution[data-role=crew]')
+    group.locator('summary').tap()
+    lines = group.locator('li').all_inner_texts()
     print(p.locator('#rrTitle').inner_text(), lines, sorted(seen))
-    p.locator('#rrBody .facility-results').first.scroll_into_view_if_needed(); p.wait_for_timeout(300); shot('8-result')
+    group.scroll_into_view_if_needed(); p.wait_for_timeout(300); shot('8-result')
     assert p.locator('#scrRaidRes').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
     assert len(lines) == p.evaluate("Object.keys(__squad.state.raid.crew).length"), lines
     assert not errors, errors

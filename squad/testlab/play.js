@@ -34,6 +34,16 @@ export function chapterTwoGame({stage,gear,hero}){
   Object.assign(g.app,{seenSim:SIM,nagged:Date.now()});
   return g;
 }
+/** A lost C02 trial retries the actual stage with the same in-memory loadout.
+ * Do not enter the product's settlement/story route: the synthetic profile
+ * has no play-through history. Keep current settings including auto skill. */
+export function retryCampaign(event,lab){
+  const st=lab.state;
+  if(lab.mode!=='result'||st?.phase!=='lost'||st.cyc!==2||st.raid||st.endless||lab.app.active())return false;
+  event.preventDefault();event.stopImmediatePropagation();
+  lab.startLevel(st.L,{quick:true,cycle:2});
+  return true;
+}
 export async function bootProductApp(){
   const adapter=createMemoryAdapter(),repo=createRepository({adapter,identity:await appIdentity(),writerId:'play'});
   const made=await repo.create(chapterTwoGame(pick(location.search)));

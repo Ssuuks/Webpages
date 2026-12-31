@@ -3,7 +3,9 @@ import {test} from 'node:test';
 import {squadCountBadge} from '../../assets/render.js';
 
 const place=(out, bounds, opts={})=>squadCountBadge(out,bounds,
-  opts.width??195,opts.floor??396,opts.w??34,opts.h??20,opts.tier??5,opts.extra??0,2,opts.skill??null,opts.gate??null);
+  opts.width??195,opts.floor??396,opts.w??34,opts.h??20,opts.tier??5,opts.extra??0,2,opts.skill??null);
+// APPROVED-DIFF 2026-12-31(사용자 '숫자는 가능한 붙여서'): 가로 자리를 붙들지 않고 부대 바로 옆을 따라간다. 높이는 그대로 고정이다.
+const gapOf=(out,l,r,w=34)=>out.side<0?l-out.x-w:out.x-r;
 const bounds=(left,right,front=332,rear=378)=>({left,right,front,rear});
 
 test('height stays fixed as ranks grow, boss camera moves, and pill/tier change',()=>{
@@ -18,18 +20,22 @@ test('height stays fixed as ranks grow, boss camera moves, and pill/tier change'
   }
 });
 
-test('hold x and side when the formation moves away; switch only when the chosen side no longer fits',()=>{
+test('the badge stays right beside the squad and changes side only when that side has no room',()=>{
   const out={side:0};
-  place(out,bounds(65,110));const first={...out};
-  place(out,bounds(95,140));assert.deepEqual(out,first);
-  place(out,bounds(50,100));assert.deepEqual(out,first);
-  place(out,bounds(10,55));assert.deepEqual(out,first);
-  place(out,bounds(3,48));assert.equal(out.side,1);assert.equal(out.y,first.y);
-  const right={...out};
-  place(out,bounds(50,55));assert.deepEqual(out,right);
-  place(out,bounds(100,150));assert.deepEqual(out,right);
-  place(out,bounds(140,190));assert.deepEqual(out,right);
-  place(out,bounds(142,192));assert.equal(out.side,-1);assert.equal(out.y,first.y);
+  for(const [l,r] of [[65,110],[95,140],[50,95],[41,86]]){
+    place(out,bounds(l,r));assert.equal(out.side,-1,`${l}`);
+    assert.ok(gapOf(out,l,r)>=3&&gapOf(out,l,r)<=6,`gap ${gapOf(out,l,r)}`);
+  }
+  const y=out.y;
+  place(out,bounds(30,75));assert.equal(out.side,1);assert.equal(out.y,y);assert.equal(gapOf(out,30,75),3);
+  place(out,bounds(65,110));assert.equal(out.side,1,'가운데로 돌아와도 쪽은 그대로');
+  assert.ok(gapOf(out,65,110)<=6);
+  place(out,bounds(120,165));assert.equal(out.side,-1);assert.equal(out.y,y);
+});
+
+test('walking sway of a pixel or two does not shake the badge',()=>{
+  const out={side:0};place(out,bounds(70,120));place(out,bounds(72,118));const first={...out};
+  for(const [l,r] of [[71,119],[70,120],[72,118],[73,117],[71,120]]){place(out,bounds(l,r));assert.deepEqual(out,first);}
 });
 
 test('wide formation remains on the same row and on-screen with the recovery tag',()=>{
@@ -45,11 +51,9 @@ test('wide formation remains on the same row and on-screen with the recovery tag
   }
 });
 
-test('skill button is avoided horizontally; gate labels do not make the badge jump',()=>{
+test('skill button is avoided horizontally',()=>{
   const out={side:0};
   place(out,bounds(65,110));const first={...out};
-  place(out,bounds(65,110),{gate:{x0:first.x-5,x1:first.x+40,y0:first.y-10,y1:first.y+25}});
-  assert.deepEqual(out,first);
   const skill={left:0,right:150,top:600,bottom:730};
   assert.equal(place(out,bounds(65,110),{skill}),true);
   assert.equal(out.y,first.y);assert.equal(out.side,1);
@@ -67,42 +71,31 @@ test('fixed row remains inside the HUD at 320/360/390 viewport sizes and on empt
   }
 });
 
-test('normal centre travel and formation growth cannot move the anchored badge',()=>{
-  const out={side:0};
-  place(out,bounds(70,120)); const first={...out};
-  for(const [l,r] of [[65,115],[52,102],[80,130],[45,115],[0,195],[5,190],[62,115]]){
-    place(out,bounds(l,r),{extra:0});
-    assert.deepEqual(out,first);
-  }
-  place(out,bounds(2,50));assert.equal(out.side,1);
-  const switched={...out};
-  for(const [l,r] of [[12,62],[45,95],[75,125],[0,195],[5,190]])
-    {place(out,bounds(l,r));assert.deepEqual(out,switched);}
-  place(out,bounds(145,193));assert.equal(out.side,-1);
-});
-
-test('full-width sweeps flip only inside a six CSS px screen edge at every mobile viewport',()=>{
+test('full-width sweeps never cover the squad and flip once per lane end',()=>{
   for(const width of [160,180,195]){
-    for(const bodyWidth of [30,50,80,100]){
-      const out={side:0};
-      const centre=Math.floor((width-bodyWidth)/2);
-      place(out,bounds(centre,centre+bodyWidth),{width});
-      assert.equal(out.side,-1);
-      const original={...out};
-      for(let left=centre;left>3;left--){
-        place(out,bounds(left,left+bodyWidth),{width});
-        assert.deepEqual(out,original,`width=${width} left=${left}`);
-      }
-      // Wide formations may leave no viable opposite lane; no forced flip.
-      place(out,bounds(3,3+bodyWidth),{width});
-      assert.equal(out.side,1);
-      const right={...out};
-      for(let left=4;left+bodyWidth<width-3;left++){
-        place(out,bounds(left,left+bodyWidth),{width});
-        assert.deepEqual(out,right,`width=${width} right=${left+bodyWidth}`);
-      }
-      place(out,bounds(width-3-bodyWidth,width-3),{width});
-      assert.equal(out.side,-1);
+    for(const bodyWidth of [30,50,80]){
+      const out={side:0},centre=Math.floor((width-bodyWidth)/2);let flips=0,side=-1;
+      const put=left=>{place(out,bounds(left,left+bodyWidth),{width});
+        if(out.side!==side){flips++;side=out.side;}
+        const gap=gapOf(out,left,left+bodyWidth),room=left>=40||width-left-bodyWidth>=40;
+        if(room)assert.ok(gap>=3&&gap<=6,`width=${width} body=${bodyWidth} left=${left} gap=${gap}`);
+        assert.ok(out.x>=3&&out.x+34<=width-3);};
+      put(centre);
+      const end=width-3-bodyWidth;
+      for(let l=centre;l>=3;l--)put(l);
+      const atLeft=flips;assert.ok(atLeft<=1);
+      for(let l=3;l<=end;l++)put(l);
+      assert.ok(flips-atLeft<=1);
+      const atRight=flips;for(let l=end;l>=centre;l--)put(l);
+      assert.ok(flips-atRight<=1);
     }
   }
+});
+
+test('desktop wide canvas keeps the badge by the squad too',()=>{
+  const out={side:0},put=(left,right)=>squadCountBadge(out,bounds(left,right),455,302,34,20,0,0,3,null);
+  for(const [l,r] of [[205,249],[167,211],[250,294],[151,195]]){
+    assert.ok(put(l,r));assert.equal(out.side,-1);assert.ok(gapOf(out,l,r)*3<=12,'physical gap');
+  }
+  put(2,46);assert.equal(out.side,1);
 });

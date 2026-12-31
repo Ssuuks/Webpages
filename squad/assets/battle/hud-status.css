@@ -49,7 +49,11 @@
 #skillMode:disabled{opacity:.7}
 #skillMode:focus-visible #skillModeText{outline:2px solid #ffe29a;outline-offset:3px}
 #skillBtn .face{position:relative;min-width:0;min-height:0}
-#skillBtn .face canvas,#skillBtn .face img{position:absolute;inset:0;margin:auto;width:86%!important;height:86%!important;max-width:100%;max-height:100%;object-fit:contain}
+/* The inner circle already clips the portrait; no extra inset around its neck. */
+#skillBtn .face canvas,#skillBtn .face img{position:absolute;inset:0;margin:auto;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain}
+/* Both highlighted skill controls must remain touchable, even at 320px. */
+#guide[data-place="top"][data-skill-lesson="true"]{padding-top:max(8px,env(safe-area-inset-top))}
+#guide[data-skill-lesson="true"] .guide-card{box-sizing:border-box;max-height:calc(var(--skill-guide-room) - max(8px,env(safe-area-inset-top)) - 8px);overflow-y:auto;min-height:0}
 #skillBtn.ready{animation:none;box-shadow:0 0 0 2px #ffe29a,0 0 10px #ffe29a80}
 #skillBtn.ready .face{animation:live-skill-glow .6s ease-in-out infinite alternate}
 @keyframes live-skill-glow{to{filter:brightness(1.18)}}
