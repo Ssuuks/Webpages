@@ -222,7 +222,7 @@ function semanticAbility(a, { get, fail }) {
 
 export const l2Contracts = Object.freeze({
   schemas: {
-    l2attack: { fields: {} },
+    l2attack: { fields: { basePower: opt(factor) } },
     l2affinity: { fields: { rows: { type: 'array', min: 1, max: 32, items: affinityRow } }, semantic: semanticAffinity },
     l2effect: {
       fields: {
