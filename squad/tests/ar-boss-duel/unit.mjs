@@ -966,3 +966,13 @@ test('C02 signature strengthening keeps the three product stages winnable with m
     assert.equal(r.outcome,'lost',JSON.stringify(r));
   }
 });
+
+test('C02 early slam and heavy coal punish standing while both dodge timings clear',()=>{
+  for(const L of [5,8,50]){
+    for(const bot of ['still','person1','careful']){
+      const r=runBossStage(content,L,{chapter:2,bot});
+      assert.ok(r.troops>0,JSON.stringify(r));
+      assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
+    }
+  }
+});

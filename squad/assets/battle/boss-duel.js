@@ -47,7 +47,15 @@ const fights = {
   'bboss:parade': { roles: [], beat: 1 },
   'bboss:last-parade': { roles: ['double'], beat: 1 },
 };
-export const chapterFight = (mode, id) => mode?.kind === 'campaign' && mode.cycle === 2 ? fights[id] : undefined;
+// These encounters give the squad enough firepower to skip the signature threat.
+const earlySlam = { ...fights['bboss:mid-lost-giant'], slam: { first: 1.6, every: 2.6, power: 1.9 } };
+const heavyCoal = { ...fights['bboss:mid-coal'], stamp: { power: 3.2 }, coal: { secs: 2, share: .2, speed: 6, impact: 2 } };
+export const chapterFight = (mode, id) => {
+  if (mode?.kind !== 'campaign' || mode.cycle !== 2) return;
+  if (id === 'bboss:mid-lost-giant' && (mode.level === 5 || mode.level === 8)) return earlySlam;
+  if (id === 'bboss:mid-coal' && mode.level === 50) return heavyCoal;
+  return fights[id];
+};
 
 /** C02-only personality. Keyed by the actual sortie and tick, independent from
  * the existing AI stream that draws safe lanes/decoys. No extra save state. */
