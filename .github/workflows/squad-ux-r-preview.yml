@@ -94,6 +94,16 @@ jobs:
           path: ${{ runner.temp }}/ux-r-review/*.png
           if-no-files-found: warn
           retention-days: 7
+      - name: Upload focused QA screenshots separately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-focused-screens
+          path: |
+            ${{ runner.temp }}/ux-r-review/*-qa-*.png
+            ${{ runner.temp }}/ux-r-review/guide-*.png
+          if-no-files-found: ignore
+          retention-days: 7
   gallery:
     # Publish only same-repository PRs. The capture job remains read-only.
     if: ${{ always() && !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}

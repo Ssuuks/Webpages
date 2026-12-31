@@ -86,12 +86,15 @@ def assert_spot(page):
       const box=id=>{const r=document.getElementById(id).getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}};
       const guide=box('guideSpot'),mode=box('skillMode'),face=box('skillBtn');
       const portrait=document.querySelector('#skillFace canvas'), r=portrait.getBoundingClientRect();
+      const inner=document.getElementById('skillFace');
       return {guide,mode,face,portrait:[r.width,r.height],
-        faceCanvas:[portrait.width,portrait.height],target:document.elementFromPoint((mode.left+mode.right)/2,(mode.top+mode.bottom)/2).id,
+        faceCanvas:[portrait.width,portrait.height],innerContent:[inner.clientWidth,inner.clientHeight],target:document.elementFromPoint((mode.left+mode.right)/2,(mode.top+mode.bottom)/2).id,
         opaque:getComputedStyle(document.getElementById('skillMode')).visibility};
     }""")
-    assert info["faceCanvas"]==[128,128] and info["portrait"][0]==info["portrait"][1],info
+    assert info["faceCanvas"]==[128,128] and abs(info["portrait"][0]-info["portrait"][1])<1,info
+    assert all(abs(a-b)<1 for a,b in zip(info["portrait"],info["innerContent"])),info
     assert info["opaque"]=="visible" and info["target"]=="guide",info
+    assert page.locator('#guide .guide-card').evaluate("e=>e.getBoundingClientRect().bottom <= document.getElementById('guideSpot').getBoundingClientRect().top - 1"), info
     for id in ("mode","face"):
         for k in ("left","top"):assert info["guide"][k]<=info[id][k]+1,info
         for k in ("right","bottom"):assert info["guide"][k]>=info[id][k]-1,info

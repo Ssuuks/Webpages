@@ -70,19 +70,19 @@ const SKILL_FACE_SOURCE = Object.freeze({
 // Authored HUD face framing: [head center x, crop top y, square side], all normalized to source width.
 // The upper silhouette includes hats, ponytails, raised hands and tools, so its width is
 // not a reliable head measure. Keep the source art and 128px canvas; only framing differs.
-// Main cranial/head scale is kept comparable while retaining recognizable hair and headwear.
+// Keep head scale comparable, with a real neck/shoulder extending to the bottom arc.
 const SKILL_FACE_CROP = Object.freeze({
-  "mungchi": [0.48, 0.14, 0.27],
-  "fox": [0.53, 0.039, 0.257],
-  "bori": [0.49, 0.012, 0.3],
-  "penguin": [0.5, 0.018, 0.25],
-  "nabi": [0.49, 0.022, 0.248],
-  "cat": [0.5, 0.024, 0.23],
-  "sprite": [0.505, 0.005, 0.33],
-  "newt": [0.53, 0.072, 0.255],
-  "puppy": [0.5, 0.007, 0.31],
-  "eutteum": [0.475, 0.087, 0.268],
-  "click": [0.5, 0.042, 0.285]
+  "mungchi": [0.49, 0.176, 0.302],
+  "fox": [0.505, 0.099, 0.298],
+  "bori": [0.49, 0.048, 0.345],
+  "penguin": [0.49, 0.018, 0.265],
+  "nabi": [0.49, 0.022, 0.278],
+  "cat": [0.475, 0.024, 0.23],
+  "sprite": [0.505, 0.005, 0.37],
+  "newt": [0.52, 0.072, 0.27],
+  "puppy": [0.5, 0.019, 0.347],
+  "eutteum": [0.46, 0.147, 0.311],
+  "click": [0.525, 0.102, 0.353]
 });
 import { upgState, heroLimitOf, townPop, townPopInfo, townStageInfo, dayPhase } from './town.js';
 import { villageAlerts, prepAlerts, alertAt, markAlert, paintMenuAlerts, ALERT_LABEL } from './alerts.js';
@@ -4740,7 +4740,11 @@ function placeGuide() {
   const box = raw && r - l > 8 && b - t > 8;
   spot.hidden = !box;
   if (box) Object.assign(spot.style, { left: l + 'px', top: t + 'px', width: r - l + 'px', height: b - t + 'px' });
-  el.dataset.place = box ? ((t + b) / 2 > H * 0.55 ? 'top' : 'bottom') : guidePoint?.open || 'center';
+  const skillLesson = box && at?.hud === '#skillBtn';
+  el.dataset.skillLesson = skillLesson ? 'true' : 'false';
+  if (skillLesson) el.style.setProperty('--skill-guide-room', t + 'px');
+  else el.style.removeProperty('--skill-guide-room');
+  el.dataset.place = skillLesson ? 'top' : box ? ((t + b) / 2 > H * 0.55 ? 'top' : 'bottom') : guidePoint?.open || 'center';
   el.classList.toggle('clear', !box && !!guidePoint?.open);
   $('skillBtn').classList.toggle('guide-shown', at?.hud === '#skillBtn');
 }
