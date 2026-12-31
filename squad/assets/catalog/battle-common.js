@@ -2,7 +2,7 @@
 // (CD-E01 fixtures INITIAL_AFFINITY; CD-E03 direction), not TEST_AFFINITY or final balance.
 const source = 'catalog/battle-common.js';
 const def = (namespace, key, data) => ({ namespace, id: namespace + ':' + key, source, data });
-// Move the old human bonus into base power. Preserve non-boss hit damage.
+// Move the old human bonus into base power. Round defense multipliers to tenths.
 const sniperPower = 1.2;
 const affinity = [
   ['light', 1.1, 0.9, 1.0, 1.0],
@@ -14,7 +14,7 @@ const affinity = [
   ['body-rifle', 0.9, 1.8, 1.6, 0.85, 1.1],
   ['body-shotgun', 2.1, 0.6, 0.9, 2.2, 1.8],
   ['heavy', 0.8, 1.2, 1.5, 1.5],
-  ['sniper', 1, 1.5 / sniperPower, 1.3 / sniperPower, 0.5 / sniperPower, 1],
+  ['sniper', 1.0, 1.3, 1.1, 0.4, 0.6],
 ];
 export const AFFINITY_ID = 'l2affinity:initial';
 export const l2 = [

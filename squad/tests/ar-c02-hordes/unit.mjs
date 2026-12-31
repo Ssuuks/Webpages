@@ -206,6 +206,14 @@ test('stages the first version took away are won again',async()=>{
   }
 });
 // 독립검증 2026-12-31: a road that brings the full squad must not make a boss that beat a still squad (B7) lose to one. These were lost on main and won on the first version of CD-BAL §3.33.
+test('2장 L14 나비 저격 편성은 보스 앞에 멈추면 지고 회피하면 이긴다',async()=>{
+  const game=await loadGame(),opts={gear:'high',team:'strong',hero:'nabi',weapon:'rifle',seed:2};
+  const still=runEncounter(game,14,{...opts,hold:0}),moving=runEncounter(game,14,opts);
+  assert.ok(still.bossS>0&&still.left===0&&!still.won);
+  assert.equal(still.arrive,moving.arrive);
+  assert.ok(moving.won&&moving.stars>=1);
+});
+
 test('일찍 다 자란 표준 부대도 보스 앞에 가만히 서 있으면 진다',async()=>{
   const content=await createProductBattleContent();
   for(const [L,weapon] of [[11,'shotgun'],[12,'rifle'],[12,'marksman'],[20,'rifle'],[41,'rifle'],[56,'shotgun'],[60,'rifle'],[72,'shotgun']]){

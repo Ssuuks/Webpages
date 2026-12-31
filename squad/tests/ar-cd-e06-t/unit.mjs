@@ -503,21 +503,21 @@ test('E06 review P1-2: frost rare increases real second-hit damage on all three 
  }
 });
 
-// APPROVED-DIFF: 저격 계열 전체(나비 포함) 일반형과 보스 1배, 기본 위력으로 보정.
-test('sniper base power preserves road hits and bosses override defense for Nabi and specialists',()=>{
+// APPROVED-DIFF: 저격 계열 전체(나비 포함) 일반형 1배, 상성은 소수 첫째 자리, 정지 승리를 줄이도록 보스 별도 조정.
+test('sniper base power uses rounded road affinities and bosses override defense for Nabi and specialists',()=>{
  const attack='l2attack:sniper';
  assert.equal(C.l2.require('l2attack',attack).data.basePower,1.2);
  const row=C.l2.require('l2affinity',AFFINITY_ID).data.rows.find(r=>r.attack===attack);
- assert.equal(row.labels.find(l=>l.label==='boss').value,1);
+ assert.equal(row.labels.find(l=>l.label==='boss').value,0.6);
  for(const [key,power] of [['special-sniper',3],['basic-nabi',4],['hero-nabi',8]]){
-  for(const [defense,old] of Object.entries({human:1.2,shield:1.5,large:1.3,building:.5}))for(const label of ['foe','boss']){
+  for(const [defense,damage] of Object.entries({human:1.2,shield:1.56,large:1.32,building:.48}))for(const label of ['foe','boss']){
    const s=makeL2(1),ability='l2ability:ally-'+key;
    const t=s.spawn(unitSpec({label,defense,x:0,z:2,hp:1000,maxHp:1000}));
    const src=s.spawn(unitSpec({label:'squad',team:'ally',x:0,z:0,attack:10,abilities:[{ability,auto:false}]}));
    assert.ok(s.activate(src,ability,{targetId:t}).ok);
    for(let i=0;i<15&&hp(s,t)===1000;i++)s.step();
    const hit=1000-hp(s,t);
-   assert.ok(Math.abs(hit-10*power*(label==='boss'?1.2:old))<1e-6, key+' '+label+' '+defense+' '+hit);
+   assert.ok(Math.abs(hit-10*power*(label==='boss' ? 0.72 : damage))<1e-6, key+' '+label+' '+defense+' '+hit);
   }
  }
 });
@@ -526,7 +526,7 @@ test('sniper base power preserves road hits and bosses override defense for Nabi
 test('body-role restore: all 28 product affinity cells and evolved body profiles',()=>{
  // APPROVED-DIFF 2026-12-26 (user): each chosen gun has its own character (소총 elites, 산탄총 crowds and doors); shared rows unchanged.
  // APPROVED-DIFF 2026-12-22 (user): the squad's own 소총 shield/large 1.2 -> 1.35 and 산탄총 human 1.5 -> 1.7, as separate rows; the shared rows heroes use are unchanged.
- const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],'body-rifle':[.9,1.8,1.6,.85],'body-shotgun':[2.1,.6,.9,2.2],heavy:[.8,1.2,1.5,1.5],sniper:[1,1.25,1.3/1.2,.5/1.2]};
+ const expected={light:[1.1,.9,1,1],rifle:[1,1.2,1.2,1],shotgun:[1.5,.7,1,1.5],'body-rifle':[.9,1.8,1.6,.85],'body-shotgun':[2.1,.6,.9,2.2],heavy:[.8,1.2,1.5,1.5],sniper:[1,1.3,1.1,.4]};
  const defenses=['human','shield','large','building'];
  const rows=C.l2.require('l2affinity',AFFINITY_ID).data.rows;
  assert.equal(rows.length,7);
