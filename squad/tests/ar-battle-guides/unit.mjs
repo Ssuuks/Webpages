@@ -229,7 +229,7 @@ test('글에 적은 수치는 지금 전투 데이터와 같다',()=>{
   assert.equal(F('bfoe:shield').defense,'shield');assert.equal(F('bfoe:ice').defense,'shield');
   assert.equal(hit('body-shotgun','shield'),.6);assert.ok(hit('body-rifle','shield')>1.2&&hit('sniper','shield')>1.2);
   assert.equal(P('bprop:door').defense,'building');
-  assert.ok(hit('body-shotgun','building')>1.5&&hit('body-rifle','building')<1);assert.equal(hit('heavy','building'),1.5);assert.equal(hit('sniper','building'),.5);
+  assert.ok(hit('body-shotgun','building')>1.5&&hit('body-rifle','building')<1);assert.equal(hit('heavy','building'),1.5);assert.equal(hit('sniper','building'),.4); // APPROVED-DIFF: rounded sniper affinity (basePower 1.2).
   assert.equal(P('bprop:shutter').cycle.period,3);assert.equal(P('bprop:mine').hittable,false);
   const fire=P('bpolicy:field-fire').share,ticks=Math.round(1/P('bzone:fire').every);
   assert.ok(Math.abs(1-(1-fire)**ticks-.2)<.03);

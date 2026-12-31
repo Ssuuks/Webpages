@@ -7,9 +7,9 @@ const def = (namespace, key, data, anchor) => ({ namespace, id: namespace + ':' 
 const A = key => 'l2ability:ally-' + key, E = key => 'l2effect:ally-' + key, B = key => 'bmod:ally-' + key;
 const projectile = (speed, dist, maxTargets = 1, retain = 1) => ({ kind: 'projectile', speed: { value: speed, unit: 'MPerSec' }, radius: M(0.1), maxDistance: M(dist), pierce: { maxTargets, retain } });
 // Automatically aimed bombardment retain full damage against ordinary targets.
-const aimedBossDamage = { bossDamageMul: 0.6 };
+const aimedBossDamage = { damageLabels: [{ label: 'boss', value: 0.6 }] };
 // Sniper shots already use their own 0.6 boss affinity.
-const targetedBossDamage = { bossDamageMul: 0.9 };
+const targetedBossDamage = { damageLabels: [{ label: 'boss', value: 0.9 }] };
 const instant = { kind: 'instant' };
 const near = mode => ({ mode, select: 'nearest' });
 const circle = (radius, maxTargets = 8) => ({ kind: 'circle', radius: M(radius), maxTargets });
