@@ -265,10 +265,11 @@ export function drawMungchiTracer(ctx,x,y) {
   ctx.fillStyle='#F4FDFF'; ctx.fillRect(x,y,2,2);
 }
 // Screen-space count: one fixed row, independent of formation depth and boss
-// camera. Keep the previous horizontal position and side while they fit.
-export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill, gate, roadW=viewW) {
+// camera. It stays right beside the squad and changes side only when that side
+// has no room left on screen.
+export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, cssPer, skill) {
   if (!(cssPer>0 && viewW>0 && floor>0)) return false;
-  const gap=Math.ceil(8/cssPer), pad=Math.ceil(6/cssPer);
+  const gap=Math.ceil(6/cssPer), pad=Math.ceil(6/cssPer), avoid=Math.ceil(8/cssPer);
   // Reserve the largest pill/tier and recovery tag even when they are absent.
   // Its row does not bounce with countPop, tier changes or growing ranks.
   const y=clamp(Math.round(floor*.82-11),pad+5,Math.max(pad+5,Math.floor(floor)-pad-22-Math.ceil(18/cssPer)));
@@ -279,42 +280,23 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
     const [min,max]=limits(side);
     const x0=x-(side<0?extra:0),x1=x+w+(side>0?extra:0);
     return x>=min && x<=max && (!skill ||
-      x1+gap<=skill.left/cssPer || x0-gap>=skill.right/cssPer ||
-      y+h+gap+3<=skill.top/cssPer || y-tierH-gap>=skill.bottom/cssPer);
+      x1+avoid<=skill.left/cssPer || x0-avoid>=skill.right/cssPer ||
+      y+h+avoid+3<=skill.top/cssPer || y-tierH-avoid>=skill.bottom/cssPer);
   };
   const prev=out.side===-1||out.side===1?out.side:0;
   const desired=side=>side<0?Math.floor(left-gap-w):Math.ceil(right+gap);
-  // Hold an existing screen anchor even when the formation's edge moves.
-  // Only the lane's end or a covered squad can justify flipping the pointer.
-  // A temporary, very wide formation must not force alternating sides.
-  const fits=side=>clear(desired(side),side);
-  const rail=side=>{
-    const [min,max]=limits(side);
-    const x=side<0?Math.round(viewW*.13):Math.round(viewW*.87-w);
-    return clamp(x,min,Math.max(min,max));
+  // Walking sprites widen and narrow the squad by a pixel or two every step.
+  // Within this slack the pill stands still; beyond it the squad carries it.
+  const slack=Math.ceil(6/cssPer);
+  const beside=side=>{
+    const x=desired(side);
+    if(side!==prev||!Number.isFinite(out.x))return x;
+    return side<0?clamp(out.x,x-slack,x):clamp(out.x,x,x+slack);
   };
-  // The desktop canvas has broad margins outside the playable road; do not
-  // pin a new/repositioned label there. Its existing anchor stays fixed.
-  const wide=viewW-roadW>Math.ceil(24/cssPer);
-  const target=side=>wide?desired(side):side<0?Math.min(rail(side),desired(side)):Math.max(rail(side),desired(side));
-  const keep=prev&&Number.isFinite(out.x)&&clear(out.x,prev);
-  // A hypothetical adjacent pill can stop fitting while the actors still
-  // have ample screen space. Only the visible formation reaching the screen
-  // padding or the pill itself permits a side change (unless the HUD blocks it).
-  // A phone squad stops well inside the screen, so its lane end counts too:
-  // once it slides under half of the pill, the clear side reads better.
-  const mid=out.x+w/2;
-  const covered=!wide&&(prev<0?left<mid:right>mid);
-  const edge=prev&&(covered||(prev<0?left<=pad:right>=viewW-pad));
-  if(keep&&(!edge||!fits(-prev))){
-    Object.assign(out,{y});return true;
-  }
-  const order=prev?(edge&&fits(-prev)?[-prev,prev]:[prev,-prev]):[-1,1];
+  const order=prev?[prev,-prev]:[-1,1];
   for(const side of order){
-    const x=target(side);
+    const x=beside(side);
     if(clear(x,side)){Object.assign(out,{x,y,side});return true;}
-    const adjacent=desired(side);
-    if(clear(adjacent,side)){Object.assign(out,{x:adjacent,y,side});return true;}
   }
   // Both outside-body lanes may be unavailable: keep the prior side and
   // use its on-screen edge; only a real HUD obstruction can force a swap.
@@ -329,8 +311,8 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
   const side=prev||-1,[min,max]=limits(side);
   let x=clamp(prev?out.x:desired(side),min,Math.max(min,max));
   if(skill){
-    const before=Math.floor(skill.left/cssPer-gap-w-(side>0?extra:0));
-    const after=Math.ceil(skill.right/cssPer+gap+(side<0?extra:0));
+    const before=Math.floor(skill.left/cssPer-avoid-w-(side>0?extra:0));
+    const after=Math.ceil(skill.right/cssPer+avoid+(side<0?extra:0));
     if(clear(before,side))x=before;
     else if(clear(after,side))x=after;
   }
@@ -5684,7 +5666,7 @@ export function createRenderer(cvs, opt = {}) {
     const extra = pt ? pw+2 : 0;
     let x = Math.round(P.x - w / 2), y = Math.round(P.y - 20 - h / 2), side = 0;
     const floor = Math.min(BH,(depthHudTop ?? cssH)/cssPer);
-    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss,gateNear&&selLbl.on?selLbl:null,screen.col/cssPer)) {
+    if (cssPer>0 && squadCountBadge(badgePos,badgeBody,BW,floor,w,h,tierN?5:0,extra,cssPer,skillAvoidCss)) {
       ({x,y,side}=badgePos);
     } else {
       // Invalid view geometry only; ordinary wide formations stay on the fixed row.
