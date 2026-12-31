@@ -123,7 +123,7 @@ const RHYTHMS = {
   lava: rhythm('분화','overwork',[0,2,1,0,2],1.5,4),
   park: rhythm('발도장','spotlight',[1,0,2,1,2,0],1.25,2,3.5,1.9),
   parade: march('퍼레이드',[0,1,2,1,0,2,1,2],1.25,8.1,3.5,6),
-  'last-parade': march('피날레',[0,1,2,0,2,1,0,2],1.5,8.1,4,5,{ reprise: 1.2, finale: { pause: .8, beat: 1.2 } }),
+  'last-parade': march('피날레',[0,1,2,0,2,1,0,2],1.5,8.1,4,5,{ finale: { pause: .8, beat: 1.2 } }),
 };
 // C02 fight personalities: vary only the time until an attack, never its warning,
 // damage, hit geometry, or the number of rhythm beats. The named roles are the

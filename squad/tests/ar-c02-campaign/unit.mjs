@@ -66,12 +66,9 @@ test('90 real G01/BR sessions retain donor routes but have C02 stage identity',a
       assert.equal(level.bossHp,Math.max(1,Math.round(donor.bossHp*c02BossHpMul(L))));
       const pathIdentity=x=>[x.id,x.x,x.z,x.kind];
       const kept=level.foes.filter(f=>f.id<donor.nextId);
-      // APPROVED-DIFF 2026-12-31: only the final parade road grows from 336m
-      // to 636m. All donor bodies remain, with z transformed after the first gate.
-      const finalZ=z=>L===90&&z>64?Math.round((64+(z-64)*(636-64)/(336-64))*1000)/1000:z;
-      assert.deepEqual(kept.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(x=>pathIdentity({...x,z:finalZ(x.z)})));
+      assert.deepEqual(kept.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity),donor.foes.filter(x=>!(plan?.gate&&x.id===plan.id)).map(pathIdentity));
       assert.deepEqual(level.rows.filter(x=>x.id<donor.nextId).map(x=>[x.id,x.cells.length]),donor.rows.map(x=>[x.id,x.cells.length]));
-      assert.deepEqual(level.props,donor.props.map(p=>({...p,z:finalZ(p.z)})));
+      assert.deepEqual(level.props,donor.props);
     }
     assert.equal(newCampaignDisplay(level).mapId,profile.mapId);
     const session=createCampaignSession({level,content,runId:'c02-test',bossGap:8,start:30,biome:level.mapId});
@@ -128,8 +125,7 @@ test('C02 targeted tuning changes only declared encounters and preserves donor g
   for(const [L,source] of Object.entries(expected)){
     const level=prepareC02CampaignLevel(+L),base=mainStoryLevel(prepareLevel(source,1));
     assert.equal(level.sourceLevel,source);
-    assert.equal(level.arenaZ,+L===90?636:base.arenaZ);
-    if(+L===90)assert.equal(base.arenaZ,336);
+    assert.equal(level.arenaZ,base.arenaZ);
     const kept=level.foes.filter(f=>f.id<base.nextId); // hordes are added behind the donor's ids (CD-BAL §3.27)
     assert.equal(kept.length,base.foes.length);
     assert.equal(level.rows.filter(r=>r.id<base.nextId).length,base.rows.length); // holding gates come behind them (c02-growth.js)

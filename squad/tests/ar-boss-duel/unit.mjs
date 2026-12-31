@@ -680,15 +680,14 @@ test('2장 행진은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>
           if(e.kind==='loss'&&active)loss+=e.amount;
           if(c?.kind==='exhausted')assert.ok(!['loss','pattern','bossBeat'].includes(e.kind));
         }
-        if(L===90&&beats===count)break; // final cart proceeds straight to the next pair of strikes
       }
       assert.equal(beats,count,'L'+L);
       assert.ok(awayTicks>0||atTargetTicks>60,'actual retreat or already in far lane L'+L);
       assert.equal(loss===0,dodge,'L'+L);
       assert.equal(pause,L===90?48:0);
       if(between)assert.deepEqual(clone(between.checkpoint()),clone(s.checkpoint()));
-      assert.equal(rest,L===90?0:L===71?150:210);
-      if(L!==90)assert.ok(s.view().boss.hp<hp);
+      assert.equal(rest,L===90?240:L===71?150:210);
+      assert.ok(s.view().boss.hp<hp);
       assert.deepEqual(clone(copy.checkpoint()),clone(s.checkpoint()));
     }
     const first=rematch(L,{cycle:1});
@@ -785,9 +784,9 @@ test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이�
   assert.equal(awayFromGap(-1,0,1),-2);
   assert.equal(awayFromGap(1,0,1),2);
   assert.equal(awayFromGap(far-.1,near,1),far);
-  // The ordinary march and moving wall keep their real counterattack openings.
-  // L90 has no exhausted state; its separate continuous-finale test below covers that exception.
-  for(const L of [71,70]){
+  // Three representative products: march, moving wall and the
+  // finale with its intermission. Test actual coordinates, not pose alone.
+  for(const L of [71,70,90]){
     const a=rematch(L,{troops:2400,hp:900000,weapon:'shotgun'}),data=[];
     let prev,restDmg=0,restTicks=0,copy;
     for(let i=0;i<2200&&!a.result();i++){
@@ -995,43 +994,4 @@ test('C02 L50 survives a missed stamp on the second dodge seed',()=>{
   const r=runBossStage(content,50,{chapter:2,bot:'person2'});
   assert.equal(r.outcome,'won',JSON.stringify(r));
   assert.ok(r.lost.boss>0,JSON.stringify(r));
-});
-
-test('L90 finale sustains march and aimed pairs without a free damage window, with repeat restore and fair lanes',()=>{
-  const a=rematch(90,{troops:2400,hp:900000}),steer=arenaBot({react:.35});
-  let count=0,rest=0,pairs=0,copy,firstEnd=null,nextWarnings=null,secondStart=null,prev=null,far=0,loss=0;
-  for(let i=0;i<3600&&!a.result()&&count<16;i++){
-    const v=a.view(), b=v.boss,c=b?.duel?.counter;
-    if(c?.kind==='barrage'){
-      if(count>=8&&secondStart===null)secondStart=v.t;
-      if(prev?.row===c.row&&prev.x===c.x){
-        assert.ok(Math.abs(b.x-prev.bx)<=5/60+1e-8);
-        far+=Math.abs(b.x-c.x)>3.3;
-      }
-      prev={row:c.row,x:c.x,bx:b.x};
-    }else prev=null;
-    if(firstEnd!==null&&nextWarnings===null&&v.telegraphs.some(t=>t.source==='boss'&&t.kind!=='lane'))nextWarnings=v.t;
-    if(firstEnd!==null&&!copy)copy=restoreCampaignSession({content,checkpoint:clone(a.checkpoint())});
-    const tx=c?.kind==='barrage'||c?.kind==='intermission'?c.x:b?steer(v):0;
-    a.step({tx});copy?.step({tx});
-    for(const e of a.cues()){
-      if(e.kind==='bossBeat'){count++;if(count===8)firstEnd=v.t;}
-      if(e.kind==='bossRest')rest++;
-      if(e.kind==='pattern'&&e.ok&&count>=8&&count<16)pairs++;
-      if(e.kind==='loss'&&c?.kind==='barrage')loss+=e.amount;
-    }
-  }
-  assert.equal(count,16);assert.equal(rest,0);assert.ok(pairs>=1,'aimed attack actually resolves (a second warning may be rejected for fairness)');assert.ok(far>60);
-  assert.ok(secondStart!==null&&secondStart-firstEnd<5,'no idle after the finale');
-  assert.ok(nextWarnings!==null&&nextWarnings-firstEnd<1,'aimed warnings immediately follow the march');
-  assert.equal(loss,0,'safe lanes remain fair');
-  assert.deepEqual(clone(copy.checkpoint()),clone(a.checkpoint()));
-  const l=prepareC02CampaignLevel(90);
-  assert.equal(l.arenaZ,636);assert.ok(l.peakZ>l.arenaZ*.6&&l.peakZ<l.arenaZ*.72);
-  assert.ok(l.foes.length>200&&l.foes.some(f=>f.z>600));
-  for(const bot of ['person1','careful','still']){
-    const r=runBossStage(content,90,{chapter:2,bot});
-    assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
-    assert.equal(r.exposed,0);
-  }
 });

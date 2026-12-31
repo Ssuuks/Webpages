@@ -29,19 +29,6 @@ const PACE_RISE=.5,onward=level=>{
   const pace=C01_END_MOVE.pace+PACE_RISE*(level.L-1)/(C02_LEVELS-1);
   return {...level,gateClear:true,speed:Math.max(level.speed,C01_END_MOVE.speed),pursuit:C01_END_MOVE.pursuit,foes:level.foes.map(f=>f.spd>0?{...f,spd:Math.round(f.spd*pace*1000)/1000}:f)};
 };
-// The final road is a full-length approach, not the short C01 finale donor.
-// Keep the opening gate where it teaches the player; stretch the remaining
-// road before growth and horde generation, which place real encounters.
-function finaleRoad(level){
-  if(level.bossId!==C02_FINAL_BOSS)return level;
-  const first=level.rows[0].z,arenaZ=636,scale=(arenaZ-first)/(level.arenaZ-first);
-  const z=x=>x<=first?x:Math.round((first+(x-first)*scale)*1000)/1000;
-  const out={...level,arenaZ};
-  for(const k of ['rows','foes','props','saws','marks','rocks','mines','fires','winds','pads','zones','flames','chunks']){
-    if(level[k])out[k]=level[k].map(o=>({...o,z:z(o.z),...(Number.isFinite(o.len)?{len:z(o.z+o.len)-z(o.z)}:{})}));
-  }
-  return out;
-}
 /** 1회차 길이나 맵 유형으로 2회차 레벨을 준비한다. */
 export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   const profile=c02StageAt(L);
@@ -57,5 +44,5 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   // reidentifying it. Never replay a C01 scope check against C02 progress.
   const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
   // Hordes come last: they fill what is still empty and never touch a gate, special or id above.
-  return onward(dodgeBombs(addHordes(growEarly(finaleRoad(reuseC02Foes(tuneC02Stage(identity(donor))))),{turn:L})));
+  return onward(dodgeBombs(addHordes(growEarly(reuseC02Foes(tuneC02Stage(identity(donor)))),{turn:L})));
 }

@@ -124,10 +124,10 @@ with sync_playwright() as pw:
             page.locator('#cv').screenshot(path=str(out/f'{width}px-product-support-cat.png'))
         ctx.close()
         print(width,'gallery 44 + default-rendered native cannon/cart/mole/bomb PASS',flush=True)
-    # Shipped C02 stage captures, not stand-in drawings (original pilot plus newly enabled mid and region boss). Wait until
+    # Shipped C02 stage captures, not stand-in drawings. Since v2.177.0 only the conductor and the two parade carts march (#796). Wait until
     # a visibly announced outer safe lane has the boss in the opposite lane,
     # then freeze the actual product renderer on that beat.
-    for L,stage,troops in [(15,"C02-P01:15",150),(16,"C02-P02:1",150),(25,"C02-P02:10",150),(70,"C02-P05:15",52),(90,"C02-P06:20",52)]:
+    for L,stage,troops in [(71,"C02-P06:1",200),(85,"C02-P06:15",200),(90,"C02-P06:20",200)]:
         ctx,page=new_context(browser,390,844)
         launch_lab(page,f"c02Stage={stage}&troops={troops}&fire=10&weapon=shotgun&hero=mungchi&heroLevel=5&auto=1&speed=4")
         page.locator('#pause').click()
