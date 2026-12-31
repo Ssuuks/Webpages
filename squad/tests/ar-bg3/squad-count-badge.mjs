@@ -54,7 +54,7 @@ test('wide formation remains on the same row and on-screen with the recovery tag
 test('skill button is avoided horizontally',()=>{
   const out={side:0};
   place(out,bounds(65,110));const first={...out};
-  const skill={left:0,right:150,top:510,bottom:620};
+  const skill={left:0,right:150,top:570,bottom:690};
   assert.equal(place(out,bounds(65,110),{skill}),true);
   assert.equal(out.y,first.y);assert.equal(out.side,1);
   assert.ok(out.x*2>=skill.right+8);
@@ -66,7 +66,7 @@ test('fixed row remains inside the HUD at 320/360/390 viewport sizes and on empt
     assert.equal(place(out,bounds(Infinity,-Infinity),{width,floor,h:22}),true);
     const y=out.y;
     assert.ok(y>=8&&y+22+3<floor);
-    assert.equal(y,Math.round(floor*.70-11),'leading-rank fixed row');
+    assert.equal(y,Math.round(floor*.78-11),'leading-rank fixed row');
     assert.ok(y < Math.round(floor*.82-11),'raised from former centre-height row');
     place(out,bounds(10,width-10),{width,floor,h:20});
     assert.equal(out.y,y);

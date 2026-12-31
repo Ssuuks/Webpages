@@ -273,7 +273,7 @@ export function squadCountBadge(out, bounds, viewW, floor, w, h, tierH, extra, c
   // Reserve the largest pill/tier and recovery tag even when they are absent.
   // Its row does not bounce with countPop, tier changes or growing ranks.
   // Align the fixed row with the leading ranks rather than the squad centre.
-  const y=clamp(Math.round(floor*.70-11),pad+5,Math.max(pad+5,Math.floor(floor)-pad-22-Math.ceil(18/cssPer)));
+  const y=clamp(Math.round(floor*.78-11),pad+5,Math.max(pad+5,Math.floor(floor)-pad-22-Math.ceil(18/cssPer)));
   const left=Number.isFinite(bounds.left)?bounds.left:viewW/2;
   const right=Number.isFinite(bounds.right)?bounds.right:viewW/2;
   const limits=side=>[pad+(side<0?extra:0),viewW-pad-w-(side>0?extra:0)];

@@ -27,8 +27,8 @@ with sync_playwright() as pw:
                     def old_row(route):
                         res=route.fetch()
                         source=res.text()
-                        assert source.count('floor*.70-11')==1
-                        route.fulfill(response=res,body=source.replace('floor*.70-11','floor*.82-11',1),content_type='text/javascript')
+                        assert source.count('floor*.78-11')==1
+                        route.fulfill(response=res,body=source.replace('floor*.78-11','floor*.82-11',1),content_type='text/javascript')
                     page.route("**/assets/render.js",old_row)
                 page.goto(f"{base}/testlab/index.html?scenario=empty&troops={n}&hero=bori&support=nabi&heroLevel=7&hold=1")
                 page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')",timeout=60000)
@@ -54,6 +54,9 @@ with sync_playwright() as pw:
             assert b['anchor']['top']<a['anchor']['top'],(w,n,a['anchor'],b['anchor'])
             assert a['anchor']['side']==b['anchor']['side'],(w,n,a['anchor'],b['anchor'])
             front=min(m['foot'] for m in b['members'])*b['cssPer']
+            # The badge's lower edge should meet the front sprites, not float
+            # far above them in the bullet lane. The foot is below their heads.
+            assert 8 <= front-b['anchor']['y'] <= 60,(w,n,front,b['anchor'])
             print('BADGE_PAIR '+json.dumps(dict(width=w,height=h,troops=n,front=front,before=a['anchor'],after=b['anchor'])),flush=True)
     browser.close()
 assert not errors,errors
