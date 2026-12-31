@@ -287,9 +287,9 @@ const TACTICS={
 const COUNTER_SUCCESS={shatter:'얼음판 붕괴!',reveal:'본체 발견!',steam:'증기 폭발!'};
 function counterHint(c, tactic){
   const lane=x=>x<0?'왼쪽':x>0?'오른쪽':'가운데';
-  if(c?.kind==='intermission')return ['slam','잠깐! 다음은 더 빠르게 · '+lane(c.x)];
+  if(c?.kind==='intermission')return ['slam','다음 더 빠름 · 안전 '+lane(c.x)];
   if(c?.kind==='barrage'){
-    return [c.name?'slam':'wall',(c.name??'철거')+' '+c.row+'/'+c.total+'  '+lane(c.x)+(c.next===null?' · 마지막!':' → '+lane(c.next))];
+    return [c.name?'slam':'wall',(c.name??'철거')+' '+c.row+'/'+c.total+' · 안전 '+lane(c.x)+(c.next===null?' · 마지막!':' → '+lane(c.next))];
   }
   if(c?.kind==='ice')return ['snowball',c.side===0?'양쪽 금 간 얼음을 밟아라':c.side<0?'오른쪽 얼음도 깨라!':'왼쪽 얼음도 깨라!'];
   if(c?.kind==='spores')return ['split',c.aligned?'포자가 붙었다! 유지!':tactic==='swapped'?'교대! 본체에 포자를 붙여라':'반대로 흐르는 포자를 맞혀라'];

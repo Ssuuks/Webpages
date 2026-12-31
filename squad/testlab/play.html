@@ -15,7 +15,7 @@
 </script></head><body style="background:#151d28;margin:0">
 <script type="module">
 if(!HTMLScriptElement.supports?.('importmap'))throw Error('최신 브라우저에서 열어 주세요.');
-const {pick,GEARS,HEROES}=await import('./testlab/play.js');
+const {pick,GEARS,HEROES,retryCampaign}=await import('./testlab/play.js');
 const at=v=>location.pathname+'?'+new URLSearchParams(v),want=pick(location.search);
 if(!want.stage&&!want.night){
   const el=(t,p={},...kids)=>{const e=Object.assign(document.createElement(t),p);e.append(...kids);return e;};
@@ -46,7 +46,11 @@ if(!want.stage&&!want.night){
     if(lab.state?.raid&&['won','lost'].includes(lab.state.phase))last={done:lab.state.phase,left:Math.max(0,lab.state.squad.n)};
     if(want.night&&last&&lab.mode==='title')location.replace(at({gear:want.gear,hero:want.hero,at:want.night,...last}));
   },200);
-  if(want.stage)lab.startLevel(want.stage,{quick:true,cycle:2});
+  if(want.stage){
+    // Capture the trial-only loss action before the shared product result handler.
+    document.getElementById('resPrimary').addEventListener('click',e=>retryCampaign(e,lab),true);
+    lab.startLevel(want.stage,{quick:true,cycle:2});
+  }
   else{
     const core=await import('./assets/core.js'),row=core.raidRow(2,want.night),ids=['barricade','tower','bell','lamp','infirmary','magazine',...(want.night>=3?['mg_tower']:[]),...(want.night>=9?['mortar']:[])];
     const st=core.newRaid({k:want.night,c:2,n:row.n,gun:row.gun,armor:row.armor,units:row.units,lead:{id:want.hero,lv:GEARS[want.gear].lv},fixedFront:true,facilities:ids.map(id=>({id,level:2,active:true}))});

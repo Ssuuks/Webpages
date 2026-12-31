@@ -19,7 +19,7 @@ C01 경보는 L20·28·38·43·50·60·70·80·90·100·105·110 승리 뒤 순�
 
 직접 방어에서 부대에 닿지 않고 방어선을 넘은 적은 `crossLine`이 한 번씩 돌파로 세고, `breachLimit`에 이르면 병력이 남아도 진다. 부딪친 적·홀린 주민·보스가 부른 것은 세지 않는다. 전투 화면 위에 '돌파 n/한도'로 보인다.
 
-공병조와 정찰조의 장비는 `raid-session.js`가 마을 시설 뒤에 이번 판만 쓰는 시설(`squad-wall` · `squad-flare-1~3`)로 놓는다. 바리케이드는 마을 것이든 공병조 것이든 길을 가로막아 걷는 적을 세우고(`facilities.js` `roadWalls` · `tearWall`, 적의 멈춤은 `foes.js` `moveFoes`), 공병조 것만 `rebuild` 초 뒤 다시 선다(`facilities.js` `restoreTick`). 화면은 `screen.crewGear`와 `crew*` 사건으로, 결과는 `crewResultStats`로 읽는다. 바리케이드 기여는 병력 흡수 수가 아닌 소모된 내구도로 표시하며, 내구도의 소수점 누적은 0~1 미만으로 유지해 엔진 체크포인트 복원에서도 일치시킨다.
+공병조와 정찰조의 장비는 `raid-session.js`가 마을 시설 뒤에 이번 판만 쓰는 시설(`squad-wall` · `squad-flare-1~3`)로 놓는다. 바리케이드는 마을 것이든 공병조 것이든 길을 가로막아 걷는 적을 세우고(`facilities.js` `roadWalls` · `tearWall`, 적의 멈춤은 `foes.js` `moveFoes`), 공병조 것만 `rebuild` 초 뒤 다시 선다(`facilities.js` `restoreTick`). 화면은 `screen.crewGear`와 `crew*` 사건으로, 결과는 `raidContributionGroups`가 실제 아군 피해를 본대·대장/동료·지원분대·시설 네 그룹으로 합산하고, `crewResultStats`와 시설 기록을 펼쳐 읽는다. 회복·복귀·내구도·작동은 피해와 별도로 보여 주며 자동 방어에는 실제 직접 피해가 없다. 바리케이드 기여는 병력 흡수 수가 아닌 소모된 내구도로 표시하며, 내구도의 소수점 누적은 0~1 미만으로 유지해 엔진 체크포인트 복원에서도 일치시킨다.
 
 직접 방어에서는 밤 행렬에 홀린 주민이 적 사이에 섞여 걸어온다(<!--fact:raid.folk-->4무리, 한 무리는 시작 병력의 10%(2명 이상)<!--/fact-->). 부대가 그쪽에 서 있으면 합류하고, 지나치면 마을로 들어간다. 놓쳐도 손해가 없고 표적도 아니다. 막으면 그날 걸어온 주민 모두가 새 주민이 된다(`raidFolk`, 자동 방어는 70%). 차례는 `planFolk`, 합류는 `folkRunner`가 정한다. 감시탑·기관총탑·박격포의 공격력은 시작 병력에 비례한다(`perTroop`). 수비대는 원정대와 별도다. 방향은 [방어전 개편](../../../../defense-remaster/RESCUE-JOIN.md)이 정한다.
 
