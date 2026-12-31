@@ -104,11 +104,11 @@ test('desktop wide canvas keeps the badge by the squad too',()=>{
 
 
 test('defence uses its own higher fixed row without changing the runner row or horizontal policy',()=>{
-  for(const [width,floor] of [[160,284],[180,320],[195,422]]){
+  for(const [width,floor] of [[160,284],[180,320],[213,378],[195,422]]){
     const raid={side:0},runner={side:0},opts={width,floor};
     place(runner,bounds(60,100),opts);
     place(raid,bounds(60,100),{...opts,raid:true});
-    assert.equal(raid.y,Math.round(floor*.63-11));
+    assert.equal(raid.y,Math.round(floor*.63-11+Math.max(-2,Math.min(8,(floor-320)*.1-2))));
     assert.equal(runner.y,Math.round(floor*.78-11));
     assert.ok(raid.y<runner.y);
     const y=raid.y;

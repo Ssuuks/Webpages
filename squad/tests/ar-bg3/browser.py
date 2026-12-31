@@ -82,8 +82,8 @@ with sync_playwright() as pw:
                     def old_raid_row(route):
                         res=route.fetch()
                         source=res.text()
-                        assert source.count('floor*.63-11')==1
-                        route.fulfill(response=res,body=source.replace('floor*.63-11','floor*.78-11',1),content_type='text/javascript')
+                        assert source.count('floor*.63-11+clamp((floor-320)*.1-2,-2,8)')==1
+                        route.fulfill(response=res,body=source.replace('floor*.63-11+clamp((floor-320)*.1-2,-2,8)','floor*.78-11',1),content_type='text/javascript')
                     page.route("**/assets/render.js",old_raid_row)
                 page.goto(f"{base}/testlab/index.html?scenario=empty&hold=1")
                 page.wait_for_function("window.__bg3Lab?.()?.paused && document.getElementById('status').textContent.startsWith('실행')",timeout=60000)
