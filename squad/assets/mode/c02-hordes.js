@@ -79,15 +79,17 @@ const HALF=4.2,ACROSS=8,ROW_GAP=1.5,NEAR=14,CLEAR=6,q=v=>Math.round(v*1000)/1000
  *  front of it, `back` m short of the row; nobody stands in the first `after` m behind a row, where the gate hides a horde until the squad is through.
  *  Between two rows there is one about every `every` m, `apart` m from the next. HP starts at `ease` of its full weight and rises along the road. `hold` = times the HP on the first and the last stage of the chapter, `special` and `lead` = times that for a special and for the one in front, `grown` = how it follows the size of the squad
  *  (사용자 2026-12-29: "표준강화에서도 적의 체력이 너무 약하다 그래도 몇초는 맞아줘야하는데"): at 표준 a special stands .3-.8 s under fire and the hard ones over one, where all dropped at the first bullets. The squad and a horde close 24 m in 1.6 s, so no body can stand longer than that. `size` = its share of the bodies an even spread would have; `runners` more of it are 질주병;
- *  `fewer` = levels whose own foes or traps already press hard have this share of the bodies, each as strong as anywhere else. */
-const GUARD=Object.freeze({grown:.25,lead:3.6,special:4.4,back:10.5,after:22,every:34,apart:8,open:36,size:1,runners:.15,loose:2.4,hold:Object.freeze([1.8,1.8]),ease:.5,share:Object.freeze({1:1.44,2:0.59,5:2.4,6:0.84,9:1.68,10:1.9,11:0.85,12:0.52,14:1.62,15:1.2,16:1.22,17:0.52,18:0.48,20:2.14,21:0.5,22:1.12,23:0.43,24:0.75,25:1.25,26:1.24,27:0.75,29:0.3,30:1.07,31:0.68,32:1.41,33:0.85,34:0.58,35:0.75,36:1.23,37:1.09,38:1.27,40:0.82,41:1.16,42:1.02,43:1.19,44:0.61,45:1.43,46:0.81,47:0.92,49:0.79,50:0.67,51:0.52,52:0.43,53:0.59,54:0.67,55:0.96,56:1.92,57:1.07,58:0.5,60:0.77,61:0.43,62:0.44,63:0.59,64:0.3,65:1.34,67:0.58,68:0.28,69:0.95,70:0.46,71:0.55,72:0.53,73:0.71,74:0.71,75:1.01,76:0.65,77:0.84,79:0.31,80:1.12,81:0.97,82:0.42,84:1.28,85:1.26,86:1.46,87:0.8,88:1.05,89:0.74,90:2.04})});
+ *  `share` = this level's part of the bodies and their HP, fitted so that a squad reaches the boss with what the stage was made for;
+ *  `press` = that part again behind the last big gate (level.peakZ, c02-growth.js), where a horde is sized for the full squad: fewer bodies there,
+ *  and `firm` = times their HP, so that they stand as long under the doubled fire as the ones before the gate. */
+const GUARD=Object.freeze({press:.52,firm:1.85,grown:.25,lead:3.6,special:4.4,back:10.5,after:22,every:34,apart:8,open:36,size:1,runners:.15,loose:2.4,hold:Object.freeze([1.8,1.8]),ease:.5,share:Object.freeze({1:1.87,2:0.52,5:1.44,6:0.78,9:0.81,10:1.88,11:0.73,12:0.7,14:2.15,15:1.2,16:1.26,17:0.96,18:1.14,20:1.57,21:0.84,22:0.85,23:0.36,24:0.86,25:1.65,26:0.85,27:0.87,29:0.68,30:0.69,31:0.72,32:0.82,33:0.84,34:0.67,35:0.72,36:1.15,37:0.94,38:0.7,39:0.95,40:0.67,41:1.09,42:0.83,43:0.87,44:0.92,45:1.5,46:0.68,47:1,49:0.98,50:0.88,51:0.62,52:0.94,53:0.95,54:0.72,55:1.31,56:1.27,57:0.63,58:0.21,60:0.85,61:0.59,62:0.59,63:1.03,64:1.13,65:0.69,67:0.6,68:0.79,69:1.03,70:0.63,71:0.84,72:0.62,73:0.78,74:0.43,75:0.78,76:1.35,77:0.65,79:0.65,80:1.27,81:0.79,82:0.52,84:1.25,85:1.54,86:0.76,87:0.73,88:0.95,89:0.85,90:1.33})});
 /** Where the hordes stand: the end of each, and how far back it may reach. */
 function guardPosts(level){
   const rows=[...new Set(level.rows.map(r=>r.z))].filter(z=>z<level.arenaZ).sort((a,b)=>a-b),posts=[];
   [...rows.slice(1),null].forEach((row,i)=>{
     const from=rows[i]+GUARD.after,to=row===null?level.arenaZ-CLEAR:row-GUARD.back;
     if(to-from<6)return;
-    const n=Math.max(1,Math.round((to-from)/GUARD.every));
+    const n=Math.max(1,Math.round((to-from)/GUARD.every+.1));
     for(let k=1;k<=n;k++)posts.push({end:from+(to-from)*k/n,from:k===1?from:from+(to-from)*(k-1)/n+GUARD.apart});
   });
   // A few plain ones in front of the first gate as well: the start squad is small, and ten seconds of empty road are no start.
@@ -153,7 +155,8 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
     const i=p-shift,first=i<0,at=guard[p].end,n=troops(at),beat=first?pace.beat[0]:p===last?Math.max(...pace.beat):pace.beat[i%pace.beat.length],kind0=first?HORDE_KINDS.crowd:HORDE_KINDS[kinds[(i+turn)%kinds.length]];
     const ambush=kind0.lead==='leap'||kind0.lead==='bomb';
     const kind=SINGLE_AMBUSH.has(level.L)&&ambush&&ambushes>=1?HORDE_KINDS.guard:kind0;
-    let want=Math.max(MANY.few,Math.round(part*GUARD.size*even*pace.size*beat*clamp((n/MANY.at)**MANY.power,MANY.min,MANY.max)));
+    const full=at>(level.peakZ??Infinity),press=part*(full?GUARD.press:1);
+    let want=Math.max(MANY.few,Math.round(press*GUARD.size*even*pace.size*beat*clamp((n/MANY.at)**MANY.power,MANY.min,MANY.max)));
     const half=Math.min(HALF,1+.18*Math.sqrt(n)),wide=Math.max(3,Math.round(half/HALF*ACROSS)),cx=(g()*2-1)*(HALF-half);
     // Back from the gate, past whatever lies there; a horde that finds no room comes with fewer.
     const from=Math.max(guard[p].from,end+(end?GUARD.apart:0));
@@ -192,7 +195,7 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
       if(key in left)left[key]--;
       list[leads+runners+Math.floor((k+.5)*rest/put)]=key;
     }
-    const each=part*hold*even*n*SQUAD.fire*pace.secs*beat*(GUARD.ease+(1-GUARD.ease)*z/level.arenaZ)*(count/want)/list.reduce((a,k)=>a+MAP_FOES[k].toughness,0),per=Math.ceil(count/Math.ceil(count/wide));
+    const each=press*(full?GUARD.firm:1)*hold*even*n*SQUAD.fire*pace.secs*beat*(GUARD.ease+(1-GUARD.ease)*Math.min(1,z/(level.peakZ??level.arenaZ)))*(count/want)/list.reduce((a,k)=>a+MAP_FOES[k].toughness,0),per=Math.ceil(count/Math.ceil(count/wide));
     list.forEach((key,j)=>{
       const f=MAP_FOES[key],row=Math.floor(j/per),m=Math.min(per,count-row*per);
       const front=!dense&&j<leads;if(!j)bodies.push([z,each/scale]);

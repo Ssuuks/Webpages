@@ -8,6 +8,7 @@ import {mainStoryLevel} from '../battle/campaign-session.js';
 import {tuneC02Stage,C02_MAP_TYPES,C02_START,c02BossAttack,reuseC02Foes} from './c02-balance.js';
 import {mapRecipe,buildMap} from './map-types.js';
 import {addHordes,dodgeBombs} from './c02-hordes.js';
+import {growEarly} from './c02-growth.js';
 
 export const C02_STAGES=Object.freeze(C02_REGIONS.flatMap(region=>chapterStageCandidates(region,region.start-1,{finaleBossId:C02_FINAL_BOSS})));
 /** 2회차 레벨 번호의 배치 정보. */
@@ -43,5 +44,5 @@ export function prepareC02CampaignLevel(L,{prepareDonor=prepareDonorLevel}={}){
   // reidentifying it. Never replay a C01 scope check against C02 progress.
   const donor=structuredClone(mainStoryLevel(prepareDonor(profile.sourceLevel,1)));
   // Hordes come last: they fill what is still empty and never touch a gate, special or id above.
-  return onward(dodgeBombs(addHordes(reuseC02Foes(tuneC02Stage(identity(donor))),{turn:L})));
+  return onward(dodgeBombs(addHordes(growEarly(reuseC02Foes(tuneC02Stage(identity(donor)))),{turn:L})));
 }

@@ -34,7 +34,7 @@ export function stageTypeText(definition){
 // (CD-BAL §3.27), so with chapter 1's marks all 90 stages read the same: there a trait counts only above the chapter's usual amount.
 const MARKS=Object.freeze({
   1:Object.freeze({foes:[7,14],windows:[1,5],hazards:[.16,.56],elites:[.08,.27]}),
-  2:Object.freeze({foes:[12,24],windows:[2,7],hazards:[.6,1.15],elites:[.68,.97]}),
+  2:Object.freeze({foes:[12,24],windows:[2,7],hazards:[.6,1.15],elites:[.79,.98]}),
 });
 const hordeBody=f=>String(f.as??'').startsWith('mob');
 
