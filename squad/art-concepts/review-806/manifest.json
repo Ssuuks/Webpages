@@ -50,8 +50,8 @@
           941,
           1672
         ],
-        "bytes": 3003242,
-        "sha256": "802db80dea71db61153b311704f460a14db327b35e826fc78c1bc097372b93cf"
+        "bytes": 2866403,
+        "sha256": "5364dbb07219cbd0acf0574684d89442edddd70b06ee82a2374b1c0bbbd34350"
       },
       "webp": {
         "path": "assets/town/story-c02-p06-broadcast.webp",
@@ -59,8 +59,8 @@
           941,
           1672
         ],
-        "bytes": 419484,
-        "sha256": "8ba77b520a99beba5ce22d8b6e54d02949e841407d90f4e4db8e5832db62f69f"
+        "bytes": 395486,
+        "sha256": "03cb66ba21414429d8ca7602a59b929e5d948f0627427a42a02d53e1b5cba5d0"
       }
     },
     {
@@ -168,19 +168,19 @@
         "path": "art-concepts/review-806/mask.png",
         "size": [
           941,
-          1672
+          1671
         ],
-        "bytes": 2594879,
-        "sha256": "6268d8934ee3cc76274e2d0fbef662f6d020cc6165de10388ebaac8c8f0ed218"
+        "bytes": 2565389,
+        "sha256": "04e738f8afe706699aae2c931efc5555b32be581bc31c31fec51f72800a9c5ee"
       },
       "webp": {
         "path": "assets/town/story-c02-p06-mask.webp",
         "size": [
           941,
-          1672
+          1671
         ],
-        "bytes": 299652,
-        "sha256": "6a3937ae1bbbeddcf4250fec32ff9f08ea4d1ee317484852f9d54f7b01491311"
+        "bytes": 302134,
+        "sha256": "8315db5b059245b5532179ffacd6266b422b13b28ff4cada33887fc750d14dc9"
       }
     }
   ]
