@@ -54,7 +54,8 @@ test('CG-07 real product BR can resume a representative stage; distinguish timeo
 
 test('CG-07 tallies authored foes separately from the boss and preserves attribution through a real campaign restore',async()=>{
   const content=await createProductBattleContent();
-  const spec={...p01Samples.find(x=>x.variant==='T1'),loadout:{hero:{id:'fox',lv:1}}};
+  // Shots reach the foes behind a gate since 2026-12-31: at the sample's .24 none was left to touch the squad, and the tally needs one that does.
+  const spec={...p01Samples.find(x=>x.variant==='T1'),foeHpScale:.4,loadout:{hero:{id:'fox',lv:1}}};
   const [withTrace,withoutTrace]=await Promise.all([runTrial(spec,content),runTrial({...spec,traceFoes:false},content)]);
   const {foeTrace:t,...result}=withTrace;
   assert.deepEqual({...result,foeTrace:null},withoutTrace);
@@ -99,7 +100,7 @@ test('the committed balance matrix is what the product plays now (sampled stages
   // Earlier matrices under work/combat-design are records of older rules and are not checked here.
   const {readFileSync}=await import('node:fs');
   const {runMatrix,summarize,parseArgs,line}=await import('../../tools/combat-balance-matrix.mjs');
-  const current=new URL('../../work/combat-design/cd-bal-early-growth-2026-12-31/',import.meta.url);
+  const current=new URL('../../work/combat-design/cd-bal-gate-through-2027-01-01/',import.meta.url);
   const lines=readFileSync(new URL('matrix.jsonl',current),'utf8').trim().split('\n');
   assert.equal(lines.length,2*4*114*2);
   assert.equal(summarize(lines.map(x=>JSON.parse(x)))+'\n',readFileSync(new URL('summary.md',current),'utf8'));

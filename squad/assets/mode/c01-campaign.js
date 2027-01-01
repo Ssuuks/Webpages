@@ -91,7 +91,7 @@ const MID_BODIES=Object.freeze([null,null,Object.freeze({secs:14,share:1}),null,
  *  upgraded and no help is offered after defeats, so those stages are fitted to a squad without upgrades. */
 const TOUGH=Object.freeze([[1,70],[P01_END,100],[P01_END+1,163],[55,270],[75,280],[115,390]]);
 /** Start and end of the blue number cells on stages whose squad would otherwise pass a thousand; the others keep the generator's (map-types.js). */
-const BLUE_GATE=Object.freeze({104:Object.freeze([.77,.98]),105:Object.freeze([.717,.95]),111:Object.freeze([.78,1.02]),112:Object.freeze([.85,.96]),115:Object.freeze([.75,.94])});
+const BLUE_GATE=Object.freeze({104:Object.freeze([.77,.98]),105:Object.freeze([.717,.95]),111:Object.freeze([.78,1.02]),112:Object.freeze([.85,.96]),115:Object.freeze([.73,.92])});
 /** Upgrades a normal player owns when the stage is first played: none before the first settlement, which opens the shop. */
 export const c01Growth=L=>L<=P01_END?{start:0,fire:0,heroLv:1}:expectAt(L);
 /** Stages whose drawing came out harder than their neighbours for the bots. */
