@@ -10,11 +10,8 @@
 //           --profile이면 후보 첫 회차 전투 동안 CPU 프로파일을 떠서 함수별 자기 시간 상위 25개를 요약에 넣는다.
 //           --cpu N이면 전투 동안 CPU를 N배 느리게(모바일 근사). 헤드리스는 60fps에 묶이므로 비교는 프레임당 시간으로 한다.
 //           --net 4g|3g면 페이지 로딩과 진입을 그 망 속도로 늦춘다(서비스 워커 없는 첫 실행 근사).
-//   sw      트리마다: 서비스 워커를 설치한 뒤 sw.js의 VERSION에만 '-perf'를 붙여(새 버전, 다른 파일은 그대로) 업데이트.
-//           설치·업데이트 때 받은 본문 바이트·304 수, 새 캐시 항목 수, 오프라인 새로고침 성공 여부
-//
-// 정적 서버는 GitHub Pages처럼 강한 ETag(내용 sha1)와 If-None-Match → 304를 준다. 실제 Pages의 ETag가
-// 같은 방식인지는 여기서 확인하지 않는다.
+//   sw      실제 제품을 부팅하고 서비스 워커 설치·따뜻한 첫 화면·훈련소/모닥불/인연 그림을 확인한다.
+//           새 버전과 배포별 ETag를 모사해 업데이트 후 동일한 그림 재요청 수·본문 바이트·오프라인 부팅을 잰다.
 //
 // 의존성: playwright-core(또는 playwright). P01_BROWSER_DEPS에 그 node_modules가 있는 디렉터리를,
 // CHROMIUM_PATH에 브라우저 경로를 줄 수 있다(없으면 playwright 기본 브라우저).
@@ -48,25 +45,28 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 /* 정적 서버: root를 바꿀 수 있고 바이트·상태를 센다 */
 function staticServer() {
   const etags = new Map();
-  const st = { root: HERE, swTail: '', bytes: 0, bodies: 0, notModified: 0, requests: 0, missing: 0 };
+  const st = { root: HERE, swTail: '', bytes: 0, bodies: 0, notModified: 0, requests: 0, missing: 0, imageRequests: 0, imageBytes: 0, image304: 0 };
   const server = createServer(async (rq, rs) => {
     st.requests++;
     const path = decodeURIComponent(new URL(rq.url, 'http://x').pathname);
+    const image = /\.(webp|png|svg|jpe?g|gif|avif|ico)$/i.test(path);
+    if(image) st.imageRequests++;
     let name = resolve(st.root, '.' + path);
     if (!name.startsWith(st.root + sep)) { rs.writeHead(404).end(); return; }
     if (path.endsWith('/')) name = resolve(name, 'index.html');
     let body;
     try { body = await readFile(name); } catch { st.missing++; rs.writeHead(404).end(); return; }
     if (st.swTail && path.endsWith('/sw.js')) body = Buffer.from(String(body).replace(/const VERSION = '([^']+)'/, (m, v) => `const VERSION = '${v}${st.swTail}'`));
+    if (st.swTail && path.endsWith('/assets/patch.js')) body = Buffer.from(String(body).replace(/ver: '([^']+)'/, (m, v) => `ver: '${v}${st.swTail}'`));
     const key = st.root + '\0' + st.swTail + '\0' + name;
     let tag = etags.get(key);
-    if (!tag) { tag = '"' + createHash('sha1').update(body).digest('hex') + '"'; etags.set(key, tag); }
+    if (!tag) { tag = '"' + st.swTail + createHash('sha1').update(body).digest('hex') + '"'; etags.set(key, tag); }
     const head = { 'Content-Type': TYPES[extname(name)] || 'application/octet-stream', ETag: tag, 'Cache-Control': 'max-age=600' };
-    if (rq.headers['if-none-match'] === tag) { st.notModified++; rs.writeHead(304, head).end(); return; }
-    st.bodies++; st.bytes += body.length;
+    if (rq.headers['if-none-match'] === tag) { st.notModified++; if(image) st.image304++; rs.writeHead(304, head).end(); return; }
+    st.bodies++; st.bytes += body.length; if(image) st.imageBytes += body.length;
     rs.writeHead(200, { ...head, 'Content-Length': body.length }).end(body);
   });
-  return { server, st, reset() { st.bytes = st.bodies = st.notModified = st.requests = st.missing = 0; }, use(root, swTail = '') { st.root = root; st.swTail = swTail; } };
+  return { server, st, reset() { st.bytes = st.bodies = st.notModified = st.requests = st.missing = st.imageRequests = st.imageBytes = st.image304 = 0; }, use(root, swTail = '') { st.root = root; st.swTail = swTail; } };
 }
 
 const srv = staticServer();
@@ -186,6 +186,42 @@ async function swUpdate(root) {
     const v1 = await page.evaluate(async () => { const reg = await navigator.serviceWorker.register('/squad/sw.js', { scope: '/squad/' });
       await navigator.serviceWorker.ready; return (await caches.keys()).filter((k) => k.startsWith('squad-')); });
     const first = { ms: Date.now() - t0, caches: v1, bodies: srv.st.bodies, notModified: srv.st.notModified, MB: MB(srv.st.bytes) };
+    const artPaths = [
+      './art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-still.webp',
+      './art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-still.webp',
+      './art-concepts/br-character/mungchi/mungchi-base-bust-square-v02-product.webp',
+      './art-concepts/br-character/mungchi/mungchi-megaphone-loop-v01-transparent-v04-camp-product.webp',
+      './assets/town/story-mungchi-bond02-old-photo.webp',
+    ];
+    const snapshot = () => ({requests:srv.st.requests, MB:MB(srv.st.bytes), imageRequests:srv.st.imageRequests, imageMB:MB(srv.st.imageBytes),image304:srv.st.image304});
+    const warmBoot = async () => {
+      srv.reset(); const started=Date.now();
+      await page.reload({waitUntil:'load',timeout:120000});
+      await page.waitForFunction(()=>window.__squad && window.__squad.mode,null,{timeout:120000});
+      const readyMs=Date.now()-started;
+      await page.waitForTimeout(1500);
+      return {readyMs,...snapshot()};
+    };
+    const artProbe = async () => {
+      srv.reset(); const started=Date.now();
+      const decoded = await page.evaluate(async (paths) => {
+        return Promise.all(paths.map(async path=>{
+          try {
+            const response=await fetch(path,{cache:'no-cache'});
+            if(!response.ok) return {path,ok:false,status:response.status};
+            const blob=await response.blob(), url=URL.createObjectURL(blob);
+            try {
+              const picture=new Image(); picture.src=url; await picture.decode();
+              return {path,ok:picture.naturalWidth>0,bytes:blob.size};
+            } finally { URL.revokeObjectURL(url); }
+          } catch(error){ return {path,ok:false,error:String(error)}; }
+        }));
+      },artPaths);
+      return {ms:Date.now()-started,decoded,...snapshot()};
+    };
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:120000});
+    const warmBefore=await warmBoot();
+    const firstArt=await artProbe(), repeatArt=await artProbe();
     srv.use(root, '-perf'); srv.reset();
     const t1 = Date.now();
     const out = await page.evaluate(async () => {
@@ -202,11 +238,12 @@ async function swUpdate(root) {
     const update = { ms: Date.now() - t1, ...out, bodies: srv.st.bodies, notModified: srv.st.notModified, MB: MB(srv.st.bytes), requests: srv.st.requests };
     const newest = out.caches.at(-1);
     const shell = await page.evaluate(async (name) => (await (await caches.open(name)).keys()).length, newest);
+    const warmAfter=await warmBoot(), afterUpdateArt=await artProbe();
     await ctx.setOffline(true);
     let offline = false;
     try { await page.reload({ waitUntil: 'load', timeout: 60000 }); offline = await page.waitForFunction(() => window.__squad && window.__squad.mode, null, { timeout: 60000 }).then(() => true, () => false); } catch {}
     await ctx.setOffline(false);
-    return { first, update: { ...update, cachedEntries: shell }, offlineReload: offline };
+    return { first, warmBefore, firstArt, repeatArt, update: { ...update, cachedEntries: shell }, warmAfter, afterUpdateArt, offlineReload: offline };
   } finally { await ctx.close(); }
 }
 
