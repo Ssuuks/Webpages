@@ -11,7 +11,8 @@ import {fileURLToPath} from 'node:url';
 
 const SCOPE = 'https://example.test/squad/';
 
-export function createOrigin(root) {
+export function createOrigin(root, {deployEtags = false} = {}) {
+  let epoch = 0, offline = false;
   const overrides = new Map(); // pathname -> Buffer | {status}
   const stats = {requests: 0, bodies: 0, bytes: 0, notModified: 0, conditional: 0};
   const bodyOf = rel => {
@@ -23,10 +24,11 @@ export function createOrigin(root) {
     const req = input instanceof Request ? input : new Request(input, init);
     const url = new URL(req.url);
     stats.requests++;
+    if (offline) throw new TypeError('offline');
     const rel = decodeURIComponent(url.pathname.slice(new URL(SCOPE).pathname.length));
     const body = bodyOf(rel);
     if (!Buffer.isBuffer(body)) return new Response(null, {status: body.status});
-    const etag = '"' + crypto.createHash('sha1').update(body).digest('hex') + '"';
+    const etag = '"' + (deployEtags ? epoch + '-' : '') + crypto.createHash('sha1').update(body).digest('hex') + '"';
     const inm = (init.headers ? new Headers(init.headers) : req.headers).get('If-None-Match');
     if (inm) stats.conditional++;
     if (inm && inm.split(/\s*,\s*/).includes(etag)) { stats.notModified++; return new Response(null, {status: 304, headers: {ETag: etag}}); }
@@ -35,7 +37,7 @@ export function createOrigin(root) {
     Object.defineProperty(r, 'url', {value: req.url});
     return r;
   }
-  return {fetch, stats, set: (rel, value) => overrides.set(rel, value), reset: () => Object.assign(stats, {requests: 0, bodies: 0, bytes: 0, notModified: 0, conditional: 0})};
+  return {fetch, stats, deploy: () => { epoch++; }, offline: v => { offline = v; }, set: (rel, value) => overrides.set(rel, value), reset: () => Object.assign(stats, {requests: 0, bodies: 0, bytes: 0, notModified: 0, conditional: 0})};
 }
 
 export function createCacheStorage() {
@@ -86,7 +88,13 @@ export async function install(swSource, {origin, storage, version}) {
   const v = src.match(/const VERSION = '([^']*)'/)[1];
   try { await run('install'); } catch (error) { return {version: v, ok: false, error: String(error)}; }
   await run('activate');
-  return {version: v, ok: true};
+    const request = async (rel, clientId = 'test-page') => {
+    let response;
+    handlers.fetch?.({request:new SwRequest(rel),clientId,respondWith:p => {response=p;}});
+    return response ? await response : await swFetch(rel);
+  };
+  const identify = (version, clientId = 'test-page') => handlers.message?.({data:{type:'squad-asset-version',version},source:{id:clientId}});
+  return {version: v, ok: true, request, identify};
 }
 
 export function shellPaths(swSource) {
@@ -94,27 +102,45 @@ export function shellPaths(swSource) {
   return [...block.matchAll(/'(\.\/[^']*)'/g)].map(m => m[1]);
 }
 
-async function report(root) {
+async function report(root, deployEtags = false) {
   const sw = fs.readFileSync(path.join(root, 'squad/sw.js'), 'utf8');
-  const origin = createOrigin(path.join(root, 'squad')), storage = createCacheStorage();
+  const origin = createOrigin(path.join(root, 'squad'), {deployEtags}), storage = createCacheStorage();
   const row = {};
-  const step = async (name, version) => {
+  const step = async (name, version, source = sw) => {
     origin.reset();
-    const r = await install(sw, {origin, storage, version});
+    const r = await install(source, {origin, storage, version});
     row[name] = {ok: r.ok, requests: origin.stats.requests, bodies: origin.stats.bodies, MB: +(origin.stats.bytes / 1e6).toFixed(2), notModified: origin.stats.notModified};
+    return r;
   };
   await step('firstInstall', 'squad-sim-1');
-  await step('updateNoChange', 'squad-sim-2');
+  origin.deploy();
+  const live = await step('updateNoChange', 'squad-sim-2');
   const shell = shellPaths(sw).filter(p => p !== './');
-  for (const p of [shell.find(x => x.endsWith('.js')), shell.find(x => x.endsWith('.webp')), shell.find(x => x.endsWith('.png'))]) origin.set(p.slice(2), Buffer.from('changed ' + p));
-  await step('update3Changed', 'squad-sim-3');
+  if (live.ok) {
+    live.identify(live.version);
+    origin.reset();
+    // Sample a warm product launch: current code and display art use the actual fetch handler.
+    const sample = shell.filter(p=>/\.(png|webp|svg|jpe?g)$/i.test(p)).slice(0,20);
+    for (const p of ['./index.html','./assets/main.js',...sample]) await live.request(p);
+    row.warmSample = {images:sample.length,requests:origin.stats.requests,bodies:origin.stats.bodies,MB:+(origin.stats.bytes/1e6).toFixed(2)};
+  }
+  origin.deploy();
+  let next = sw;
+  for (const p of [shell.find(x => x.endsWith('.js')), shell.find(x => x.endsWith('.webp')), shell.find(x => x.endsWith('.png'))]) {
+    const body=Buffer.from('changed '+p);
+    origin.set(p.slice(2),body);
+    const old=next.matchAll(/\['(\.\/[^']+)', '([0-9a-f]{16})'\]/g);
+    for(const [all,name] of old) if(name===p) next=next.replace(all,`['${p}', '${crypto.createHash('sha256').update(body).digest('hex').slice(0,16)}']`);
+  }
+  await step('update3Changed', 'squad-sim-3',next);
   return {shellFiles: shell.length + 1, ...row};
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), i = args.indexOf('--base');
   const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-  const out = {cand: await report(here)};
-  if (i >= 0) out.base = await report(path.resolve(args[i + 1]));
+  const deployEtags=args.includes('--deploy-etags');
+  const out = {cand: await report(here,deployEtags)};
+  if (i >= 0) out.base = await report(path.resolve(args[i + 1]),deployEtags);
   console.log(JSON.stringify(out, null, 1));
 }
