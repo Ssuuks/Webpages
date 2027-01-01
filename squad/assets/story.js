@@ -434,7 +434,7 @@ export const raidLine = (id, d) => { const L = RAID_LINES[id]; return L.before &
 export const BOND_NAMES = ['', '아는 사이', '믿는 동료', '등을 맡기는 사이', '속을 아는 사이', '약속'];
 // Old bond dialogue retired; need/mate preserve the existing progression gates.
 // need는 본편이 나중에 밝히는 사실을 먼저 말하는 단계에만 둔다(2026-12-23 사용자 결정). 점수와 need를 모두 채워야 열린다.
-// 쪽지 3 회의에서의 침묵 → 2장 c02p04_evidence · 이슬 4 비석의 가족 이름 → 2장 c02p03_memorial · 영차 4 점검 연기 도장 → 2장 c02p04_evidence · 짤랑 4 손님 배웅 → 2장 deulkkak
+// 쪽지 3 회의에서의 침묵 → 2장 c02p04_evidence · 이슬 4 비석의 가족 이름 → 2장 c02p03_memorial · 영차 4 점검 연기 도장 → 2장 c02p04_evidence · 짤랑 4 그날 표를 산 손님들 → 2장 deulkkak
 export const BOND_LINES = {
   "mungchi": [
     {

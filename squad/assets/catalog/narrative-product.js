@@ -50557,7 +50557,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_bond_04",
-    "source": "work/base-remaster/cast/puppy.md:207 #af5f4b353ac408f6",
+    "source": "work/base-remaster/cast/puppy.md:207 #bc8c5e63d45400f6",
     "data": {
       "title": "환불할 수 없는 표",
       "trigger": "event",
@@ -50721,7 +50721,7 @@ export const productNarrativeDefinitions=()=>([
         },
         {
           "who": "puppy",
-          "text": "그 손님들 배웅할 때 저도 함께할게요.",
+          "text": "그날 표 사신 손님들, 한 분도 빠짐없이요.",
           "visual": {
             "background": "town-market",
             "cg": "puppy-bond04",
@@ -51090,7 +51090,7 @@ export const productNarrativeDefinitions=()=>([
   {
     "namespace": "narrative-scene",
     "id": "narrative-scene:br_puppy_camp_03",
-    "source": "work/base-remaster/cast/puppy.md:323 #51488ba1ad6df32b",
+    "source": "work/base-remaster/cast/puppy.md:323 #a23cbf408c75d47f",
     "data": {
       "title": "br_puppy_camp_03",
       "trigger": "event",
@@ -51135,7 +51135,7 @@ export const productNarrativeDefinitions=()=>([
       "camp": {
         "choices": [
           {
-            "choice": "그 얼굴들, 같이 배웅하자",
+            "choice": "그 얼굴들, 나한테도 알려 줘",
             "reply": "…그럼 이번 건 공짜예요.",
             "big": true
           },
