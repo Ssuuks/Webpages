@@ -10,13 +10,13 @@ import {createOrigin, createCacheStorage, install} from '../../tools/sw-sim.mjs'
 
 const real = fs.readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
 const files = {'index.html': 'page', 'assets/a.js': 'export const a = 1;', 'art/p.webp': 'picture-bytes', 'art/q.png': 'png-bytes', 'town/plate.webp': 'plate-v1'};
-function setup({plates = false} = {}) {
+function setup({plates = false, deployEtags = false} = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-load-'));
   for (const [rel, body] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(root, rel)), {recursive: true}); fs.writeFileSync(path.join(root, rel), body); }
   let sw = real.replace(/const SHELL = \[[\s\S]*?\n\];/, "const SHELL = [\n  './', './index.html', './assets/a.js', './art/p.webp', './art/q.png',\n];");
   if (plates) sw = sw.replace(/const TOWN_PLATES = new Set\(\[[\s\S]*?\]\.map/, "const TOWN_PLATES = new Set([\n  './town/plate.webp',\n].map");
   assert.notEqual(sw, real);
-  return {sw, origin: createOrigin(root), storage: createCacheStorage()};
+  return {sw, origin: createOrigin(root,{deployEtags}), storage: createCacheStorage()};
 }
 const text = async (storage, name, rel) => { const r = storage.stores.get(name)?.get(new URL(rel, 'https://example.test/squad/').href); return r && r.clone().text(); };
 
@@ -85,4 +85,109 @@ test('hero motions already received are kept across updates by content, even whe
   assert.equal(origin.stats.requests, 5, 'only the shell is re-checked; no motion is requested');
   assert.equal(await text(storage, 'squad-t2', 'motion/same.webp'), 'same');
   for (const n of ['changed.webp', 'unseen.webp', 'gone.webp']) assert.equal(await text(storage, 'squad-t2', 'motion/' + n), undefined, n);
+});
+
+
+// Static images use the existing #712 content scheme; keep the old conditional fixtures above
+// so the un-hashed code/CSS path and migration behavior continue to be exercised.
+const staticHash = body => createHash('sha256').update(body).digest('hex').slice(0,16);
+function withStatic(sw, map) {
+  return sw.replace(/const STATIC_IMAGES = new Map\(\[[\s\S]*?\]\.map/, 'const STATIC_IMAGES = new Map([\n'+Object.entries(map).map(([rel,b])=>`  ['./${rel}', '${staticHash(b)}'],\n`).join('')+'].map');
+}
+const art = {'art/p.webp':files['art/p.webp'],'art/q.png':files['art/q.png']};
+
+test('static image hashes skip unchanged downloads even when every deployment changes ETag; changed same URL is replaced', async () => {
+  const {sw,origin,storage}=setup({deployEtags:true});
+  // Migrate directly from the old worker's cache: no prior hash metadata required.
+  await install(sw,{origin,storage,version:'squad-old'});
+  const v1=withStatic(sw,art);
+  origin.deploy(); origin.reset();
+  const a=await install(v1,{origin,storage,version:'squad-new'});
+  assert.equal(a.ok,true);
+  assert.deepEqual([origin.stats.requests,origin.stats.bodies],[3,3]);
+  assert.equal(await text(storage,'squad-new','art/q.png'),art['art/q.png']);
+  origin.deploy(); origin.set('art/q.png',Buffer.from('changed-at-same-url')); origin.reset();
+  const b=await install(withStatic(sw,{...art,'art/q.png':'changed-at-same-url'}),{origin,storage,version:'squad-next'});
+  assert.equal(b.ok,true);
+  assert.deepEqual([origin.stats.requests,origin.stats.bodies],[4,4]);
+  assert.equal(await text(storage,'squad-next','art/q.png'),'changed-at-same-url');
+  assert.equal(await text(storage,'squad-next','art/p.webp'),art['art/p.webp']);
+});
+
+test('same-page-version image fetch is cache-first, new page under old worker gets network bytes and cannot corrupt the old cache',async()=>{
+  const {sw,origin,storage}=setup();
+  const live=await install(withStatic(sw,art),{origin,storage,version:'squad-v1'});
+  live.identify(live.version);
+  origin.reset();
+  assert.equal(await (await live.request('./art/p.webp')).text(),art['art/p.webp']);
+  assert.equal(origin.stats.requests,0);
+  // JS remains network-first even for identified clients.
+  assert.equal(await (await live.request('./assets/a.js')).text(),files['assets/a.js']);
+  assert.equal(origin.stats.requests,1);
+  origin.set('art/p.webp',Buffer.from('new art'));
+  live.identify('squad-v2','new-page');
+  assert.equal(await (await live.request('./art/p.webp','new-page')).text(),'new art');
+  assert.equal(await text(storage,'squad-v1','art/p.webp'),art['art/p.webp']);
+  assert.equal(await (await live.request('./art/p.webp')).text(),art['art/p.webp']);
+  // Unknown process/client uses network, but never stores the wrong release.
+  assert.equal(await (await live.request('./art/p.webp','unknown-page')).text(),'new art');
+  assert.equal(await text(storage,'squad-v1','art/p.webp'),art['art/p.webp']);
+  origin.offline(true);
+  assert.equal(await (await live.request('./art/p.webp')).text(),art['art/p.webp']);
+  assert.equal((await live.request('./art/p.webp','new-page')).type,'error');
+  assert.equal(await (await live.request('./art/p.webp','unknown-page')).text(),art['art/p.webp']);
+});
+
+test('failed or wrong-version mandatory image never activates; installed cache survives',async()=>{
+  const {sw,origin,storage}=setup();
+  await install(withStatic(sw,art),{origin,storage,version:'squad-old'});
+  // Even HTTP 200 is not success when a Pages edge serves the previous image.
+  const v2=withStatic(sw,{...art,'art/q.png':'expected new'});
+  assert.equal((await install(v2,{origin,storage,version:'squad-new'})).ok,false);
+  assert.deepEqual([...storage.stores.keys()],['squad-old']);
+  assert.equal(await text(storage,'squad-old','art/q.png'),art['art/q.png']);
+  origin.set('art/q.png',{status:503});
+  assert.equal((await install(v2,{origin,storage,version:'squad-new'})).ok,false);
+  assert.deepEqual([...storage.stores.keys()],['squad-old']);
+});
+
+test('lazy static plate stays lazy and is inherited only if content matches, including offline fallback',async()=>{
+  const {sw,origin,storage}=setup({plates:true,deployEtags:true});
+  const same=withStatic(sw,{...art,'town/plate.webp':files['town/plate.webp']});
+  let worker=await install(same,{origin,storage,version:'squad-t1'});
+  assert.equal(origin.stats.requests,5,'cold install does not fetch lazy plate');
+  worker.identify(worker.version);
+  assert.equal(await (await worker.request('./town/plate.webp')).text(),files['town/plate.webp']);
+  origin.reset(); origin.deploy();
+  worker=await install(same,{origin,storage,version:'squad-t2'});
+  assert.equal(worker.ok,true); assert.equal(origin.stats.requests,3);
+  assert.equal(await text(storage,'squad-t2','town/plate.webp'),files['town/plate.webp']);
+  origin.set('town/plate.webp',Buffer.from('plate-v2'));
+  origin.reset(); origin.deploy();
+  worker=await install(withStatic(sw,{...art,'town/plate.webp':'plate-v2'}),{origin,storage,version:'squad-t3'});
+  assert.equal(worker.ok,true); assert.equal(origin.stats.requests,4);
+  worker.identify(worker.version);
+  origin.reset(); origin.offline(true);
+  assert.equal(await (await worker.request('./town/plate.webp')).text(),'plate-v2');
+  assert.equal(origin.stats.requests,0);
+});
+
+test('a worker stopped while idle still knows which pages match it, so received art is not downloaded again', async () => {
+  const {sw, origin, storage} = setup({plates: true});
+  const live = await install(withStatic(sw, {...art, 'town/plate.webp': files['town/plate.webp']}), {origin, storage, version: 'squad-v1'});
+  await live.identify(live.version);
+  await live.identify('squad-v2', 'new-page');
+  await live.request('./town/plate.webp');
+  live.restart(); origin.reset();
+  assert.equal(await (await live.request('./art/p.webp')).text(), art['art/p.webp']);
+  assert.equal(await (await live.request('./town/plate.webp')).text(), files['town/plate.webp']);
+  assert.equal(origin.stats.requests, 0);
+  // A page from another release stays network-first after the restart as well.
+  origin.set('art/p.webp', Buffer.from('new art'));
+  assert.equal(await (await live.request('./art/p.webp', 'new-page')).text(), 'new art');
+  assert.equal(await text(storage, 'squad-v1', 'art/p.webp'), art['art/p.webp']);
+  // Closed pages leave nothing behind.
+  live.closePage('new-page');
+  await live.identify(live.version, 'third-page');
+  assert.deepEqual([...storage.stores.get('squad-v1').keys()].filter(u => u.includes('__client/')).map(u => u.split('/').at(-1)).sort(), ['test-page', 'third-page']);
 });
