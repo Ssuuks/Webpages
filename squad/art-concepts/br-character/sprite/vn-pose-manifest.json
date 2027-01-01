@@ -177,9 +177,9 @@
   "upperSlots": {
     "base": {
       "assetKey": "fullbody.sprite.vn.upper.base",
-      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-base-v01.webp",
-      "sha256": "3d4521382376554796b0af8a39dc62a6d83ad653c0d4a531e7c2f0fa38f3899a",
-      "bytes": 396794,
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-base-v02-roster.webp",
+      "sha256": "1958d83a22815c2d432d04baf5d8413d46ce2d345bf7d1d9530166d059a22350",
+      "bytes": 982586,
       "dimensions": [
         1024,
         1024
@@ -195,21 +195,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        71,
-        71,
-        931,
+        96,
+        128,
+        905,
         1024
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-base-v01.webp",
+        "sha256": "3d4521382376554796b0af8a39dc62a6d83ad653c0d4a531e7c2f0fa38f3899a",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.94
     },
     "happy": {
       "assetKey": "fullbody.sprite.vn.upper.happy",
-      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-happy-v01.webp",
-      "sha256": "2b0a0ed19651de9184aa4bbbe96d55a39528ae680fbf0b78bce1448c3aa89242",
-      "bytes": 366174,
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-happy-v02-roster.webp",
+      "sha256": "c076b4df20dec89261325ccf326a39afe3443f1f3e3ae787dd8457b1ad17125a",
+      "bytes": 929086,
       "dimensions": [
         1024,
         1024
@@ -225,21 +231,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        82,
-        112,
-        970,
+        107,
+        166,
+        942,
         1024
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-happy-v01.webp",
+        "sha256": "2b0a0ed19651de9184aa4bbbe96d55a39528ae680fbf0b78bce1448c3aa89242",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.94
     },
     "sad": {
       "assetKey": "fullbody.sprite.vn.upper.sad",
-      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-sad-v01.webp",
-      "sha256": "4c4978e89b18f843b4318c5e85a4984939a8a2dab3d3cbbe1453e04de32cdf81",
-      "bytes": 332618,
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-sad-v02-roster.webp",
+      "sha256": "61f1836025df5c0139a9d56891a05ea682b1e57b83c13d0e4ded8dc3b5aa29cb",
+      "bytes": 829410,
       "dimensions": [
         1024,
         1024
@@ -255,21 +267,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        120,
-        78,
-        855,
+        142,
+        135,
+        834,
         1024
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-sad-v01.webp",
+        "sha256": "4c4978e89b18f843b4318c5e85a4984939a8a2dab3d3cbbe1453e04de32cdf81",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.94
     },
     "serious": {
       "assetKey": "fullbody.sprite.vn.upper.serious",
-      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-serious-v01.webp",
-      "sha256": "9d535f79c24ce205780fbf9ac182b896fee121d6b3f790a0bc4874ecc0317a48",
-      "bytes": 338182,
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-serious-v02-roster.webp",
+      "sha256": "7610186b1121babe612e78cfab5de745f588cc22a3d97309390140e1ef6265af",
+      "bytes": 859044,
       "dimensions": [
         1024,
         1024
@@ -285,21 +303,27 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        118,
-        130,
-        894,
+        141,
+        183,
+        871,
         1019
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-serious-v01.webp",
+        "sha256": "9d535f79c24ce205780fbf9ac182b896fee121d6b3f790a0bc4874ecc0317a48",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.94
     },
     "signature": {
       "assetKey": "fullbody.sprite.vn.upper.signature",
-      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-signature-v01.webp",
-      "sha256": "c7544c9f528bee04bd9b328035ab0a137dfb31fcf0c3169524855835c96287f0",
-      "bytes": 347228,
+      "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-signature-v02-roster.webp",
+      "sha256": "a33fb4477a9f5a47cd1f15d2c7b26b6bb16f4c112a19a93bf198dc624fd95af3",
+      "bytes": 847326,
       "dimensions": [
         1024,
         1024
@@ -315,15 +339,21 @@
         1024,
         1024
       ],
-      "method": "new-native-upper-imagegen",
+      "method": "approved-upper-uniform-alpha-canvas-transform",
       "alphaBbox128": [
-        86,
-        126,
-        927,
-        1010
+        111,
+        180,
+        902,
+        1011
       ],
-      "review": "USER_APPROVED_2026-12-28",
-      "product": "vn-upper-registry"
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry",
+      "previousApproved": {
+        "path": "squad/art-concepts/br-character/sprite/sprite-vn-upper-signature-v01.webp",
+        "sha256": "c7544c9f528bee04bd9b328035ab0a137dfb31fcf0c3169524855835c96287f0",
+        "review": "USER_APPROVED_2026-12-28"
+      },
+      "presentationScale": 0.94
     }
   }
 }

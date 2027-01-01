@@ -26,7 +26,7 @@
   --vn-panel-bottom:max(env(safe-area-inset-bottom),.4rem);
   --vn-actor-top:max(3.25rem,calc(env(safe-area-inset-top) + 2.75rem));
 }
-.vn-actor{position:absolute;bottom:0;width:auto;height:auto;max-width:min(100%,38rem);max-height:max(0px,calc(100% - var(--vn-actor-top)));object-fit:contain;object-position:center bottom;transform:translateX(-50%) scaleX(var(--vn-face-direction,1));filter:drop-shadow(0 5px 10px #07121e44)}
+.vn-actor{position:absolute;bottom:0;width:auto;height:auto;max-width:min(100%,38rem);max-height:max(0px,calc(100% - var(--vn-actor-top)));object-fit:contain;object-position:center bottom;transform:translateX(-50%) scaleX(var(--vn-face-direction,1)) scale(var(--vn-height,1));transform-origin:center bottom;filter:drop-shadow(0 5px 10px #07121e44)}
 /* Full-portrait scale is identical for one or two actors. Only the anchors
    change; the stage clips outer shoulders instead of squeezing the portraits.
    Explicit solo close-up shots below remain authored framing, not cast sizing. */
@@ -126,3 +126,20 @@
   top:max(var(--vn-actor-top),10cqh);bottom:auto;left:50%;width:auto;max-width:none;
   height:calc(94cqh - max(var(--vn-actor-top),10cqh));max-height:none;object-position:center top;
 }
+/* Keep the visible lower edge fixed when the feet are outside the frame. */
+.vn-actor.vn-thigh{transform-origin:center 64%}
+.vn-actor.vn-upper:not(.vn-upper-native){transform-origin:center 44%}
+/* Keep the eyes near the previous line as these close-ups pull back. */
+.vn-upper-native:is([data-actor="cat"],[data-actor="puppy"],[data-actor="sprite"]){
+  transform-origin:center 75%;
+}
+/* Standing eye lines relative to Moru and Yeongcha on a 360 x 640 stage.
+   Keep the same vertical correction for every expression, including leans. */
+.vn-upper-native[data-actor="nabi"]{margin-top:1.5cqh}
+.vn-upper-native[data-actor="mungchi"]{margin-top:-2cqh}
+.vn-upper-native[data-actor="eutteum"],
+.vn-upper-native[data-actor="bori"]{margin-top:1cqh}
+.vn-upper-native[data-actor="click"],
+.vn-upper-native[data-actor="penguin"]{margin-top:4cqh}
+.vn-upper-native[data-actor="cat"]{margin-top:-3.5cqh}
+.vn-upper-native[data-actor="puppy"]{margin-top:-3cqh}
