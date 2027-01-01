@@ -45,7 +45,7 @@ const fights = {
   'bboss:mid-conductor': { roles: ['march'], advance: false, beat: 1.9 },
   'bboss:park': { roles: ['hug'], hug: { first: 1, every: 3.3, power: 2.4 } },
   'bboss:parade': { roles: [], beat: 1 },
-  'bboss:last-parade': { roles: ['double'], beat: .42, marchCover: 1, continuous: true, double: { first: 2.5, every: 6.5 } },
+  'bboss:last-parade': { roles: ['double'], beat: .92, marchCover: 1, continuous: true, double: { first: 2.5, every: 6.5 } },
 };
 // These encounters give the squad enough firepower to skip the signature threat.
 const earlySlam = { ...fights['bboss:mid-lost-giant'], slam: { first: 1.6, every: 2.6, power: 1.9 } };
