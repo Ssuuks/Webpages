@@ -11,7 +11,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../../',import.meta.url)), W='squad/work/base-remaster/wiki';
 // 순서가 의미를 갖는다: 문서 목록과 이미지 색인은 Git에 올린 파일을 읽으므로 마지막.
-const GENERATORS=['build-code-map','build-obsidian-objects','build-obsidian-wiki','build-obsidian-combat-wiki','build-obsidian-narrative-links','build-product-image-wiki','build-obsidian-directory'];
+const GENERATORS=['sw-image-hashes','build-code-map','build-obsidian-objects','build-obsidian-wiki','build-obsidian-combat-wiki','build-obsidian-narrative-links','build-product-image-wiki','build-obsidian-directory'];
 const read=p=>readFileSync(root+p,'utf8');
 const walk=d=>readdirSync(root+d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(d+'/'+x.name):x.name.endsWith('.md')?[d+'/'+x.name]:[]);
 const short=p=>p.slice(W.length+1);
