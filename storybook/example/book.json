@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "id": "small-star",
+  "title": "작은 별의 여행",
+  "language": "ko-KR",
+  "cover": {
+    "file": "cover.webp",
+    "alt": "밤하늘의 별과 작은 산"
+  },
+  "pages": [
+    {
+      "id": "page-01",
+      "text": "작은 별은 오늘도 숲 위에서 반짝였어요.",
+      "image": {
+        "file": "images/01.webp",
+        "alt": "별빛이 비친 숲"
+      },
+      "audio": {
+        "file": "audio/01.mp3"
+      }
+    },
+    {
+      "id": "page-02",
+      "text": "별은 길을 잃은 친구에게 빛을 비춰 주었답니다.",
+      "image": {
+        "file": "images/02.webp",
+        "alt": "별빛을 따라 걷는 작은 친구"
+      }
+    }
+  ]
+}

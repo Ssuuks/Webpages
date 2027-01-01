@@ -1,0 +1,14 @@
+# Local-only storybooks and family content. Do not commit these files.
+/local/
+/private/
+*.zip
+*.storybook
+.env*
+
+# Owner-approved sample only
+!/example/three-gifts.storybook.zip
+
+# Public storybook examples
+!/example/omnisword-1-fire.storybook.zip
+!/example/omnisword-2-sea.storybook.zip
+!/example/omnisword-3-sky.storybook.zip
