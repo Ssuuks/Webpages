@@ -171,3 +171,23 @@ test('lazy static plate stays lazy and is inherited only if content matches, inc
   assert.equal(await (await worker.request('./town/plate.webp')).text(),'plate-v2');
   assert.equal(origin.stats.requests,0);
 });
+
+test('a worker stopped while idle still knows which pages match it, so received art is not downloaded again', async () => {
+  const {sw, origin, storage} = setup({plates: true});
+  const live = await install(withStatic(sw, {...art, 'town/plate.webp': files['town/plate.webp']}), {origin, storage, version: 'squad-v1'});
+  await live.identify(live.version);
+  await live.identify('squad-v2', 'new-page');
+  await live.request('./town/plate.webp');
+  live.restart(); origin.reset();
+  assert.equal(await (await live.request('./art/p.webp')).text(), art['art/p.webp']);
+  assert.equal(await (await live.request('./town/plate.webp')).text(), files['town/plate.webp']);
+  assert.equal(origin.stats.requests, 0);
+  // A page from another release stays network-first after the restart as well.
+  origin.set('art/p.webp', Buffer.from('new art'));
+  assert.equal(await (await live.request('./art/p.webp', 'new-page')).text(), 'new art');
+  assert.equal(await text(storage, 'squad-v1', 'art/p.webp'), art['art/p.webp']);
+  // Closed pages leave nothing behind.
+  live.closePage('new-page');
+  await live.identify(live.version, 'third-page');
+  assert.deepEqual([...storage.stores.get('squad-v1').keys()].filter(u => u.includes('__client/')).map(u => u.split('/').at(-1)).sort(), ['test-page', 'third-page']);
+});

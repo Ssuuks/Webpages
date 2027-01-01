@@ -53,7 +53,8 @@ export function createCacheStorage() {
         const got = await Promise.all(reqs.map(async q => { const res = await globalFetch(q); if (!res.ok) throw new TypeError('addAll ' + res.status); return [q, res]; }));
         for (const [q, res] of got) m.set(key(q), new Response(await res.arrayBuffer(), {status: res.status, headers: res.headers}));
       },
-      keys: async () => [...m.keys()],
+      delete: async r => m.delete(key(r)),
+      keys: async () => [...m.keys()].map(url => ({url})),
       size: () => m.size,
       get: url => m.get(new URL(url, SCOPE).href),
     };
@@ -72,29 +73,36 @@ export function createCacheStorage() {
 /** Run one install (+activate) of the given sw.js source. Returns {version, ok, error}. */
 export async function install(swSource, {origin, storage, version}) {
   const src = version ? swSource.replace(/const VERSION = '[^']*'/, `const VERSION = '${version}'`) : swSource;
-  const handlers = {};
+  let handlers = {};
+  const openClients = new Set();
   const self = {
     registration: {scope: SCOPE}, location: new URL('sw.js', SCOPE),
     addEventListener: (t, f) => { handlers[t] = f; },
-    skipWaiting: async () => {}, clients: {claim: async () => {}},
+    skipWaiting: async () => {}, clients: {claim: async () => {}, matchAll: async () => [...openClients].map(id => ({id}))},
   };
   // Relative URLs resolve against the worker's location, as in a browser.
   class SwRequest extends Request { constructor(input, init) { super(typeof input === 'string' ? new URL(input, SCOPE).href : input, init); } }
   const swFetch = (input, init) => origin.fetch(typeof input === 'string' ? new URL(input, SCOPE).href : input, init);
   storage.bindFetch(swFetch);
-  const ctx = vm.createContext({self, caches: storage.caches, fetch: swFetch, Request: SwRequest, Response, Headers, URL, Promise, Set, Map, Array, Object, Uint8Array, TypeError, console, crypto: crypto.webcrypto});
-  vm.runInContext(src, ctx, {filename: 'sw.js'});
+  // A browser stops an idle worker and later runs the script again: memory is lost, caches stay.
+  const start = () => { handlers = {}; vm.runInContext(src, vm.createContext({self, caches: storage.caches, fetch: swFetch, Request: SwRequest, Response, Headers, URL, Promise, Set, Map, Array, Object, Uint8Array, TypeError, console, crypto: crypto.webcrypto}), {filename: 'sw.js'}); };
+  start();
   const run = async type => { const waits = []; handlers[type]?.({waitUntil: p => waits.push(p)}); await Promise.all(waits); };
   const v = src.match(/const VERSION = '([^']*)'/)[1];
   try { await run('install'); } catch (error) { return {version: v, ok: false, error: String(error)}; }
   await run('activate');
-    const request = async (rel, clientId = 'test-page') => {
+  const request = async (rel, clientId = 'test-page') => {
     let response;
     handlers.fetch?.({request:new SwRequest(rel),clientId,respondWith:p => {response=p;}});
     return response ? await response : await swFetch(rel);
   };
-  const identify = (version, clientId = 'test-page') => handlers.message?.({data:{type:'squad-asset-version',version},source:{id:clientId}});
-  return {version: v, ok: true, request, identify};
+  const identify = (version, clientId = 'test-page') => {
+    openClients.add(clientId);
+    const waits = [];
+    handlers.message?.({data:{type:'squad-asset-version',version},source:{id:clientId},waitUntil:p => waits.push(p)});
+    return Promise.all(waits);
+  };
+  return {version: v, ok: true, request, identify, restart: start, closePage: id => openClients.delete(id)};
 }
 
 export function shellPaths(swSource) {

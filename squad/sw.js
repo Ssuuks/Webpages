@@ -1278,13 +1278,32 @@ const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const plateLoads = new Map();
 // A page identifies the code it actually loaded (PATCH.ver). Unknown/deployed-ahead pages
 // use the network, so an old worker cannot supply a reused URL's old image to new code.
+// Browsers stop an idle worker after about 30 seconds (a battle is enough) and its memory goes with it,
+// while the page reports only once per load. The report is therefore also kept in this version's cache.
 const clientVersions = new Map();
+const CLIENT_NOTES = new URL('./__client/', self.registration.scope).href;
 self.addEventListener('message', (e) => {
   if (e.data?.type !== 'squad-asset-version' || typeof e.data.version !== 'string' || !e.source?.id) return;
-  clientVersions.delete(e.source.id);
   clientVersions.set(e.source.id, e.data.version);
-  if (clientVersions.size > 128) clientVersions.delete(clientVersions.keys().next().value);
+  e.waitUntil(noteClient(e.source.id, e.data.version).catch(() => {}));
 });
+async function noteClient(id, version) {
+  const cache = await caches.open(VERSION);
+  await cache.put(CLIENT_NOTES + id, new Response(version));
+  const open = new Set((await self.clients.matchAll({ includeUncontrolled: true })).map((c) => c.id)).add(id);
+  for (const key of clientVersions.keys()) if (!open.has(key)) clientVersions.delete(key);
+  for (const note of await cache.keys()) {
+    if (note.url.startsWith(CLIENT_NOTES) && !open.has(note.url.slice(CLIENT_NOTES.length))) await cache.delete(note);
+  }
+}
+async function pageVersionOf(id) {
+  if (!id || clientVersions.has(id)) return clientVersions.get(id);
+  try {
+    const note = await (await caches.open(VERSION)).match(CLIENT_NOTES + id);
+    if (note) clientVersions.set(id, await note.text());
+  } catch { /* unknown page: network first */ }
+  return clientVersions.get(id);
+}
 self.addEventListener('install', (e) => {
   e.waitUntil(warmShell().then(() => self.skipWaiting()));
 });
@@ -1375,11 +1394,10 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (ASSET_HASHES.has(req.url)) {
-    const pageVersion = clientVersions.get(e.clientId);
-    const matching = pageVersion === VERSION;
     // Test/dev pages and newly loaded code without a matching handshake are always
     // fresh-network first. Only a proven matching client may trust this version's fast path.
-    e.respondWith((matching ? townPlate(req.url) : freshImage(req, pageVersion))
+    e.respondWith(pageVersionOf(e.clientId)
+      .then((pageVersion) => pageVersion === VERSION ? townPlate(req.url) : freshImage(req, pageVersion))
       .catch(() => Response.error()));
     return;
   }
