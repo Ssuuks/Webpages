@@ -145,6 +145,33 @@ export function vnCommandErrorMessage(result) {
     default: return '진행하지 못했어요. 다시 시도해 주세요.';
   }
 }
+// Independent canvas scales for [full/thigh, native upper]. The square
+// portraits have different facial proportions and margins from the full art.
+const vnPortraitScales = {
+  fox:     [1,1],     newt:    [1,.96],    nabi:   [.99,.99],
+  mungchi: [.98,.98], eutteum: [.94,.90],  bori:   [.97,.94],
+  click:   [1,.975], cat:     [.945,.84], penguin:[1,.95],
+  puppy:   [.966,.84], sprite:  [.94,.87],
+};
+// Shortening relative to the same actor standing. Only compensate poses
+// whose original canvas was filled back up after leaning or bending.
+const vnLeans = {
+  bori:{signature:.91}, penguin:{signature:.92}, sprite:{signature:.94},
+  click:{signature:.96}, puppy:{signature:.96}, fox:{sad:.96},
+  cat:{sad:.97}, eutteum:{sad:.97}, mungchi:{sad:.97},
+  newt:{sad:.97}, nabi:{sad:.97},
+};
+export function vnPortraitScale(key){
+  if(typeof key!=='string')return 1;
+  const match=/^(?:(?:clean:)?([a-z]+)|(?:upper|pose):([a-z]+):(\w+)|fullbody\.([a-z]+)\.vn\.(?:pose\.)?(base|normal|happy|sad|serious|signature))$/.exec(key);
+  if(!match)return 1;
+  const who=match[1]||match[2]||match[4], mood=match[3]||match[5];
+  if(!Object.hasOwn(vnPortraitScales,who))return 1;
+  const [full,upper]=vnPortraitScales[who];
+  const standing=key.startsWith('upper:') ? upper : full;
+  return Math.min(1,standing)*(vnLeans[who]?.[mood]??1);
+}
+
 /** 이야기 화면(대사 · 인물 · 자동 · 기록 · 건너뛰기)을 만들어 붙인다. */
 export function mountVN(root, {read, send, resolve, name, color = () => null, onExit, exitLabel = '나가기', lowMotion = () => false, respectReducedMotion = true, reducedMotion = null, transformVisual = visual => visual, peek = null}) {
   root.classList.add('vn');
@@ -213,6 +240,11 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     const img = document.createElement('img');
     img.alt=''; img.className=className; img.decoding='async';
     if(typeof key==='string'&&key.startsWith('upper:')&&src!==fallback)img.classList.add('vn-upper-native');
+    const sizePortrait = art => {
+      if(!motionKey && img.classList.contains('vn-actor'))
+        img.style.setProperty('--vn-height',String(vnPortraitScale(art)));
+    };
+    sizePortrait(src===fallback ? fallbackKey : key);
     const rendition = motionKey && resolve(motionKey);
     const motion = allowMotion() && (typeof rendition==='string' ? rendition : rendition?.animated);
     const sheet = allowMotion() && rendition?.sheet;
@@ -248,7 +280,7 @@ export function mountVN(root, {read, send, resolve, name, color = () => null, on
     }
     img.onerror=()=>{
       if(motion && img.getAttribute('src')===motion){img.src=src;return;}
-      if(fallback && img.getAttribute('src')!==fallback){img.classList.remove('vn-upper-native');img.src=fallback;return;}
+      if(fallback && img.getAttribute('src')!==fallback){img.classList.remove('vn-upper-native');sizePortrait(fallbackKey);img.src=fallback;return;}
       img.remove();
     };
     img.src=(sheet?src:motion) || src;

@@ -157,5 +157,197 @@
         }
       }
     }
+  },
+  "upperSlots": {
+    "base": {
+      "assetKey": "fullbody.bori.vn.upper.base",
+      "expression": "base",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-rework-fullbody-v06-transparent.png",
+      "sourceSha256": "78e6567f19eec8d9f6635069a24b986912e8674fc2d8e6ff5170facb9e5ba5ca",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "bori-base-hip-framing-sample.png",
+      "originalPngSha256": "ba8169c5f11305e71544428acbedd5835881475a15b15331a9a9e3cd9889026d",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-hip-framing",
+      "originalLibraryArchive": "libfile_994d6611c2ac819184890065622e6de2",
+      "presentationCrop": [
+        102,
+        0,
+        1050,
+        1050
+      ],
+      "presentationScale": 0.93,
+      "path": "squad/art-concepts/br-character/bori/bori-vn-upper-base-v02-roster.webp",
+      "sha256": "9cb26ae49be44236a9d62312899b6f0fc12ff31c77a6a1501634d9b285694eac",
+      "bytes": 280174,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        154,
+        80,
+        911,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "happy": {
+      "assetKey": "fullbody.bori.vn.upper.happy",
+      "expression": "happy",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-vn-pose-happy-v01.webp",
+      "sourceSha256": "3627405f324bdecc4bad44194f7538531d272422f9c93275dbe7fbdd5cb1afc5",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "bori-happy-hip-original.png",
+      "originalPngSha256": "ee846353da5ba1651bafbbcc34ec88e1d6ceca2dfe6e93107de4bfae8b1ce6b6",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-hip-framing",
+      "originalLibraryArchive": "libfile_994d6611c2ac819184890065622e6de2",
+      "presentationCrop": [
+        277,
+        0,
+        683,
+        683
+      ],
+      "presentationScale": 0.93,
+      "path": "squad/art-concepts/br-character/bori/bori-vn-upper-happy-v02-roster.webp",
+      "sha256": "2506d35cc5fbfb44ab9fbdffed99827f4bf8c839d7d3d6c6db2f0fe61b8a8992",
+      "bytes": 311328,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        73,
+        81,
+        948,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "sad": {
+      "assetKey": "fullbody.bori.vn.upper.sad",
+      "expression": "sad",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-vn-pose-sad-v01.webp",
+      "sourceSha256": "4d271a1aea1a597d2434232c24e2436e9b9f06ac15d2aee111827bda4fb50211",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "bori-sad-hip-original.png",
+      "originalPngSha256": "c30bb00f1ced13e90e15644f550dabd04e19956eb38efe3559bdafafbf96ff65",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-hip-framing",
+      "originalLibraryArchive": "libfile_994d6611c2ac819184890065622e6de2",
+      "presentationCrop": [
+        97,
+        0,
+        1060,
+        1060
+      ],
+      "presentationScale": 0.93,
+      "path": "squad/art-concepts/br-character/bori/bori-vn-upper-sad-v02-roster.webp",
+      "sha256": "4241d460b4d12487f3fbfe8688f11450cced301593284d8c2f652e34b7df80b5",
+      "bytes": 230508,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        152,
+        75,
+        788,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "serious": {
+      "assetKey": "fullbody.bori.vn.upper.serious",
+      "expression": "serious",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-vn-pose-serious-v01.webp",
+      "sourceSha256": "09e9f0929ec3589ab77dbabe616899017d87b036de6c3d5b1c596fea5ef52ea9",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "bori-serious-hip-original.png",
+      "originalPngSha256": "ac55d6816868a83ff32ab895a3e61af4abacdf632999d28187b8e401ace2c4e3",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-hip-framing",
+      "originalLibraryArchive": "libfile_994d6611c2ac819184890065622e6de2",
+      "presentationCrop": [
+        102,
+        0,
+        1050,
+        1050
+      ],
+      "presentationScale": 0.93,
+      "path": "squad/art-concepts/br-character/bori/bori-vn-upper-serious-v02-roster.webp",
+      "sha256": "867f2ab5a25803c82a42f782745c5359513e88abf7eb87d0717733f4d65b2272",
+      "bytes": 304342,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        147,
+        77,
+        908,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    },
+    "signature": {
+      "assetKey": "fullbody.bori.vn.upper.signature",
+      "expression": "signature",
+      "framing": "upper",
+      "sourcePath": "squad/art-concepts/br-character/bori/bori-signature-fullbody-v03.webp",
+      "sourceSha256": "df03241e1be5ad2c2fd7a29907f13eb0f4fcf87a53e3ba507f2270fc6374f0ee",
+      "sourceCommit": "522659fb6f5d277667ce17670b738ae06a75fafa",
+      "originalPngName": "bori-signature-hip-original.png",
+      "originalPngSha256": "61a96e6f7f503c143de78337145b6dcad73528adb66d6ab5e96e5b49257e8242",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "method": "new-native-upper-imagegen-hip-framing",
+      "originalLibraryArchive": "libfile_994d6611c2ac819184890065622e6de2",
+      "presentationCrop": [
+        92,
+        0,
+        1070,
+        1070
+      ],
+      "presentationScale": 0.93,
+      "path": "squad/art-concepts/br-character/bori/bori-vn-upper-signature-v02-roster.webp",
+      "sha256": "f47a0eaf49c07c1287f7ce2fcc0061589e2e8e118fc31511baf5ac78fe1d7df5",
+      "bytes": 279074,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "alphaBbox128": [
+        94,
+        78,
+        881,
+        1024
+      ],
+      "review": "USER_APPROVED_2027-01-01",
+      "product": "vn-upper-registry"
+    }
   }
 }

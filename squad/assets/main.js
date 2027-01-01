@@ -200,8 +200,9 @@ app.subscribe(({ why }) => {
   onAppChange(why);
 });
 function onAppChange(why) {
+  // Storage notifications do not change settings; resize would clear the live canvas.
+  if (why === 'save-failed' || why === 'save-recovered') { if (mode === 'title') renderTitle(); return; }
   if (typeof applySettings === 'function') try { applySettings(); } catch { /* 부팅 중 */ }
-  if (why === 'save-failed') { if (mode === 'title') renderTitle(); return; }
   if (why === 'restore') {
     story.resetView();
     presentedSceneRouteId=null;
@@ -6000,7 +6001,12 @@ on('pSaveQuit', () => {
   if (isRaid()) { toast('행렬은 아직 마을 앞에 있어요', 2000); goTitle(); return; }
   const saved=saveRunNow();
   Promise.resolve(saved||{ok:false}).then((r)=>{
-    toast(r.ok && storageMode()==='ok' ? (presettled() ? '저장했어요. 출격 화면에서 이어 할 수 있어요.' : '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.') : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
+    // A failed write can be retried, so the run stays. Without durable storage, or once another tab owns the run, a retry never helps: let the player leave.
+    if (!r.ok && ownsRun(run?.id)) {
+      toast('저장하지 못했어요. 지금 판은 그대로예요. 다시 시도해 주세요.', 3000);
+      return;
+    }
+    toast(r.ok && storageMode() === 'ok' ? (presettled() ? '저장했어요. 출격 화면에서 이어 할 수 있어요.' : '저장했어요. 출격 화면 또는 마을에서 이어 할 수 있어요.') : '저장하지 못했어요. 마지막으로 저장된 자리부터 이어 할 수 있어요.',2600);
     goTitle();
   });
 });

@@ -8,7 +8,7 @@ import {newCampaignDisplay,syncCampaignView} from '../../assets/battle/campaign-
 import {endlessBossDef} from '../../assets/battle/endless-product.js';
 import {bossHudModel,patIcon} from '../../assets/battle/hud-status.js';
 import {questFactsFromBattle} from '../../assets/battle/campaign-quest-facts.js';
-import {actUpdate,awayFromGap,bossInterval,bossTempo,rhythmDelay,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
+import {chapterFight,actUpdate,awayFromGap,bossInterval,bossTempo,rhythmDelay,laneOrders,styleMove,troopScale,LANES} from '../../assets/battle/boss-duel.js';
 import {prepareLevel,segInfo,BOSS_GAP} from '../../assets/core.js';
 import {BIOMES,BOSS_PAT} from '../../assets/roster.js';
 import {ICONS} from '../../assets/pix/art.js';
@@ -603,14 +603,39 @@ test('와장창의 연속 벽은 빈칸을 놓치면 실제 병력을 깎고 1�
   assert.equal(original.view().boss.duel.counter,undefined);
 });
 
-test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
-  const cases=[[1,2],[15,4],[16,3],[25,4],[26,3],[40,5],[41,3],[55,5],[56,3],[71,5],[75,6],[85,8],[90,8]];
-  // Every C02 stage maps to one of these 13 rhythm bosses or the L70 moving wall.
-  assert.deepEqual(new Set(Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1).bossId)),new Set([...cases.map(([L])=>L),70].map(L=>prepareC02CampaignLevel(L).bossId)));
+test('2장 행진은 악단 지휘자와 퍼레이드 차만 사용하고 나머지는 고유 기술로 싸운다',()=>{
+  const expected=new Map([
+    [1,['charge','slam']], [15,['charge','slam']], [16,['snowball','stamp']],
+    [25,['rollcall','sweep']], [26,['split','volley']], [40,['split','line','volley']],
+    [41,['coal','stamp']], [55,['throw','pound','jab']], [56,['wall']],
+    [70,['wall','crush']], [71,['march']], [75,['hug']], [85,[]], [90,['double']],
+  ]);
+  const ids=new Set();
+  for(const [L,roles] of expected){
+    const s=rematch(L,{troops:900,hp:900000});
+    while(!s.view().boss && s.view().tick<120)s.step({tx:0});
+    const b=s.view().boss;
+    ids.add(b.def);
+    assert.deepEqual(chapterFight({kind:'campaign',cycle:2},b.def).roles,roles,'L'+L);
+    assert.equal(!!s.checkpoint().battle.foes.boss.rhythm,[71,85,90].includes(L));
+    for(let i=0;i<1100&&!s.result();i++){
+      const v=s.view();
+      s.step({tx:v.boss.x});
+      for(const e of s.cues()){
+        if(e.kind==='bossBeat')assert.ok([71,85,90].includes(L),'unexpected march L'+L);
+        if(e.kind==='pattern'&&e.ok)assert.ok(roles.includes(content.battle.require('bboss',b.def).data.patterns[e.pat].role),'L'+L);
+      }
+    }
+  }
+  assert.deepEqual(ids,new Set(Array.from({length:90},(_,i)=>prepareC02CampaignLevel(i+1).bossId)));
+});
+
+test('2장 행진은 예고한 칸만 때리고 탈진 중에는 멈춘다',()=>{
+  const cases=[[71,5],[85,8],[90,8]];
   for(const [L,count] of cases){
     for(const dodge of [true,false]){
-      // A deliberately missed full march is lethal for normal formations. L1, L16 and L56 fight their own round first and wear them down.
-      const s=rematch(L,{troops:!dodge&&[1,16,56,71,85,90].includes(L)?2400:900,hp:900000,weapon:dodge?'shotgun':'rifle'});
+      // A deliberately missed full march is lethal for normal formations.
+      const s=rematch(L,{troops:dodge?900:2400,hp:900000,weapon:dodge?'shotgun':'rifle'});
       let beats=0,loss=0,hp,rest=0,copy,interval,pause=0,between,prev,awayTicks=0,atTargetTicks=0;
       for(let i=0;i<1700&&!s.result();i++){
         const v=s.view(),b=v.boss,c=b?.duel?.counter,active=c?.kind==='barrage';
@@ -655,14 +680,15 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
           if(e.kind==='loss'&&active)loss+=e.amount;
           if(c?.kind==='exhausted')assert.ok(!['loss','pattern','bossBeat'].includes(e.kind));
         }
+        if(L===90&&beats===count)break; // final cart proceeds straight to the next pair of strikes
       }
       assert.equal(beats,count,'L'+L);
       assert.ok(awayTicks>0||atTargetTicks>60,'actual retreat or already in far lane L'+L);
       assert.equal(loss===0,dodge,'L'+L);
       assert.equal(pause,L===90?48:0);
       if(between)assert.deepEqual(clone(between.checkpoint()),clone(s.checkpoint()));
-      assert.equal(rest,L===90?240:L===1?90:L===71?150:[16,26,41,56].includes(L)?108:210);
-      assert.ok(s.view().boss.hp<hp);
+      assert.equal(rest,L===90?0:L===71?150:210);
+      if(L!==90)assert.ok(s.view().boss.hp<hp);
       assert.deepEqual(clone(copy.checkpoint()),clone(s.checkpoint()));
     }
     const first=rematch(L,{cycle:1});
@@ -671,51 +697,18 @@ test('2장 중간·지역 보스와 퍼레이드의 연속 공격은 예고한 �
   }
 });
 
-test('균사 거인의 마지막 포자가 착탄한 뒤에만 새 안전 칸을 예고한다',()=>{
-  const s=rematch(26,{troops:900,hp:900000});
-  let airborne,restored;
-  for(let i=0;i<1100&&!s.result();i++){
-    const v=s.view(), cp=s.checkpoint(), {foes,l2}=cp.battle, b=foes.boss;
-    if(b?.rhythm?.at===undefined&&b?.rhythm?.due<=v.t&&!b.tele.length&&!b.rep){
-      const pulse=l2.queue.find(q=>q.kind==='pulse'&&q.fixed&&l2.acts[q.act].src===b.l2&&l2.acts[q.act].ab==='l2ability:c-volley');
-      if(pulse&&!restored){
-        airborne=pulse.at;
-        restored=restoreCampaignSession({content,checkpoint:cp});
-      }
-    }
-    if(airborne!==undefined){
-      if(v.boss.duel.counter?.kind==='barrage'){
-        assert.ok(v.t>=airborne,'safe lane appeared before the previous volley landed');
-        assert.deepEqual(restored.checkpoint(),s.checkpoint());
-        return;
-      }
-    }
-    const tx=v.boss?.x??0;
-    s.step({tx});
-    restored?.step({tx});
-  }
-  assert.fail('the test must see the last volley in flight followed by the lane attack');
-});
-
-test('거인·설인·철거 작업자는 기존 공격을 먼저 하고 연속 공격을 시작한다. 체력이 먼저 줄면 바로 시작한다',()=>{
-  const start=(L,hp)=>{
-    const s=rematch(L,{troops:900,hp});let t0,own=0;
+test('2장 거인·설인·철거 작업자는 체력 경계를 지나도 행진으로 전환하지 않는다',()=>{
+  for(const L of [1,16,56]){
+    const s=rematch(L,{troops:900,hp:6000}), steer=arenaBot({react:.35});
+    let second=false;
     for(let i=0;i<1500&&!s.result();i++){
-      const v=s.view(),b=v.boss;
-      if(b){t0??=v.t;if(b.duel.counter?.kind==='barrage')return {at:v.t-t0,own,left:b.hp/b.maxHp};}
-      s.step({tx:b?.x??0});
-      own+=s.cues().filter(e=>e.kind==='loss').length;
+      const b=s.view().boss;
+      if(b?.phase)second=true;
+      if(b)assert.notEqual(b.duel.counter?.kind,'barrage');
+      // Aim through the safe lane so the wall does not block the phase transition.
+      s.step({tx:b?steer(s.view()):0});
     }
-    return null;
-  };
-  // APPROVED-DIFF: +5% max HP, same damage to trigger the giant's stomp (0.60 / 1.05 = 4/7).
-  const giant=content.battle.require('bboss','bboss:mid-lost-giant').data;
-  assert.ok(Math.abs(giant.hpMul*(1-giant.rhythm.below)-.6)<1e-10);
-  for(const [L,delay,below] of [[1,10,3/7],[16,11,.4],[56,14,.3]]){
-    const slow=start(L,900000);
-    assert.ok(slow&&slow.at>=delay-1e-6&&slow.own>0,`L${L} ${JSON.stringify(slow)}`);
-    const fast=[2000,4000,6000,8000].map(hp=>start(L,hp)).find(r=>r&&r.at<delay-.1);
-    assert.ok(fast&&fast.left<=below,`L${L} ${JSON.stringify(fast)}`);
+    assert.ok(second,'L'+L);
   }
 });
 
@@ -762,9 +755,10 @@ test('보스의 안전 칸 순서와 분신 자리는 출격마다 달라지고,
     assert.deepEqual(clone(copy.checkpoint()),clone(s.checkpoint()));
     return {lanes,real};
   };
-  for(const L of [1,16,26,41,56,70,75,76,85,90]){
+  for(const L of [26,70,76,85,90]){
     const all=Array.from({length:8},(_,i)=>fight(L,'sortie'+i));
-    assert.ok(new Set(all.map(x=>x.lanes)).size>=3,`L${L} ${all.map(x=>x.lanes)}`);
+    if(L===26)assert.ok(all.every(x=>!x.lanes));
+    else assert.ok(new Set(all.map(x=>x.lanes)).size>=3,`L${L} ${all.map(x=>x.lanes)}`);
     assert.deepEqual(fight(L,'sortie0'),all[0]);
     if(L===26)assert.equal(new Set(all.map(x=>x.real[0])).size,2,all.map(x=>x.real).join());
   }
@@ -791,9 +785,9 @@ test('2장 연속 회피 중 보스는 예고 안전 칸의 반대쪽으로 이�
   assert.equal(awayFromGap(-1,0,1),-2);
   assert.equal(awayFromGap(1,0,1),2);
   assert.equal(awayFromGap(far-.1,near,1),far);
-  // Three representative products: regular lane strike, moving wall and the
-  // finale with its intermission. Test actual coordinates, not pose alone.
-  for(const L of [15,70,90]){
+  // The ordinary march and moving wall keep their real counterattack openings.
+  // L90 has no exhausted state; its separate continuous-finale test below covers that exception.
+  for(const L of [71,70]){
     const a=rematch(L,{troops:2400,hp:900000,weapon:'shotgun'}),data=[];
     let prev,restDmg=0,restTicks=0,copy;
     for(let i=0;i<2200&&!a.result();i++){
@@ -861,23 +855,17 @@ test('C02 personality covers every boss and varies the clocks without changing w
   }
 });
 
-test('three product boss personalities actually use different signature attacks and vary their pattern order per sortie',()=>{
+test('three product boss personalities actually use different signature attacks without a common barrage',()=>{
   for(const [L,signature] of [[1,'charge'],[26,'split'],[41,'coal']]){
     const seconds=L===41?60:32; // slower coal cycle needs its full later attacks
     const runs=Array.from({length:3},(_,i)=>tempoProbe(content,L,'tempo-'+i,{seconds,restore:i===0}));
-    assert.ok(runs.every(r=>r.exact&&r.beats>0&&r.rest>0),JSON.stringify(runs));
+    assert.ok(runs.every(r=>r.exact&&r.beats===0&&r.rest===0&&!r.roles.jab),JSON.stringify(runs));
     assert.ok(runs.some(r=>r.roles[signature]>0),L+' '+signature);
     const brawl=content.battle.require('bboss',prepareC02CampaignLevel(L).bossId).data.c02Tempo.varyOpening;
     const firstClocks=new Set(runs.map(r=>JSON.stringify(r.first))).size;
     if(brawl)assert.ok(firstClocks>1,L+' variable brawler opening');
-    else {
-      assert.equal(firstClocks,1,L+' authored first opportunities');
-      const openings=runs.map(r=>r.timeline.find(e=>e[0]==='3칸')?.[1]);
-      assert.equal(new Set(openings).size,1,L+' authored first rhythm with same input');
-    }
-    const after=runs.map(r=>r.timeline.slice(r.timeline.findIndex(e=>e[0]==='탈진')+1));
-    assert.ok(new Set(after.map(xs=>JSON.stringify(xs))).size>1,L+' later opportunities vary');
-    assert.ok(new Set(after.map(xs=>xs.map(e=>e[0]).join('|'))).size>1,L+' later attack roles vary');
+    else assert.equal(firstClocks,1,L+' authored first opportunities');
+    assert.ok(new Set(runs.map(r=>JSON.stringify(r.timeline))).size>1,L+' later opportunities vary');
     assert.deepEqual(tempoProbe(content,L,'tempo-0',{seconds,restore:true}),runs[0]);
   }
 });
@@ -977,5 +965,78 @@ test('C02 signature strengthening keeps the three product stages winnable with m
     const r=runBossStage(content,L,{chapter:2,bot:'still'});
     assert.ok(r.troops>0,JSON.stringify(r));
     assert.equal(r.outcome,'lost',JSON.stringify(r));
+    if(L===56)assert.ok(r.seconds>10,JSON.stringify(r));
+  }
+});
+
+test('C02 early slam and heavy coal punish standing while both dodge timings clear',()=>{
+  for(const L of [5,8,50]){
+    for(const bot of ['still','person1','careful']){
+      const r=runBossStage(content,L,{chapter:2,bot});
+      assert.ok(r.troops>0,JSON.stringify(r));
+      assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
+    }
+  }
+});
+
+test('C02 restore retires pending legacy marches without changing the source save',()=>{
+  for(const L of [1,26,71]){
+    const s=rematch(L,{troops:900,hp:900000});
+    while(!s.view().boss && s.view().tick<120)s.step({tx:0});
+    const cp=clone(s.checkpoint()), b=cp.battle.foes.boss;
+    b.rhythm ??= {due:cp.battle.clock.t+1};
+    const copy=restoreCampaignSession({content,checkpoint:cp});
+    assert.ok(b.rhythm);
+    assert.deepEqual(copy.checkpoint().battle.foes.boss.rhythm,L===71?b.rhythm:undefined);
+  }
+});
+
+test('C02 L50 survives a missed stamp on the second dodge seed',()=>{
+  const r=runBossStage(content,50,{chapter:2,bot:'person2'});
+  assert.equal(r.outcome,'won',JSON.stringify(r));
+  assert.ok(r.lost.boss>0,JSON.stringify(r));
+});
+
+test('L90 finale sustains march and aimed pairs without a free damage window, with repeat restore and fair lanes',()=>{
+  const a=rematch(90,{troops:2400,hp:900000}),steer=arenaBot({react:.35});
+  let count=0,rest=0,pairs=0,copy,firstEnd=null,nextWarnings=null,secondStart=null,prev=null,far=0,loss=0;
+  for(let i=0;i<3600&&!a.result()&&count<16;i++){
+    const v=a.view(), b=v.boss,c=b?.duel?.counter;
+    if(c?.kind==='barrage'){
+      if(count>=8&&secondStart===null)secondStart=v.t;
+      if(prev?.row===c.row&&prev.x===c.x){
+        assert.ok(Math.abs(b.x-prev.bx)<=5/60+1e-8);
+        far+=Math.abs(b.x-c.x)>3.3;
+      }
+      prev={row:c.row,x:c.x,bx:b.x};
+    }else prev=null;
+    if(firstEnd!==null&&nextWarnings===null&&v.telegraphs.some(t=>t.source==='boss'&&t.kind!=='lane'))nextWarnings=v.t;
+    if(firstEnd!==null&&!copy)copy=restoreCampaignSession({content,checkpoint:clone(a.checkpoint())});
+    const tx=c?.kind==='barrage'||c?.kind==='intermission'?c.x:b?steer(v):0;
+    a.step({tx});copy?.step({tx});
+    for(const e of a.cues()){
+      if(e.kind==='bossBeat'){count++;if(count===8)firstEnd=v.t;}
+      if(e.kind==='bossRest')rest++;
+      if(e.kind==='pattern'&&e.ok&&count>=8&&count<16)pairs++;
+      if(e.kind==='loss'&&c?.kind==='barrage')loss+=e.amount;
+    }
+  }
+  assert.equal(count,16);assert.equal(rest,0);assert.ok(pairs>=1,'aimed attack actually resolves (a second warning may be rejected for fairness)');assert.ok(far>60);
+  assert.ok(secondStart!==null&&secondStart-firstEnd<5,'no idle after the finale');
+  assert.ok(nextWarnings!==null&&nextWarnings-firstEnd<1,'aimed warnings immediately follow the march');
+  assert.equal(loss,0,'safe lanes remain fair');
+  assert.deepEqual(clone(copy.checkpoint()),clone(a.checkpoint()));
+  const l=prepareC02CampaignLevel(90);
+  assert.equal(l.arenaZ,636);assert.ok(l.peakZ>l.arenaZ*.6&&l.peakZ<l.arenaZ*.72);
+  assert.ok(l.foes.length>200&&l.foes.some(f=>f.z>600));
+  for(const bot of ['person1','careful','still']){
+    const r=runBossStage(content,90,{chapter:2,bot});
+    assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
+    assert.equal(r.exposed,0);
+  }
+  // The longer road brings about twice the troops; the sturdy captains must not stand through the finale (B7, user 2027-01-01).
+  for(const captain of ['bori','newt','sprite'])for(const bot of ['person1','still']){
+    const r=runBossStage(content,90,{chapter:2,bot,captain});
+    assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
   }
 });

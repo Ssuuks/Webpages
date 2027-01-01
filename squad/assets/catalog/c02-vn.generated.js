@@ -1064,6 +1064,134 @@ export const C02_PREVIEW_REGIONS = [
         ]
       },
       {
+        "id": "br_click_pair_penguin_01",
+        "title": "방송과 무전",
+        "phase": "safeReturn",
+        "afterStage": 12,
+        "optional": true,
+        "after": "c02p01_return",
+        "source": {
+          "path": "work/base-remaster/cast/click.md",
+          "lines": [
+            904
+          ]
+        },
+        "frames": [
+          {
+            "who": "penguin",
+            "text": "지휘관님! 외부 통신 들어왔어요.",
+            "visual": {
+              "background": "town-broadcast",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "아, 그럼 내 쪽은 잠깐 끌게.",
+            "visual": {
+              "background": "town-broadcast",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "narr",
+            "text": "방울이 외부 무전을 마치고 딸깍 쪽에 고개를 끄덕였다.",
+            "visual": {
+              "background": "town-broadcast",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "이제 우리 저녁 행사 공지해도 돼?",
+            "visual": {
+              "background": "town-broadcast",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "penguin",
+            "text": "네! 저도 같이 들을래요.",
+            "visual": {
+              "background": "town-broadcast",
+              "actors": [
+                {
+                  "who": "penguin",
+                  "art": "penguin",
+                  "slot": "left",
+                  "expression": "happy"
+                },
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "right"
+                }
+              ]
+            }
+          },
+          {
+            "who": "click",
+            "text": "그럼 너 신청곡 먼저 받아 줄게!",
+            "framing": "upper",
+            "visual": {
+              "background": "town-broadcast",
+              "actors": [
+                {
+                  "who": "click",
+                  "art": "click",
+                  "slot": "center",
+                  "expression": "happy"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
         "id": "c02p01_roadblock",
         "title": "정류장 앞",
         "phase": "preBoss",
@@ -8411,7 +8539,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2602
+            2604
           ]
         },
         "frames": [
@@ -8918,7 +9046,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2603
+            2605
           ]
         },
         "frames": [
@@ -9153,134 +9281,6 @@ export const C02_PREVIEW_REGIONS = [
                   "art": "mungchi",
                   "slot": "center",
                   "expression": "serious"
-                }
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "id": "br_click_pair_penguin_01",
-        "title": "방송과 무전",
-        "phase": "safeReturn",
-        "afterStage": 13,
-        "optional": true,
-        "after": "deulkkak",
-        "source": {
-          "path": "work/base-remaster/cast/click.md",
-          "lines": [
-            904
-          ]
-        },
-        "frames": [
-          {
-            "who": "penguin",
-            "text": "지휘관님! 외부 통신 들어왔어요.",
-            "visual": {
-              "background": "town-broadcast",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left"
-                },
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "아, 그럼 내 쪽은 잠깐 끌게.",
-            "visual": {
-              "background": "town-broadcast",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left"
-                },
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "narr",
-            "text": "방울이 외부 무전을 마치고 딸깍 쪽에 고개를 끄덕였다.",
-            "visual": {
-              "background": "town-broadcast",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left"
-                },
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "이제 우리 저녁 행사 공지해도 돼?",
-            "visual": {
-              "background": "town-broadcast",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left"
-                },
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "penguin",
-            "text": "네! 저도 같이 들을래요.",
-            "visual": {
-              "background": "town-broadcast",
-              "actors": [
-                {
-                  "who": "penguin",
-                  "art": "penguin",
-                  "slot": "left",
-                  "expression": "happy"
-                },
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "right"
-                }
-              ]
-            }
-          },
-          {
-            "who": "click",
-            "text": "그럼 너 신청곡 먼저 받아 줄게!",
-            "framing": "upper",
-            "visual": {
-              "background": "town-broadcast",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center",
-                  "expression": "happy"
                 }
               ]
             }
@@ -9754,7 +9754,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "chief",
-            "text": "나오는 사람들 이름은, 내가 하나하나 부를 거여.",
+            "text": "이번엔 내가 출구에 서 있을게. 마지막 사람까지 확인할 거여.",
             "visual": {
               "background": "town-campfire",
               "actors": [
@@ -9809,7 +9809,7 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2604
+            2606
           ]
         },
         "frames": [
@@ -9940,14 +9940,14 @@ export const C02_PREVIEW_REGIONS = [
         "frames": [
           {
             "who": "narr",
-            "text": "마지막 출격 날, 다들 뭔가 하나씩 들고 나왔다.",
+            "text": "퍼레이드 차에 갇힌 사람들을 구하러, 다들 짐을 챙겨 나왔다.",
             "visual": {
               "background": "town-plaza"
             }
           },
           {
             "who": "newt",
-            "text": "출구 경첩에 기름을 쳐 두겠네.",
+            "text": "3년이나 닫힌 출구일세. 잘 열리게 경첩에 기름을 치겠네.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -9966,7 +9966,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "fox",
-            "text": "안 열리면 제가 부술게요!",
+            "text": "그래도 안 열리면 제가 부술게요!",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10007,22 +10007,21 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "penguin",
-            "text": "무전기는 두 대씩 챙겼어요! 오버!",
+            "text": "그날은 무전이 끊겼다면서요. 두 대씩 챙겼어요, 오버!",
             "visual": {
               "background": "town-plaza",
               "actors": [
                 {
                   "who": "penguin",
                   "art": "penguin",
-                  "slot": "center",
-                  "expression": "happy"
+                  "slot": "center"
                 }
               ]
             }
           },
           {
             "who": "eutteum",
-            "text": "유도등 여분이야. 이번엔 전기가 끊겨도 안 꺼져.",
+            "text": "나가는 길을 비출 등이야. 전기가 끊겨도 안 꺼져.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10037,7 +10036,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "bori",
-            "text": "오래 기다리셨으면 다리 아프실 거예요. 의자도 챙겼어요.",
+            "text": "오래 갇혀 계셨으니 나오면 앉으셔야죠. 의자 챙겼어요.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10052,7 +10051,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "sprite",
-            "text": "이름은 나도 다 외워. 나오면 같이 불러 줄 거야.",
+            "text": "비석 이름 적어 왔어. 다 나왔는지 촌장님이 확인할 거야.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10118,7 +10117,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "nabi",
-            "text": "……뒤는 내가 볼게. 다들 앞만 봐.",
+            "text": "……뒤에서 오는 놈은 내가 막을게. 다들 문만 봐.",
             "visual": {
               "background": "town-plaza",
               "actors": [
@@ -10164,7 +10163,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "그날도 이 방송이 나왔다.",
+            "text": "3년 전 그날, 나도 이 방송을 들었다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10172,7 +10171,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "먼저 나가라는 말을 들었다.",
+            "text": "누군가 나에게 먼저 나가라고 했다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10180,7 +10179,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "그런데 내 뒤에 아직 사람이 있었다.",
+            "text": "하지만 내 뒤에는 아직 못 나간 손님들이 있었다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10188,7 +10187,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "다들 무서워해서, 같이 숫자를 셌다.",
+            "text": "다들 무서워해서, 숫자를 같이 세며 기다렸다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10196,7 +10195,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "마흔하나까지 세고, 또 처음부터 셌다.",
+            "text": "마흔하나까지 다 세면, 하나부터 다시 셌다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10204,7 +10203,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "그래서 남았다.",
+            "text": "손님들만 두고 갈 수 없어서, 나도 남았다.",
             "visual": {
               "background": "p06-entrance",
               "cg": "p06-parade-v04"
@@ -10235,8 +10234,6 @@ export const C02_PREVIEW_REGIONS = [
         "source": {
           "path": "lore/SCENARIO.md",
           "lines": [
-            2616,
-            2617,
             2618,
             2619,
             2620,
@@ -10284,7 +10281,9 @@ export const C02_PREVIEW_REGIONS = [
             2662,
             2663,
             2664,
-            2665
+            2665,
+            2666,
+            2667
           ]
         },
         "frames": [
@@ -10522,7 +10521,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "촌장이 이름을 읽고, 이슬이 따라 불렀다.",
+            "text": "구한 사람을 확인하려던 명단으로, 촌장이 이름을 불렀다.",
             "visual": {
               "background": "p06-reopened",
               "actors": [
@@ -10543,7 +10542,7 @@ export const C02_PREVIEW_REGIONS = [
           },
           {
             "who": "narr",
-            "text": "이슬이 한 번 멈췄다가 다시 불렀다.",
+            "text": "이슬이 따라 부르다 한 번 멈췄다가, 다시 불렀다.",
             "visual": {
               "background": "p06-reopened",
               "actors": [

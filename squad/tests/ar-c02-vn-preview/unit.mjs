@@ -52,7 +52,7 @@ test('P03 asks what happened to the staff; P05 proves identity; P06 remembers ow
   assert.match(text('c02p06_cart'),/곰곰이가 줄에 매달려.*저 차에서 나와요.*안에 사람이 있어.*다 살아 있는 거야/);
   assert.match(text('ending2'),/출구를 열었다.*차 안은 비어 있었다.*늦었잖아, 뭉치.*미안. 좀 늦었지/);
   assert.match(text('ending2'),/빙글 돌았다.*곰곰이도 똑같이 돌았다.*둘만의 마지막 퍼레이드/);
-  assert.match(text('parade'),/내 뒤에 아직 사람이 있었다.*그래서 남았다/);
+  assert.match(text('parade'),/내 뒤에는 아직 못 나간 손님들이 있었다.*손님들만 두고 갈 수 없어서, 나도 남았다/);
   assert.match(text('ending2'),/1, 2, 3… 41.*둘만의 마지막 퍼레이드.*쪽지가 실종 보고서를 꺼냈다.*주민 명부에 내 이름이 적혔다/);
   assert.equal(byId('ending2').frames.filter(f=>f.who==='haru').map(f=>f.text).join(' '),'늦었잖아, 뭉치. 고마워. 이제 가.');
   assert.ok(scenes.flatMap(s=>s.frames).every(f=>!f.visual.actors?.some(a=>['haru','cmd'].includes(a.who))));
@@ -68,10 +68,20 @@ test('late chapter two keeps the order in which people learn things, and Haru st
   assert.deepEqual([haru.after,haru.afterStage,haru.optional],['chief56',17,true]);
   assert.match(text('c02p06_haru'),/3년 만에 왔잖아.*대답하지 못했다.*데리러 갈 거야/);
   assert.doesNotMatch(text('c02p06_haru'),/아무도 없었/);
-  assert.match(text('parade'),/나가라는 방송은 내가 할게.*한 사람도 안 빼놓는다.*그날도 이 방송이 나왔다.*문 열러 왔어/);
+  assert.match(text('parade'),/나가라는 방송은 내가 할게.*한 사람도 안 빼놓는다.*3년 전 그날, 나도 이 방송을 들었다.*문 열러 왔어/);
   // 두 사진을 찾는 순간에 처음 신원을 밝힌다.
   assert.doesNotMatch(before('deulkkak'),/실종 보고서|이거 너잖아|지휘관님이에요/);
-  assert.match(text('chief56'),/왜 문을 안 열어.*내가 닫으라 했어.*운영 부장이 나.*이름은, 내가 하나하나 부를/);
+  assert.match(text('chief56'),/왜 문을 안 열어.*내가 닫으라 했어.*운영 부장이 나.*그 문만 꼭 열어 줘.*내가 출구에 서 있을게. 마지막 사람까지 확인할 거여/);
+  // 2026-12-31 사용자 지시: 엔딩을 아는 작가의 시점으로 쓰지 않는다. 결전 전의 명단은 구한 사람을 확인하려는 것이고, 배웅은 차가 빈 것을 본 뒤에만 한다.
+  const park=regions.find(r=>r.mapId==='park').scenes, waiting=park.slice(0,park.indexOf(byId('ending2'))).flatMap(s=>s.frames).map(f=>f.text).join(' ');
+  assert.doesNotMatch(waiting,/이름[^.?!]*(부를|불러|부르)|배웅|추모/);
+  assert.equal(byId('parade').frames[0].text,'퍼레이드 차에 갇힌 사람들을 구하러, 다들 짐을 챙겨 나왔다.');
+  assert.match(text('parade'),/비석 이름 적어 왔어. 다 나왔는지 촌장님이 확인할 거야/);
+  assert.match(text('ending2'),/차 안은 비어 있었다.*마음만 남아.*집으로 돌아가십시오.*구한 사람을 확인하려던 명단으로, 촌장이 이름을 불렀다.*이슬이 따라 부르다 한 번 멈췄다가.*1, 2, 3… 41/);
+  // 방송과 무전의 일상은 딸깍이 자책하기 전에 나온다. 퍼레이드 순서와 꽃수레 사이에는 일상 장면이 없다.
+  assert.deepEqual([byId('br_click_pair_penguin_01').after,byId('br_click_pair_penguin_01').afterStage],['c02p01_return',12]);
+  assert.ok(at('br_click_settle')<at('br_click_pair_penguin_01')&&at('br_click_pair_penguin_01')<at('c02p05_mic'));
+  assert.equal(at('c02p06_cart'),at('c02p06_route')+1);
   // 도시로 떠날 때 촌장의 반응만 보인다.
   assert.match(text('c02p05_depart'),/옆 출구로 나눈댔거든.*촌장이 잠깐 고개를 들었다/);
   assert.doesNotMatch(before('chief56'),/운영 부장이 나|출구를 닫으라 한 사람도/);
@@ -79,7 +89,7 @@ test('late chapter two keeps the order in which people learn things, and Haru st
   assert.match(text('c02p05_depart'),/거기도 타고 있었는데.*난 몰랐어.*내가 기다리라고 했잖아/);
   // 왜 남았는지는 L90에 본인이 떠올린다.
   assert.match(text('deulkkak'),/그날도 사람들을 세고 있었다.*그다음은 떠오르지 않았다/);
-  assert.match(text('parade'),/그래서 남았다/);
+  assert.match(text('parade'),/손님들만 두고 갈 수 없어서, 나도 남았다/);
   // 차를 부수기 전에는 목소리만 들린다.
   assert.doesNotMatch(before('ending2'),/줄지어 서 있었다|마음만 남아|차 안은 비어/);
   assert.match(text('ending2'),/아무도 나오지 않았다.*목소리는 들렸는데.*마음만 남아.*작은 빛.*곰곰이는 문으로 가지 않았다.*곰곰이가 보랏빛 속으로 빨려 들어갔다/);
@@ -483,10 +493,10 @@ test('the sortie card plays the star scenes, the village does not, and the unloc
 
 test('town talk is optional, never a required beat, and is not replayed once its region is over',()=>{
   const daily=scenes.filter(s=>s.optional);
-  assert.deepEqual(daily.map(s=>s.id),['c02p01_count','br_eutteum_pair_mungchi_01','br_click_settle','c02p02_roster','br_penguin_pair_nabi_02','c02p02_snow',
+  assert.deepEqual(daily.map(s=>s.id),['c02p01_count','br_eutteum_pair_mungchi_01','br_click_settle','br_click_pair_penguin_01','c02p02_roster','br_penguin_pair_nabi_02','c02p02_snow',
     'c02p03_report','br_sprite_pair_bori_01','c02p03_mark','c02p03_kong','c02p03_tail',
     'c02p04_line','c02p04_half','br_click_pair_puppy_01','c02p04_watch','c02p05_mic','c02p05_guest','br_cat_daily_19','c02p05_soup',
-    'c02p06_bite','c02p06_late','c02p06_route','br_click_pair_penguin_01','c02p06_haru']);
+    'c02p06_bite','c02p06_late','c02p06_route','c02p06_haru']);
   for(const s of daily){
     assert.ok(!scenes.some(x=>x.after===s.id),s.id);
     const region=regions.find(r=>r.scenes.includes(s)), end=regions.slice(0,regions.indexOf(region)+1).reduce((n,r)=>n+r.provisionalStageCount,0);
