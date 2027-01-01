@@ -152,10 +152,8 @@ export const UPGRADES = [
   { id: 'fire', name: '화력', max: 10, effect: (lv) => `총알 피해 +${5 * lv}%` },
   { id: 'coin', name: '보급', max: 10, effect: (lv) => `받는 코인 +${10 * lv}%` },
 ];
-/* 값: 1~10단계는 40·1.5^단계(그대로). 11단계부터는 열 단계마다 같은 걸음을 되풀이하되 회차만큼 비싸다 —
-   40·1.5^(단계 % 10) × (1 + UPG_CYCLE_K·⌊단계/10⌋): 11단계 68, 20단계 2614, 21단계 96 …
-   회차 c의 +10단계 × 3종 = 13,600 × (1 + 0.7·(c−1))코인. 보급(코인 +10%/단계)이 회차마다 +100%p씩 벌이를 키우는 것과 걸음이 맞는다
-   (1회차의 '벌어서 사는 순서'가 회차마다 되풀이된다 — core.expectAt(L, c)의 가정) */
+/* 값(domain/roster.upgradePrice): 1~10단계는 40·1.5^단계, 11단계부터는 다시 싸지지 않고 1,600 → 2,740(20단계) → 5,000(30단계)으로 이어진다.
+   그 끝이 최종 강화의 첫 값(FIN.base)이다. 1장 레벨 61부터 2장까지 번 코인으로 차례로 사도록 맞췄다(CD-BAL §3.37) */
 
 /* 모은 별: 모든 회차의 합(예전에 L61+에서 받은 별도 남는다) */
 export function totalStars(d) {
@@ -173,7 +171,7 @@ export function cycleStars(d, c) {
 }
 
 /* 상한 단계(ENDGAME.md 57절 — 회차마다 끝없이 풀던 상한을 2회차 안에서 끝낸다 · 57.7 보상은 단계적으로):
-   1 = 1회차(엔딩 전) — 진행에 따라 강화 10단계 · 영웅 Lv5(core.upgCap · roster.heroCap, 그대로)
+   1 = 1회차(엔딩 전) — 진행에 따라 강화 16단계(domain/roster.chapterOneUpgradeCap) · 영웅 Lv5(roster.heroCap)
    2 = 2회차가 열림 — 진행 조건 없이 강화 CAPS.upgOpen · 영웅 CAPS.heroOpen까지
    + 보상 한 칸씩(순서 상관없이): 2회차 엔딩(end2Done) · 어느 회차든 L1~60 모두 별 3개(올 별3 — allStars) — 하나면 3, 둘 다면 4 = 최종(CAPS.upgFinal · heroFinal).
    올 별3을 1회차에서 해도 1회차 동안은 단계 1(2회차가 열리는 순간 3) */
@@ -190,7 +188,7 @@ export function capStage(d) {
   return end2Done(d) ? 4 : allStars(d) ? 3 : 2;
 }
 /* 단계의 끝(강화 단계 · 영웅 레벨). 단계 1은 진행에 따라 그 안에서 열린다 */
-export const upgMaxAt = (stage) => (stage <= 1 ? 10 : Math.min(CAPS.upgFinal, CAPS.upgOpen + CAPS.upgStep * (stage - 2)));
+export const upgMaxAt = (stage) => (stage <= 1 ? CAPS.upgC1 : Math.min(CAPS.upgFinal, CAPS.upgOpen + CAPS.upgStep * (stage - 2)));
 /** 강화 상한 단계에서의 영웅 최고 레벨. */
 export const heroMaxAt = (stage) => (stage <= 1 ? HERO_MAX_LV : Math.min(CAPS.heroFinal, CAPS.heroOpen + CAPS.heroStep * (stage - 2)));
 

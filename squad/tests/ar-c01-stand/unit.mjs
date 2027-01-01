@@ -18,7 +18,7 @@ if(!isMainThread){
   const content=await createProductBattleContent();
   parentPort.on('message',job=>{
     if(!job)return parentPort.close();
-    const {L,hold,unit='medic',gun,hero,half,slip,seed=1}=job,b=standardFormations(L,{locked:true}).find(x=>x.profile==='average').loadout;
+    const {L,hold,unit='medic',gun,hero,half,full,slip,seed=1}=job,b=standardFormations(L,{locked:true}).find(x=>x.profile===(full?'favorable':'average')).loadout;
     // half = a squad with half of the upgrades a normal player owns there (L70: 22 troops, fire 5, captain Lv2)
     const f=half?{start:START_N+2*Math.floor((b.start-START_N)/4),fire:Math.floor(b.fire/2),hero:{id:hero??b.hero.id,lv:Math.max(1,Math.floor(b.hero.lv/2))}}:{...b,hero:hero?{...b.hero,id:hero}:b.hero};
     const r=playStage(content,L,{chapter:1,hero:f.hero?.id,heroLv:f.hero?.lv,start:f.start,fire:f.fire,unit,hold,seed,...(gun?{weapon:gun}:{}),...(slip?{level:slipped(L)}:{})});
@@ -57,6 +57,12 @@ if(!isMainThread){
     const still=[30,35,45,48,50,53,56,58,61,64,65,66,69,70,73,74,84,88,92,93,95,96,101,103,104,106,109,112,114],moving=[35,70,88,95,106,109];
     const runs=await play([...still.flatMap(L=>['shotgun','marksman'].flatMap(gun=>[[0,'sniper'],[-3,'medic'],[3,'medic']].map(([hold,unit])=>({L,hold,unit,gun})))),...moving.map(L=>({L,hold:null}))]);
     assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:r.won).map(r=>`L${r.L} ${r.gun} ${r.unit}@${r.hold} ${r.left}/${r.troops}`),[]);
+  });
+  // 2027-01-01: the shop sells level 11 to 16 between L61 and L111. A squad that bought every level open there won these stages standing still.
+  test('the same holds for a squad that bought every upgrade open there',async()=>{
+    const stages=[86,93,99,101,102,103,109,110,111,113,114],full=true;
+    const runs=await play(stages.flatMap(L=>[...['rifle','shotgun','marksman'].flatMap(gun=>[0,-3,3].map(hold=>({L,hold,gun,full}))),{L,hold:null,full}]));
+    assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:r.won).map(r=>`L${r.L} ${r.gun} @${r.hold} ${r.left}/${r.troops}`),[]);
   });
   // 2026-12-26 review: with the gun roles split, a weakly upgraded squad lost roads that 산탄총 used to carry. The gun that fits must
   // still carry it, and the two late bosses must fall to each gun with standard upgrades.

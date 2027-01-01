@@ -101,18 +101,23 @@ test('하루의 때는 낮 → 노을 → 밤 → 새벽 → 낮', () => {
 
 test('강화 상한과 영웅 상한은 진행을 따른다', () => {
   const u = T.upgState(S.defaults(), 'start');
-  assert.deepEqual([u.stage, u.max], [1, 10]);
+  assert.deepEqual([u.stage, u.max], [1, 16]);
   assert.ok(u.cap <= u.max);
   assert.equal(T.upgState(cleared(1), 'start').stage, 2);
+  // 1장: 레벨 60까지 10단계, 레벨 61이 열린 뒤 10판마다 한 단계씩 16단계까지. 잠긴 칸은 무엇을 깨야 열리는지 안다.
+  const at = (maxL, lv = 0) => T.upgState({ ...S.defaults(), maxL, upg: { start: Math.min(10, lv), fire: 0, coin: 0 }, upgX: { start: Math.max(0, lv - 10), fire: 0, coin: 0 } }, 'start');
+  assert.deepEqual([60, 61, 70, 71, 81, 91, 101, 110, 111, LAST].map((L) => at(L).cap), [10, 11, 11, 12, 13, 14, 15, 15, 16, 16]);
+  assert.deepEqual([at(55, 10), at(61, 11), at(105, 15)].map((s) => [s.locked, s.at]), [[true, 60], [true, 70], [true, 110]]);
+  assert.equal(at(LAST, 16).maxed, true);
   const h = T.heroLimitOf(S.defaults());
   assert.ok(h.cap <= h.max);
 });
 
-test('강화 값: 10단계까지 1.5배씩, 11단계부터는 열 단계마다 다시 싸게 시작한다', () => {
+test('강화 값: 10단계까지 1.5배씩, 11단계부터는 다시 싸지지 않고 최종 강화의 첫 값까지 천천히 오른다', () => {
   for (let lv = 0; lv < 10; lv++) assert.equal(S.upgCost(lv), Math.round(40 * 1.5 ** lv));
-  assert.equal(S.upgCost(10), 68);
-  assert.ok(S.upgCost(19) < 3000 && S.upgCost(29) < 4000, '한 회차의 벌이로 살 수 있는 값');
-  for (let lv = 10; lv < 40; lv++) if (lv % 10) assert.ok(S.upgCost(lv) > S.upgCost(lv - 1), `${lv}`);
+  assert.deepEqual([10, 19, 29].map((lv) => S.upgCost(lv)), [1600, 2740, 5000]);
+  assert.equal(S.upgCost(29), R.finCost(0));
+  for (let lv = 1; lv < 30; lv++) assert.ok(S.upgCost(lv) > S.upgCost(lv - 1), `${lv}`);
 });
 
 test('무한모드 카드 한 장: 표 레벨 1 → 3 → 5(진화) → 7 → 8 → 10(2차 진화) → 11, 화면은 Lv1 ~ 7', () => {

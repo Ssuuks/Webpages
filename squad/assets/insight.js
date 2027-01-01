@@ -1,5 +1,5 @@
 /* 화면 안내용 순수 계산(DOM 없음) — 레벨 태그·강화 상한·보스 도착 시간·지원 병력·게이트 '다른 칸' 결과·근소한 패배.
-   시뮬레이션(core.js)이 새 약속(levelTag·upgCap·bossEta·supportFor·lv.helpStart·gate 이벤트 alt)을 아직 내놓지 않았어도
+   시뮬레이션(core.js)이 새 약속(levelTag·bossEta·supportFor·lv.helpStart·gate 이벤트 alt)을 아직 내놓지 않았어도
    돌도록 기능을 확인해서 쓰고, 없으면 지금 규칙으로 물러선다. 함수마다 마지막 인자로 core·store 대신 쓸 객체를 넣을 수 있다(테스트용). */
 import * as C from './core.js';
 

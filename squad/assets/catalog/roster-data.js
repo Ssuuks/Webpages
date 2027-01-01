@@ -31,13 +31,13 @@ export const rosterSchemas={
         fail('need','REF_MISSING','unknown combo part: '+id);
     }},
   'roster-rules':{fields:{
-    basicUpgradePrice:obj({base:positive,grow:num,levelsPerBand:positive,bandGain:num}),
+    basicUpgradePrice:obj({base:positive,grow:num,earlyLevels:positive,lateBase:positive,lateGrow:num}),
     leaderAfterTable:obj({base:positive,perLevel:positive}),
     resonancePrice:obj({base:positive,perStep:positive}),
     radioPity:obj({decorRequired:positive,discount:positive}),
     sortie:obj({startPerLevel:count,coinPctPerLevel:count}),
     chapters:list(count,5),starCost:list(positive,4),heroCost:list(count,5),
-    stageUpg:list(positive,4),stageHero:list(positive,4),upgCapByLevel:list(positive,61),
+    stageUpg:list(positive,4),stageHero:list(positive,4),upgCapByLevel:list(positive,111),
     start:positive,heroFrom:positive,starFirst:positive,starQuick:positive,charge:p,cd:p,parts:positive,
     signal:positive,pity:positive,pick:positive,packCoins:positive,packParts:positive,packLimit:positive,
     fin:obj({fire:num,def:num,coin:count,base:positive,grow:num}),
@@ -50,7 +50,7 @@ const ownDefs=(ns,rows,source,f=x=>x)=>rows.map(({key,...data})=>({namespace:ns,
 /** Data slice only; A01 assembles Wallet/M02 and the eventual B05 kit registry. */
 export function rosterDefinitions() {
   return [
-    {namespace:'roster-rules',id:'roster-rules:standard',source:'store.upgCost/capStage; roster.CALL/FIN/RES; core.upgCap/START_N/UNLOCK',data:{...structuredClone(ROSTER_RULES),comboEndlessOrder:ROSTER_RULES.comboEndlessOrder.map(k=>stableId('roster-combo',k))}},
+    {namespace:'roster-rules',id:'roster-rules:standard',source:'store.upgCost/capStage; roster.CALL/FIN/RES; core.START_N/UNLOCK',data:{...structuredClone(ROSTER_RULES),comboEndlessOrder:ROSTER_RULES.comboEndlessOrder.map(k=>stableId('roster-combo',k))}},
     ...ownDefs('mate',MATES_DATA,'roster.MATES / HEROES / PETS',(d,k)=>({...d,signal:signalId(k),leadKit:stableId('lead-kit',k)})),
     ...ownDefs('roster-ammo',AMMO_DATA,'roster.AMMO / CHAPTER_UNLOCKS'),
     ...ownDefs('roster-gun',GUN_DATA,'roster.GUNS'),

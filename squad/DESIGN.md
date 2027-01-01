@@ -40,7 +40,7 @@ D = 지금 분대 화력(dps). 분대 최대 3명, 병과마다 1명. 같은 병
 - 게이지 `hero.charge` 0..1: 시작 0.35, 매 틱 DT/cd(cd = 기본·(1−0.06(lv−1))), 처치 1마리 +0.01, 경기장 입장 +0.5(스킬이 켜져 있어도 쌓아 둔다).
 - 발동: 입력 `{dir, tx, skill:true}` 이고 charge ≥ 1, 발동 중이 아니고, run/arena일 때. 화면 아래 가운데 영웅 버튼(게이지 고리) 또는 Space·↑·W. 설정 "스킬 자동 발동"(기본 끔)을 켜면 `heroWantsAuto(s)` 규칙으로 자동(뭉치만 봇 규칙 `heroWants`와 다르다 — 싸움 먼저, ENDGAME.md 26.1).
 - 레벨 1~5, 비용 150/300/500/800코인. 상한 = min(5, 2 + floor((maxL−1)/10)).
-- 코인 강화(store.js UPGRADES)의 새로 살 수 있는 단계 상한은 `core.upgCap(maxL)` = EXPECT(maxL) + 1(이미 산 단계는 줄이지 않는다).
+- 코인 강화(store.js UPGRADES)의 1장에서 새로 살 수 있는 단계 상한은 `domain/roster.chapterOneUpgradeCap(maxL)`이다. 레벨 60까지 EXPECT(maxL) + 1로 10단계, 레벨 61부터 10판마다 한 단계씩 16단계까지 열린다(이미 산 단계는 줄이지 않는다). 값은 11단계부터 1,600 → 5,000코인(30단계)으로 이어진다.
 
 ## 4. 시뮬레이션 → 렌더러 계약
 
@@ -54,7 +54,7 @@ prop.kind       = 'wall' | 'crate' | 'cage'        // cage.reward = { type: 'uni
 cell.op         = 'add' | 'mul' | 'div' | 'unit'    // unit 칸: { op:'unit', v, k } → "+v" + 병과 아이콘, 금색 테두리
 ```
 
-1단계 난이도 약속(main.js·insight.js가 쓴다): `levelTag(L)` → `{ tag: '' | 'hard' | 'super' | 'rest', label, coinMul }`(lv.tag도 같다), `upgCap(maxL)`, `bossEta(s)`(보스가 닿기까지 초, 없거나 닿았으면 null), `supportFor(lv, own?)`(= lv.helpStart, own = 그 저장의 `{ start, fire }`가 기대 강화보다 낮으면 모자란 만큼 더 — 3단계), `starGoals(par, lv)`·`starsFor(par, n, won, lv)`, `coinsFor`가 태그 배수를 곱한다. 'gate' 이벤트는 `{ before, after, x, row, alt }` — alt는 그 순간 줄의 칸마다 결과.
+1단계 난이도 약속(main.js·insight.js가 쓴다): `levelTag(L)` → `{ tag: '' | 'hard' | 'super' | 'rest', label, coinMul }`(lv.tag도 같다), `bossEta(s)`(보스가 닿기까지 초, 없거나 닿았으면 null), `supportFor(lv, own?)`(= lv.helpStart, own = 그 저장의 `{ start, fire }`가 기대 강화보다 낮으면 모자란 만큼 더 — 3단계), `starGoals(par, lv)`·`starsFor(par, n, won, lv)`, `coinsFor`가 태그 배수를 곱한다. 'gate' 이벤트는 `{ before, after, x, row, alt }` — alt는 그 순간 줄의 칸마다 결과.
 
 2단계 약속(SIM 6, 렌더러·화면이 쓸 수 있는 것 — 지금은 그리지 않아도 판은 돈다). 3단계(SIM 7, 검증 뒤 수정)에서 더한 것은 이 블록 아래:
 
@@ -162,7 +162,7 @@ progress(s)                              // 무한모드는 이번 구간의 출
 // 3택 1: offer { n, seg }(카드가 떴다 — 화면은 'pick' 모드로), card { k, from, to, u?, a?, x, z }(고른 카드 — 그 앞에 segStart, 효과의 gain·spGet·spUp)
 
 // 회차
-expectAt(L, c), expectLoadout(L, c), upgCap(maxL, c), capLoadout(L, c)   // c = 회차(기본 1 — 1회차는 예전 그대로)
+expectAt(L, c), expectLoadout(L, c)   // c = 회차(기본 1 — 1회차는 예전 그대로)
 buildLevel(L, attempt, bare, cycle)      // lv.cycle(2부터만 있다). 난수 흐름은 1회차와 같고 골든 패스만 회차의 기대 강화로
 prepareLevel(L, cycle)                   // 회차 표(cyctable.js, useCyc) → 없으면 calibrateLevel(key, RUNTIME_TRIES, keep, cycle, fast = true)
 lv.fast                                  // 그 자리 보정의 빠른 길(L121+와 같다: 어려운 보스 = H* × popRatio, 배치 검사는 세 자리)
