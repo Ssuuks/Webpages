@@ -1034,4 +1034,9 @@ test('L90 finale sustains march and aimed pairs without a free damage window, wi
     assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
     assert.equal(r.exposed,0);
   }
+  // The longer road brings about twice the troops; the sturdy captains must not stand through the finale (B7, user 2027-01-01).
+  for(const captain of ['bori','newt','sprite'])for(const bot of ['person1','still']){
+    const r=runBossStage(content,90,{chapter:2,bot,captain});
+    assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
+  }
 });
