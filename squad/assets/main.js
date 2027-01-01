@@ -25,6 +25,15 @@ import { legacyView } from './app/game.js';
 import { sceneNow, scenesAhead, sceneUpcoming } from './app/commands.js';
 import {catalogScenePresentation,narrativeSceneId} from './domain/scene.js';
 import { PATCH } from './patch.js';
+// Version handshake before the product requests any screen art. A new app may still sit
+// under the previous SW while it installs; that worker must keep these requests network-first.
+if ('serviceWorker' in navigator && /\/squad\/?(index\.html)?$/.test(location.pathname)) {
+  const reportArtVersion = () => navigator.serviceWorker.controller?.postMessage({type:'squad-asset-version',version:'squad-v'+PATCH.ver});
+  reportArtVersion();
+  navigator.serviceWorker.addEventListener?.('controllerchange', reportArtVersion);
+  window.addEventListener('pageshow', reportArtVersion);
+}
+
 import {AMMO_LIVE,ammoLiveText} from './catalog/combat-tuning.js';
 import {createProductBattleContent,productCombos,productContentDescriptions} from './battle/product.js';
 import {createCampaignSession,restoreCampaignSession,mainStoryLevel} from './battle/campaign-session.js';
