@@ -11,7 +11,7 @@ import {C02_MAP_TYPES,c02BalanceIds} from '../assets/mode/c02-balance.js';
 import {MAP_TYPES} from '../assets/mode/map-types.js';
 import {C01_SCENES,C01_TROOPS} from '../assets/mode/c01-campaign.js';
 import {STAGE_ROUTES} from '../assets/battle/stage-routes.js';
-import {TROOP_PROMOTION_TRIAL,HERO_DAMAGE_COEFFICIENTS,GROWTH_PACE,MAX_GROWTH_BONUS_PCT} from '../assets/battle/growth.js';
+import {TROOP_PROMOTION_TRIAL,HERO_BASIC_BUDGET,GROWTH_PACE,MAX_GROWTH_BONUS_PCT} from '../assets/battle/growth.js';
 import {FACILITY_UNLOCK} from '../assets/facilities.js';
 
 const need=(ok,message)=>{if(!ok)throw Error(message)};
@@ -31,7 +31,7 @@ need(v3.every(x=>x.on===x.count||x.on===0),'V3 적용 범위가 장 일부로 �
 const routeLevels=Object.keys(STAGE_ROUTES).map(k=>k.split(':').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
 const byGroup=(pairs)=>{const m=new Map();for(const [g,n] of pairs)(m.get(g)??m.set(g,[]).get(g)).push(n);return [...m].map(([g,n])=>g+' L'+n.join('·')).join(', ');};
 const coefs=new Map();
-for(const m of MATES_DATA){const v=HERO_DAMAGE_COEFFICIENTS['bhero:'+m.key];if(v!==undefined&&v!==1){if(!coefs.has(v))coefs.set(v,[]);coefs.get(v).push(m.name);}}
+for(const m of MATES_DATA){const v=HERO_BASIC_BUDGET['bhero:'+m.key];if(v!==undefined){if(!coefs.has(v))coefs.set(v,[]);coefs.get(v).push(m.name);}}
 // 별과 2장 진행을 함께 요구하고 마을 소개 장면으로 열리는 탄종.
 const eventAmmo=Object.keys(AMMO).filter(k=>c02AmmoEvent(k)).sort((a,b)=>level(a)-level(b)).map(k=>AMMO[k].name+' ★'+AMMO[k].stars+'+C02 L'+level(k));
 const joins=kind=>MATES_DATA.filter(m=>m.joinKind===kind).sort((a,b)=>a.joinAt-b.joinAt).map(m=>m.name+' L'+m.joinAt).join('·');
@@ -57,7 +57,7 @@ export const FACTS={
   'maptype.c01':Object.keys(MAP_TYPES).map(k=>[MAP_TYPES[k].name,Object.keys(C01_SCENES).filter(L=>C01_SCENES[L].type===k)]).filter(([,l])=>l.length).map(([n,l])=>n+' L'+l.join('·')).join(', '),
   'c01.troops':C01_TROOPS.first+'명 → '+C01_TROOPS.last+'명',
   'promotion.steps':TROOP_PROMOTION_TRIAL.map(x=>x.threshold+'명 '+x.name+' +'+x.pct+'%/'+x.seconds+'초').join(', '),
-  'hero.coefs':[...coefs].sort((a,b)=>b[0]-a[0]).map(([v,n])=>n.join('·')+' ×'+v).join(', '),
+  'hero.coefs':[...coefs].sort((a,b)=>b[0]-a[0]).map(([v,n])=>n.join('·')+' '+v+' DPS/100명').join(', '),
   'growth.kills':'캠페인 '+pace(GROWTH_PACE.campaign).kill+', 무한 '+pace(GROWTH_PACE.default).kill,
   'growth.distance':'캠페인 '+pace(GROWTH_PACE.campaign).move+', 무한 '+pace(GROWTH_PACE.default).move,
   'growth.max':'+'+MAX_GROWTH_BONUS_PCT+'%',

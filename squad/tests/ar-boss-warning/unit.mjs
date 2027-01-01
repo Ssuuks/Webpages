@@ -83,7 +83,13 @@ test('the wide slam misses a full squad that leaves the middle for either edge',
 
 // Independent review of PR #642 (2026-12-22): a boss that followed the squad to one side and struck back across the road
 // covered every spot. These two run the real engine from every side, near and far.
-const shapeOfTele=(v,t)=>content.l2.require('l2ability',content.battle.require('bboss',v.boss.def).data.slots.concat(content.battle.require('bboss',v.boss.def).data.phases.flatMap(x=>x.slots)).find(x=>x.role===v.boss.patternRoles[t.pat]).ability).data.shape;
+// Combo charges use the charge ability, not the enclosing combo lane shape (e.g. corner 2.8 m vs charge 3.3 m).
+const shapeOfTele=(v,t)=>{
+  const boss=content.battle.require('bboss',v.boss.def).data;
+  const shape=content.l2.require('l2ability',boss.slots.concat(boss.phases.flatMap(x=>x.slots)).find(x=>x.role===(t.kind==='charge'?'charge':v.boss.patternRoles[t.pat])).ability).data.shape;
+  if(t.kind==='charge')assert.equal(shape.width.value,t.width,'the dodge bot reads the actual visible charge width');
+  return shape;
+};
 const lasts=(v,t)=>{const d=content.l2.require('l2ability','l2ability:c-'+v.boss.patternRoles[t.pat]).data.delivery;return d.kind==='area'?(d.pulses-1)*d.interval.value:0;};
 const HABITS={right:()=>EDGE,left:()=>-EDGE,middle:()=>0,sweep:i=>Math.floor(i/150)%2?EDGE:-EDGE,lateRight:i=>i%240<200?EDGE:0,lateLeft:i=>i%240<200?-EDGE:0};
 test('a slanted strike from the side is aimed so that a full squad still has a way out',()=>{

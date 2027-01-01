@@ -1040,3 +1040,32 @@ test('L90 finale sustains march and aimed pairs without a free damage window, wi
     assert.equal(r.outcome,bot==='still'?'lost':'won',JSON.stringify(r));
   }
 });
+test('Great Urak stays within the short gun range after the first charge interrupt', ()=>{
+  const level=structuredClone(prepareLevel(40,1));
+  for(const k of ['rows','foes','props','saws','marks','divs','lanes','pads','winds','fires','rocks','mines','zones']) level[k]=[];
+  level.arenaZ=8;level.bossHp=15000;
+  const s=createCampaignSession({content,level,runId:'qa-kb-desert-kingshotgunfox',biome:'desert',bossGap:BOSS_GAP,start:120,fire:0,weapon:'shotgun',growthV3:true,battleProfile:{bossId:'bboss:desert-king'},hero:{id:'fox',lv:5,charge:100}});
+  const steer=arenaBot({react:.35});
+  let charge=0,knock=0,far=0;
+  for(let i=0;i<60*45&&!s.result();i++){
+    const v=s.view();
+    s.step({tx:v.phase==='arena'?steer(v):0,skill:true});
+    const a=s.view();
+    if(!v.boss||!a.boss)continue;
+    const cue=s.cues().find(x=>x.kind==='bossStagger');
+    if(cue){
+      knock++;if(cue.charge)charge++;
+      assert.ok(a.boss.z-v.boss.z<=2+1e-6,'only 2m knockback');
+      if(cue.charge)assert.equal(a.boss.chargeInterrupt,null);
+    }
+    if(charge&&a.boss.z-a.squad.z>16)far++;
+  }
+  assert.ok(knock>=3&&charge>=3,'repeated genuine charge interrupt');
+  assert.equal(far,0,'the boss must not be pushed out of shotgun range after interrupt');
+  assert.equal(s.result()?.outcome,'won');
+  const normal=content.battle.require('bboss','bboss:desert').data;
+  const king=content.battle.require('bboss','bboss:desert-king').data;
+  assert.equal(normal.stagger.push,9,'regular Urak unchanged');
+  assert.equal(king.stagger.damage,normal.stagger.damage);
+  assert.equal(king.stagger.time,normal.stagger.time);
+});

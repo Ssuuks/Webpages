@@ -12,8 +12,8 @@ const roles = ['bhero:mungchi','bhero:nabi','bhero:bori'];
 
 test('CG-01 §13.1 values include no output at wipe; all three heroes are alternatives, not simultaneous attackers', () => {
   for (const [n,kills,mm,expected] of [
-    [1000,0,0,[1000,500,200,180,160]], [500,400,40000,[500,500,100,162,168]],
-    [100,400,40000,[100,500,20,118.8,148.8]], [0,400,40000,[0,0,0,0,0]],
+    [1000,0,0,[1000,500,200,270,160]], [500,400,40000,[500,500,100,243,168]],
+    [100,400,40000,[100,500,20,178.2,148.8]], [0,400,40000,[0,0,0,0,0]],
   ]) {
     const opts = {n,peak:1000,kills,mm};
     [bodyDps(n),specialDps({...opts,level:3,id:'bspecial:sniper'}),
@@ -32,7 +32,7 @@ test('CG-01 §13.1 values include no output at wipe; all three heroes are altern
 
 test('CG-01 cards add before role growth; a captain without a role is not promoted', () => {
   near(bodyDps(100,0.10+0.10),120);
-  near(heroDps({n:500,peak:1000,captain:'bhero:nabi',kills:400,cards:2}),402);
+  near(heroDps({n:500,peak:1000,captain:'bhero:nabi',kills:400,cards:2}),603);
   near(heroDps({n:500,peak:1000,captain:'bhero:mungchi',kills:400,cards:2}),200);
   assert.equal(heroGrowthRole('bhero:unknown'),null);
   near(heroDps({n:500,peak:1000,captain:'bhero:unknown',kills:400,cards:2}),100);

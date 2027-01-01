@@ -728,3 +728,60 @@ test('selected endless rest-only support is visible without creating a BR attack
   assert.deepEqual(restored.screen.supportHeroes,product.screen.supportHeroes);
   assert.deepEqual(restored.checkpoint(),cp);
 });
+
+test('E07: ordinary troop chest announces only the committed capped delta once',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  for(const cap of [60,65,100]){
+    const level={...prepareLevel(1),speed:0,foes:[],rows:[],props:[
+      {id:101,kind:'crate',x0:-1,x1:1,z:4,hp:1,reward:{type:'men',v:12}}
+    ]};
+    const b=launch(1,1,{level,start:60,cap});
+    const s=syncCampaignView(newCampaignDisplay(level),b),seen=[];
+    for(let i=0;i<45;i++){
+      b.step({tx:0});syncCampaignView(s,b,{events:true});
+      const e=s.ev.filter(e=>e.t==='crate'&&e.type==='men');
+      if(e.length)assert.equal(s.ev.filter(x=>x.t==='propBreak').length,0,'no duplicate box break');
+      seen.push(...e);
+      syncCampaignView(s,b,{events:true});
+      assert.ok(!s.ev.some(e=>e.t==='crate'&&e.type==='men'),'same tick must not replay');
+    }
+    assert.equal(b.view().n,Math.min(cap,72));
+    assert.deepEqual(seen,[{t:'crate',type:'men',troops:Math.min(cap,72)-60,x:0,z:4,receiptId:b.view().rewards[0].id}]);
+    const r=restore(b),restored=syncCampaignView(newCampaignDisplay(level),r);
+    r.step({tx:0});syncCampaignView(restored,r,{events:true});
+    assert.ok(!restored.ev.some(e=>e.t==='crate'&&e.type==='men'));
+  }
+});
+
+test('E07: special loss or escort departure announces original role once and never on repeated projection',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  for(const kind of ['specialLost','specialLeft']){
+    const level={...prepareLevel(1),speed:0,foes:[],rows:[],props:[]};
+    const b=launch(1,1,{level,start:60,specials:[{id:'medic',lv:2}]});
+    const s=syncCampaignView(newCampaignDisplay(level),b);
+    const order=b.view().squad.specials[0].order;
+    b.step({tx:0});
+    // Feed the actual product projector the runtime's documented removal cue
+    // and post-removal projection. This tests display only, not casualty RNG.
+    const p=b.view();
+    const fixture={...b,view:()=>({...p,squad:{...p.squad,specials:[]}}),cues:()=>[{kind,order}]};
+    syncCampaignView(s,fixture,{events:true});
+    assert.deepEqual(s.ev.filter(e=>e.t==='spLose'),[{t:'spLose',id:order,k:'medic',lv:2,cause:kind==='specialLeft'?'escort':'hit',x:p.squad.x,z:p.squad.z}]);
+    assert.equal(s.squad.sp.length,0);
+    syncCampaignView(s,fixture,{events:true});
+    assert.ok(!s.ev.some(e=>e.t==='spLose'));
+  }
+});
+
+test('E07: actual contact loss projects every same-tick escort departure by role',async()=>{
+  const {newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const level={...prepareLevel(1),seed:1,speed:0,foes:[{kind:'brute',x:0,z:2,hp:99999,spd:10}],rows:[],props:[]};
+  const b=launch(1,1,{level,start:9,specials:['medic','sniper','rocket'].map(id=>({id,lv:1}))});
+  const s=syncCampaignView(newCampaignDisplay(level),b),seen=[];
+  for(let i=0;i<10;i++){
+    b.step({tx:0});syncCampaignView(s,b,{events:true});seen.push(...s.ev.filter(e=>e.t==='spLose'));
+    syncCampaignView(s,b,{events:true});assert.ok(!s.ev.some(e=>e.t==='spLose'));
+  }
+  assert.deepEqual(seen.map(e=>[e.k,e.cause]),[['rocket','escort'],['sniper','escort'],['medic','escort']]);
+  assert.equal(s.squad.sp.length,0);assert.equal(s.squad.n,1);
+});

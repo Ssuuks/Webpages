@@ -18,7 +18,6 @@ const EFFECTS={
   'support.amp':['지원 효과 강화','star'],'field.cross':['통과 보너스','star'],
   'foe.move':['적 이동 속도 변화','star'],'boss.rate':['보스 공격 속도 변화','star']
 };
-const GROWTH_CAUSE={operations:'병력 성장',attack:'처치 성장',defense:'진군 성장'};
 const ROLES={body:'본대',special:'특수병',hero:'대장',support:'지원'};
 const TARGETS=id=>{const k=id.slice(id.indexOf(':')+1);return id.startsWith('bspecial:')?UNITS[k]?.name:id.startsWith('bhero:')?HEROES[k]?.name:id.startsWith('bsupport:')?PETS[k]?.name:undefined;};
 const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
@@ -56,6 +55,10 @@ function effectDescription(e,fallback){
 export function battleRewardNoticeModel(e, displayLevel = n => n) {
   if (e?.t === 'spUp' && UNITS[e.k] && Number.isFinite(e.lv))
     return {kind:'upgrade',text:`${UNITS[e.k].name} Lv${displayLevel(e.lv)} 강화!`};
+  if(e?.t==='spLose'&&UNITS[e.k])
+    return {kind:'bad',text:UNITS[e.k].name+(e.cause==='escort'?' · 병력 부족으로 이탈':' · 전투 중 쓰러짐')};
+  if(e?.t==='crate'&&e.type==='men'&&Number.isSafeInteger(e.troops)&&e.troops>=0)
+    return {kind:'upgrade',text:e.troops?'병력 상자 · +'+number(e.troops)+'명':'병력 상자 · 병력 증가 없음'};
   if (e?.t === 'crate' && e.type === 'lucky' && Number.isInteger(e.size) && e.size >= 0 && e.size <= 3) {
     const terms=[];
     if(Number.isSafeInteger(e.troops)&&e.troops!==0)terms.push(`병력 ${e.troops>0?'+':'−'}${number(Math.abs(e.troops))}`);
@@ -102,18 +105,14 @@ export function mountBattleRewardNotice(root, seconds = 2.8) {
 const rateText=n=>{const tenths=Math.floor(Math.max(0,n)*10+1e-9);return n>0&&tenths===0?'<0.1명/초':RATE.format(tenths/10)+'명/초';};
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function growthStatusModel(s){
-  const g=live(s)&&s.growth;
-  if(!g)return null;
-  const primary=g.role==='operations'?'병력 '+number(s.squad.n)+'명'
-    :g.role==='attack'?'처치 '+number(g.eligibleKills)
-    :g.role==='defense'?'진군 '+number(Math.floor(g.distanceMm/1000))+'m':'';
-  // Operations' basic DPS is 0.20 × current troops (before level/cards/temporary
-  // modifiers), not a capped step bonus. Compare to the actual segment start.
-  // Click has a separate crowd bonus; keep its real capped bonus display intact.
-  const troopBased=g.role==='operations'&&s.hero?.id!=='click'&&Number.isFinite(g.segmentStart)&&g.segmentStart>0;
-  const bonus=troopBased?signedPct(s.squad.n/g.segmentStart-1):
-    (g.role==='attack'||g.role==='defense'||g.role==='operations'&&g.bonusPct>0)?(g.capped?'최대 +':'+')+g.bonusPct+'%':'';
-  return {primary,peak:'구간 최고 '+number(g.segmentPeak)+'명',bonus,troopBased,flash:s.growthFlashUntil>s.t};
+  if(!live(s))return null;
+  const g=s.growth, dps=s.hero?.basicDps;
+  if(!g&&!Number.isFinite(dps))return null;
+  const primary=g?.role==='operations'?'병력 '+number(s.squad.n)+'명'
+    :g?.role==='attack'?'처치 '+number(g.eligibleKills)
+    :g?.role==='defense'?'진군 '+number(Math.floor(g.distanceMm/1000))+'m':'';
+  return {primary,peak:Number.isFinite(g?.segmentPeak)?'구간 최고 '+number(g.segmentPeak)+'명':'',
+    damage:Number.isFinite(dps)?powerFormat.format(dps):'',flash:s.growthFlashUntil>s.t};
 }
 
 export function leaderStatusModel(s){
@@ -194,10 +193,10 @@ export function mountLiveStatus(root,icon,portrait,slots){
     growth.hidden=!leader;
     if(level){
       level.hidden=!leader?.level;if(leader?.level){if(slots)setPair(level,[HEROES[s.hero.id]?.name,leader.level].filter(Boolean).join(' '));else setText(level,leader.level);}
-      const nextLevel=leader?.level?`${s.hero.id}:${s.hero.lv}`:'';
+      const nextLevel=leader?.level?`${s.hero.id}:${s.hero.lv}:${Number.isFinite(s.hero?.basicDps)}`:'';
       if(nextLevel!==levelKey){
         levelKey=nextLevel;
-        const label=nextLevel?leaderLevelEffect(s.hero):'';
+        const label=!slots&&nextLevel&&!Number.isFinite(s.hero?.basicDps)?leaderLevelEffect(s.hero):'';
         if(slots)setPair(levelEffect,label.replace('기본 공격 ','기본 공격력 '));else setText(levelEffect,label);levelEffect.hidden=!label;
       }
     }
@@ -207,26 +206,25 @@ export function mountLiveStatus(root,icon,portrait,slots){
     growth.classList.toggle('growth-highlight',flash);
     portrait?.classList.toggle('growth-highlight',flash);
     if(slots){
-      // 영웅 레벨의 고정 효과는 위쪽, 전투 중 기본 공격 피해 증가는 성장 이름 아래에 둔다.
-      const cause=g?.bonus?(g.troopBased?'병력 비례 · 구간 시작 대비':GROWTH_CAUSE[leader?.primary]):null,lead=!!cause;
-      bonus.title=g?.troopBased?'구간 시작 병력 대비 기본 공격 피해 변화 (대장 레벨·강화·별도 보너스 제외)':'이번 전투에서 성장으로 추가되는 대장 기본 공격 피해';
-      setPair(bonus,lead?(g.troopBased?'기본 피해 ':'추가 피해 ')+g.bonus.replace('최대 ',''):'');bonus.hidden=!lead;
-      setText(source,lead?cause+(g.bonus.startsWith('최대')?' · 최대':''):'');source.hidden=!lead;
-      bonus.classList.toggle('growth-max',lead&&g.bonus.startsWith('최대'));
+      const lead=Boolean(g?.damage);
+      bonus.title='현재 대장 기본 공격의 단일 대상 기준 초당 피해 (상성·추가 효과 제외)';
+      setPair(bonus,lead?'초당 피해 '+g.damage:'');bonus.hidden=!lead;
+      source.hidden=true;
+      bonus.classList.toggle('growth-max',false);
       if(peakText)setPair(peak,g.peak.replace(/명$/,''));
       growth.hidden=!peakText&&!lead;
       slots.hero.hidden=!leader?.level;
       slots.hero.classList.toggle('growth-highlight',false);
       setPair(slots.kills,leader?.kills??'');slots.kills.hidden=!leader;
-      slots.kills.classList.toggle('growth-linked',!!lead&&leader.primary==='attack');
-      slots.distance.classList.toggle('growth-linked',!!lead&&leader.primary==='defense');
+      slots.kills.classList.toggle('growth-linked',!!lead&&leader?.primary==='attack');
+      slots.distance.classList.toggle('growth-linked',!!lead&&leader?.primary==='defense');
       setText(slots.distance,leader&&!s.raid?leader.distance.replace('거리 ',''):'');   // 방어전은 제자리라 거리가 없다
     }else if(leader){
       [leader.troops,leader.kills,leader.distance].forEach((value,i)=>{
         const el=chips[i];setText(el,value);
         el.classList.toggle('growth-linked',el.dataset.growthRole===leader.primary);
       });
-      setText(bonus,g?.bonus??'');bonus.hidden=!g?.bonus;
+      setText(bonus,g?.damage?'초당 피해 '+g.damage:'');bonus.hidden=!g?.damage;
       // The bonus reads next to the number it grows from, so a wrapped row never leaves a lone percent.
       const linked=chips.find(el=>el.dataset.growthRole===leader.primary);
       if(linked&&linked.nextSibling!==bonus)linked.after(bonus);

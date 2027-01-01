@@ -98,7 +98,7 @@ export function createTrainingView(ctx) {
     const growth = ctx.growthOf(id);
     if (growth) { const g = el('div', 'ssd-ability ssd-growth'); g.append(el('b', '', growth[0]), el('small', '', growth[3] ? '기본 공격 · ' + growth[3] : '대장 기본 공격 성장'), el('p', '', growth[1]));
       const power = ctx.basicPower(d, id);
-      if (power) g.append(values('p', '공격력 ' + power, next ? '공격력 ' + ctx.basicPower(d, id, nextLv) : null));
+      if (power) g.append(values('p', '100명 공격력 ' + power, next ? '100명 공격력 ' + ctx.basicPower(d, id, nextLv) : null));
       box.append(g); }
     for (const [name, j] of [[notes?.passiveName, 0], [notes?.skillName, 1]]) {
       const desc = j ? notes?.skill : notes?.passive;

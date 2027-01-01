@@ -71,6 +71,9 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
   const be=b&&byId.get(b.l2), def = id => content.battle.require(id.slice(0, id.indexOf(':')), id).data;
   const sq = st.squad, hero = st.forces.hero;
   const heroBasic = hero && (kitForView ? kitForView(hero.def) : def(hero.def)).basic;
+  const rate=heroBasic&&l2.attackRate?.(hero.l2,heroBasic.ability);
+  const basicAbility=rate&&content.l2.require('l2ability',heroBasic.ability).data;
+  const basicDps=rate&&basicAbility.filter==='hostile' ? rate.attack * basicAbility.coefficient * basicAbility.volley.count * basicAbility.burst.count * (basicAbility.delivery.kind==='area'?basicAbility.delivery.pulses:1) / rate.period : undefined;
   const kb={};
   let kills=0;
   for(const [role,defs] of Object.entries(st.stats.kills)){
@@ -156,7 +159,7 @@ export function buildView(st, l2, content, start, recoveryRate = 0, kitForView, 
         sourceId:src?.id??null,sourceDef:src?.def??null,sourceOrder:sourceOrder??null,
         ...(src?.kind==='hero' && p.ab===heroBasic?.ability && heroBasic.visualKey ? {visualKey:heroBasic.visualKey} : {})};
     }),
-    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,...(skillGain>0?{skillGain}:{}),
+    hero: hero ? {def:hero.def,charge:hero.charge,cd:hero.cd,act:hero.act,uses:hero.uses,...(Number.isFinite(basicDps)?{basicDps}:{}),...(skillGain>0?{skillGain}:{}),
       x:byId.get(hero.l2).x,z:byId.get(hero.l2).z} : null,
     // The equipped support kits are non-targetable passive companions; their
     // draw placement is not an engine position or a new attack source.

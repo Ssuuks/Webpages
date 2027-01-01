@@ -562,7 +562,7 @@ function drawBattleFireTongues(ctx, view, area, elapsed, reduce, hostile) {
     }
     const sx=Math.round(P.x),sy=Math.round(P.y);
     const phase=age*(8+i%4)+i*2.4+id;
-    const size=Math.max(10,Math.min(27,P.s*((death?.83:hostile?.62:.67)+(i%3)*.12)));
+    const size=Math.max(10,Math.min(27,P.s*((death?.83:hostile?.72:.50)+(i%3)*.12)));
     const h=Math.round(size*(.96+.19*Math.sin(phase)+.11*Math.sin(phase*1.63)));
     const width=size*(.31+.04*Math.cos(phase));
     for(let j=0;j<12;j++){
@@ -586,6 +586,23 @@ function drawBattleFireTongues(ctx, view, area, elapsed, reduce, hostile) {
     }
   }
 }
+// Boss damage labels rise steadily on the center line instead of overlapping jitter.
+export const bossDamageY = (anchorY,age) => anchorY - 12 - 42*age;
+// Static, inward-pointing teeth near the hostile danger rim. All vertices
+// are within the real world-circle, including the warning and reduced mode.
+function drawEnemyFireRim(ctx,view,x,z,radius){
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4, pts=[];
+    for(const [r,t] of [[.99,-.15],[.65,0],[.99,.15]]){
+      if(!project(view,x+radius*r*Math.cos(a+t),.02,z+radius*r*Math.sin(a+t)))break;
+      pts.push([P.x,P.y]);
+    }
+    if(pts.length!==3)continue;
+    ctx.beginPath();ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);ctx.lineTo(...pts[2]);ctx.closePath();
+    ctx.fillStyle='#35141C';ctx.globalAlpha=.96;ctx.fill();
+    ctx.strokeStyle='#FFAA88';ctx.globalAlpha=1;ctx.lineWidth=1;ctx.stroke();
+  }
+}
 /** 불 좀비의 발자국과 사망 불: 실제 피해 원의 시작·종료를 그대로 표시한다.
  * 저사양에서도 위험 범위와 불꽃은 남기고, 아군 화염병 던지기 이벤트는 만들지 않는다. */
 export function drawBattleEnemyFire(ctx, view, area, now, reduce=false) {
@@ -599,7 +616,7 @@ export function drawBattleEnemyFire(ctx, view, area, now, reduce=false) {
     ctx.fillStyle=active?(death?'#61291C':'#AA2B1D'):'#E84226';
     ctx.globalAlpha=active?.84:.34+.2*progress; ctx.fill();
     ctx.strokeStyle=active?'#FF7347':'#FF5A36';ctx.globalAlpha=1;ctx.lineWidth=2;ctx.stroke();
-    if (!active) return;
+    if (!active) {drawEnemyFireRim(ctx,view,x,z,radius);return;}
     if (traceBattleGroundPatch(ctx,view,x,z,radius,area.id,.87,reduce?0:(now-from)*6)) {
       ctx.fillStyle=death?'#D64321':FIRE_COL.lo;ctx.globalAlpha=reduce?.8:.74+.12*Math.cos((now-from)*Math.PI*4);ctx.fill();
     }
@@ -608,19 +625,20 @@ export function drawBattleEnemyFire(ctx, view, area, now, reduce=false) {
     }
     ctx.globalAlpha=1;
     drawBattleFireTongues(ctx,view,area,now-from,reduce,true);
+    drawEnemyFireRim(ctx,view,x,z,radius);
   } finally {ctx.restore();}
 }
-/** 아군 화염병은 밝은 금·크림색 가장자리로 구별한다. 범위·수명은 BR의 실제 원이다. */
+/** 아군 화염병은 차분한 청록 바닥, 밝은 금·크림색 가장자리와 낮은 불꽃으로 구별한다. 범위·수명은 BR의 실제 원이다. */
 export function drawBattleAllyFire(ctx, view, area, now, reduce=false) {
   if (now < area.from || now > area.until) return;
   const {x,z,radius,from}=area;
   ctx.save();
   try {
     if (!traceBattleGroundCircle(ctx,view,x,z,radius)) return;
-    ctx.fillStyle='#F07826';ctx.globalAlpha=.72;ctx.fill();
+    ctx.fillStyle='#20575C';ctx.globalAlpha=.72;ctx.fill();
     ctx.strokeStyle='#FFF0BA';ctx.globalAlpha=1;ctx.lineWidth=2;ctx.stroke();
     if (traceBattleGroundPatch(ctx,view,x,z,radius,area.id,.77,reduce?0:(now-from)*6)) {
-      ctx.fillStyle='#FFC15A';ctx.globalAlpha=reduce?.62:.56+.1*Math.cos((now-from)*Math.PI*3);ctx.fill();
+      ctx.fillStyle='#8A8751';ctx.globalAlpha=reduce?.62:.56+.1*Math.cos((now-from)*Math.PI*3);ctx.fill();
     }
     ctx.globalAlpha=1;
     drawBattleFireTongues(ctx,view,area,now-from,reduce,false);
@@ -2671,7 +2689,13 @@ export function createRenderer(cvs, opt = {}) {
             powerSurge('#FFE38A');
             for (let k = 0; k < 8; k++) part(e.x + (Math.random() - 0.5) * 1.6, 1 + Math.random(), e.z, (Math.random() - 0.5) * 3, 3 + Math.random() * 3, q.vz || 0, 0.9, '#FFE38A', 1, 3, 'star');
           }
-          else if (e.type === 'men') { if (e.v) { /* 'gain' 이벤트가 숫자를 띄운다 */ } }
+          else if (e.type === 'men') {
+            // BR's committed receipt has the real gain; legacy crates still use their existing gain event.
+            if(Number.isSafeInteger(e.troops)&&e.troops>0){
+              countTint=1;countPop=1;
+              float(q.x,3.3+.3*R,q.z,'+'+e.troops,'#DDF3FF',{icon:'men',out:PANEL.good.out,scale:2,life:1.0,vz:q.vz,rise:.8,pill:true});
+            }
+          }
           else { float(e.x, 2.6, e.z, '+' + e.v, '#FFE38A', { icon: 'coin', life: 1.2 }); coinFly(e.x, 1.2, e.z, Math.ceil(e.v / 5)); }
           break;
         }
@@ -6904,7 +6928,7 @@ export function createRenderer(cvs, opt = {}) {
     bossHpSeen = b.hp;
     bossDmgT += dt;
     if (bossDmgT >= 0.25 && bossDmgAcc >= 1) {
-      if (!cardOn) float(b.x + (Math.random() - 0.5) * 2.4, 4.6 + Math.random(), b.z - 1, '-' + Math.round(bossDmgAcc), '#FFE38A', { life: 0.5, rise: 1.6, bossDamage:nativeHD3, bossDx:(Math.random()-.5)*22, punch:true });
+      if (!cardOn) float(b.x, 4.6, b.z - 1, '-' + Math.round(bossDmgAcc), '#FFE38A', { life: 0.5, rise: 0, bossDamage:true, punch:true });
       bossDmgAcc = 0; bossDmgT = 0;
     }
     const mark = Math.ceil((b.hp / bossMax) * 4);
@@ -7085,7 +7109,7 @@ export function createRenderer(cvs, opt = {}) {
       const k = 1 - f.life / f.max;
       const scale = f.scale === 2 && k < 0.07 ? 1 : f.scale;   // 작게 떴다가 커진다
       let y = P.y, x = P.x;
-      if(f.bossDamage&&bossDamageAnchor){x=bossDamageAnchor.x+f.bossDx;y=bossDamageAnchor.y-6-(f.punch?15*Math.sin(Math.min(1,k*1.5)*Math.PI*.62):8*k);}
+      if(f.bossDamage){const anchor=bossDamageAnchor??{x,y};x=anchor.x;y=bossDamageY(anchor.y,k);}
       // 게이트 결과 숫자는 말풍선(무기 단계 칸 포함) 위 6px 이상에서(V4). 다 큰 크기 기준이라 커질 때 튀지 않는다
       if (f.pill && pill.on) { const lim = pill.y0 - 6 - font.height('big', f.scale) / 2; if (y > lim) y = lim; }
       ctx.globalAlpha = (f.life < 0.2 && !f.punch ? 0.5 : 1) * f.alpha;

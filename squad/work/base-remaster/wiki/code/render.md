@@ -30,6 +30,7 @@
 | `bodyTracerPoint` | 공개 |  |  |
 | `bossActFrames` | 공개 |  | 보스 도트에서 치려고 드는 칸과 내려친 칸 |
 | `bossArtId` | 공개 |  | 보스가 쓰는 도트 그림의 보스 ID(다른 보스의 모습을 빌리면 그 보스) |
+| `bossDamageY` | 공개 |  | Boss damage labels rise steadily on the center line instead of overlapping jitter |
 | `bossIdleBreath` | 공개 |  | Planted breathing accompanies the boss pose, including a long wind-up |
 | `bossNearScale` | 공개 |  | How much a duel boss grows as it walks up: 1 at its own line, 1.55 in the squad's face |
 | `brittle` |  |  | 병사를 다 잃고 한 명 더 잃으면(가장 작은 합친 병사를 줄줄이 나눠) keep을 넘는가 — 그때 나누기 하나가 합치기까지 부르지 않게 |
@@ -45,12 +46,13 @@
 | `createRenderer` | 공개 |  | 전투 화면 전체를 캔버스에 그리는 도구를 만든다 |
 | `crowdArrange` | 공개 |  |  |
 | `crowdPositions` |  |  |  |
-| `drawBattleAllyFire` | 공개 |  | 아군 화염병은 밝은 금·크림색 가장자리로 구별한다 |
+| `drawBattleAllyFire` | 공개 |  | 아군 화염병은 차분한 청록 바닥, 밝은 금·크림색 가장자리와 낮은 불꽃으로 구별한다 |
 | `drawBattleEnemyFire` | 공개 |  | 불 좀비의 발자국과 사망 불: 실제 피해 원의 시작·종료를 그대로 표시한다 |
 | `drawBattleFireTongues` |  |  | Build each flame from horizontal pixel bands |
 | `drawBattleLavaFloor` | 공개 |  | Volcanic crust, crooked glowing fissures and molten pockets; the hostile lava floor never uses the same… |
 | `drawBattleToxicPool` | 공개 |  |  |
 | `drawCrateHit` | 공개 |  | Some canvas engines have no drawing filter |
+| `drawEnemyFireRim` |  |  | Static, inward-pointing teeth near the hostile danger rim |
 | `drawMungchiTracer` | 공개 |  |  |
 | `edgeAt` |  |  | 뒷줄 옆 끝을 맞출 몸 끝(px): 단계 t 그림 키 1/4 높이의 깊이에서 잰 R |
 | `eliteColor` |  |  | 정예 색: 색표에 없는 정예(장교·균사·두더지 등)는 가까운 정예 색을 빌린다 |

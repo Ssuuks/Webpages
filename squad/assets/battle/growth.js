@@ -26,14 +26,13 @@ export const SPECIAL_DAMAGE_COEFFICIENTS = Object.freeze({
   'bspecial:sniper': 1, 'bspecial:rocket': 0.45, 'bspecial:flame': 0.25, 'bspecial:medic': 0,
 });
 
-// CD-BAL hero presets (V3 only): basic-slot coefficient per captain on top of the CG-01 role budget (heroDps), default 1.
-// Compensates kits whose basic attack lands less often than the role budget assumes, measured on the standard presets:
-// 영차(newt, 10 m) is melee reach (모루 lost its 1.5 on 2026-12-28: it hits every body of a horde at once); 나비(nabi) snipes one target at a time; Below 1: 짤랑(puppy) hits up to
-// eight foes three times per cast, each at the single-target budget, so its area basic is cut (2026-12-22, was 1.5).
-// Applied by forces.desired.
-export const HERO_DAMAGE_COEFFICIENTS = Object.freeze({ 'bhero:nabi': 1.5, 'bhero:newt': 2, 'bhero:puppy': 0.4 });
-/** 영웅별 피해 계수(표에 없으면 1). */
-export const heroDamageCoefficient = id => HERO_DAMAGE_COEFFICIENTS[id] ?? 1;
+// Canonical neutral basic DPS at 100 current/peak troops, level 1, before cards.
+// The role baseline is likewise a visible reference budget; deriving its ratio
+// preserves the existing floating-point assembly order (including card terms)
+// so prior checkpoints remain byte-compatible.
+export const HERO_BASIC_BUDGET = Object.freeze({ 'bhero:nabi': 27, 'bhero:newt': 32, 'bhero:puppy': 8 });
+const roleBudget = role => role === 'attack' ? 18 : role === 'defense' ? 16 : 20;
+export const heroBasicBudget = id => HERO_BASIC_BUDGET[id] ?? roleBudget(heroGrowthRole(id));
 
 // Body gun trade-off, one table for every mode (2026-12-22): range stays with the gun, so the long rifle really fires
 // slower and the short shotgun hits harder. `rate` multiplies the live fire rate (the catalog period cannot do this:
@@ -89,15 +88,15 @@ export function specialDps({n, peak, level, id, bonus = 0}) {
   return n === 0 || level === 0 ? 0 : peak * (20 + 10 * level) / 100 * coefficient * (1 + bonus);
 }
 
-/** Basic slot only. No support damage, no permanent-level scaling, and no live modifiers read here. */
-export function heroDps({n, peak, captain, kills = 0, mm = 0, cards = 0, bonus = 0, pace}) {
+/** Basic slot only. No support damage or live modifiers; permanent grade is supplied once. */
+export function heroDps({n, peak, captain, kills = 0, mm = 0, cards = 0, bonus = 0, pace, grade = 1}) {
   if (!n || !captain) return 0;
   const role = heroGrowthRole(captain);
   const basis = role === 'attack' || role === 'defense' ? peak : n;
   const base = role === 'attack' ? (9 * n + 9 * peak) / 100
     : role === 'defense' ? (4 * n + 12 * peak) / 100 : n / 5;
   // Unassigned roles are not eligible for a role-specific card.
-  return (base + (role === null ? 0 : basis * cards / 10)) * growthMultiplier(growthStep(role, kills, mm, pace), pace) * (1 + bonus);
+  return (base + (role === null ? 0 : basis * cards / 10)) * growthMultiplier(growthStep(role, kills, mm, pace), pace) * (1 + bonus) * grade * (heroBasicBudget(captain) / roleBudget(role));
 }
 
 /** 전투 성장 기록(처치 · 진군 거리)의 처음 값을 만든다. */

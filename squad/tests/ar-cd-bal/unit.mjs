@@ -57,7 +57,7 @@ import {campaignGrowthV3,campaignLaunchOptions} from '../../assets/mode/campaign
 import {createCampaignSession,GROWTH_CAMPAIGN_REFERENCE,GROWTH_CAMPAIGN_PAR_CAP,campaignGrowthReference} from '../../assets/battle/campaign-session.js';
 import {endlessAttackGrade} from '../../assets/battle/endless-product.js';
 import {GROWTH_ENCOUNTER_MAX,growthEncounterScale} from '../../assets/battle/forces.js';
-import {HERO_DAMAGE_COEFFICIENTS,heroDamageCoefficient,heroDps} from '../../assets/battle/growth.js';
+import {HERO_BASIC_BUDGET,heroBasicBudget,heroDps} from '../../assets/battle/growth.js';
 import {onPort} from '../../assets/battle/field.js';
 
 test('CD-BAL scope: V3 launches for every new main-story sortie of chapters 1 and 2; learning, patrol and attract stay legacy',()=>{
@@ -112,11 +112,18 @@ test('CD-BAL endless attack growth: elite/king segments divide out their HP/coun
   assert.equal(endlessAttackGrade(7),1);
   assert.ok(Math.abs(endlessAttackMul(6,1000,G,endlessAttackGrade(6))-G.share*1000/G.base*endlessAttackGrade(6))<1e-9);
 });
-test('CD-BAL hero presets: per-captain coefficients sit on top of the CG-01 role budget (heroDps unchanged)',()=>{
-  assert.deepEqual({...HERO_DAMAGE_COEFFICIENTS},{'bhero:nabi':1.5,'bhero:newt':2,'bhero:puppy':0.4}); // APPROVED-DIFF 2026-12-22: 짤랑 1.5 -> 0.4 (user decision, every V3 mode); 2026-12-28: 모루 1.5 -> 1 (CD-BAL §3.28, hits a whole horde at once)
-  assert.equal(heroDamageCoefficient('bhero:mungchi'),1);
-  assert.ok(Math.abs(heroDps({n:500,peak:1000,captain:'bhero:nabi',kills:400,cards:2})-402)<1e-9,'CG-01 formula untouched');
+test('CD-BAL hero presets: canonical basic budgets preserve original exact assembly arithmetic',()=>{
+  assert.deepEqual({...HERO_BASIC_BUDGET},{'bhero:nabi':27,'bhero:newt':32,'bhero:puppy':8});
+  assert.equal(heroBasicBudget('bhero:mungchi'),20);
+  for(const [captain,role,factor] of [['bhero:nabi','attack',1.5],['bhero:newt','defense',2],['bhero:puppy','operations',0.4]]){
+    for(const n of [0,1,55,100,500,12000])for(const peak of [n,n+10,n+100])for(const cards of [0,1,3])for(const grade of [1,1.18,1.5]){
+      const base=role==='attack'?(9*n+9*peak)/100:role==='defense'?(4*n+12*peak)/100:n/5;
+      const before=n?(base+(role==='operations'?n:peak)*cards/10)*grade*factor:0;
+      assert.equal(heroDps({n,peak,captain,cards,grade}),before);
+    }
+  }
 });
+
 test('CD-BAL endless: crates opened in the same tick are claimed one by one (no rejected hook, no blocked run)',()=>{
   // Seed found by the CD-BAL hero sweep: two crates in one tick used to plan the same ammo swap twice -> unknown-mod.
   const p=makeEndlessProduct({content,runId:'cdbal-crates',growthV3:true,
