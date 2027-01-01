@@ -109,7 +109,7 @@ test('CG-06 engine step projection and portrait flash initialize silently on res
   const ticks=Math.ceil(100*GROWTH_PACE.campaign.mm/10000);
   for(let i=0;i<ticks;i++){s.step();syncCampaignView(screen,s,{events:true});}
   assert.equal(growthStatusModel(screen).primary,'진군 '+GROWTH_PACE.campaign.mm/1000+'m');
-  assert.equal(growthStatusModel(screen).bonus,'+'+GROWTH_PACE.campaign.pct+'%'); // CD-BAL 6: campaign step +10%
+  assert.equal(growthStatusModel(screen).damage,new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2}).format(screen.hero.basicDps)); // canonical installed basic rate
   assert.equal(growthStatusModel(screen).flash,true);
   const replay=restoreCampaignSession({content,checkpoint:s.checkpoint()});
   syncCampaignView(screen,replay);

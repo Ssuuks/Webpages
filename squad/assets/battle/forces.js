@@ -5,7 +5,7 @@
 // N, the roster levels and the active modifiers, and only differences are written (S2 `from` keeps the cooldown, flying
 // shots keep their activation snapshot). BR calls it once at R9' and R9 and after a command, so a body tier swaps at
 // most once per point. Queue items name a ROLE slot, resolved at R6b (v4.3). No content-ID branches.
-import { activeTroopPromotion, attackForDps, bodyDps, bodyWeaponTuning, distanceMm, growthPace, growthStep, heroDamageCoefficient, crowdBonusPct, heroDps, heroGrowthRole, specialDps } from './growth.js';
+import { activeTroopPromotion, attackForDps, bodyDps, bodyWeaponTuning, distanceMm, growthPace, growthStep, crowdBonusPct, heroDps, heroGrowthRole, specialDps } from './growth.js';
 import { DT } from '../kernel/contracts.js';
 import { heroDepthOffset, radiusWithCap } from './geometry.js';
 import { shotAttackOf, shotTierOf, variantId, admitSwap, profileTemplate, specialLevel, kitAbilities, kitActions, riderApplies, finiteProduct, attackSourceMatches, SQUAD_R_CAP, peakHealFactor, recoveryPeak } from './content.js';
@@ -155,7 +155,7 @@ export function desired(ctx, n = ctx.st.squad.n) {
       const lv = ctx.kitLevel(k.def), curve = d.power?.attackScale;
       // The existing permanent grade contributes once, relative to its Lv1 value. The active slot still uses kitPower.
       const grade = curve?.[0] > 0 ? curve[Math.min(lv,curve.length)-1] / curve[0] : 1;
-      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth?.eligibleKills??0,mm:ctx.st.growth?distanceMm(ctx.st.growth):0,cards:cards?.hero??0,pace:growthPace(ctx.cfg.mode.kind)}) * grade * heroDamageCoefficient(k.def) * (100 + crowdBonusPct(d.crowd,n,troopReference(ctx))) / 100;
+      const target = heroDps({n,peak:sq.segmentPeak,captain:k.def,kills:ctx.st.growth?.eligibleKills??0,mm:ctx.st.growth?distanceMm(ctx.st.growth):0,cards:cards?.hero??0,pace:growthPace(ctx.cfg.mode.kind),grade}) * (100 + crowdBonusPct(d.crowd,n,troopReference(ctx))) / 100;
       const basic = slots.find(x => x.ability === d.basic.ability);
       const raw = mul(ctx,'attack.mul',kind,attackForDps(target,abilityDef(basic.ability)),k.def);
       basic.attack = Math.min(raw,LIMIT.atk);

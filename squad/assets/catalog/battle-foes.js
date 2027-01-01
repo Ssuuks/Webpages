@@ -339,7 +339,9 @@ export const battle = [
   boss('last-parade', { tier:5, targetPriority:100, tags:['tank','melee'] }, '마지막 퍼레이드 차', 1350, 5, ['double'],
     {move:{speed:1.5,approach:1.3,sweep:{edge:3.5,halfX:.45,halfZ:.72,life:1.35,slow:.68}},phases:[]}),
   // C1 final forms: the named boss's fight plus its own combo, hitting harder.
-  ...DUELS.map(([key, label, hp, attack, style, roles, sign, tags, , priority, advance]) => duel(key + '-king', { tier: 5, targetPriority: priority, tags }, label, hp, attack * KING_ATTACK, [{ style, roles: [...roles, sign], advance }], { advance: KING_ADVANCE, lite: NAMED_LITE[key] })),
+  // Great Urak's repeated corner charges must not stack 9m recoils beyond short weapons.
+  // Keep the stun/interrupt window; only the physical recoil is reduced.
+  ...DUELS.map(([key, label, hp, attack, style, roles, sign, tags, , priority, advance]) => duel(key + '-king', { tier: 5, targetPriority: priority, tags }, label, hp, attack * KING_ATTACK, [{ style, roles: [...roles, sign], advance }], { advance: KING_ADVANCE, lite: NAMED_LITE[key], ...(key === 'desert' ? { stagger: { ...STAGGER, push: 2 } } : {}) })),
   // Endless great king (every sixth segment): three fights in one, changing at each third of its HP.
   duel('grand', { tier: 5, targetPriority: 75, tags: ['tank', 'melee', 'summon'] }, '대왕', 1200, 9.5, [
     { style: 'far', roles: ['rollcall', 'jab', 'double', 'sweep', 'patrol'], advance: 'melee' }, { style: 'near', roles: ['split', 'jab', 'volley', 'forget'], advance: 'step' }, { style: 'brawl', roles: ['charge', 'jab', 'corner'] },

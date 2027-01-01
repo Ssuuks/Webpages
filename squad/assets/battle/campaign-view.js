@@ -129,7 +129,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
     // Shot tier tracks troop count; only actual weapon crate upgrades drive this chip.
     tier:Math.max(0,Math.min(3,p.squad.weaponRank??0)),
     sp:p.squad.specials.map(o=>({id:o.order,k:tail(o.kind),lv:o.lv,cd:0}))});
-  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,skillGain:p.hero.skillGain??0,
+  if(screen.hero&&p.hero) Object.assign(screen.hero,{charge:p.hero.charge/100,cd:p.hero.cd,act:p.hero.act,skillGain:p.hero.skillGain??0,basicDps:p.hero.basicDps,
     x:p.hero.x,z:p.hero.z,offsetZ:Number.isFinite(p.hero.z)?p.hero.z-p.squad.z:undefined});
   screen.supportHeroes=(p.supports??[]).map(k=>({id:tail(k.def),sourceId:k.id}));
   // Only the active shot-gate projection writes cell values; the old
@@ -299,12 +299,12 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
         ev.push({t:'flame',x:area.x,z:area.z,x0:q.x,z0:q.z});
     }
     if(liveStep)for(const area of screen.pools)if(!priorPools.has(area.id))ev.push({t:'pool',x:area.x,z:area.z});
-    const battleCues=session.cues(), luckyKills=new Set();
+    const battleCues=session.cues(), rewardKills=new Set();
     // Endless already knows the committed policy outcomes. Its existing
     // lucky result event owns the sound/effect, just as the campaign event does.
     for(const id of luckyRewardIds){
       const i=battleCues.findIndex(c=>c.kind==='reward'&&c.id===id);
-      if(i>=0&&battleCues[i+1]?.kind==='kill'&&battleCues[i+1]?.def==='bprop:reward-crate')luckyKills.add(battleCues[i+1]);
+      if(i>=0&&battleCues[i+1]?.kind==='kill'&&battleCues[i+1]?.def==='bprop:reward-crate')rewardKills.add(battleCues[i+1]);
     }
     for(const {r,reward} of luckyClaims){
       const i=battleCues.findIndex(c=>c.kind==='reward'&&c.id===r.id&&c.key===r.key);
@@ -312,15 +312,32 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
       // preserves the actual box location even if it spawned and broke in one tick.
       const kill=i>=0&&battleCues[i+1]?.kind==='kill'&&battleCues[i+1]?.def===r.def?battleCues[i+1]:null;
       const prop=oldProps?.find(o=>o.id===r.id);
-      if(kill)luckyKills.add(kill);
+      if(kill)rewardKills.add(kill);
       const outcome=battleCues.find(c=>c.kind==='rewardClaimed'&&c.id===r.id);
       ev.push({t:'crate',type:'lucky',size:reward.size,rawSize:reward.size,
         troops:outcome?.troops,rank:outcome?.rank,
         grouped:!!reward.grouped,treasure:!!reward.treasure,coin:reward.size===1?13:0,
         tier:q.tier,x:kill?.x??(prop?(prop.x0+prop.x1)/2:q.x),z:kill?.z??prop?.z??q.z,receiptId:r.id});
     }
+    // The ordinary supply receipt has the real committed delta (including
+    // troop cap), not the nominal value printed on the crate. It is transient,
+    // so a repeated projection or restored view must not replay it.
+    if(liveStep)for(const r of battleCues.filter(c=>c.kind==='reward')){
+      const reward=session.rewardInfo(r.key);
+      if(reward?.type!=='men')continue;
+      const outcome=battleCues.find(c=>c.kind==='rewardClaimed'&&c.id===r.id);
+      if(!outcome)continue;
+      const i=battleCues.indexOf(r),kill=battleCues[i+1];
+      const source=kill?.kind==='kill'&&kill.def==='bprop:reward-crate'?kill:null;
+      if(source)rewardKills.add(source);
+      const prop=oldProps?.find(o=>o.id===r.id);
+      ev.push({t:'crate',type:'men',troops:outcome.troops,x:source?.x??(prop?(prop.x0+prop.x1)/2:q.x),z:source?.z??prop?.z??q.z,receiptId:r.id});
+    }
     for(const c of battleCues) {
-      if(c.kind==='troopPromotion'&&c.tick===p.tick&&screen.troopPromotionCue!==c.tick+':'+c.threshold){
+      if(liveStep&&(c.kind==='specialLost'||c.kind==='specialLeft')){
+        const old=oldSp.find(a=>a.id===c.order);
+        if(old)ev.push({t:'spLose',id:old.id,k:old.k,lv:old.lv,cause:c.kind==='specialLeft'?'escort':'hit',x:q.x,z:q.z});
+      } else if(c.kind==='troopPromotion'&&c.tick===p.tick&&screen.troopPromotionCue!==c.tick+':'+c.threshold){
         screen.troopPromotionCue=c.tick+':'+c.threshold;
         ev.push({t:'troopPromotion',threshold:c.threshold,name:c.name,pct:c.pct,x:q.x,z:q.z});
       }else if(c.kind==='growthStep'&&p.growth&&p.tick>oldTick){
@@ -357,7 +374,7 @@ export function syncCampaignView(screen, session, {events=false,luckyRewardIds=[
         ev.push({t:'kill',kind:normal.has(id)?id:'grunt',x:hit.x,z:hit.z,...(hit.airY?{airY:hit.airY}:{}),...(explosion?{explosive:true}:{})});
       } else if(c.kind==='kill'&&c.def?.startsWith('bprop:')){
         const explosion=explosionCue(c);
-        if(explosion){if(liveStep)ev.push(explosion);}else if(!luckyKills.has(c))ev.push({t:'propBreak',def:tail(c.def)});
+        if(explosion){if(liveStep)ev.push(explosion);}else if(!rewardKills.has(c))ev.push({t:'propBreak',def:tail(c.def)});
       } else if(c.kind==='breach'&&liveStep){
         ev.push({t:'breach',n:c.n,limit:c.limit,x:c.x});
       } else if(c.kind==='loss'&&c.amount){

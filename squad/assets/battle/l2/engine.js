@@ -1157,6 +1157,17 @@ function runtime(catalog, plans, state) {
     /** S4-like read-only slot view (CD-E03 §6.11 S4 is conditional; E04 tests and BA read slots through this). */
     // Effective friendly recovery stat uses the same status modifiers as the actual activation, not hostile attack base.
     recoveryPower(id,ability) { const e=index.get(id), slot=e?.slots.find(s=>s.ab===ability);return slot?.heal===undefined?undefined:stats(e,slot.heal).attack; },
+    // Neutral single-target basic damage rate, using the installed slot and the
+    // same effective status/cadence calculation as an actual activation.
+    attackRate(id, ability) {
+      const e=index.get(id), slot=e?.slots.find(s=>s.ab===ability);
+      if(!slot)return undefined;
+      const p=plan(ability);if(!p)return undefined;
+      const st=stats(e,slot.atk??e.base.attack);
+      if(!e.alive||!st.canAttack)return {attack:0,period:p.period};
+      // Rate is assembled in the caller from the canonical catalog ability.
+      return {attack:st.attack,period:periodOf(p,st)};
+    },
     slots(id) { const e = index.get(id); return e ? e.slots.map(x => Object.freeze({ ability: x.ab, auto: x.auto, next: x.next, riders: Object.freeze([...x.rd]), ...(x.atk === undefined ? {} : { attack: x.atk }), ...(x.heal===undefined?{}:{recoveryPower:x.heal}) })) : undefined; },
     /** Read-only fixed circular areas, filtered by ability and/or casting body. */
     fixedCircleAreas(abilities, source) {

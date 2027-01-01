@@ -298,6 +298,7 @@ test('hostile fire shows true warning and active world circle even in low qualit
       if(t>area.until){assert.equal(draws.length,0);assert.equal(pixels.length,0);continue;}
       const rim=draws.find(d=>d.k==='stroke');assert.equal(rim.path.length,40);
       assert.ok(['#FF7347','#FF5A36'].includes(rim.color));
+      const teeth=draws.filter(d=>d.k==='fill'&&d.color==='#35141C');assert.equal(teeth.length,8);assert.ok(teeth.every(d=>d.path.length===3));
       for(let i=0;i<4;i++){const a=i*Math.PI/2;assert.ok(project(view,area.x+radius*Math.cos(a),.02,area.z+radius*Math.sin(a)));assert.ok(Math.abs(rim.path[i*10][0]-P.x)<1e-7);assert.ok(Math.abs(rim.path[i*10][1]-P.y)<1e-7);}
       if(t<area.from)assert.equal(pixels.length,0);else {assert.ok(pixels.length>20&&pixels.length<800);assert.equal(draws[0].color,kind==='fire-death'?'#61291C':'#AA2B1D');}
       if(t>=area.from)assert.ok(pixels.some(p=>p[4]==='#FFE384'));
@@ -307,6 +308,7 @@ test('hostile fire shows true warning and active world circle even in low qualit
     draws.length=pixels.length=0;drawBattleAllyFire(ctx,view,area,.9,reduce);assert.equal(draws.length,0);
     drawBattleAllyFire(ctx,view,area,1,reduce);assert.equal(saved,0);
     assert.equal(draws.find(d=>d.k==='stroke').color,'#FFF0BA');
+    assert.equal(draws[0].color,'#20575C');assert.ok(!draws.some(d=>d.color==='#35141C'));
     assert.equal(draws.find(d=>d.k==='stroke').path.length,40);
     assert.ok(pixels.length>20&&pixels.length<600);assert.ok(pixels.some(p=>p[4]==='#FFF3B6'));
     const first=JSON.stringify({draws,pixels});
@@ -383,4 +385,14 @@ test('cannon warning, flight and actual impact use the same committed tile; stop
     assert.equal((bt.view().losses.cannon??0)>0,!evade);
     assert.equal(screen.spits.filter(s=>s.shell).length,0);
   }
+});
+
+// The oldest live damage number rises above the newer one. Even ignoring
+// colour the glyph bounds cannot overlap (max punched big font height = 18).
+test('boss damage numbers have non-overlapping vertical paths at emission cadence',async()=>{
+ const {bossDamageY}=await import('../../assets/render.js');
+ for(let age=0;age<.5;age+=.01){
+   const newer=bossDamageY(100,age),older=bossDamageY(100,age+.5);
+   assert.ok(newer-older>=21-1e-9);
+ }
 });

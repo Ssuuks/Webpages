@@ -130,7 +130,7 @@ export function createMatesView(ctx) {
         item.append(el('dt', '', label), el('dd', '', value));
         list.append(item);
       }
-      summary.append(list, el('p', 'muted', '공격력은 1타 기준. 병력·상성·일시 효과에 따라 달라져요.'));
+      summary.append(list, el('p', 'muted', '공격력은 병력 100명일 때의 1타 기준. 병력·상성·일시 효과에 따라 달라져요.'));
       box.append(summary);
     }
     box.append(roleBoxes(id, m, {showProgression:false, join:true}));

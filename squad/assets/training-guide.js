@@ -1,6 +1,6 @@
 // 훈련소·출격 정비와 LLM 위키가 함께 사용하는 표시 원본. 전투 계산과 저장은 하지 않는다.
 import { HEROES, PETS, BUILD, petP, tidy } from './roster.js';
-import { heroGrowthRole, GROWTH_PACE, MAX_GROWTH_BONUS_PCT, WORLD_UNIT_MM } from './battle/growth.js';
+import { heroGrowthRole, heroDps, attackForDps, GROWTH_PACE, MAX_GROWTH_BONUS_PCT, WORLD_UNIT_MM } from './battle/growth.js';
 import { battle as alliedBattle, l2 as alliedL2 } from './catalog/battle-allies.js';
 import { l2 as commonL2 } from './catalog/battle-common.js';
 import { kitForMode, kitModLevel, RECOVERY_PEAK_NOTE } from './battle/content.js';
@@ -9,15 +9,16 @@ const heroKits = new Map(alliedBattle.filter(row => row.namespace === 'bhero').m
 const alliedEffects = new Map([...commonL2, ...alliedL2].filter(row => row.namespace === 'l2effect').map(row => [row.id, row.data]));
 const alliedSupports = new Map(alliedBattle.filter(row => row.namespace === 'bsupport').map(row => [row.id, row.data]));
 const alliedAbilities = new Map(alliedL2.filter(row => row.namespace === 'l2ability').map(row => [row.id, row.data]));
-// Show the battle catalog's neutral, per-hit value, not live damage after
-// troop scaling, damage affinity, armor, or temporary attack modifiers.
+// Neutral basic hit at the same 100 current/peak troop reference in all roles;
+// live damage changes with the actual squad, affinity and temporary modifiers.
 /** 대장의 레벨별 기본 공격 수치(피해 · 간격 · 사거리)를 셈한다. */
 export function heroBasicStats(id, level) {
   const kit = heroKits.get('bhero:' + id), attack = alliedAbilities.get(kit?.basic?.ability);
   if (!attack || attack.filter !== 'hostile' || !attack.attackType || !(attack.period.value > 0)) return null;
   const curve = kit.power?.attackScale;
   const i = Math.min(Math.max(1, Math.trunc(level) || 1), curve?.length ?? 1) - 1;
-  return { power: attack.coefficient * (curve?.[i] ?? 1), period: attack.period.value, range: attack.range.value };
+  const grade=curve?.[0]>0?curve[i]/curve[0]:1;
+  return { power: attack.coefficient * attackForDps(heroDps({n:100,peak:100,captain:'bhero:'+id,grade}),attack), period: attack.period.value, range: attack.range.value };
 }
 // 화면의 수치는 소수 한 자리까지. 공격력만 두 자리다 — 0.29 → 0.32 같은 레벨 차이가 '0.3 → 0.3'으로 사라진다.
 const rounded = digits => { const f = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: digits }); return { format: v => f.format(tidy(v)) }; };

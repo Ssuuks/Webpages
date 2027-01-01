@@ -241,25 +241,25 @@ test('real timed hero effects show the exact catalog level, target and signed ch
   }
 });
 
-test('live HUD shows the in-run extra damage below its growth type, separately from fixed level growth',()=>{
+test('live HUD shows one current neutral DPS rather than competing percent bonuses',()=>{
   const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{add(){},toggle(){}},
     append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;}});
   const old=globalThis.document;globalThis.document={createElement:make};
   try{
     const root=make(),portrait=make(),slots={hero:make(),kills:make(),distance:make(),effects:make()};portrait.id='skillFace';
-    const update=mountLiveStatus(root,null,portrait,slots),state={phase:'run',squad:{n:1940,pool:0,z:104},hero:{id:'newt',lv:7},
+    const update=mountLiveStatus(root,null,portrait,slots),state={phase:'run',squad:{n:1940,pool:0,z:104},hero:{id:'newt',lv:7,basicDps:1234},
       growth:{role:'defense',segmentPeak:1940,eligibleKills:20,distanceMm:104000,bonusPct:10,capped:false}};
     update(state);const [peak,source,bonus]=root.children[0].children;
     assert.equal(peak.dataset.pair,'구간 최고 1,940');
-    assert.equal(bonus.dataset.pair,'추가 피해 +10%');assert.equal(source.textContent,'진군 성장');
+    assert.equal(bonus.dataset.pair,'초당 피해 1,234');assert.equal(source.hidden,true);
     assert.equal(slots.hero.children.length,2,'only fixed level info sits at the top of the right plate');
     assert.equal(slots.hero.children[0].children.at(-1).textContent,'Lv7','the level stays one large value, not just its digit');
     for(const [id,role,name] of [['nabi','attack','처치 성장'],['mungchi','operations','병력 성장']]){
-      update({...state,hero:{id,lv:7},growth:{...state.growth,role,bonusPct:15}});
-      assert.equal(bonus.dataset.pair,'추가 피해 +15%');assert.equal(source.textContent,name);
+      update({...state,hero:{id,lv:7,basicDps:567},growth:{...state.growth,role,bonusPct:15}});
+      assert.equal(bonus.dataset.pair,'초당 피해 567');assert.equal(source.hidden,true);
     }
     update({...state,growth:{...state.growth,bonusPct:100,capped:true}});
-    assert.equal(bonus.dataset.pair,'추가 피해 +100%');assert.equal(source.textContent,'진군 성장 · 최대');
+    assert.equal(bonus.dataset.pair,'초당 피해 1,234');assert.equal(source.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 
@@ -587,18 +587,18 @@ import './formation-depth.mjs';
 import './native-mole.mjs';
 import './squad-count-badge.mjs';
 
-test('operations HUD shows actual troop-proportional damage versus segment start, not a fabricated capped buff',()=>{
+test('operations HUD uses the same current DPS as other growth types',()=>{
   const make=()=>({children:[],dataset:{},hidden:false,textContent:'',classList:{add(){},toggle(){}},append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;}});
   const old=globalThis.document;globalThis.document={createElement:make};
   try{
     const root=make(),portrait=make(),slots={hero:make(),kills:make(),distance:make(),effects:make()};portrait.id='skillFace';
     const update=mountLiveStatus(root,null,portrait,slots);
-    const state={phase:'run',squad:{n:150,pool:0,z:104},hero:{id:'mungchi',lv:5},
+    const state={phase:'run',squad:{n:150,pool:0,z:104},hero:{id:'mungchi',lv:5,basicDps:30},
       growth:{role:'operations',segmentStart:100,segmentPeak:200,eligibleKills:20,distanceMm:104000,bonusPct:0,capped:false}};
     update(state);const [,source,bonus]=root.children[0].children;
-    assert.equal(bonus.dataset.pair,'기본 피해 +50%');assert.equal(source.textContent,'병력 비례 · 구간 시작 대비');assert.equal(bonus.hidden,false);
-    update({...state,squad:{...state.squad,n:75}});assert.equal(bonus.dataset.pair,'기본 피해 −25%');
-    update({...state,hero:{id:'click',lv:5},growth:{...state.growth,bonusPct:10}});
-    assert.equal(bonus.dataset.pair,'추가 피해 +10%');assert.equal(source.textContent,'병력 성장');
+    assert.equal(bonus.dataset.pair,'초당 피해 30');assert.equal(source.hidden,true);assert.equal(bonus.hidden,false);
+    update({...state,squad:{...state.squad,n:75},hero:{...state.hero,basicDps:15}});assert.equal(bonus.dataset.pair,'초당 피해 15');
+    update({...state,hero:{id:'click',lv:5,basicDps:33},growth:{...state.growth,bonusPct:10}});
+    assert.equal(bonus.dataset.pair,'초당 피해 33');assert.equal(source.hidden,true);
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });

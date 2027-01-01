@@ -195,3 +195,24 @@ test('lucky chest results and special levels are legible under the top progress 
   q.push(screen,msg(3));q.update(screen,0,true,true);assert.equal(root.hidden,false);
   q.update({},0,true,true);assert.equal(root.hidden,true,'new run cannot show an old receipt');
 });
+
+test('troop chest notice uses actual count, including no increase at a cap',async()=>{
+  const {battleRewardNoticeModel}=await import('../../assets/battle/hud-status.js');
+  assert.equal(battleRewardNoticeModel({t:'crate',type:'men',troops:5}).text,'병력 상자 · +5명');
+  assert.equal(battleRewardNoticeModel({t:'crate',type:'men',troops:0}).text,'병력 상자 · 병력 증가 없음');
+  assert.equal(battleRewardNoticeModel({t:'crate',type:'men',v:12}),null);
+  assert.match(source,/e\.type === 'men'\) \{ sfx\.crate\(\); battleRewardNotice\.push\(s,battleRewardNoticeModel\(e,LV\)\);/);
+  const render=readFileSync(new URL('../../assets/render.js',import.meta.url),'utf8');
+  assert.match(render,/e\.type === 'men'\) \{[\s\S]*?Number\.isSafeInteger\(e\.troops\)&&e\.troops>0[\s\S]*?float\(q\.x,3\.3\+\.3\*R,q\.z,'\+'\+e\.troops/);
+});
+
+test('same-tick special losses stay individually readable in the existing notice queue',async()=>{
+  const {battleRewardNoticeModel,mountBattleRewardNotice}=await import('../../assets/battle/hud-status.js');
+  const {UNITS}=await import('../../assets/roster.js');
+  const root={hidden:true,textContent:'',dataset:{}},q=mountBattleRewardNotice(root),screen={};
+  const events=[{t:'spLose',k:'medic',cause:'escort'},{t:'spLose',k:'rocket',cause:'hit'}];
+  events.forEach(e=>q.push(screen,battleRewardNoticeModel(e)));
+  q.update(screen,0,true,true);assert.equal(root.textContent,UNITS.medic.name+' · 병력 부족으로 이탈');
+  q.update(screen,3,true,true);assert.equal(root.textContent,UNITS.rocket.name+' · 전투 중 쓰러짐');
+  assert.match(source,/case 'spLose':\s*\{[\s\S]*?battleRewardNotice\.push\(s,battleRewardNoticeModel\(e,LV\)\)/);
+});

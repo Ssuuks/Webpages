@@ -99,7 +99,7 @@ test('E08 D02: narrow L2 body query preserves effective fields, ordering and sna
       assert.deepEqual(l2.targetBodies(team,hpOnly).map(e=>e.id),expected);
     }
     const oldRead={ids:()=>l2.ids(),body:id=>l2.entity(id),projectiles:()=>l2.projectiles(),
-      pendingFixedImpacts:ability=>l2.pendingFixedImpacts(ability)};
+      pendingFixedImpacts:ability=>l2.pendingFixedImpacts(ability),attackRate:(id,ability)=>l2.attackRate(id,ability)};
     assert.deepEqual(bt.view(),buildView(bt.state(),oldRead,content,300));
     assert.equal(bt.digest(),digest);
   };

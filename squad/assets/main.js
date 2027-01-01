@@ -4881,7 +4881,7 @@ function handleEvents(ev) {
         } else if (e.type === 'gun') { sfx.power(e.tier | 0); if (music) music.boost(4); vibe(25); } else if (e.type === 'gunlv') { sfx.power(3); vibe(25); toast(`무기 상자 · ${GUNS[e.g] ? GUNS[e.g].name : '총'} Lv${e.lv}`, 1800); } else if (e.type === 'lucky') {
           sfx.power(e.size); vibe(e.size >= 3 ? [20, 30, 20, 30, 40] : 20);
           battleRewardNotice.push(s,battleRewardNoticeModel(e,LV));
-        } else if (e.type === 'coin') sfx.coin(); else sfx.crate();
+        } else if (e.type === 'men') { sfx.crate(); battleRewardNotice.push(s,battleRewardNoticeModel(e,LV)); } else if (e.type === 'coin') sfx.coin(); else sfx.crate();
         break;
       case 'zone': if (s && (s.endless || s.cyc >= 2)) showZone(e); break;   // 46.3 · 72절: 2회차부터의 캠페인 판에도(함정 길 · 몰이 · 칸막이 · 행운 길)
       case 'bomb':
@@ -4935,9 +4935,11 @@ function handleEvents(ev) {
       case 'capped': sfx.power(); break;
       case 'spLose': {
         sfx.leave();
-        const nm = UNITS[e.k] ? UNITS[e.k].name : '특수병';
-        if (e.cause === 'escort') { toast(`병사가 너무 적어서 ${nm}${ga(nm)} 떠났어요`, 1400); tip('escort', `특수병 1명당 병력 ${spEscort(s)}명 필요`); }
-        else { toast(`${nm}${ga(nm)} 쓰러졌어요`, 1400); tip('spHit', '크게 맞으면 특수병이 쓰러져요'); }
+        // An entire escort can depart in one tick. Queue each named loss instead
+        // of overwriting the preceding unit's toast.
+        battleRewardNotice.push(s,battleRewardNoticeModel(e,LV));
+        if (e.cause === 'escort') tip('escort', `특수병 1명당 병력 ${spEscort(s)}명 필요`);
+        else tip('spHit', '크게 맞으면 특수병이 쓰러져요');
         break;
       }
       case 'snipe': if (!e.thru) sfx.snipe(); break;   // 꿰뚫는 저격의 둘째 표적은 같은 한 발

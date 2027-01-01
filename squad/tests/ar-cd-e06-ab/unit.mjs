@@ -515,17 +515,18 @@ test('HR2 fixed erosion chooses clear ground ahead, not a nearer target inside t
 
 test('Join basic stats come from the current combat catalog, for all eleven heroes', async () => {
   const {heroBasicStats} = await import('../../assets/matesview.js');
+  const {heroDps,attackForDps}=await import('../../assets/battle/growth.js');
   for (const key of heroes) {
     const kit = battle.find(d => d.id === 'bhero:' + key).data;
     const a = l2.find(d => d.id === kit.basic.ability).data;
     for (const level of [1, 4, 10]) {
       assert.deepEqual(heroBasicStats(key, level), {
-        power: kit.power.attackScale[level - 1] * a.coefficient, period: a.period.value, range: a.range.value
+        power: attackForDps(heroDps({n:100,peak:100,captain:'bhero:'+key,grade:kit.power.attackScale[level-1]/kit.power.attackScale[0]}),a)*a.coefficient, period: a.period.value, range: a.range.value
       });
     }
   }
   assert.equal(heroBasicStats('not-a-captain', 1), null);
-  assert.deepEqual(heroBasicStats('mungchi', 1), {power: 1.75, period: 1.1, range: 22});
+  assert.deepEqual(heroBasicStats('mungchi', 1), {power: 22, period: 1.1, range: 22});
 });
 
 test('Iseul and Jjallang join notes match their current sortie skills', async () => {

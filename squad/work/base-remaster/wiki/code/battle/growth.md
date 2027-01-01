@@ -22,11 +22,12 @@
 | `growthMultiplier` | 공개 |  |  |
 | `growthPace` | 공개 |  | 모드별 전투 성장 속도표를 고른다 |
 | `growthStep` | 공개 |  | 역할별 영웅 성장 단계(공격형은 처치 수, 방어형은 진군 거리) |
-| `heroDamageCoefficient` | 공개 |  | 영웅별 피해 계수(표에 없으면 1) |
+| `heroBasicBudget` | 공개 |  |  |
 | `heroDps` | 공개 |  | Basic slot only |
 | `heroGrowthRole` | 공개 |  | Unassigned captains have the temporary 0.20N budget, without a formal role |
 | `maxGrowthStep` | 공개 |  |  |
 | `nextGrowthSegment` | 공개 |  | Rebase at the record even if the squad has retreated across the boundary |
+| `roleBudget` |  |  |  |
 | `specialDps` | 공개 |  | 특수병의 기준 초당 피해(최고 병력 · 레벨 · 종류별 계수) |
 | `troopPromotionTier` | 공개 |  | 문턱 병력 수로 진급 단계를 찾는다 |
 
@@ -38,7 +39,7 @@
 | `DISTANCE_MM_PER_STEP` | 공개 |  |  |
 | `GROWTH_PACE` | 공개 |  | CD-BAL 6: growth pace per mode kind (config.mode.kind): kills or mm per step and the bonus per step (pct),… |
 | `GROWTH_STEP_PCT` | 공개 |  |  |
-| `HERO_DAMAGE_COEFFICIENTS` | 공개 |  | CD-BAL hero presets (V3 only): basic-slot coefficient per captain on top of the CG-01 role budget… |
+| `HERO_BASIC_BUDGET` | 공개 |  | Canonical neutral basic DPS at 100 current/peak troops, level 1, before cards |
 | `HERO_GROWTH_ROLES` | 공개 |  |  |
 | `KILLS_PER_STEP` | 공개 |  |  |
 | `MAX_GROWTH_BONUS_PCT` | 공개 |  |  |
