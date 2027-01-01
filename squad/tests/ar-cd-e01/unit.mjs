@@ -1308,3 +1308,39 @@ test('B2 alternatives are OR across fields and apply exactly once on overlapping
   assert.throws(()=>fixtureCatalog([effect('b2-empty-branch',{...f.data,hitTarget:{any:[{}]}})]));
   assert.throws(()=>fixtureCatalog([effect('b2-activation',{...f.data,trigger:'activation',to:'self'})]));
 });
+
+test('non-blocking numeric ports receive each projectile once without spending ordinary or piercing hits',()=>{
+  for(const ability of ['pistol','sniper','rocket']){
+    const catalog=fixtureCatalog();
+    const make=withGate=>{
+      let s=createL2Session({catalog,affinity:AFFINITY_ID,seed:1});
+      const src=spawnShooter(s,ability,{auto:false});
+      const gate=withGate?s.spawn(dummy({vitals:'port',portAffinity:'l2',defense:'building',
+        label:'numeric-port',projectileThrough:true,killable:false,displaceable:false,z:3,r:.65})):null;
+      const a=s.spawn(dummy({z:5,hp:1000,maxHp:1000}));
+      const b=s.spawn(dummy({z:6.5,hp:1000,maxHp:1000}));
+      const target=gate??a;
+      const aim=ability==='pistol'?undefined:{targetId:target};
+      const activated=s.activate(src,'l2ability:'+ability,aim);assert.ok(activated.ok,JSON.stringify({ability,withGate,activated}));
+      const events=[];let restored=false;
+      for(let t=0;t<120;t++){
+        s.step();const e=s.drainEvents();events.push(...e);
+        if(withGate&&!restored&&e.some(x=>x.type==='port'&&x.tgt===gate)){
+          assert.ok(s.projectiles().length>0,'gate must not terminate flight');
+          s=restoreL2Session({catalog,snapshot:s.snapshot()});restored=true;
+        }
+      }
+      return {events,gate,a,b,damage:[1000-s.entity(a).hp,1000-s.entity(b).hp],restored};
+    };
+    const plain=make(false),passed=make(true);
+    const contacts=of(passed.events,'port',{tgt:passed.gate,mode:'damage'});
+    assert.equal(contacts.length,1,ability+' gate counted once even if in splash');
+    assert.ok(passed.restored);
+    assert.ok(passed.damage[0]>0);
+    assert.deepEqual(passed.damage,plain.damage,ability+' real enemy budget and damage unchanged');
+    const gh=of(passed.events,'hit',{tgt:passed.gate})[0],eh=of(passed.events,'hit',{tgt:passed.a})[0];
+    assert.equal(gh.proj,eh.proj,ability+' same physical shot reaches the enemy');
+  }
+  const s=session();
+  assert.throws(()=>s.spawn(dummy({projectileThrough:true})),/port-only/);
+});

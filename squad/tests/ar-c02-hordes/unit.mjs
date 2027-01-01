@@ -562,3 +562,12 @@ test('게이트를 고르는 동안에는 도약과 땅굴 예고가 뜨지 않�
   assert.ok(leaps>0);
   for(const [L,hero] of [[1,'mungchi'],[74,'mungchi'],[74,'fox']])assert.ok(runEncounter(game,L,{gear:'high',hero,dodgeGimmicks:true}).won,`L${L} ${hero}`);
 });
+
+// CD-BAL §3.36: shots pass number gates, so these squads reached the boss a little bigger and beat it standing still (B7).
+test('탄환이 게이트를 지나가도 2장 보스 앞에 서 있으면 지고 피하면 이긴다',async()=>{
+  const game=await loadGame();
+  for(const [L,o] of [[10,{team:'plain',hero:'puppy'}],[20,{team:'plain',hero:'penguin'}],[23,{team:'strong',hero:'penguin',weapon:'marksman'}],[73,{team:'strong',hero:'nabi'}],[87,{team:'plain',hero:'puppy'}]]){
+    const still=runEncounter(game,L,{gear:'high',seed:2,...o,hold:0}),moving=runEncounter(game,L,{gear:'high',seed:2,...o});
+    assert.ok(still.bossS>0&&!still.won,`L${L} standing`);assert.ok(moving.won,`L${L} moving`);
+  }
+});

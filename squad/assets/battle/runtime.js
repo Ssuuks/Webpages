@@ -312,6 +312,14 @@ export function restoreBattle({ checkpoint: cp, content, ports = {} }) {
   if (keys !== STATE_KEYS) bad('checkpoint', 'state keys ' + keys);
   // V1-03: the L2 affinity table is part of the battle content, not a free snapshot choice.
   if (snap?.affinity !== content.affinity) bad('checkpoint.l2.affinity', 'L2 affinity differs from the battle content affinity');
+  // Pre-change active campaign checkpoints already have gate port IDs in the
+  // field ledger. Make those old live gates pass projectiles too; reject a
+  // projectile-through policy on any other battle body.
+  const gateIds=new Set((rest.field?.gates??[]).map(g=>g.l2));
+  for(const e of snap.entities??[]){
+    if(gateIds.has(e.id) && e.projectileThrough===undefined)e.projectileThrough=true;
+    if(e.projectileThrough === true && !gateIds.has(e.id))bad('checkpoint.l2.projectileThrough','gate port required');
+  }
   const l2 = restoreL2Session({ catalog: content.l2, snapshot: snap });
   const rt = runtime(cfg, content, rest, l2, ports);
   rt.verify();

@@ -56,7 +56,7 @@ export function gateWindow(ctx) {
     if (row.z < sz - w.back || ri < fd.row) continue;
     row.cells.forEach((c, ci) => {
       if (!c.shot) return;
-      const l2 = ctx.l2.spawn({ label: 'gate', team: 'enemy', defense: 'building', vitals: 'port', portAffinity: 'l2', x: (c.x0 + c.x1) / 2, z: row.z,
+      const l2 = ctx.l2.spawn({ label: 'gate', team: 'enemy', defense: 'building', vitals: 'port', portAffinity: 'l2', projectileThrough: true, x: (c.x0 + c.x1) / 2, z: row.z,
         ...gateShape(c), attack: 0, attackSpeed: 1, moveSpeed: 0, killable: false, displaceable: false,
         hittable: true, guidance: 'none', abilities: [], reactions: [] });
       const id = ctx.newId();
@@ -72,7 +72,7 @@ function countGateFlip(ctx,g,before){
     ctx.cue({kind:'gateFlip',row:g.row,cell:g.cell,value:g.v,cap:c.shot.cap,z:row.z});
   }
 }
-/** A full cell takes no more fire: shots fly on to what stands behind it (user decision 2026-12-25). */
+/** A full cell stops gaining value; all number cells pass projectiles, full or not (user decision 2026-12-31). */
 function fillGate(ctx, g) { g.acc = 0; ctx.l2.setHittable(g.l2, false); }
 /** Port damage on a gate cell: every `per` damage raises its value by `step` up to `cap` (no carry past the cap). */
 export function onPort(ctx, ev) {

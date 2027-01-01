@@ -18,26 +18,26 @@ export const C02_GEAR=Object.freeze({start:20,fire:20}),C02_START=52;
 const across=(L,a,b)=>a+(b-a)*(L-1)/89;
 /** Road HP against the donor road, whose foes were fitted to 32 troops and fire 10. Less than the full rise in fire: the roads stay passable for a
  *  squad that has bought little, and the bosses ask for the upgrades. EASE: roads where one early row decided the run. */
-const ROAD_EASE=Object.freeze({23:.68,29:.5,32:.5,38:.64,44:.62,46:.75,52:.52,62:.8,64:.7,68:.6,69:.85,75:.6,77:.6,79:.3,82:.5,84:.85,85:.43,90:.7});
+const ROAD_EASE=Object.freeze({11:1.05,22:.94,23:.68,24:1.05,29:.5,32:.5,38:.64,42:1.03,44:.62,46:.75,52:.52,62:.8,64:.7,67:1.05,68:.6,69:.85,75:.6,77:.6,79:.3,82:.5,84:.85,85:.43,90:.7});
 export const c02RoadHp=L=>across(L,1.2,1.5)*(ROAD_EASE[L]??1);
 /** Per stage: [troops in front of the boss that stars are counted from, boss HP multiplier]. Fitted by bots with that squad: gate-keepers 11-15 s,
  *  region bosses 19-25 s, the last parade 20 s. The only boss HP rule on top of the shared V3 road scale. */
 const C02_FIT=Object.freeze({
   1:[145,7.34], 2:[305,11.9], 5:[525,11.7], 6:[535,8.15], 9:[935,8.99], 10:[395,2.9], 11:[1825,11.9], 12:[3155,12.474], 14:[385,32.7], 15:[200,6.73],
-  16:[1550,24.2], 17:[225,5.62], 18:[265,8.67], 20:[645,7.6], 21:[950,8.33], 22:[540,5.27], 23:[765,7.98], 24:[435,4.05], 25:[215,7.5], 26:[985,6.21],
+  16:[1550,24.2], 17:[225,5.62], 18:[265,8.67], 20:[645,7.6], 21:[950,8.33], 22:[540,5], 23:[765,7.98], 24:[435,4.05], 25:[215,7.5], 26:[985,6.21],
   27:[905,4.734], 29:[280,5.23], 30:[1625,7.08], 31:[1630,5.95], 32:[350,4.19], 33:[940,5], 34:[365,5.39], 35:[3630,5.832], 36:[990,5.42], 37:[210,4.82],
-  38:[580,5.87], 39:[150,4.18], 40:[475,6.83], 41:[1245,7.47], 42:[670,5.33], 43:[750,5.44], 44:[425,7.93], 45:[950,8.02], 46:[1265,7.04], 47:[785,6.12],
-  49:[860,4.4], 50:[2565,7.39], 51:[845,7.26], 52:[210,3.8], 53:[570,5.91], 54:[560,7.45], 55:[665,18.2], 56:[620,6.84], 57:[845,8.28], 58:[2595,9.54],
+  38:[580,6.28], 39:[150,4.18], 40:[475,6.83], 41:[1245,7.47], 42:[670,5.33], 43:[750,5.44], 44:[425,7.93], 45:[950,8.02], 46:[1265,7.04], 47:[785,6.12],
+  49:[860,4.4], 50:[2565,6.5], 51:[845,7.26], 52:[210,3.8], 53:[570,5.91], 54:[560,7.45], 55:[665,19.29], 56:[620,6.84], 57:[845,8.28], 58:[2595,9.54],
   60:[3965,13.7], 61:[1190,10.9], 62:[800,9.63], 63:[345,7.96], 64:[345,11.3], 65:[895,5.18], 67:[3735,9.9], 68:[385,4.41], 69:[655,14.8], 70:[1265,8.65],
-  71:[2435,6.92], 72:[3885,9], 73:[880,5.74], 74:[1195,5.24], 75:[460,1.35], 76:[545,3.64], 77:[515,5.81], 79:[715,7.73], 80:[665,4.1], 81:[1395,7.74],
-  82:[230,4.03], 84:[230,4.25], 85:[180,1.45], 86:[1075,7.06], 87:[970,8.14], 88:[755,5.81], 89:[890,6.22], 90:[315,3],
+  71:[2435,6.92], 72:[3885,9.63], 73:[880,6.6], 74:[1195,5.24], 75:[460,1.35], 76:[545,3.64], 77:[515,5.81], 79:[715,7.73], 80:[665,4.1], 81:[1395,7.74],
+  82:[230,4.03], 84:[230,4.25], 85:[180,1.45], 86:[1075,7.55], 87:[970,9.36], 88:[755,6.22], 89:[890,6.22], 90:[315,3],
 });
 /** Blows, so that a boss costs troops when it lands one: gate-keepers grow over the chapter (each region's own weight), region bosses hit up to half
  *  again as hard as their definition. The last parade keeps its own. */
 const MID_BLOW=Object.freeze({'mid-demolition':.74,'mid-coal':.72,'mid-conductor':.92}),NAMED_BLOW=Object.freeze({desert:19.2,snow:13.2,city:16,forest:12.9,lava:16.4,park:14.9,parade:3.5});
 /** The gate-keepers a fully upgraded squad beat standing still, against the rise above (1): harder where dodging squads kept their wins at every growth,
  *  lighter where a dodging squad that missed half of the warnings lost. Fitted by bots, CD-BAL §3.21. */
-const BLOW=Object.freeze({27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 47:1.3, 49:.85, 51:1.3, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:1.8, 77:1.3, 79:1.3, 82:1.3, 86:1.3});
+const BLOW=Object.freeze({10:1.15, 14:1.15, 20:1.3, 21:1.15, 22:1.3, 23:1.15, 24:1.15, 27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 46:1.3, 47:1.3, 49:.85, 51:1.3, 52:1.15, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:1.8, 77:1.3, 79:1.3, 82:1.3, 86:1.3});
 export const c02BossAttack=(L,bossId)=>{const id=bossId.slice(6);return id.startsWith('mid-')?Math.round(across(L,18,34)*(MID_BLOW[id]??1)*(BLOW[L]??1)):NAMED_BLOW[id];};
 
 const GUARDED=Object.freeze({line:'상자가 많지만, 상자로 가는 길마다 위험물이 있어요',fits:Object.freeze({guns:Object.freeze([]),ammo:Object.freeze([]),heroes:Object.freeze(['puppy','sprite'])})});
@@ -105,7 +105,8 @@ export const C02_FOE_REPLACEMENTS = Object.freeze({
   'C02-P03:8': {id:29, from:'grunt', to:'leap', speed:3.2},
   'C02-P03:11':{id:22, from:'grunt', to:'healer', speed:2},
   'C02-P04:3': {id:13, from:'grunt', to:'mole', speed:3.2},
-  'C02-P04:7': {id:26, from:'grunt', to:'mole', speed:3.2},
+  // Shots pass the gate in front of it since 2026-12-31; at a plain body's HP it fell before it came up.
+  'C02-P04:7': {id:26, from:'grunt', to:'mole', speed:3.2, hpMul:2},
   'C02-P05:2': {ids:[9,22], from:'spit', to:'cannon', speed:1.5},
   'C02-P05:3': {id:70, from:'spit', to:'cannon', speed:1.5},
   'C02-P05:6': {ids:[7,62], from:'spit', to:'cannon', speed:1.5},
@@ -128,7 +129,7 @@ export function reuseC02Foes(level){
     const row=level.foes.find(f=>f.id===id);
     if(!row||row.elite||row.kind!==plan.from||row.z>=level.arenaZ)
       throw new Error('Unexpected C02 foe donor for '+level.stageId);
-    let replacement={...row,elite:plan.to,spd:plan.speed};
+    let replacement={...row,elite:plan.to,spd:plan.speed,...(plan.hpMul?{hp:row.hp*plan.hpMul,...(Number.isFinite(row.max)?{max:row.max*plan.hpMul}:{})}:{})};
     if(plan.gate){
       const g=level.rows.find(r=>r.id===plan.gate.id),c=g?.cells[plan.gate.cell];
       const safe=g?.cells.some((other,i)=>i!==plan.gate.cell&&(other.op==='add'&&other.v>0||other.op==='mul'&&other.v>1));

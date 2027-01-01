@@ -93,7 +93,7 @@ function admitCatalog(catalog) {
 
 // ---------- admission of external owner input ----------
 const bounded = (v, max, f) => { nonneg(v, f); if (v > max) bad(f, 'exceeds admitted maximum ' + max); return v; };
-const SPAWN_KEYS = ['targetMeta', 'label', 'team', 'defense', 'vitals', 'portAffinity', 'hp', 'maxHp', 'x', 'z', 'r', 'circles', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
+const SPAWN_KEYS = ['targetMeta', 'label', 'team', 'defense', 'vitals', 'portAffinity', 'projectileThrough', 'hp', 'maxHp', 'x', 'z', 'r', 'circles', 'attack', 'attackSpeed', 'moveSpeed', 'killable', 'displaceable', 'hittable', 'guidance', 'abilities', 'reactions'];
 const nonneg = (v, f) => { requireFinite(v, f); if (v < 0) bad(f, 'nonnegative required'); return v; };
 const coord = (v, f) => { requireFinite(v, f); if (Math.abs(v) > COORD_LIMIT) bad(f, 'coordinate out of range'); return v; };
 const bool = (v, f) => { if (typeof v !== 'boolean') bad(f, 'boolean required'); return v; };
@@ -204,6 +204,10 @@ function admitSpawn(spec, plans) {
     if (own(spec, 'hp') || own(spec, 'maxHp')) bad('spawn.hp', 'port vitals are owned outside L2');
     if (spec.portAffinity !== 'none' && spec.portAffinity !== 'l2') bad('spawn.portAffinity', 'port vitals require portAffinity none|l2 (S7)');
   } else bad('spawn.vitals', 'hp|port');
+  if (own(spec, 'projectileThrough')) {
+    bool(spec.projectileThrough, 'spawn.projectileThrough');
+    if (spec.vitals !== 'port') bad('spawn.projectileThrough', 'port-only contact policy');
+  }
   coord(spec.x, 'spawn.x'); coord(spec.z, 'spawn.z');
   const shape = admitShape(spec, 'spawn.');
   admitStats(spec, 'spawn.');
@@ -245,6 +249,7 @@ export function restoreL2Session({ catalog, snapshot }) {
     const shape = admitShape(e.sh === null ? { r: e.r } : { circles: e.sh }, f + '.');
     if (e.sh !== null) { shapeTotal += e.sh.length; if (Math.abs(shape.r - e.r) > 1e-9) bad(f + '.r', 'bounding radius does not match the stored shape'); }
     if (e.vitals === 'port' ? e.pa !== 'none' && e.pa !== 'l2' : e.pa !== null) bad(f + '.pa', 'port affinity none|l2 for port, null for hp');
+    if (own(e, 'projectileThrough') && (e.projectileThrough !== true || e.vitals !== 'port')) bad(f + '.projectileThrough', 'true on port only');
     if (!DEFENSE_TYPES.includes(e.defense)) bad(f + '.defense', 'unknown defense type');
     admitTargetMeta(e.targetMeta, f + '.targetMeta');
     const guided = guidanceCheck(plans, e.guidance, f + '.');
@@ -766,7 +771,7 @@ function runtime(catalog, plans, state) {
     } else box = [ox - sh.radius, oz - sh.radius, ox + sh.radius, oz + sh.radius];
     const hits = [], at = opt.s ?? 1;
     for (const e of candidates(box[0], box[1], box[2], box[3])) {
-      if (e === opt.exclude || !eligible(act.team, act.src, p, e)) continue;
+      if (e === opt.exclude || opt.skip?.includes(e.id) || !eligible(act.team, act.src, p, e)) continue;
       const q = at === 1 ? e : { x: e.px + (e.x - e.px) * at, z: e.pz + (e.z - e.pz) * at, r: e.r };
       // S1: one list entry per entity when any sub-circle is inside (entity-level dedup by construction).
       const inside = e === opt.must || anyCircle(e, q, c => (sh.kind === 'circle' ? inCircle(ox, oz, sh.radius, c) : sh.kind === 'line' ? inLine(ox, oz, dx, dz, sh.length, sh.width, c) : inCone(ox, oz, dx, dz, sh.radius, sh.angleDeg, c)));
@@ -776,7 +781,7 @@ function runtime(catalog, plans, state) {
     for (let i = 0; i < hits.length && i < sh.maxTargets; i++) hitTarget(act, p, hits[i][1], amount, ox, oz, dx, dz, opt.proj ?? null);
   }
   /** proj: id of the projectile that really touched (direct or its own blast); chain and follow-up hits have none. */
-  function hitTarget(act, p, e, amount, ox, oz, dx, dz, proj = null) {
+  function hitTarget(act, p, e, amount, ox, oz, dx, dz, proj = null, through = false) {
     if (!eligible(act.team, act.src, p, e)) return false;
     const hostile = p.filter === 'hostile';
     credit(act.src, act.ab, 'hits', 1);
@@ -786,16 +791,18 @@ function runtime(catalog, plans, state) {
     ctx.hitId = hitId;
     ctx.hitTarget = e;
     const src = index.get(act.src);
-    for (const f of p.onHit) applyEffect(ctx, f, f.to === 'target' ? e : src);
+    // A non-blocking numeric port takes the hit but does not trigger a
+    // secondary blast/arc from a projectile that has not hit a solid target.
+    for (const f of p.onHit) if (!through || f.op.kind !== 'cast') applyEffect(ctx, f, f.to === 'target' ? e : src);
     if (hostile && act.depth === 0 && e.alive) for (const r of e.reactions) if (r.on === 'struck') react(e, r, act.src);
     return true;
   }
   /** Chain (e.g. chained shock): from the last struck target to the nearest unvisited eligible target within
    *  range (ties by id), amount x falloff per jump, at most `jumps`. Iterative, chain hits never chain again. */
-  function runChain(act, p, first, amount, dx, dz) {
+  function runChain(act, p, first, amount, dx, dz, skip = []) {
     const c = p.chain;
     if (!c) return;
-    const seen = new Set([first.id]);
+    const seen = new Set([first.id, ...skip]);
     let cur = first, amt = amount;
     for (let k = 1; k <= c.jumps; k++) {
       amt *= c.falloff;
@@ -896,9 +903,16 @@ function runtime(catalog, plans, state) {
       let done = false;
       for (const [s, e] of hits) {
         const cx = pr.x + (x1 - pr.x) * s, cz = pr.z + (z1 - pr.z) * s;
-        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s: s * f, proj: pr.id }); done = true; break; }
+        // A through-port receives a single contact for this projectile but
+        // neither absorbs range/penetration nor triggers an impact explosion.
+        // A later blast must not hit the same port a second time.
+        if (e.projectileThrough) {
+          if (hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz, pr.id, true)) pr.hits.push(e.id);
+          continue;
+        }
+        if (p.shape.kind === 'circle') { applyShape(act, p, cx, cz, pr.dx, pr.dz, pr.dmg, { must: e, s: s * f, proj: pr.id, skip: pr.hits }); done = true; break; }
         if (!hitTarget(act, p, e, pr.dmg, cx, cz, pr.dx, pr.dz, pr.id)) continue;
-        runChain(act, p, e, pr.dmg, pr.dx, pr.dz);
+        runChain(act, p, e, pr.dmg, pr.dx, pr.dz, pr.hits);
         pr.hits.push(e.id); pr.pierce--; pr.dmg *= d.retain;
         if (pr.pierce === 0) { done = true; break; }
       }
@@ -906,7 +920,7 @@ function runtime(catalog, plans, state) {
         pr.x = x1; pr.z = z1; pr.left -= step;
         if (pr.left <= EPS) {
           done = true;
-          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg, { s: f, proj: pr.id }); } // judged at arrival time f (E02-V4-01)
+          if (pr.det) { emit({ type: 'detonate', proj: pr.id, src: pr.src, ab: pr.ab, x: pr.x, z: pr.z }); applyShape(act, p, pr.x, pr.z, pr.dx, pr.dz, pr.dmg, { s: f, proj: pr.id, skip: pr.hits }); } // judged at arrival time f (E02-V4-01)
           else emit({ type: 'expire', proj: pr.id, src: pr.src, ab: pr.ab });
         }
       }
@@ -1002,6 +1016,7 @@ function runtime(catalog, plans, state) {
       const { slots, reactions, shape } = admitSpawn(spec, plans);
       if (shape.sh && shapeLoad(null) + shape.sh.length > MAX_SHAPE_CIRCLES) bad('spawn.circles', 'shape budget: session sub-circles exceed ' + MAX_SHAPE_CIRCLES);
       const e = { id: state.nextId++, label: spec.label, ...(spec.targetMeta === undefined ? {} : { targetMeta: structuredClone(spec.targetMeta) }), team: spec.team, defense: spec.defense, vitals: spec.vitals, pa: spec.vitals === 'port' ? spec.portAffinity : null,
+        ...(spec.projectileThrough ? { projectileThrough:true } : {}),
         hp: spec.vitals === 'hp' ? spec.hp : null, maxHp: spec.vitals === 'hp' ? spec.maxHp : null,
         x: spec.x, z: spec.z, px: spec.x, pz: spec.z, r: shape.r, sh: shape.sh, base: { attack: spec.attack, attackSpeed: spec.attackSpeed, moveSpeed: spec.moveSpeed },
         alive: true, hittable: spec.hittable, killable: spec.killable, displaceable: spec.displaceable, guidance: spec.guidance, slots, reactions, st: [], fired: {} };
