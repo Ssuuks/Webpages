@@ -9,7 +9,7 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **421개 장면 · 2329프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **60개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **421개 장면 · 2338프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **60개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
 C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · 대장과 동료 9 · 해금 장면 15 · 마을 귀환 9 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
 <!-- narrative-summary:end -->
@@ -51,7 +51,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · �
 | [`p01_ep3`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**EP3 — L10 보건소 구조.** 보건소 앞에도 그 표지판이 있었다. 뭉치가` | `card` `(회차 = 1 그리고 진입 = 10 그리고 클리어 = 9)` | 4 | `p01-pass` · `p01-infirmary` | `clean:mungchi` · `fullbody.medic.vn.base` |
 | [`p01_boss`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L15 대왕전 — 기존 최종 출격 직전.** 셔틀 정류장 옆 표지판에 뭉치가 그은` | `card` `(회차 = 1 그리고 진입 = 15 그리고 클리어 = 14)` | 13 | `p01-shuttle` | `clean:mungchi` · `fullbody.urak.vn.general` · `fullbody.urak.vn.king` |
 | [`dawn1_1`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이는 한참 빈 길을` | `after` `(회차 = 1 그리고 클리어 = 15)` | 6 | `p01-shuttle` · `p01-dawn` | `fullbody.urak.vn.king` · `clean:mungchi` |
-| [`p01_settlement`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 모래 길이 끝나고` | `after` `(회차 = 1 그리고 클리어 = 15)` | 23 | `town-first-site` · `town-first-night` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` · `fullbody.p01Elder.vn.base` |
+| [`p01_settlement`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 모래 길이 끝나고` | `after` `(회차 = 1 그리고 클리어 = 15)` | 25 | `town-first-site` · `town-first-night` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` · `fullbody.p01Elder.vn.base` |
 | [`br_fox_discover`](../../../assets/catalog/narrative-product.js) | [fox.md](../cast/fox.md) · `### br_fox_discover` | `card` `(회차 = 1 그리고 진입 = 5 그리고 클리어 = 4)` | 6 | `p01-rest-stop` | — |
 | [`br_bori_discover`](../../../assets/catalog/narrative-product.js) | [bori.md](../cast/bori.md) · `### br_bori_discover` | `after` `(회차 = 1 그리고 클리어 = 10)` | 17 | `p01-infirmary` | `clean:mungchi` · `clean:bori` · `fullbody.bori.vn.base` |
 
@@ -66,9 +66,9 @@ C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · �
 | [`boss_p02_l05`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L05` | `after` `(회차 = 1 그리고 클리어 = 20)` | 3 | `p02-watchtower` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
 | [`boss_p02_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L10` | `after` `(회차 = 1 그리고 클리어 = 25)` | 3 | `p02-watchtower` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
 | [`boss_p02_l15`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P02-L15` | `after` `(회차 = 1 그리고 클리어 = 30)` | 7 | `p02-comms` | `fullbody.bingsu.vn.general` · `clean:mungchi` |
-| [`c1p02_ep0`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP0 — 마을의 아침 / L1 출격 전` | `card` `(회차 = 1 그리고 진입 = 16 그리고 클리어 = 15)` | 15 | `town-camp-soup` · `p02-outskirts` | `clean:fox` · `clean:mungchi` · `fullbody.resident.vn.base` |
+| [`c1p02_ep0`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP0 — 마을의 아침 / L1 출격 전` | `card` `(회차 = 1 그리고 진입 = 16 그리고 클리어 = 15)` | 20 | `town-camp-soup` · `p02-outskirts` | `clean:fox` · `clean:mungchi` · `fullbody.resident.vn.base` |
 | [`br_p02_chief`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `first-raid-safe-return` | 8 | `town-yard` | `fullbody.p01Elder.vn.base` · `fullbody.resident.vn.base` · `clean:mungchi` |
-| [`raid_form`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `(회차 = 1 그리고 클리어 = 20)` | 26 | `town-yard-fire` | `fullbody.resident.vn.base` · `clean:fox` · `fullbody.p01Elder.vn.base` · `clean:bori` · `clean:mungchi` |
+| [`raid_form`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬` | `after` `(회차 = 1 그리고 클리어 = 20)` | 28 | `town-yard-fire` | `clean:mungchi` · `clean:bori` · `clean:fox` · `fullbody.resident.vn.base` · `fullbody.p01Elder.vn.base` |
 | [`c1p02_ep2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `#### EP2 — 경계탑 / L10 전후` | `card` `(회차 = 1 그리고 진입 = 25 그리고 클리어 = 24)` | 7 | `p02-outskirts` | `clean:mungchi` |
 | [`c1p02_ep2_after`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L10 승리 뒤 — 경계 초소.**` | `after` `(회차 = 1 그리고 클리어 = 25)` | 1 | `p02-watchtower` | — |
 | [`c1p02_arsenal`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L16 출격 전 — 무기고 앞.**` | `card` `(회차 = 1 그리고 진입 = 31 그리고 클리어 = 30)` | 8 | `p02-outskirts` | `clean:mungchi` · `clean:penguin` |

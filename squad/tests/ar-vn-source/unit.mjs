@@ -122,7 +122,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2329);
+ assert.equal(frames.length,2338);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);
@@ -408,9 +408,9 @@ test('P01 opening uses the witnessed clues and resolves the loop before settleme
  assert.match(frame('p01_ep3',0).text,/뭉치가 그은 금/);
  assert.match(frame('p01_boss',0).text,/표지판에 뭉치가 그은 금/);
  assert.match(text('dawn1_1'),/길옆으로 물러섰다[\s\S]*표지판은 다시 나오지 않았다[\s\S]*놀이공원 앞[\s\S]*흩어진 주민들부터 모았다/);
- assert.ok(frame('p01_settlement',15).visual.actors.some(a=>a.who==='p01Elder'));
+ assert.ok(frame('p01_settlement',17).visual.actors.some(a=>a.who==='p01Elder'));
  // Nobody decides to settle: they walk on past Urak, stop at the meadow for one meal, and stay until the leeks grow.
- assert.match(text('p01_settlement'),/풀밭이 나왔다[\s\S]*밥만 먹고 출발[\s\S]*보따리를 내려놓고[\s\S]*내일 하자[\s\S]*파 심었다[\s\S]*파 클 때까지만/);
+ assert.match(text('p01_settlement'),/풀밭이 나왔다[\s\S]*밥만 먹고 출발[\s\S]*보따리를 내려놓고[\s\S]*내일 하자[\s\S]*또 걸어요[\s\S]*못 데려온 사람[\s\S]*파 심었다[\s\S]*파 클 때까지만/);
  assert.doesNotMatch(text('p01_settlement'),/우리 마을|우리 집|여기서 살/);
  assert.match(text('c1p02_ep0'),/파 클 때까지 있는다면서요/);
  // The campfire backdrop shows the park lit up, which only happens at the end of P05.
@@ -470,18 +470,20 @@ test('editorial key beats reuse admitted portrait/background keys and keep story
 test('approved narrative CGs resolve from the delivery ledger to their witnessed beats',()=>{
  const ledger=JSON.parse(read('art-concepts/ART-DELIVERY.json'));
  const defs=new Map(productNarrativeDefinitions().map(d=>[d.id.replace(/^narrative-scene:/,''),d.data]));
- const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 22, "p02-village-volunteers", "town-yard-fire", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
+ const cases=[["p01_settlement", 5, "p01-settlement-bag", "town-first-site", "scene.c1-p01.settlement-bag.cg.main", "보따리를 내려놓고"], ["br_fox_bond_05", 8, "moru-bond05-carry", "town-training-dusk", "scene.br_fox_bond_05.cg.main", "모루 어깨에 기댔다"], ["c1p04_ep8", 0, "p04-drying-cloth", "p04-memorial", "scene.c1-p04.memorial-cloth.cg.main", "이슬의 천이 깨끗하게 널려 있었다"], ["raid_form", 24, "p02-village-volunteers", "town-yard-fire", "scene.c1-p02.raid-form.village-volunteers.cg.main", "먼저 길목에 설 사람을 셌다"], ["br_mungchi_bond_02", 8, "mungchi-bond02-pose", "town-plaza-open", "scene.br-mungchi-bond-02.cg.main", "박수가 터졌다"], ["br_bori_bond_02", 6, "bori-bond02-record", "town-infirmary-window", "scene.br-bori-bond-02.cg.main", "시선이 낡은 기록"], ["br_bori_bond_05", 8, "bori-bond05-doodles", "town-plaza-bench", "scene.br_bori_bond_05.cg.main", "보리의 눈이 점점 반짝였다"]];
  for(const [id,frame,slug,bg,key,text] of cases){
    const def=defs.get(id), picked=def.frames[frame];
    assert.match(picked.text,new RegExp(text),id);
    assert.deepEqual(picked.visual,{background:bg,cg:slug,actors:[]},id);
    assert.ok(def.frames.some(f=>f.visual.cg===slug),id);
    if(id==='raid_form'){
-     assert.match(def.frames[20].text,/출격을 말렸던 주민이 먼저 손을 들었다/);
-     assert.equal(def.frames[20].visual.cg,undefined);
-     assert.equal(def.frames[21].visual.cg,undefined);
-     assert.match(defs.get('c1p02_ep0').frames[7].text,/그사이에 뭐라도 오면요/);
-     assert.match(def.frames[21].text,/여긴 제 집/);
+     // The same laundry resident wants to stay (L15), warns that nobody is left to guard and will not go far (L16), then volunteers first (L20).
+     const said=id=>defs.get(id).frames.map(f=>f.text).join('\n');
+     assert.match(said('p01_settlement'),/또 걸어요[\s\S]*빨래를 널어서요/);
+     assert.match(said('c1p02_ep0'),/빨래를 널던 주민[\s\S]*여긴 누가 지켜요[\s\S]*멀리는 안 가요[\s\S]*해 지기 전에 올게/);
+     assert.match(said('raid_form'),/빙수와 싸우고[\s\S]*해가 진 뒤에야[\s\S]*수비대 없지[\s\S]*빨래 주민[\s\S]*누가 지키냐고[\s\S]*먼저 손을 들었다[\s\S]*여긴 제 집/);
+     assert.equal(def.frames[22].visual.cg,undefined);
+     assert.equal(def.frames[23].visual.cg,undefined);
      assert.match(def.frames[frame+1].text,/여덟, 아홉, 열/);
      assert.deepEqual(def.frames[frame+1].visual,picked.visual);
    }
@@ -501,7 +503,7 @@ test('first defense restores the established night backdrop and preserves the re
  const raid=defs.find(d=>d.id==='narrative-scene:raid_form');
  const before=defs.find(d=>d.id==='narrative-scene:dawn1_1');
  const later=defs.find(d=>d.id==='narrative-scene:ending1');
- assert.equal(raid.data.frames.length,26);
+ assert.equal(raid.data.frames.length,28);
  // The night broadcast always comes first and the drums follow, so players learn that one brings the other.
  const order=(id,...re)=>{const f=defs.find(d=>d.id==='narrative-scene:'+id).data.frames,at=re.map(r=>f.findIndex(x=>r.test(x.text)));assert.ok(at.every((n,i)=>n>=0&&(!i||n>at[i-1])),id+' '+at);};
  order('raid_form',/모시러 갑니다/,/북소리/,/줄지어 올라왔다/);order('c1p03_broadcast_first',/모시러 가겠습니다/,/이게 먼저였어/,/북소리/);
@@ -706,7 +708,7 @@ const reviewedCgSpans={
  'c01-p05-wheel-power':['dawn1_5',25,28],
  'prologue-awakening':['prologue',1,3],
  'p01-settlement-bag':['p01_settlement',5,7],
- 'p02-village-volunteers':['raid_form',22,25],
+ 'p02-village-volunteers':['raid_form',24,27],
  'p04-drying-cloth':['c1p04_ep8',0,0],
  'p06-empty-costume':['c1p06_empty_costume_after',0,0],
  'p06-empty-chair':['ending1',16,19],
