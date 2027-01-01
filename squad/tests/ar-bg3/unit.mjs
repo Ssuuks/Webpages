@@ -260,6 +260,11 @@ test('live HUD shows one current neutral DPS rather than competing percent bonus
     }
     update({...state,growth:{...state.growth,bonusPct:100,capped:true}});
     assert.equal(bonus.dataset.pair,'초당 피해 1,234');assert.equal(source.hidden,true);
+    // Product frames keep the last hero snapshot until the next screen loads.
+    for(const phase of ['won','lost','title','town']){
+      update({...state,phase});assert.equal(root.hidden,true,phase);assert.equal(bonus.hidden,true,phase);
+    }
+    update(state);assert.equal(root.hidden,false);assert.equal(bonus.dataset.pair,'초당 피해 1,234');
   }finally{if(old===undefined)delete globalThis.document;else globalThis.document=old;}
 });
 

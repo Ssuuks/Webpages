@@ -133,3 +133,14 @@ test('shared leader HUD shows the same three measures and only highlights actual
     {level:null,primary:null,troops:'병력 42',kills:'처치 12',distance:'거리 125m'});
   assert.equal(leaderStatusModel({...screen,phase:'won'}),null);
 });
+
+test('shared growth HUD ignores stale basic damage after battle ends or abandons to title',()=>{
+  const screen={phase:'run',hero:{id:'nabi',lv:7,basicDps:42},squad:{n:42,z:124.5},growth:{role:'attack',segmentPeak:65,eligibleKills:12,distanceMm:125000}};
+  assert.equal(growthStatusModel(screen).damage,'42');
+  for(const phase of ['won','lost','title','town']) {
+    const ended={...screen,phase};
+    assert.equal(growthStatusModel(ended),null,phase);
+    assert.equal(leaderStatusModel(ended),null,phase);
+  }
+  assert.equal(growthStatusModel(null),null);
+});

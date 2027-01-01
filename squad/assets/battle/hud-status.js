@@ -105,7 +105,8 @@ export function mountBattleRewardNotice(root, seconds = 2.8) {
 const rateText=n=>{const tenths=Math.floor(Math.max(0,n)*10+1e-9);return n>0&&tenths===0?'<0.1명/초':RATE.format(tenths/10)+'명/초';};
 const live=s=>s&&['run','arena','offer'].includes(s.phase);
 export function growthStatusModel(s){
-  const g=live(s)&&s.growth, dps=s.hero?.basicDps;
+  if(!live(s))return null;
+  const g=s.growth, dps=s.hero?.basicDps;
   if(!g&&!Number.isFinite(dps))return null;
   const primary=g?.role==='operations'?'병력 '+number(s.squad.n)+'명'
     :g?.role==='attack'?'처치 '+number(g.eligibleKills)
@@ -215,8 +216,8 @@ export function mountLiveStatus(root,icon,portrait,slots){
       slots.hero.hidden=!leader?.level;
       slots.hero.classList.toggle('growth-highlight',false);
       setPair(slots.kills,leader?.kills??'');slots.kills.hidden=!leader;
-      slots.kills.classList.toggle('growth-linked',!!lead&&leader.primary==='attack');
-      slots.distance.classList.toggle('growth-linked',!!lead&&leader.primary==='defense');
+      slots.kills.classList.toggle('growth-linked',!!lead&&leader?.primary==='attack');
+      slots.distance.classList.toggle('growth-linked',!!lead&&leader?.primary==='defense');
       setText(slots.distance,leader&&!s.raid?leader.distance.replace('거리 ',''):'');   // 방어전은 제자리라 거리가 없다
     }else if(leader){
       [leader.troops,leader.kills,leader.distance].forEach((value,i)=>{
