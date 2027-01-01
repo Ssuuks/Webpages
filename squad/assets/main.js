@@ -6,7 +6,7 @@ import {
   DT, START_N, BOSS_GAP, RAID, EDGE, UNLOCK, SIM, prepareLevel, levelTagInfo, starsFor, starGoals, parFor,
   progress, radius, newEndless, segInfo, expectAt,
   CARD, WEAPON, offerOf, cardInfo, fxOf, fxSlots, combosOn, swapCombos,
-  relicsOf, mutLv, mutRaw, enhN, tierMax, spMax, spEscort, fxCan,
+  relicsOf, mutLv, mutRaw, enhN, tierMax, spMax, fxCan,
   fmtN, bldSpeed, MILESTONE, MESH_IDS, relicFits, spLvMax, bldOf, rerollsOf, relicMax, PET_TEAM_MAX, gunOf, comboParts, comboList, LANES, segMood, petsOf, liveBossTag,
 } from './core.js';
 import { RELIC_COL, WTIER, troopBoost } from './render.js';
@@ -4938,7 +4938,7 @@ function handleEvents(ev) {
         // An entire escort can depart in one tick. Queue each named loss instead
         // of overwriting the preceding unit's toast.
         battleRewardNotice.push(s,battleRewardNoticeModel(e,LV));
-        if (e.cause === 'escort') tip('escort', `특수병 1명당 병력 ${spEscort(s)}명 필요`);
+        if (e.cause === 'escort') tip('escort', `병력이 ${battleContent.battle.require('bsquad','bsquad:main').data.escortMin}명 미만이면 특수병이 모두 떠나요`);
         else tip('spHit', '크게 맞으면 특수병이 쓰러져요');
         break;
       }

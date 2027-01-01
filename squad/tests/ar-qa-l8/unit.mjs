@@ -216,3 +216,21 @@ test('same-tick special losses stay individually readable in the existing notice
   q.update(screen,3,true,true);assert.equal(root.textContent,UNITS.rocket.name+' · 전투 중 쓰러짐');
   assert.match(source,/case 'spLose':\s*\{[\s\S]*?battleRewardNotice\.push\(s,battleRewardNoticeModel\(e,LV\)\)/);
 });
+
+test('escort guide uses the same whole-squad threshold as combat',async()=>{
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {escortCheck}=await import('../../assets/battle/squad.js');
+  const battleContent=await createProductBattleContent();
+  const def=battleContent.battle.require('bsquad','bsquad:main').data;
+  const squad={n:def.escortMin,sp:[{order:1},{order:2},{order:3}]};
+  assert.deepEqual(escortCheck(squad,def),[]);
+  squad.n--;
+  assert.deepEqual(escortCheck(squad,def),[3,2,1]);
+  const tips=[];
+  vm.runInNewContext("switch(e.t){"+slice("case 'spLose':","case 'snipe':")+"}",{
+    e:{t:'spLose',cause:'escort',k:'medic'},battleContent,squad,s:{},sfx:{leave(){}},
+    battleRewardNotice:{push(){}},battleRewardNoticeModel:()=>null,LV:1,
+    tip:(key,text)=>tips.push([key,text])
+  });
+  assert.deepEqual(tips,[['escort',`병력이 ${def.escortMin}명 미만이면 특수병이 모두 떠나요`]]);
+});
