@@ -1,0 +1,187 @@
+{
+  "status": "REVIEW",
+  "tool": "ImageGen",
+  "root": "squad",
+  "records": [
+    {
+      "id": "broadcast",
+      "target": "ending2 14-17",
+      "refs": [
+        {
+          "path": "art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 997435,
+          "sha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407"
+        },
+        {
+          "path": "assets/town/story-click-bond05.webp",
+          "size": [
+            900,
+            1600
+          ],
+          "bytes": 547006,
+          "sha256": "d7a4d53d5f33bc5f83f6d8ff8e9b5a4cad4446320fb976e393b5038f8296801a"
+        },
+        {
+          "path": "assets/town/story-c02-p06-farewell.webp",
+          "size": [
+            864,
+            1536
+          ],
+          "bytes": 485588,
+          "sha256": "d6b9f6a1ce97ead9f8177889d9f85462f774b87873f81ed7c06c9d576a409ca5"
+        },
+        {
+          "path": "assets/town/story-p06-reopened.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 473532,
+          "sha256": "c5e8c0a006ae4322a10c944b44fff599d441a44377c2b2fd9620fa40f1373cf5"
+        }
+      ],
+      "png": {
+        "path": "art-concepts/review-806/broadcast.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 3003242,
+        "sha256": "802db80dea71db61153b311704f460a14db327b35e826fc78c1bc097372b93cf"
+      },
+      "webp": {
+        "path": "assets/town/story-c02-p06-broadcast.webp",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 419484,
+        "sha256": "8ba77b520a99beba5ce22d8b6e54d02949e841407d90f4e4db8e5832db62f69f"
+      }
+    },
+    {
+      "id": "lights",
+      "target": "ending2 18-21",
+      "refs": [
+        {
+          "path": "assets/town/story-p06-entrance.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 536862,
+          "sha256": "8ac69f2cf9159b9471b49487294beb0e7a66bb54557a6cebc87cc041a0c90eff"
+        },
+        {
+          "path": "assets/town/story-p06-reopened.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 473532,
+          "sha256": "c5e8c0a006ae4322a10c944b44fff599d441a44377c2b2fd9620fa40f1373cf5"
+        },
+        {
+          "path": "assets/town/story-c02-p06-exit-morning.webp",
+          "size": [
+            1536,
+            864
+          ],
+          "bytes": 629570,
+          "sha256": "c390b629c266f0e5e7a823613f05a5cc1791c4c87ea1272f8795d77b33d272c9"
+        },
+        {
+          "path": "assets/town/story-c02-p06-farewell.webp",
+          "size": [
+            864,
+            1536
+          ],
+          "bytes": 485588,
+          "sha256": "d6b9f6a1ce97ead9f8177889d9f85462f774b87873f81ed7c06c9d576a409ca5"
+        }
+      ],
+      "png": {
+        "path": "art-concepts/review-806/lights.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2975859,
+        "sha256": "c352656dcf6129a314f1e673c26e0cbca0cfdc9cce90ccbba112020d6f8f8813"
+      },
+      "webp": {
+        "path": "assets/town/story-c02-p06-lights.webp",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 428402,
+        "sha256": "65c5a2dc4a78f86663e38a45fb89a1911e99981e54e2c05926b8056a60431236"
+      }
+    },
+    {
+      "id": "mask",
+      "target": "ending2 35-40",
+      "refs": [
+        {
+          "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 990516,
+          "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
+        },
+        {
+          "path": "art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 2829432,
+          "sha256": "45a3be01e325775359322a3ec712eefe0923ff549eddff1aaada5acd07fb576e"
+        },
+        {
+          "path": "assets/town/story-c02-p06-farewell.webp",
+          "size": [
+            864,
+            1536
+          ],
+          "bytes": 485588,
+          "sha256": "d6b9f6a1ce97ead9f8177889d9f85462f774b87873f81ed7c06c9d576a409ca5"
+        },
+        {
+          "path": "assets/town/story-p06-reopened.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 473532,
+          "sha256": "c5e8c0a006ae4322a10c944b44fff599d441a44377c2b2fd9620fa40f1373cf5"
+        }
+      ],
+      "png": {
+        "path": "art-concepts/review-806/mask.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2594879,
+        "sha256": "6268d8934ee3cc76274e2d0fbef662f6d020cc6165de10388ebaac8c8f0ed218"
+      },
+      "webp": {
+        "path": "assets/town/story-c02-p06-mask.webp",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 299652,
+        "sha256": "6a3937ae1bbbeddcf4250fec32ff9f08ea4d1ee317484852f9d54f7b01491311"
+      }
+    }
+  ]
+}

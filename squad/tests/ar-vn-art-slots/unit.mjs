@@ -79,3 +79,27 @@ test('approved power-restoration and shutdown CGs occupy the witnessed beats onl
   }
   assert.ok(!ledger.bindings.some(x=>x.assetKey==='background.vn.c02-town-memorial'),'plaza proposal stays unapproved');
 });
+
+test('closing broadcast precedes the lights, and the mask follows the last parade and fade',()=>{
+  const frames=scenes.get('ending2');
+  const windows=[
+    ['broadcast',14,17],['lights',18,21],['farewell',28,32],['mask',35,40],
+  ];
+  const staged=applySlots('ending2',frames,SLOTS);
+  for(const [name,start,end] of windows){
+    const key='c02-p06-'+name;
+    const beats=staged.flatMap((f,i)=>f.visual.cg===key?[i]:[]);
+    assert.deepEqual(beats,Array.from({length:end-start+1},(_,i)=>start+i),key);
+    const slot=SLOTS.find(s=>s.key===key);
+    const bytes=readFileSync(root+slotPath(slot));
+    assert.deepEqual(problems(slot,bytes),[]);
+    if(readySlots().includes(slot)){
+      assert.deepEqual(frames.flatMap((f,i)=>f.visual.cg===key?[i]:[]),beats);
+      assert.ok(readFileSync(root+'sw.js','utf8').includes("'./"+slotPath(slot)+"'"));
+    }
+  }
+  assert.equal(staged[22].type,'center_text');
+  assert.equal(staged[22].text,'1, 2, 3… 41');
+  assert.ok(staged[34].effects.some(e=>e.type==='fade'));
+  assert.equal(staged[41].visual.background,'c02-p06-exit-morning');
+});
