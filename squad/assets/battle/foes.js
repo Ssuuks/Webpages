@@ -365,7 +365,7 @@ const chargePending = b => b.tele.some(x => x.kind === 'charge');
 // Require sustained fire against the fixed stage reference; outside P01 retain the established balance.
 export const chargeInterruptNeed = (d,star3Troops,hpScale=1,mode) => d.stagger?.contactOnly
   ? Math.ceil(Math.max(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100)),
-    p01Charge(mode) ? (star3Troops ?? 0) * (d.tier === 4 ? 4.5 : 3.0) : 0)) * hpScale : null;
+    p01Charge(mode) ? (star3Troops ?? 0) * (d.tier === 4 ? 4.5 : 1.5) : 0)) * hpScale : null;
 /** 보스를 비틀거리게 하는 데 필요한 누적 피해(돌진을 막을 때는 따로 정한 값). */
 export const bossStaggerNeed = (d,star3Troops,hpScale,charge,mode) =>
   (charge && chargeInterruptNeed(d,star3Troops,hpScale,mode)) || d.stagger.damage * hpScale;

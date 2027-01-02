@@ -5386,7 +5386,7 @@ async function showCampaignResult(rec, live = null) {
       : `다시 하기 · ${'★'.repeat(stars + 1)}까지 ${Math.max(1, goal - n)}명 더`;
   }
   const helpN = won ? 0 : supportSize(lv, ownLoadout());
-  const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) + (pendingBossRetry?1:0) >= 3;
+  const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) + (pendingBossRetry ? 1 + (run.bossRetries | 0) : 0) >= 3;   // 보스전 재도전으로 거듭 진 횟수도 센다
   $('resHelp').hidden = !offerHelp;
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
   $('resHelp').dataset.n = helpN;

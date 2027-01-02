@@ -107,8 +107,8 @@ test('P01 charge threshold uses the fixed target, not live troops; later chapter
   const d=key=>battle.find(x=>x.id==='bboss:'+key).data;
   const m={kind:'campaign',cycle:1,level:1};
   assert.equal(chargeInterruptNeed(d('mid-lost-giant'),36,1,m),162);
-  assert.equal(chargeInterruptNeed(d('desert'),59,1,{...m,level:5}),177);
-  assert.equal(chargeInterruptNeed(d('desert-king'),122,.5,{...m,level:15}),183);
+  assert.equal(chargeInterruptNeed(d('desert'),59,1,{...m,level:5}),89);
+  assert.equal(chargeInterruptNeed(d('desert-king'),122,.5,{...m,level:15}),91.5);
   for(const mode of [{...m,cycle:2},{...m,level:16},{...m,kind:'endless'},undefined])
     assert.equal(chargeInterruptNeed(d('desert'),59,1,mode),32);
 });
