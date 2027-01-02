@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 코드·CSS는 네트워크 우선, 버전이 확인된 제품 그림과 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.178.3';
+const VERSION = 'squad-v2.178.4';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   // User-approved VN upper art and Puppy VN fullbody presentation.
