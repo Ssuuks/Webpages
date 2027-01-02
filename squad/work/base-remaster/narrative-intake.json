@@ -2944,10 +2944,10 @@
         "until": "**첫 기믹 안내 — 기존 출격 준비/결과 안내에만 삽입.** L2 ×: 뭉치 “오! 저쪽으로 가면 사람이 더 많이 늘겠는데?” L5 벽·사격 게이트: 뭉치 “앞이 막혔어! 총으로 길부터 열어 보자!” L5 질주 적: 모루(미발견이면 뭉치) “저 녀석, 발이 빨라요! 붙기 전에 쳐요!” L10 상자·철창/거구: 뭉치 “저기 갇힌 사람부터 구하자! 큰 녀석도 온다!” 실제 효과·숫자는 기존 UI에서 안내. 별도 메인 컷이나 판 안 대사·일반판 반복 팝업은 만들지 않는다.",
         "headingProsePrefix": "**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.**",
         "regionId": "C1-P01",
-        "fingerprint": "0cd2389420468f65",
+        "fingerprint": "96bd20ed94266902",
         "excludeLines": [
           "",
-          "정착을 선언하는 사람은 없다. 우락이가 비킨 길을 그대로 걷다가 모래 고개 너머의 풀밭과 우물을 만나고, 밥만 먹고 가려다 하루, 빨래가 마를 때까지, 파가 클 때까지로 늘어난다. 훈련마당은 머물기로 한 김에 뭉치가 빈터를 찜하는 말로만 나온다. 사용법은 화면 안내가 맡는다. 할머니의 파는 이후 L16 출격 전과 ‘마을에서’ 장면이 이어받는다.",
+          "정착을 선언하는 사람은 없다. 우락이가 비킨 길을 그대로 걷다가 모래 고개 너머의 풀밭과 우물을 만나고, 밥만 먹고 가려다 하루, 빨래가 마를 때까지, 파가 클 때까지로 늘어난다. 훈련마당은 머물기로 한 김에 뭉치가 빈터를 찜하는 말로만 나온다. 사용법은 화면 안내가 맡는다. 할머니의 파는 이후 L16 출격 전과 ‘마을에서’ 장면이 이어받는다. 사람을 더 찾으러 가려는 뭉치와 이제 그만 걷고 싶은 빨래 주민의 이견은 여기서 시작해, 같은 주민이 L16 출격 전에 말리고 L20 첫 밤 행렬에서 먼저 손을 든다(2027-01-01 사용자 지적).",
           "최초 마을·훈련/영구 강화 및 생활/인연 접근은 정착 완료와 함께 열리고, 사용법은 마을 첫 화면 안내가 맡는다. 개별 강화 종류·가격·식사/진료 효과는 기존 계약 외에 약속하지 않는다. 종료 CG(처음으로 함께 살 곳을 얻은 세 동료의 기쁨, 기존 자산 우선). 화면 전환: ‘모래 고개 해방 — 고갯마을 개방’. 할머니는 아직 촌장이 아니다. 민간인 대표 역할을 하며 이후 주민의 신뢰를 얻어 촌장이 되는 시점은 C1-P02 이후 총괄 확정. 기존 “…자네, 어디서 본 얼굴인디.” 복선은 이후 자연스러운 대화로 이관(정확한 앵커 HOLD); 후반 사고 공개 역할과 정본 보존."
         ]
       },
@@ -3147,6 +3147,40 @@
               "who": "mungchi",
               "slot": "left",
               "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-first-site",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-first-site",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
               "expression": "normal"
             },
             {
@@ -3298,7 +3332,7 @@
             }
           ]
         },
-        "19": {
+        "21": {
           "framing": "upper"
         }
       }
@@ -3509,9 +3543,9 @@
         "regionId": "C1-P02",
         "excludeLines": [
           "",
-          "출격 이유는 밤새 도는 불빛 하나다. 말리는 주민의 걱정은 EP1 첫 밤 행렬에서 현실이 되고, 그때 이 주민이 먼저 손을 든다. 시작 CG: 눈보라를 헤치며 확성기를 든 뭉치가 모자를 붙잡고 앞장선다. 씩씩한 모루와 추위에 볼을 움츠리는 보리의 표정·교류 중심, 경계등과 기지는 배경. 나비·방울 발견 전 외형 선공개 금지. 실제 편성/보유와 독립된 서사 역할, 현장 불가 인물 제외. 구조 무전·미러 신호가 아니라 육안 단서로 출격. L1~5에는 빈 초소와 계속 도는 경계등을 기존 배경 소품으로 반복하여 이후 정지의 대비를 만든다. 판 안 텍스트·대사 없음. 모루/보리의 마을 역할과 출격 편성은 독립, 실제 현장 불가 인물은 해당 발화 생략. 지휘관 새 발화 없음."
+          "출격 이유는 밤새 도는 불빛 하나다. 말리는 사람은 L15에서 빨래를 널었던 그 주민이다. 싸울 사람이 다 나가면 마을을 지킬 사람이 없다는 것과, 이 주민이 멀리 가기 싫은 까닭을 여기서 말해 둔다. 걱정은 EP1 첫 밤 행렬에서 현실이 되고, 그때 이 주민이 먼저 손을 든다. 시작 CG: 눈보라를 헤치며 확성기를 든 뭉치가 모자를 붙잡고 앞장선다. 씩씩한 모루와 추위에 볼을 움츠리는 보리의 표정·교류 중심, 경계등과 기지는 배경. 나비·방울 발견 전 외형 선공개 금지. 실제 편성/보유와 독립된 서사 역할, 현장 불가 인물 제외. 구조 무전·미러 신호가 아니라 육안 단서로 출격. L1~5에는 빈 초소와 계속 도는 경계등을 기존 배경 소품으로 반복하여 이후 정지의 대비를 만든다. 판 안 텍스트·대사 없음. 모루/보리의 마을 역할과 출격 편성은 독립, 실제 현장 불가 인물은 해당 발화 생략. 지휘관 새 발화 없음."
         ],
-        "fingerprint": "0462c5d07f9fa47a"
+        "fingerprint": "8e45fae93da35e76"
       },
       "runtime": {
         "title": "마을의 아침",
@@ -3604,6 +3638,74 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "background": "town-camp-soup",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-camp-soup",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-camp-soup",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-camp-soup",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
               "expression": "serious"
             }
           ]
@@ -3638,7 +3740,24 @@
               "who": "mungchi",
               "slot": "right",
               "art": "clean:mungchi",
-              "expression": "serious"
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-camp-soup",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "left",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            },
+            {
+              "who": "mungchi",
+              "slot": "right",
+              "art": "clean:mungchi",
+              "expression": "normal"
             }
           ]
         },
@@ -3744,10 +3863,10 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "9": {
+        "14": {
           "framing": "upper"
         },
-        "13": {
+        "18": {
           "framing": "upper"
         }
       }
@@ -3761,30 +3880,8 @@
         "heading": "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
         "until": "#### EP2 — 경계탑 / L10 전후",
         "excludeLines": [
-          "치지직. 어디선가 방송이 흘러나왔다.",
-          "- 모루: “방금 누가 틀었어요?”",
-          "아무도 대답하지 않았다. 방송이 뚝 끊겼다.",
           "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
           "",
-          "원정에서 돌아와 부상자를 옮기던 참이었다. 마을 어귀에서 북소리가 났다. 등불을 든 사람들이 줄지어 올라왔다. 다들 눈을 감고 웃고 있었다.",
-          "- 밤 방송: “손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~”",
-          "- 주민: “저 사람들, 우리 집 쪽으로 오는데요?”",
-          "- 주민: “원정대는 지금 싸울 여력도 없잖아요!”",
-          "- 할머니: “잠깐! 아직 밖에 있는 사람은?”",
-          "주민들이 서로 얼굴을 확인했다.",
-          "- 할머니: “집에 혼자 있는 사람부터 데려와. 다 들어왔는지 확인하고 길을 막어!”",
-          "- 모루: “안으로 들어와요! 국밥집에 자리 많으니까!”",
-          "- 보리: “뛰지 마세요! 다치신 분들은 이쪽으로 오세요!”",
-          "뭉치가 확성기를 들었다.",
-          "- 뭉치: “경비대! 앞으로 나와!”",
-          "아무도 나오지 않았다.",
-          "- 뭉치: “……아, 우리 아직 경비대 없지?”",
-          "출격을 말렸던 주민이 먼저 손을 들었다.",
-          "- 주민: “멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.”",
-          "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.",
-          "- 지휘관: “…여덟, 아홉, 열.”",
-          "- 뭉치: “좋아! 오늘부터 너희는 우리 마을 수비대야!”",
-          "- 주민: “다음에 출격하실 땐, 마을은 저희가 지킬게요.”",
           "수비대 결성과 직접 방어 선택 개방. 방어는 기존 별도 판, 기존 기본 수비대 10명/총·방탄1 기준 후보, 바리케이드 기초 구매/설치 안내(무료 지급 확정 아님), 수비대 강화 접근. 첫 방어 이용을 메인 진행에 강제하지 않는다. 직접 방어 성공/실패/미실시의 결과를 분리한다. 직접 성공이면 기존 주민 결과 “행렬에 우리 옆집 사람이 있었어요. 깨웠어요!” 및 명부/보상은 실제 정산일 때만. 생존자 구조와 침식된 적의 인간 정체 확증은 구분. 실패 시 기존 부상/침식/재도전 규칙; 진행/포기 시 미정리 행렬을 정리한 것으로 거짓 표시 금지.",
           "**의무조 접근 후보 — 첫 방어 이후 안전한 귀환.** 실제 승인된 접근 시점에 의료 인력이 수비대의 구급 상자를 확인한다.",
           "- 보리: “마을 보건소와 별개로 수비대에도 다친 분을 돌볼 사람이 필요해요.”",
@@ -3800,15 +3897,37 @@
           "촌장이 짐 놓을 자리를 알려 줬다. 얼굴 복선과 숫자 세기는 별개. 촌장의 낯익음은 불완전한 기억의 인상이다. 지휘관의 첫 근무일 방향과 양립하도록 두 사람의 사전 대면이나 직접 목격을 확정하지 않는다. 사고 당일 완충구역의 셈을 촌장이 보거나 들었다는 근거 없음; 셈을 알아보는 계기로 사용하지 않는다. 사고 이전의 셈 습관/별도 만남/기억의 확신도 신설하지 않는다. 플레이어 지휘관 얼굴 직접 노출/실명/성별 금지, 촌장 시선 및 짐 동작으로 연출. 선택 미열람은 본편 진실 공개와 무관; 2회차 회수는 총괄이 본편 자체로 완결한다. 신규 과거 회상/숫자 발화 없음.",
           "**촌장 취임 — 첫 방어 경보의 안전 복귀 뒤(승리 여부 무관, 미해결 중 표시 금지).** 주민들이 하나둘 할머니를 찾아왔다.",
           "직책은 주민의 신뢰와 실제 역할로 자연스럽게 부여한다. 결과형/선택 대화 열람은 직책 지급과 독립. 경보 장면과 취임 장면 사이 방어 선택 및 실제 정산/안전 복귀를 삽입한다. 당번·거처는 지문이며 새 관리 시스템/지급 없음. 모루와 뭉치의 진행 반응은 안전한 선택 방문. 보리 NPC 의료와 별 보리 독립.",
-          "원정에서 돌아와 부상자를 옮기던 참이었다.",
+          "빙수와 싸우고 눈길을 걸어, 해가 진 뒤에야 마을에 돌아왔다.",
+          "- 뭉치: “다녀왔어…. 나 더는 한 발짝도 못 걸어.”",
+          "- 보리: “다치신 분은 이쪽이요! 나머지 분들도 일단 누우세요.”",
+          "치지직. 어디선가 방송이 흘러나왔다.",
+          "- 밤 방송: “손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~”",
+          "- 모루: “방금 누가 틀었어요?”",
+          "아무도 대답하지 않았다. 방송이 뚝 끊겼다.",
           "마을 어귀에서 북소리가 났다.",
           "등불을 든 사람들이 줄지어 올라왔다.",
           "다들 눈을 감고 웃고 있었다.",
-          "- 할머니: “집에 혼자 있는 사람부터 데려와.”",
-          "- 할머니: “다 들어왔는지 확인하고 길을 막어!”"
+          "- 주민: “저 사람들, 우리 집 쪽으로 오는데요?”",
+          "- 할머니: “모시러 온다는 게 우리여! 혼자 있는 사람부터 데려와.”",
+          "- 할머니: “다 들어왔는지 확인하고 길을 막어!”",
+          "- 모루: “안으로 들어와요! 국밥집에 자리 많으니까!”",
+          "뭉치가 일어나려다 도로 주저앉았다.",
+          "- 뭉치: “숫자부대, 돌…… 으윽, 다리야.”",
+          "- 주민: “방금까지 싸우고 온 사람들이 어떻게 또 싸워요!”",
+          "- 뭉치: “그럼 수비대! 수비대 앞으로 나와!”",
+          "아무도 나오지 않았다.",
+          "- 뭉치: “……아, 우리 수비대 없지?”",
+          "출격을 말렸던 빨래 주민이 앞으로 나왔다.",
+          "- 주민: “그러게 제가 물었잖아요. 다 가면 누가 지키냐고.”",
+          "그러더니 먼저 손을 들었다.",
+          "- 주민: “멀리 가는 건 싫어도, 여긴 제 집이니까 지킬래요.”",
+          "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.",
+          "- 지휘관: “…여덟, 아홉, 열.”",
+          "- 뭉치: “좋아! 오늘부터 너희는 우리 마을 수비대야!”",
+          "- 주민: “다음엔 해 지고 와도 돼요. 마을은 저희가 지킬게요.”"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "49a1d2e2464b4786",
+        "fingerprint": "433e11a951a47c4f",
         "inlineHeadings": [
           "**촌장 취임 — 첫 방어 경보의 안전 복귀 뒤(승리 여부 무관, 미해결 중 표시 금지).** 주민들이 하나둘 할머니를 찾아왔다."
         ]
@@ -3925,30 +4044,8 @@
         "heading": "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
         "until": "#### EP2 — 경계탑 / L10 전후",
         "excludeLines": [
-          "치지직. 어디선가 방송이 흘러나왔다.",
-          "- 모루: “방금 누가 틀었어요?”",
-          "아무도 대답하지 않았다. 방송이 뚝 끊겼다.",
           "#### EP1 — raid_form / L5 승리 뒤 첫 밤 행렬",
           "",
-          "원정에서 돌아와 부상자를 옮기던 참이었다. 마을 어귀에서 북소리가 났다. 등불을 든 사람들이 줄지어 올라왔다. 다들 눈을 감고 웃고 있었다.",
-          "- 밤 방송: “손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~”",
-          "- 주민: “저 사람들, 우리 집 쪽으로 오는데요?”",
-          "- 주민: “원정대는 지금 싸울 여력도 없잖아요!”",
-          "- 할머니: “잠깐! 아직 밖에 있는 사람은?”",
-          "주민들이 서로 얼굴을 확인했다.",
-          "- 할머니: “집에 혼자 있는 사람부터 데려와. 다 들어왔는지 확인하고 길을 막어!”",
-          "- 모루: “안으로 들어와요! 국밥집에 자리 많으니까!”",
-          "- 보리: “뛰지 마세요! 다치신 분들은 이쪽으로 오세요!”",
-          "뭉치가 확성기를 들었다.",
-          "- 뭉치: “경비대! 앞으로 나와!”",
-          "아무도 나오지 않았다.",
-          "- 뭉치: “……아, 우리 아직 경비대 없지?”",
-          "출격을 말렸던 주민이 먼저 손을 들었다.",
-          "- 주민: “멀리 가는 건 여전히 싫어요. 그래도 여긴 제 집이잖아요.”",
-          "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.",
-          "- 지휘관: “…여덟, 아홉, 열.”",
-          "- 뭉치: “좋아! 오늘부터 너희는 우리 마을 수비대야!”",
-          "- 주민: “다음에 출격하실 땐, 마을은 저희가 지킬게요.”",
           "수비대 결성과 직접 방어 선택 개방. 방어는 기존 별도 판, 기존 기본 수비대 10명/총·방탄1 기준 후보, 바리케이드 기초 구매/설치 안내(무료 지급 확정 아님), 수비대 강화 접근. 첫 방어 이용을 메인 진행에 강제하지 않는다. 직접 방어 성공/실패/미실시의 결과를 분리한다. 직접 성공이면 기존 주민 결과 “행렬에 우리 옆집 사람이 있었어요. 깨웠어요!” 및 명부/보상은 실제 정산일 때만. 생존자 구조와 침식된 적의 인간 정체 확증은 구분. 실패 시 기존 부상/침식/재도전 규칙; 진행/포기 시 미정리 행렬을 정리한 것으로 거짓 표시 금지.",
           "**의무조 접근 후보 — 첫 방어 이후 안전한 귀환.** 실제 승인된 접근 시점에 의료 인력이 수비대의 구급 상자를 확인한다.",
           "- 보리: “마을 보건소와 별개로 수비대에도 다친 분을 돌볼 사람이 필요해요.”",
@@ -3965,15 +4062,37 @@
           "**마을 선택 컷 — 낯익은 얼굴 (L6~9 이후 안전 방문, 1회, 메인 소유).** 촌장이 무거운 짐을 들다 멈췄다. 다가가서 대신 들었다.",
           "- 다른 주민: “저희 집 옆에 빈자리가 있어요.”",
           "- 다른 주민: “새로 온 사람들한테 내줘도 될까요?”",
-          "원정에서 돌아와 부상자를 옮기던 참이었다.",
+          "빙수와 싸우고 눈길을 걸어, 해가 진 뒤에야 마을에 돌아왔다.",
+          "- 뭉치: “다녀왔어…. 나 더는 한 발짝도 못 걸어.”",
+          "- 보리: “다치신 분은 이쪽이요! 나머지 분들도 일단 누우세요.”",
+          "치지직. 어디선가 방송이 흘러나왔다.",
+          "- 밤 방송: “손님 여러분~ 아직 대기 중인 분들을 모시러 갑니다~”",
+          "- 모루: “방금 누가 틀었어요?”",
+          "아무도 대답하지 않았다. 방송이 뚝 끊겼다.",
           "마을 어귀에서 북소리가 났다.",
           "등불을 든 사람들이 줄지어 올라왔다.",
           "다들 눈을 감고 웃고 있었다.",
-          "- 할머니: “집에 혼자 있는 사람부터 데려와.”",
-          "- 할머니: “다 들어왔는지 확인하고 길을 막어!”"
+          "- 주민: “저 사람들, 우리 집 쪽으로 오는데요?”",
+          "- 할머니: “모시러 온다는 게 우리여! 혼자 있는 사람부터 데려와.”",
+          "- 할머니: “다 들어왔는지 확인하고 길을 막어!”",
+          "- 모루: “안으로 들어와요! 국밥집에 자리 많으니까!”",
+          "뭉치가 일어나려다 도로 주저앉았다.",
+          "- 뭉치: “숫자부대, 돌…… 으윽, 다리야.”",
+          "- 주민: “방금까지 싸우고 온 사람들이 어떻게 또 싸워요!”",
+          "- 뭉치: “그럼 수비대! 수비대 앞으로 나와!”",
+          "아무도 나오지 않았다.",
+          "- 뭉치: “……아, 우리 수비대 없지?”",
+          "출격을 말렸던 빨래 주민이 앞으로 나왔다.",
+          "- 주민: “그러게 제가 물었잖아요. 다 가면 누가 지키냐고.”",
+          "그러더니 먼저 손을 들었다.",
+          "- 주민: “멀리 가는 건 싫어도, 여긴 제 집이니까 지킬래요.”",
+          "모닥불 양쪽에서 손이 잇달아 올라왔다. 먼저 길목에 설 사람을 셌다.",
+          "- 지휘관: “…여덟, 아홉, 열.”",
+          "- 뭉치: “좋아! 오늘부터 너희는 우리 마을 수비대야!”",
+          "- 주민: “다음엔 해 지고 와도 돼요. 마을은 저희가 지킬게요.”"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "49a1d2e2464b4786",
+        "fingerprint": "433e11a951a47c4f",
         "inlineHeadings": [
           "**마을 선택 컷 — 낯익은 얼굴 (L6~9 이후 안전 방문, 1회, 메인 소유).** 촌장이 무거운 짐을 들다 멈췄다. 다가가서 대신 들었다."
         ]
@@ -4150,7 +4269,7 @@
           "- 다른 주민: “새로 온 사람들한테 내줘도 될까요?”"
         ],
         "regionId": "C1-P02",
-        "fingerprint": "49a1d2e2464b4786"
+        "fingerprint": "433e11a951a47c4f"
       },
       "runtime": {
         "title": "raid_form",
@@ -4181,167 +4300,171 @@
       "visuals": [
         {
           "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": []
-        },
-        {
-          "background": "town-yard-fire",
           "actors": []
         },
         {
           "background": "town-yard-fire",
           "actors": [
             {
-              "who": "fox",
+              "who": "mungchi",
               "slot": "center",
-              "art": "clean:fox",
-              "expression": "serious"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": []
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
+              "art": "clean:mungchi",
+              "expression": "sad"
             }
           ]
         },
         {
           "background": "town-yard-fire",
           "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "resident",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "p01Elder",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "resident",
-              "slot": "center",
-              "art": "fullbody.resident.vn.base",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "p01Elder",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "p01Elder",
-              "art": "fullbody.p01Elder.vn.base",
-              "expression": "normal",
-              "slot": "center"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "fox",
-              "slot": "left",
-              "art": "clean:fox",
-              "expression": "normal"
-            },
             {
               "who": "bori",
-              "slot": "right",
-              "art": "clean:bori",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "fox",
               "slot": "left",
-              "art": "clean:fox",
+              "art": "clean:bori",
               "expression": "serious"
             },
             {
-              "who": "bori",
+              "who": "mungchi",
               "slot": "right",
-              "art": "clean:bori",
+              "art": "clean:mungchi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "center",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "p01Elder",
+              "slot": "center",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "p01Elder",
+              "slot": "center",
+              "art": "fullbody.p01Elder.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "fox",
+              "slot": "center",
+              "art": "clean:fox",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": []
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "sad"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "left",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            },
+            {
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
+              "expression": "normal"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
+              "art": "clean:mungchi",
               "expression": "serious"
             }
           ]
@@ -4353,6 +4476,17 @@
               "who": "mungchi",
               "slot": "center",
               "art": "clean:mungchi",
+              "expression": "sad"
+            }
+          ]
+        },
+        {
+          "background": "town-yard-fire",
+          "actors": [
+            {
+              "who": "resident",
+              "slot": "center",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -4362,30 +4496,14 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "center",
+              "slot": "left",
               "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
+              "expression": "sad"
+            },
             {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
-              "expression": "normal"
-            }
-          ]
-        },
-        {
-          "background": "town-yard-fire",
-          "actors": [
-            {
-              "who": "mungchi",
-              "slot": "center",
-              "art": "clean:mungchi",
+              "who": "resident",
+              "slot": "right",
+              "art": "fullbody.resident.vn.base",
               "expression": "normal"
             }
           ]
@@ -4395,9 +4513,9 @@
           "actors": [
             {
               "who": "resident",
+              "slot": "center",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
+              "expression": "normal"
             }
           ]
         },
@@ -4406,9 +4524,9 @@
           "actors": [
             {
               "who": "resident",
+              "slot": "center",
               "art": "fullbody.resident.vn.base",
-              "expression": "normal",
-              "slot": "center"
+              "expression": "normal"
             }
           ]
         },
@@ -4435,7 +4553,7 @@
       ],
       "visualDirection": "VN-I03",
       "cues": {
-        "2": {
+        "4": {
           "type": "center_text",
           "blackout": false
         },
