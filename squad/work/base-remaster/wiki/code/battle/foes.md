@@ -16,7 +16,7 @@ CD-E04/E05-B BE — enemy spawn window, typed movement intent (walk / charge / l
 | `atClash` |  |  |  |
 | `beatAt` | 공개 |  | Where a marching foe (bfoe.beat) is on the shared clock: strides finished (a fraction while it walks) and… |
 | `bossGroundSpeed` | 공개 |  | 보스가 쓸고 지나간 자리에 부대가 있으면 걸리는 이동 속도 배수 |
-| `bossPhase` |  |  | boss |
+| `bossPhase` |  |  |  |
 | `bossRate` | 공개 |  | Pattern interval divisor: the current phase's enrage rate x the boss.rate modifiers (multiply) |
 | `bossReach` |  |  | Legacy front contact distance: squad depth plus the current boss body's front extent |
 | `bossSlot` |  |  | Strength belongs to a specific, telegraphed attack |
@@ -36,6 +36,7 @@ CD-E04/E05-B BE — enemy spawn window, typed movement intent (walk / charge / l
 | `moveMul` |  |  | Composed foe.move modifier (multiplies; one reader: BE R4) |
 | `onBossDamage` | 공개 |  | 보스가 받은 피해를 쌓아 비틀거림 · 돌진 저지를 처리한다 |
 | `onKill` | 공개 |  | L2 kill of an active foe/boss (ev: the L2 kill event with its death point x/z, E05-B P2-1) |
+| `p01Charge` |  |  | boss |
 | `resolvePatterns` | 공개 |  | R8: resolve telegraphs due this tick while the caster is alive |
 | `shapeOfBody` |  |  |  |
 | `spawnChildren` | 공개 |  | A summon line (boss 'line') has 'rows' rows 'dz' apart, each with its own 'skip' slots left empty (the gaps) |
