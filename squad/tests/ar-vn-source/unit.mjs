@@ -102,7 +102,12 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
  assert.equal(foxJoin.at(-1).who,'mungchi');
  assert.equal(foxJoin.at(-1).text,'좋아! 같이 가자, 모루.');
  assert.equal(scene('p01_ep3').trigger,'card');
- assert.ok(text('p01_ep3').includes('길 좀 열어 주세요'));
+ const pre=scene('p01_ep3').frames;
+ assert.equal(pre.length,5);
+ assert.match(pre.at(-2).text,/사람들이 갇혀 있어/);
+ assert.match(pre.at(-1).text,/구급 가방.*구해 주자/);
+ assert.ok(pre.every(f=>f.who!=='medic'&&f.who!=='bori'&&!(f.visual.actors??[]).some(a=>a.who==='medic'||a.who==='bori')));
+ assert.match(scene('br_bori_discover').frames[0].text,/다친 주민에게 다가왔다/);
  assert.ok(!text('p01_ep3').includes('부대는 고개 보건소'));
  assert.equal(scene('br_bori_discover').trigger,'after');
  assert.equal(max('br_bori_discover'),10);
@@ -122,7 +127,7 @@ test('C1 arrival and finale scenes run only in their authored phase',()=>{
 });
 test('all generated frame text is free of authored production instructions',()=>{
  const frames=productNarrativeDefinitions().flatMap(d=>d.data.frames);
- assert.equal(frames.length,2338);
+ assert.equal(frames.length,2339);
  const opening=productNarrativeDefinitions().find(d=>d.id==='narrative-scene:prologue').data.frames;
  assert.equal(opening.length,9);
  assert.match(opening[0].text,/서른아홉/);

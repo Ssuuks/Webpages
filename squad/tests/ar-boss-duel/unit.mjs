@@ -1069,3 +1069,19 @@ test('Great Urak stays within the short gun range after the first charge interru
   assert.equal(king.stagger.damage,normal.stagger.damage);
   assert.equal(king.stagger.time,normal.stagger.time);
 });
+
+test('P01 charges are presented before the midboss dies, can resolve or be interrupted, and preserve clearability',()=>{
+  let fired=0,blocked=0;
+  for(let L=1;L<=15;L++){
+    const r=runBossStage(content,L,{bot:'careful'});
+    assert.equal(r.outcome,'won','L'+L);
+    assert.ok(r.chargeWarns>=1,'L'+L+' no charge warning');
+    fired+=r.chargeFired;blocked+=r.chargeBlocked;
+  }
+  assert.ok(fired>0&&blocked>0,JSON.stringify({fired,blocked}));
+  // More imperfect reactions still have a path in each named fight.
+  for(const L of [5,10,15])for(const bot of ['person1','person2']){
+    const r=runBossStage(content,L,{bot});
+    assert.equal(r.outcome,'won',JSON.stringify(r));
+  }
+});

@@ -322,6 +322,7 @@ export function onKill(ctx, ev, killerRole) {
 }
 
 // ---------------- boss ----------------
+const p01Charge = mode => mode?.kind === 'campaign' && (mode.cycle ?? 1) === 1 && mode.level >= 1 && mode.level <= 15;
 const bossPhase = (d, b) => b.phase ? d.phases[b.phase - 1] : null;
 // Legacy front contact distance: squad depth plus the current boss body's front extent.
 const bossReach = (ctx, d, b) => ctx.st.squad.z + SQUAD_DEPTH * radiusWithCap(ctx.st.squad.n, SQUAD_R_CAP) + (bossPhase(d, b)?.depth ?? d.depth) * 0.6;
@@ -349,7 +350,7 @@ export function enterArena(ctx, def, x, z, instance = {}) {
   // pats: next start time per pattern; gapT: earliest next start (d.gap); rep: a repeating pattern's remaining starts.
   // acc: damage taken toward the next stagger; stun: the stagger ends at this time (patterns and movement wait).
   ctx.st.foes.boss = { id, def, l2, phase: 0, slots: Object.fromEntries(d.slots.map(s => [s.role, s.ability])), pats: d.patterns.map(p =>
-      ctx.st.clock.t + bossInterval(ctx, d, p, fight?.[p.role]?.first ?? p.first ?? p.every, 'first')),
+      ctx.st.clock.t + bossInterval(ctx, d, p, fight?.[p.role]?.first ?? (p01Charge(ctx.cfg.mode) && def === 'bboss:mid-lost-giant' && p.kind === 'charge' ? 3.5 : p.first ?? p.every), 'first')),
     ...rhythmStart(ctx,d,ctx.st.clock.t,def),
     tele: [], down: false, gapT: ctx.st.clock.t, rep: null, acc: 0, stun: 0,
     ...(d.style ? { duel: createDuel(ctx, instance.speed ?? d.move?.approach ?? 0, d.style, instance.bodies) } : {}),
@@ -360,12 +361,14 @@ export function enterArena(ctx, def, x, z, instance = {}) {
  *  squad. Contact-only bosses also expose a separate buildup window during a charge warning. Called by BR for every L2 damage event on the boss (C2/C3 order). */
 const chargePending = b => b.tele.some(x => x.kind === 'charge');
 // Charge has a 1.8 s opportunity, unlike open-ended clash damage. Keep separate thresholds.
-// Early minimum plus a sublinear rise from the stage's fixed three-star target.
-export const chargeInterruptNeed = (d,star3Troops,hpScale=1) => d.stagger?.contactOnly
-  ? Math.ceil(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100))) * hpScale : null;
+// P01: the old sublinear threshold was met by ordinary rifle fire in a fraction of a second.
+// Require sustained fire against the fixed stage reference; outside P01 retain the established balance.
+export const chargeInterruptNeed = (d,star3Troops,hpScale=1,mode) => d.stagger?.contactOnly
+  ? Math.ceil(Math.max(d.stagger.damage * Math.max(.35, .45 * Math.sqrt((star3Troops ?? 0) / 100)),
+    p01Charge(mode) ? (star3Troops ?? 0) * (d.tier === 4 ? 4.5 : 1.5) : 0)) * hpScale : null;
 /** 보스를 비틀거리게 하는 데 필요한 누적 피해(돌진을 막을 때는 따로 정한 값). */
-export const bossStaggerNeed = (d,star3Troops,hpScale,charge) =>
-  (charge && chargeInterruptNeed(d,star3Troops,hpScale)) || d.stagger.damage * hpScale;
+export const bossStaggerNeed = (d,star3Troops,hpScale,charge,mode) =>
+  (charge && chargeInterruptNeed(d,star3Troops,hpScale,mode)) || d.stagger.damage * hpScale;
 /** 보스가 받은 피해를 쌓아 비틀거림 · 돌진 저지를 처리한다. */
 export function onBossDamage(ctx, amount) {
   const b = ctx.st.foes.boss;
@@ -380,7 +383,7 @@ export function onBossDamage(ctx, amount) {
   const brawl = !!b.duel && inBrawl(d, b, e, bossReach(ctx, d, b), 0.6) && b.duel.swingAt !== null;
   if (d.stagger.contactOnly && !chargePending(b) && !(b.duel ? brawl : atClash(ctx, d, b, e))) { b.acc = 0; return; }
   b.acc += amount;
-  const need = brawl && !chargePending(b) ? b.duel.need : bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.encounterHpScale ?? 1,chargePending(b));
+  const need = brawl && !chargePending(b) ? b.duel.need : bossStaggerNeed(d,ctx.stage?.star3Troops,ctx.encounterHpScale ?? 1,chargePending(b),ctx.cfg?.mode);
   if (b.acc + 1e-9 < need) return;
   b.acc = 0; b.stun = t + d.stagger.time;
   const cancelled = b.tele.length, charge = chargePending(b); b.tele = []; b.rep = null;

@@ -49,13 +49,20 @@ export function runBossStage(content,L,{profile='average',bot='careful',restoreE
   if(hpMul!==1)level.bossHp*=hpMul; // trial multiplier on top of the product tables, for fitting only
   let s=createCampaignSession({content,level,runId:'boss-duel:'+L+run,biome:level.mapId??biomeOf(L).id,bossGap:BOSS_GAP,star3Troops:starGoals(parFor(level),level).three,start,fire,weapon:'rifle',growthV3,spitLead:true,troopPromotion:true,...(hero?{hero}:{})});
   const steer=bot.startsWith('still')?null:arenaBot(bot.startsWith('person')?{react:.5,miss:.25,seed:+bot.slice(6)||1}:{react:.35});
-  const o={...(second?{chapter}:{}),L,boss:(second?level.bossId:c1BossDef(L)).slice(6),profile,bot,...(captain?{captain}:{}),troops:0,bossHp:0,seconds:null,left:0,outcome:null,stars:0,acts:0,combos:0,exposed:0,lost:{}};let from=null,stand=0;
+  const o={...(second?{chapter}:{}),L,boss:(second?level.bossId:c1BossDef(L)).slice(6),profile,bot,...(captain?{captain}:{}),troops:0,bossHp:0,seconds:null,left:0,outcome:null,stars:0,acts:0,combos:0,exposed:0,chargeWarns:0,chargeBlocked:0,chargeFired:0,lost:{}};let from=null,stand=0;const chargeWindows=new Set();
   for(let t=0;t<HZ*MAX_S&&!s.result();t++){
     const v=s.view();
     if(v.phase!=='arena')s.step({tx:bestGate(level,v.squad,v.n),skill:true});
     else{
       if(from===null){from=v.tick;stand=bot.length>5&&bot.startsWith('still')?+bot.slice(5):v.squad.x;o.troops=v.n;o.bossHp=Math.round(v.boss?.maxHp??0);}
       s.step({tx:steer?steer(v):stand,skill:true});
+      const pending=v.telegraphs.filter(t=>t.source==='boss'&&t.kind==='charge');
+      for(const t of s.view().telegraphs.filter(t=>t.source==='boss'&&t.kind==='charge')) chargeWindows.add(t.judgeAt);
+      o.chargeWarns=chargeWindows.size;
+      for(const c of s.cues()){
+        if(c.kind==='bossStagger'&&c.charge)o.chargeBlocked++;
+        if(c.kind==='pattern'&&c.ok&&pending.some(t=>t.pat===c.pat))o.chargeFired++;
+      }
       for(const c of s.cues()){if(c.kind==='loss')o.lost[c.cause]=(o.lost[c.cause]??0)+c.amount;else if(c.kind==='bossBeat'||(c.kind==='pattern'&&c.ok))o.acts++;else if(c.kind==='bossCombo')o.combos++;else if(c.kind==='bossRest')o.exposed++;}
       if(restoreEvery&&t%restoreEvery===0&&!s.result())s=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
     }

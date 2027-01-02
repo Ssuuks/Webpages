@@ -40,6 +40,7 @@
 | `bondEpisode` |  |  |  |
 | `bondWait` |  |  | 열린 이야기를 지금 볼 수 없는 까닭 |
 | `bondWaiting` |  |  | 열렸지만 아직 안 본 인연 이야기 |
+| `bossRetryCheckpoint` |  |  | Return only the arena snapshot from this very sortie; the current checkpoint must be an ordinary campaign… |
 | `brFor` |  |  |  |
 | `buyUpgrade` |  |  |  |
 | `c02Ready` |  |  |  |
@@ -108,6 +109,7 @@
 | `fillResDmg` |  |  |  |
 | `finSum` |  |  | 최종 강화(57.7) 셋의 합 — 출격 카드 칩 '최종 +N' |
 | `finish` |  |  | 판 기록(P02): 확정된 정산의 run 사실을 앱 서비스가 커밋 뒤에 진단 기록으로 남긴다 |
+| `finishBossLoss` |  |  |  |
 | `finishChapterTwo` |  |  |  |
 | `finishEndless` |  |  |  |
 | `finishNow` |  |  |  |
@@ -300,6 +302,7 @@
 | `resumeOwned` |  |  |  |
 | `resumeResult` |  |  |  |
 | `resumeRun` |  |  |  |
+| `retryBoss` |  |  |  |
 | `revealField` |  |  |  |
 | `rngOf` |  |  |  |
 | `ruleLine` |  |  |  |

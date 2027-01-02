@@ -30,6 +30,7 @@ export function terminalEntry({facts:f,result:r,screen,context={},action}={}){
   const out={fmt:4,runId:f.runId,mode,kind:f.kind,outcome:f.outcome,disposition,
     won:f.outcome==='won',quit:f.outcome==='aborted',missing:[],
     ...fields(context,['v','sim','at','sup','wall','bot'])};
+  if(mode==='campaign'&&count(context.bossRetries))out.bossRetries=context.bossRetries;
   if(count(f.level))out.L=f.level;
   if(count(f.cycle))out.cycle=f.cycle;
   if(validId(f.cause))out.cause=f.cause;

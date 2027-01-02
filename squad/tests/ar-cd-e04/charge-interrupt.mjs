@@ -102,3 +102,37 @@ test('Charge requirement grows with the fixed level target, not the live force',
   assert.equal(first?.need,45);
   assert.deepEqual(restoreBattle({content,checkpoint:session.checkpoint()}).view().boss?.chargeInterrupt,first);
 });
+
+test('P01 charge threshold uses the fixed target, not live troops; later chapters and brawls retain their thresholds',()=>{
+  const d=key=>battle.find(x=>x.id==='bboss:'+key).data;
+  const m={kind:'campaign',cycle:1,level:1};
+  assert.equal(chargeInterruptNeed(d('mid-lost-giant'),36,1,m),162);
+  assert.equal(chargeInterruptNeed(d('desert'),59,1,{...m,level:5}),89);
+  assert.equal(chargeInterruptNeed(d('desert-king'),122,.5,{...m,level:15}),91.5);
+  for(const mode of [{...m,cycle:2},{...m,level:16},{...m,kind:'endless'},undefined])
+    assert.equal(chargeInterruptNeed(d('desert'),59,1,mode),32);
+});
+
+test('P01 charge meter uses the tuned threshold through checkpoint restore',async()=>{
+  const {createProductBattleContent}=await import('../../assets/battle/product.js');
+  const {createCampaignSession,restoreCampaignSession}=await import('../../assets/battle/campaign-session.js');
+  const {prepareC01CampaignLevel}=await import('../../assets/mode/c01-campaign.js');
+  const {BOSS_GAP,parFor,starGoals}=await import('../../assets/core.js');
+  const {campaignBotInput,newCampaignDisplay,syncCampaignView}=await import('../../assets/battle/campaign-view.js');
+  const content=await createProductBattleContent(),level=prepareC01CampaignLevel(1),goal=starGoals(parFor(level),level).three;
+  let s=createCampaignSession({content,level,runId:'p01-charge-restore',biome:level.mapId,bossGap:BOSS_GAP,start:12,star3Troops:goal,weapon:'rifle',troopPromotion:true});
+  const screen=newCampaignDisplay(level);
+  for(let i=0;i<60*150&&!s.result();i++){
+    syncCampaignView(screen,s);s.step({...campaignBotInput(screen),skill:false});
+    const w=s.view().boss?.chargeInterrupt;
+    if(!w||w.damage<=0)continue;
+    assert.ok(w.need>w.damage);
+    const restored=restoreCampaignSession({content,checkpoint:JSON.parse(JSON.stringify(s.checkpoint()))});
+    assert.deepEqual(restored.view().boss.chargeInterrupt,w);
+    const input={tx:s.view().squad.x,skill:false};
+    for(let t=0;t<120&&!s.result();t++){s.step(input);restored.step(input);}
+    assert.deepEqual(restored.checkpoint(),s.checkpoint());
+    return;
+  }
+  assert.fail('no active charge buildup reached in P01');
+});

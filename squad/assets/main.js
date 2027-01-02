@@ -220,7 +220,7 @@ function onAppChange(why) {
   }
   if (why === 'takeover' || why === 'restore') reconcileBoot().then(() => { if (mode === 'title') renderTitle(); });
   if (['remote', 'lost-writer', 'stale', 'takeover', 'restore'].includes(why)) {
-    if (ownedRunId && app.readOnly && ['play', 'pause', 'pick', 'card'].includes(mode)) {
+    if (ownedRunId && app.readOnly && (['play', 'pause', 'pick', 'card'].includes(mode)||(mode==='result'&&resultView?.bossLoss))) {
       ownedRunId = null;
       toast('다른 탭에서 진행을 이어받았어요. 이 탭의 판은 그 탭에서 이어 하세요.', 3600);
       goTitle();
@@ -2612,7 +2612,7 @@ async function abandonRun(requested){
     // 포기 = M01 aborted 사실 하나(첫 게이트를 지났으면 진 판 1). 영구 보상 없음 · 같은 판은 영수증으로 한 번만
     const kind=r.state?.battle?.config?.mode?.kind;
     const facts={runId:r.id,kind:['campaign','learning','patrol'].includes(kind)?kind:'campaign',cycle:r.cycle||1,level:r.L,tag:'',outcome:'aborted'};
-    const got=await app.settle({runId:r.id,source:'campaign',payload:{type:'campaign',facts,ctx:{restartCounts:!!savedRestartCounts(r),telemetry:runTelemetry()}}});
+    const got=await app.settle({runId:r.id,source:'campaign',payload:{type:'campaign',facts,ctx:{restartCounts:!!savedRestartCounts(r),telemetry:runTelemetry(Number.isSafeInteger(r.bossRetries)?{bossRetries:r.bossRetries}:{})}}});
     if(!got.ok){if(STORAGE_CODES.includes(got.code))toast(storageText(got.code),3000);else deferSettlement(false);return false;}
   }
   return true;
@@ -2947,7 +2947,7 @@ function renderResultStats(lines,{stage,region,won,hero,stars=0}){
   $('resStars').setAttribute('aria-label', '별 '+stars+'개');
   const rewards=$('resRewards'),stats=$('resStats');
   rewards.replaceChildren();stats.replaceChildren();
-  const summary=['보상','획득 코인','부품','이정표 첫 보상','남은 병력','★★★ 기준','★★ 기준','잡은 보스','지원 편성','마을 소식','출격 준비','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
+  const summary=['보상','획득 코인','부품','이정표 첫 보상','남은 병력','보스 진입 병력','★★★ 기준','★★ 기준','잡은 보스','지원 편성','마을 소식','출격 준비','새 탄종 열림','새 총 열림','새로 열림','신호','처음 닿은 바퀴'];
   const rank=([label])=>summary.includes(label)?summary.indexOf(label):summary.length;
   for(const [label,value] of [...lines].sort((a,b)=>rank(a)-rank(b))){
     const row=document.createElement('div'),key=document.createElement('span'),amount=document.createElement('b');
@@ -3625,6 +3625,7 @@ async function finishEndless(onWriteFailure) {
   $('resCause').innerHTML = `<b>${cause[0]}</b><span>${cause[1]}</span>`;
   $('resPrimary').textContent = '다시 하기';
   $('resReplay').hidden = true;
+  $('resFullRetry').hidden = true;
   $('resHelp').hidden = true;
   $('resMenu').hidden = false;
   $('resMenu').firstChild.textContent = '마을로';
@@ -4619,7 +4620,8 @@ function runRecord(terminal=false) {
   const br=brFor(s);
   if(!br) return null;
   return { v:2, sim:SIM, id:run.id, at:Date.now(), L:run.L, cycle:run.cycle||1, attempt:lv.attempt, bare:!!lv.bare,
-    ...campaignOpts(run),support:run.support,par,worst:run.worst||null,arenaN:run.arenaN|0,state:br.checkpoint() };
+    ...campaignOpts(run),support:run.support,par,worst:run.worst||null,arenaN:run.arenaN|0,state:br.checkpoint(),
+    ...(run.bossEntry?{bossEntry:run.bossEntry,bossRetries:run.bossRetries??0}:{}) };
 }
 let checkpointWarned=false;
 function saveRunNow(terminal=false) {
@@ -4639,7 +4641,7 @@ function resumeRun() {
   if(modalOpen())return;
   withRunSettlement(resumeOwned);
 }
-async function resumeOwned() {
+async function resumeOwned({bossRetry=false}={}) {
   if(modalOpen())return;
   if(app.active()?.kind==='pending-settlement'){showPendingSettlement();return;}
   const r = pendingRun();
@@ -4671,7 +4673,7 @@ async function resumeOwned() {
   } else {
     lv = level;
     runCycle = r.cycle || 1;
-    run = { id: r.id, L: r.L, cycle: runCycle, start: r.start, fire: r.fire, support: r.support | 0, hero: r.hero || null, pets:r.pets??[], ammo:r.ammo??'', gun:r.gun??'rifle', worst: r.worst && r.worst.k ? r.worst : null, arenaN: r.arenaN | 0 };
+    run = { id: r.id, L: r.L, cycle: runCycle, start: r.start, fire: r.fire, support: r.support | 0, hero: r.hero || null, pets:r.pets??[], ammo:r.ammo??'', gun:r.gun??'rifle', worst: r.worst && r.worst.k ? r.worst : null, arenaN: r.arenaN | 0, bossEntry:r.bossEntry??null,bossRetries:Number.isSafeInteger(r.bossRetries)&&r.bossRetries>=0?r.bossRetries:0 };
   }
   support = run.support;
   par = endless ? 0 : r.par || lv.par;
@@ -4695,16 +4697,21 @@ async function resumeOwned() {
   setSkillFace();
   // A terminal restore must not write stale permanent data before the settlement lock.
   if(['won','lost'].includes(s.phase)){mode='play';finish();return;}
-  act({ type: 'progress.resumed' });
+  if(!bossRetry)act({ type: 'progress.resumed' });
   // 멈춘 채로 시작 — 준비되면 계속하기
   mode = 'pause';
   $('pRestart').textContent = isEndless() ? '여기서 끝내고 새로 시작' : isRaid() ? '준비 화면부터 다시' : '처음부터 다시';
   renderPauseUnits();
   renderPauseRestart();
-  void cover.during(renderer.prepareEntryArt(s),{label:'전투를 불러오는 중…',cap:BATTLE_WAIT});
+  const preparing=cover.during(renderer.prepareEntryArt(s),{label:'전투를 불러오는 중…',cap:BATTLE_WAIT});
   show('scrPause');
   pSpMore();
-  toast(READY_TOAST);
+  if(bossRetry){
+    const resumed=s;
+    await preparing;
+    if(s===resumed&&mode==='pause'&&ownsRun(run.id)&&!blurred&&!document.hidden){resume();toast('보스전 재도전 · 진입 병력 복원',1800);}
+    else if(s===resumed&&mode==='pause')toast(READY_TOAST);
+  }else toast(READY_TOAST);
 }
 
 /* ---------- 안내 ---------- */
@@ -4975,6 +4982,12 @@ function handleEvents(ev) {
         setBossPats();
         showBossBarLater();
         if (run) run.arenaN = s.squad.n;
+        // Store the complete first arena tick, before another simulation step or save.
+        // No extra launch or reset of the permanent progression is needed on retry.
+        if(!attract&&ownsRun(run?.id)&&!run.bossEntry&&!isRaid()&&!isEndless()&&s.phase==='arena'){
+          const state=brFor(s)?.checkpoint();
+          if(state?.battle?.config?.mode?.kind==='campaign')run.bossEntry=state;
+        }
         // 꾹 누르기만 써 온 사람에게(어려운 보스부터): 끌기는 원하는 자리에 딱 선다 — 내려찍기 피하기가 쉬워진다
         if (!data.tips.dragged && lv && lv.L >= 5) tip('dragBoss', '손가락을 댄 채 끌면 그 자리에 멈춰요');
         slow(0.45, 700);
@@ -5227,7 +5240,7 @@ async function finishNow(onWriteFailure) {
   const coinMultiplier = brFor(st)?.coinMultiplier() ?? 1;
   const deck = deckOfRun(st);
   const ctx = { par, support: !!support, coinPct: 10 * upgOf('coin'), joyPct: decoCoinPct(data), coinMultiplier, activity: activityOf(st),
-    deck, runLead: st.hero ? st.hero.id : null, currentLead: data.deck.lead || null, anyInput: !!anyInput, questFacts: null, telemetry: runTelemetry() };
+    deck, runLead: st.hero ? st.hero.id : null, currentLead: data.deck.lead || null, anyInput: !!anyInput, questFacts: null, telemetry: runTelemetry(owner.bossEntry?{bossRetries:owner.bossRetries??0}:{}) };
   // 결과 화면에 필요한 값. 정산과 한 번에 저장돼, 이야기를 보는 도중 새로고침해도 같은 결과 화면으로 끝난다.
   // before는 정산 전 진행이다(새로 열린 것 · 합류를 비교하려고). 별 보상으로 이미 가진 탄종도 캠페인 사용 시점은 다를 수 있다
   const goals = starGoals(par, lv);
@@ -5235,7 +5248,19 @@ async function finishNow(onWriteFailure) {
     support: !!support, hero: st.hero?.id ?? null, heroUses: (facts.heroUses ?? st.stats.heroUses) | 0, three: goals.three, two: goals.two, coinMultiplier, tag: facts.tag ?? '',
     before: { stars: allStars(data), slots: data.pets.slots, lab: labInfo(data).open, town: firstVillageUnlocked(),
       ammo: campaignAmmoIds().filter(id => ammoOpenOf(data, id)), heroes: HERO_IDS.filter((id) => ownedHero(id)), mates: Object.keys(MATES).filter((id) => mateJoined(data, id)) } };
-  const got = await app.settle({ runId: owner.id, source: 'campaign', payload: { type: 'campaign', facts, ctx, result: brFor(st)?.result?.() ?? null, view } });
+  const payload={ type: 'campaign', facts, ctx, result: brFor(st)?.result?.() ?? null, view };
+  // A boss loss is provisional until the player chooses to end this sortie.
+  // Replaying the same arena does not settle a loss, nor pay the road rewards again.
+  if(!won && bossRetryCheckpoint(runRecord(true))){
+    const saved=saveRunNow(true);
+    if(!saved||!(await saved).ok){onWriteFailure(true);return;}
+    if(st!==s||owner!==run||!ownsRun(owner.id))return;
+    tutorial=false;$('tut').hidden=true;
+    await showCampaignResult({runId:owner.id,cycle:cyc,level:L,won:false,stars:0,value:null,view,pendingBossRetry:true},
+      {st,news:[],payload});
+    return;
+  }
+  const got = await app.settle({ runId: owner.id, source: 'campaign', payload });
   if (st !== s) return;
   if (!got.ok) { onWriteFailure(false, got.pending === true); return; }
   const paid = !got.already && !!got.value;
@@ -5265,7 +5290,8 @@ let resultView = null;   // 떠 있는 캠페인 결과 { won, L, cycle, firstTo
 async function showCampaignResult(rec, live = null) {
   const { won, stars, view } = rec, L = rec.level, cyc = rec.cycle, paid = !!rec.value, v = rec.value || {}, before = view.before, n = view.n;
   // 이긴 판의 이야기(깬 뒤 장면 · 합류 · 첫 정착)를 다 보고 나서 결과와 다음 행동 메뉴를 연다
-  const shown = resultView = { won, L, cycle: cyc, firstTown: false };
+  const pendingBossRetry=!!(rec.pendingBossRetry&&live?.payload);
+  const shown = resultView = { won, L, cycle: cyc, firstTown: false, ...(pendingBossRetry?{bossLoss:live.payload,runId:rec.runId}: {}) };
   const firstTown = won && !before.town && settledBy(data.maxL);   // BT-C: P01 L15 — 새벽 · 정착을 보고 최초 마을로
   if (won) {
     await storyBeforeResult();
@@ -5303,8 +5329,9 @@ async function showCampaignResult(rec, live = null) {
     lines.push(['진행', `${Math.round(progress(s) * 100)}%`]);
   }
   lines.push(['처치', `${view.kills}마리`]);
-  if (!paid) lines.push(['보상', '다른 탭에서 받음']);
-  lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && view.coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
+  if (pendingBossRetry) lines.push(['보상','이번 출격의 최종 결과에서 한 번 지급'],['보스 진입 병력',`${run.arenaN}명`]);
+  else if (!paid) lines.push(['보상', '다른 탭에서 받음']);
+  if(!pendingBossRetry)lines.push(['획득 코인', `+${coins}` + (paid && tg.coinMul > 1 ? ` (${tg.label} ${mulText(tg.coinMul)})` : '') + (paid && view.coinMultiplier > 1 ? ' · 줍줍! 두 배' : '')]);
   if (egg) lines.push(['부품', `+${v.parts} (지역 첫 격파)`]);
   const newCampaignAmmo=paid ? campaignAmmoIds().filter(id=>ammoOpenOf(data,id)&&!before.ammo.includes(id)) : [];
   const newExpeditionAmmo=newAmmo.filter(id=>!campaignAmmoEligible(id));
@@ -5348,7 +5375,8 @@ async function showCampaignResult(rec, live = null) {
   // The ending route runs only after the actual chapter finale.
   const lastWin = won && L >= cycLevels(cyc);
   const beforeVillage = firstTown || presettled();
-  $('resPrimary').textContent = firstTown ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? (raidBlocks(data, cyc, L + 1) ? '밤 행렬 막기' : '다음 레벨') : '다시 도전';
+  $('resPrimary').textContent = firstTown ? '마을로' : lastWin ? ((data.endSeen | 0) < cyc ? '엔딩 보기' : cyc===1?'2장 미러월드로':'마을로') : won ? (raidBlocks(data, cyc, L + 1) ? '밤 행렬 막기' : '다음 레벨') : pendingBossRetry ? '보스전 재도전' : '다시 도전';
+  $('resFullRetry').hidden=!pendingBossRetry;
   // 별을 다 못 받은 승리: 바로 다시 해서 별을 채울 수 있게(다음 별까지 몇 명 더 — 지원 판은 지원 없이 다시)
   const replay = !beforeVillage && won && stars < 3;
   $('resReplay').hidden = !replay;
@@ -5358,7 +5386,7 @@ async function showCampaignResult(rec, live = null) {
       : `다시 하기 · ${'★'.repeat(stars + 1)}까지 ${Math.max(1, goal - n)}명 더`;
   }
   const helpN = won ? 0 : supportSize(lv, ownLoadout());
-  const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) >= 3;
+  const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) + (pendingBossRetry ? 1 + (run.bossRetries | 0) : 0) >= 3;   // 보스전 재도전으로 거듭 진 횟수도 센다
   $('resHelp').hidden = !offerHelp;
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
   $('resHelp').dataset.n = helpN;
@@ -5370,7 +5398,7 @@ async function showCampaignResult(rec, live = null) {
   hudCache = '';
   markTownDot();
   show('scrResult');
-  resultSeen = rec.runId;
+  if(!pendingBossRetry)resultSeen = rec.runId;
   // 보여 준 결과는 저장에서 지운다. 지우지 못해도 보상은 이미 확정돼 있고, 다음에 켜면 같은 화면이 한 번 더 뜰 뿐이다
   if (won && paid) void app.dispatch({ type: 'result.shown', runId: rec.runId });
 }
@@ -6043,10 +6071,64 @@ function enterFirstTown() {
   if (firstVillageUnlocked()) townView.showFirstReturn();
   else toast('정착 시나리오 완료 필요');
 }
+/* Return only the arena snapshot from this very sortie; the current checkpoint
+   must be an ordinary campaign loss after arena entry. A malformed/missing
+   snapshot is not a retry candidate and the legacy settlement path remains. */
+function bossRetryCheckpoint(r){
+  const state=r?.state,entry=r?.bossEntry,b=entry?.battle,end=state?.battle,cfg=b?.config;
+  if(!cfg||cfg.runId!==r.id||cfg.mode?.kind!=='campaign'||cfg.mode.level!==r.L||
+      cfg.mode.cycle!==(r.cycle||1)||end?.config?.runId!==r.id||end?.config?.mode?.kind!=='campaign'||
+      b.clock?.phase!=='arena'||end.clock?.phase!=='lost'||!b.foes?.boss||!end.foes?.boss||
+      JSON.stringify(cfg)!==JSON.stringify(end.config))return null;
+  return entry;
+}
+let bossChoiceBusy=false;
+async function retryBoss(){
+  const choice=resultView,owner=run;
+  if(bossChoiceBusy||!choice?.bossLoss||!ownsRun(choice.runId))return;
+  // If a loss has already been staged for final settlement, it cannot be rewound.
+  const rec=pendingRun(),entry=bossRetryCheckpoint(rec);
+  if(!entry){toast('보스전 저장을 읽을 수 없어요. 처음부터 다시 시작할 수 있어요.',3000);return;}
+  bossChoiceBusy=true;
+  try{
+    // Validate/construct via the same restore path used after a normal reload
+    // before replacing the terminal checkpoint.
+    campaignScreen(lv,campaignOpts(rec),{id:rec.id,cycle:rec.cycle,checkpoint:entry});
+    const count=Number.isSafeInteger(rec.bossRetries)&&rec.bossRetries>=0?rec.bossRetries:0;
+    const restored={...rec,at:Date.now(),state:entry,bossRetries:Math.min(Number.MAX_SAFE_INTEGER,count+1)};
+    const got=await app.checkpoint({kind:'battle',runId:rec.id,source:'campaign',payload:restored,rng:rngOf(entry)});
+    if(!got.ok){toast(storageText(got.code),3000);return;}
+    if(resultView!==choice||run!==owner||!ownsRun(rec.id))return;
+    resultView=null;
+    drag.clear();keys.left=keys.right=false;skillPressed=false;
+    tipQueue.length=0;tipUntil=0;guideHold=false;$('guide').hidden=true;$('tip').hidden=true;slowUntil=0;
+    await resumeOwned({bossRetry:true});
+  }catch(error){console.warn('Boss retry restore rejected',error);toast('보스전을 다시 열 수 없어요. 처음부터 다시 시작해 주세요.',3000);}
+  finally{bossChoiceBusy=false;}
+}
+async function finishBossLoss(after){
+  const choice=resultView;
+  if(bossChoiceBusy||!choice?.bossLoss||!ownsRun(choice.runId))return;
+  bossChoiceBusy=true;
+  try{
+    const got=await app.settle({runId:choice.runId,source:'campaign',payload:choice.bossLoss});
+    if(resultView!==choice)return;
+    if(!got.ok){
+      notice('결과를 아직 저장하지 못했어요',writeFailureText({stored:got.pending===true}),[
+        {label:'다시 저장',primary:true,fn:()=>void finishBossLoss(after)}]);
+      return;
+    }
+    choice.bossLoss=null;townTalked=false;
+    if(got.value?.coins>0)toast(`출격 종료 · 코인 +${got.value.coins}`,2200);
+    after();
+  }catch(error){console.warn('Boss loss settlement failed',error);toast('결과를 저장하지 못했어요. 다시 시도해 주세요.',3000);}
+  finally{bossChoiceBusy=false;}
+}
 /* 결과 화면이나 정착 전 홈에서 나갈 때: 승리 직후에 못 본 장면(다시 켠 뒤 등)이 남아 있으면 먼저 보여 주고 이어서 한다 */
 const afterStory = (fn) => playDueStory(settlementPending() ? enterFirstTown : fn);
 /* 이야기는 결과 화면 앞에서 끝났으므로 곧바로 이동한다. */
 function resultToTown() {
+  if(resultView?.bossLoss){void finishBossLoss(resultToTown);return;}
   if (resultView?.firstTown) { enterFirstTown(); return; }
   if (resultView?.won && settlementPending()) { afterStory(enterFirstTown); return; }
   if (presettled()) { goLanding(); return; } // 명시적인 뒤로 가기는 지역 선택이 아니라 타이틀
@@ -6061,6 +6143,7 @@ function continueResultLevel(L, opts) {
   });
 }
 on('resPrimary', () => {
+  if(resultView?.bossLoss){void retryBoss();return;}
   if (isEndless()) { startEndless(); return; }
   if (resultView.firstTown) { sfx.click(); resultToTown(); return; }
   const { won, L } = resultView;
@@ -6084,7 +6167,17 @@ on('resReplay', () => {
     tryStart(L, { holdCard: true, cycle: runCycle });
   });
 });
-on('resHelp', () => afterStory(() => tryStart(resultView.L, { support: Number($('resHelp').dataset.n) || 0, holdCard: true, cycle: runCycle })));
+on('resFullRetry', () => {
+  const chosen=resultView;
+  if(chosen?.bossLoss)void finishBossLoss(()=>{
+    if(ISOLATED_PROFILE&&chosen.cycle===2)startLevel(chosen.L,{quick:true,cycle:chosen.cycle});
+    else continueResultLevel(chosen.L,{quick:presettled(),holdCard:!presettled(),cycle:chosen.cycle});
+  });
+});
+on('resHelp', () => {
+  const next=()=>afterStory(() => tryStart(resultView.L, { support: Number($('resHelp').dataset.n) || 0, holdCard: true, cycle: runCycle }));
+  if(resultView?.bossLoss)void finishBossLoss(next);else next();
+});
 on('cardUpg', () => {
   if(mode!=='card'||$('cardUpg').hidden||presettled()||!run) return;
   for (const x of BR.prepNews(data)) if (x.section === 'cardUpg') markTip('new:' + x.id);
