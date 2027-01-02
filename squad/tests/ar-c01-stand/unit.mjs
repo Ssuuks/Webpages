@@ -64,6 +64,12 @@ if(!isMainThread){
     const runs=await play(stages.flatMap(L=>[...['rifle','shotgun','marksman'].flatMap(gun=>[0,-3,3].map(hold=>({L,hold,gun,full}))),{L,hold:null,full}]));
     assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:r.won).map(r=>`L${r.L} ${r.gun} @${r.hold} ${r.left}/${r.troops}`),[]);
   });
+  // 2027-01-02 independent check: 나비's aimed shots end a fight soonest, and the levels above 10 let her win standing still on stages where she never had.
+  test('나비 with every upgrade open there loses standing still on the stages she took that way, and wins moving',async()=>{
+    const stages=[68,74,98,101,102,105,108,110,113],full=true,hero='nabi';
+    const runs=await play(stages.flatMap(L=>[...['rifle','shotgun','marksman'].flatMap(gun=>[0,-3,3].map(hold=>({L,hold,gun,full,hero}))),{L,hold:null,full,hero}]));
+    assert.deepEqual(runs.filter(r=>r.hold===null?!r.won:r.won).map(r=>`L${r.L} ${r.gun} @${r.hold} ${r.left}/${r.troops}`),[]);
+  });
   // 2026-12-26 review: with the gun roles split, a weakly upgraded squad lost roads that 산탄총 used to carry. The gun that fits must
   // still carry it, and the two late bosses must fall to each gun with standard upgrades.
   test('a half-upgraded squad still clears with the gun that fits; late bosses fall to every gun',async()=>{
