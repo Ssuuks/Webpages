@@ -13,6 +13,7 @@ Shared read-only HUD presentation; never queries or advances the battle session
 | `TARGETS` |  |  |  |
 | `battleRewardNoticeModel` | 공개 |  | Committed results only: this is presentation, not a reward calculator |
 | `bossHudModel` | 공개 |  |  |
+| `canRecover` | 공개 |  | 잃은 병력을 되살릴 수단이 지금 있나: 의무병이나 자동 회복 |
 | `centerIn` |  |  | The skill button is fixed in the same CSS coordinate space as the boss anchor |
 | `counterHint` |  |  |  |
 | `dot` |  |  |  |

@@ -251,9 +251,12 @@ export function mountLiveStatus(root,icon,portrait,slots){
     if(children.length!==effects.children.length||children.some((el,i)=>effects.children[i]!==el))effects.replaceChildren(...children);
   };
 }
-/** 부대 아래 되살릴 병력과 현재 자동 회복량(명/초). 인원 없으면 숨긴다. */
+/** 잃은 병력을 되살릴 수단이 지금 있나: 의무병이나 자동 회복. */
+export const canRecover=q=>!!q&&(q.autoRecoveryRate>0||q.recoveryRate>0||(q.sp??[]).some(u=>u.k==='medic'));
+/** 부대 아래 되살릴 병력과 현재 자동 회복량(명/초). 인원이 없으면 숨긴다.
+ *  본편에서는 되살릴 수단이 없을 때도 숨긴다: 초록 +숫자가 얻은 병력으로 읽힌다. 시설과 유물이 되살리는 방어전·침식 수색은 늘 보인다. */
 export function recoveryHudModel(s){
-  const v=hudStatusModel(s);if(!(v.pool>=1))return null;
+  const v=hudStatusModel(s);if(!(v.pool>=1)||!s.raid&&!s.endless&&!canRecover(s.squad))return null;
   return {pool:number(Math.floor(v.pool))+'명',rate:v.rate>0?rateText(v.rate):null};
 }
 /* 되살릴 병력: 부대 숫자 칸 바로 밑, 부대 반대쪽 끝에 맞춘다(부대를 덮지 않게). anchor는 렌더러가 그 프레임에 그린 칸 자리. */

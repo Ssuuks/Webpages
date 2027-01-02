@@ -576,6 +576,8 @@ body .screen:not(#_) .village-groups>button[aria-current="page"]{color:#ffda7c}
 #scrResult .result-actions{flex:none}
 #scrResult .result-actions .row{grid-template-columns:1fr}
 #scrResult .result-actions .row:has(>button[hidden]){grid-template-columns:1fr}
+/* 지원 버튼이 나오면 나머지 둘을 한 줄로 모은다: 늘 보이는 세 줄 안에 지원이 들어간다 */
+#scrResult .result-actions:has(#resHelp:not([hidden])) .row:not(:has(>button[hidden])){grid-template-columns:1fr 1fr}
 #scrResult .result-extra:not(:has(button:not([hidden]))){display:none}
 #scrRaidRes{--result-scene:var(--product-assets-town-story-town-lit)}
 #scrRaidRes{--result-head:clamp(150px,34dvh,300px)}
