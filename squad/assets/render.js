@@ -3886,7 +3886,7 @@ export function createRenderer(cvs, opt = {}) {
     // 탄과 불꽃이 숫자를 덮지 않게 게이트와 같은 단계에서 그린다.
     const size = h > 14 && font.measure(t, 'big') <= w - 2 ? 'big' : 'small';
     const width = font.measure(t, size);
-    if (width <= w - 2) wallLabels.push({t, size, x:mx, y:face.ay-h*.42, width, a});
+    if (width <= w - 2) wallLabels.push({t, size, x:mx, y:face.ay-h*.42, width, a, bar:t==='?'?0:Math.min(Math.round(w)-4,Math.max(width,14)), left:clamp(p.hp/p.max,0,1)});
     if (p.key === true) keyMark(mx, top.ty, w, crateIcon(p.reward, false));
     ctx.globalAlpha = 1;
   }
@@ -4699,13 +4699,16 @@ export function createRenderer(cvs, opt = {}) {
     }
     ctx.globalAlpha = 1;
   }
+  function healthBar(x, y, w, filled) {
+    ctx.fillStyle = OUT; ctx.fillRect(x - 1, y, w + 2, 3);
+    ctx.fillStyle = '#FF5D5D'; ctx.fillRect(x, y + 1, filled, 1);
+  }
   const foeBars = [];   // x, y, 너비, 찬 너비, 투명도
   function drawFoeBars() {
     for (let i = 0; i < foeBars.length; i += 5) {
       const x = foeBars[i], y = foeBars[i + 1], w = foeBars[i + 2];
       ctx.globalAlpha = foeBars[i + 4];
-      ctx.fillStyle = OUT; ctx.fillRect(x - 1, y, w + 2, 3);
-      ctx.fillStyle = '#FF5D5D'; ctx.fillRect(x, y + 1, foeBars[i + 3], 1);
+      healthBar(x, y, w, foeBars[i + 3]);
     }
     foeBars.length = 0; ctx.globalAlpha = 1;
   }
@@ -7863,6 +7866,8 @@ export function createRenderer(cvs, opt = {}) {
     for(const l of wallLabels){
       ctx.globalAlpha=l.a;
       font.draw(ctx,l.t,l.x,l.y,{size:l.size});
+      // 게이트 숫자와 헷갈리지 않게 좀비와 같은 체력 막대를 숫자 밑에 둔다.
+      if(l.bar>=6)healthBar(Math.round(l.x-l.bar/2),Math.round(l.y)+(l.size==='big'?7:5),l.bar,Math.max(1,Math.round(l.bar*l.left)));
     }
     for(const l of gateLabels){ctx.globalAlpha=l.a;cellLabel(l.c,l.st,l.mx,l.my,l.pw,l.ph,l.sel);}
     ctx.globalAlpha=1;

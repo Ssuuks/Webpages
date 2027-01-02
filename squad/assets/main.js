@@ -501,7 +501,7 @@ function vibe(p) {
 
 /* ---------- 알림 ---------- */
 const resourceHelp = {
-  coins: ['코인', '부대 강화와 동료 성장에 써요.'],
+  coins: ['코인', () => '부대 강화와 동료 성장에 써요.' + (presettled() ? `\n레벨 ${P01_END} 승리 뒤에 쓸 수 있어요.` : '')],
   parts: ['부품', '마을 방어 보상 등으로 얻어요. 방어 시설을 강화할 때 써요.'],
   stars: ['별', '병력을 많이 남기면 더 받아요. 써도 줄지 않아요.'],
   folk: ['주민', () => {
@@ -5386,7 +5386,7 @@ async function showCampaignResult(rec, live = null) {
       : `다시 하기 · ${'★'.repeat(stars + 1)}까지 ${Math.max(1, goal - n)}명 더`;
   }
   const helpN = won ? 0 : supportSize(lv, ownLoadout());
-  const offerHelp = !beforeVillage && !won && (P.fails[L] | 0) + (pendingBossRetry ? 1 + (run.bossRetries | 0) : 0) >= 3;   // 보스전 재도전으로 거듭 진 횟수도 센다
+  const offerHelp = !won && (P.fails[L] | 0) + (pendingBossRetry ? 1 + (run.bossRetries | 0) : 0) >= 3;   // 보스전 재도전으로 거듭 진 횟수도 센다
   $('resHelp').hidden = !offerHelp;
   $('resHelp').textContent = `지원 +${helpN}명 받고 다시 (별 1개까지)`;
   $('resHelp').dataset.n = helpN;

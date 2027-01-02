@@ -39,8 +39,8 @@ async function pump(frames,until){
   }
   return false;
 }
-async function waitFor(until){
-  for(let i=0;i<80&&!until();i++){
+async function waitFor(until,turns=80){
+  for(let i=0;i<turns&&!until();i++){
     if(open('scrStory'))skip();else if(open('scrJoin'))click('joinConfirm');
     await pump(2);await wait(25);
   }
@@ -122,6 +122,24 @@ if(phase==='seed'){
     assert.equal(now.receipts,before.receipts+1);
     assert.equal(sq.data.maxL,6);
     assert.equal(JSON.parse(localStorage.getItem('squad-telemetry.v1')).runs.find(r=>r.runId===a.runId).bossRetries,2);
+  }else if(phase==='help'){
+    // Third loss of the stage, before the first village: support is offered next to the boss retry and really joins the next run.
+    assert.equal(el('resHelp').hidden,true,'two losses are not enough');
+    await retry(a);
+    const c=await bossLoss();
+    assert.equal(c.payload.bossRetries,2);
+    assert.equal(el('resHelp').hidden,false,'support is offered before settlement too');
+    const n=Number(el('resHelp').dataset.n);assert.ok(n>0);
+    assert.match(el('resHelp').textContent,new RegExp('지원 \\+'+n+'명'));
+    click('resHelp');
+    await waitFor(()=>sq.mode==='card'&&open('scrCard'));
+    await waitFor(()=>/지원 병력/.test(el('cardGoal').textContent));
+    click('cardGo');
+    await waitFor(()=>sq.mode==='play'&&!!sq.app.active()&&sq.app.active().runId!==a.runId,600);   // the entry art wait has its own cap
+    const r=sq.app.active();
+    assert.equal(r.payload.support,n);
+    assert.equal(sq.state.squad.n,a.payload.start+n);
+    assert.equal(counts().receipts,before.receipts+1,'the lost run settles once');
   }else if(phase==='menu'){
     click('resMenu');await waitFor(()=>sq.mode==='landing');
     const now=counts();assert.ok(now.coins>before.coins);

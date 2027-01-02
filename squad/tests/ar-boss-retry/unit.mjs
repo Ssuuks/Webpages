@@ -16,7 +16,7 @@ test('campaign boss retry restores exact arena entry, survives re-open, and sett
   };
   try{
     phase(seed,'seed'); // loss → duplicate retry taps → loss, then hard process close
-    for(const name of ['win','full','menu']){
+    for(const name of ['win','full','menu','help']){
       const file=join(dir,name+'.bin');
       copyFileSync(seed,file);
       phase(file,name);

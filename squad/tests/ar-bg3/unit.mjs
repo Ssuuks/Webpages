@@ -515,7 +515,7 @@ test('Bori support heals four real combat losses without a medic and HUD never c
     assert.equal(p.n,294);assert.equal(p.squad.pool,4);
     assert.ok(Math.abs(p.squad.autoRecoveryRate-expected)<1e-9);
     assert.deepEqual(recoveryHudModel({phase:p.phase,squad:{...p.squad,sp:[]}}),
-      {pool:'4명',rate:support===0?null:({2:'0.3명/초',4:'0.4명/초',10:'0.8명/초'})[support]});
+      support===0?null:{pool:'4명',rate:({2:'0.3명/초',4:'0.4명/초',10:'0.8명/초'})[support]});
     let first=null;while(b.view().t<21){b.step({});if(first===null&&b.view().ledger.healed>0)first=b.view().t;}
     if(!support)assert.equal(first,null);
     else {assert.ok(Math.abs(first-1/expected)<.05);assert.equal(b.view().ledger.healed,4);assert.equal(b.view().squad.pool,0);assert.equal(b.view().squad.autoRecoveryRate,0);}
@@ -559,11 +559,14 @@ test('Peak recovery: medic and Bori captain use the same segment peak, keep gear
   assert.ok(e.command({kind:'beginSegment',stage:{rows:[],props:[],foes:[],speed:0,window:{ahead:120,back:6}}}).ok);
   assert.equal(e.state().squad.segmentPeak,next);near(e.view().squad.recoveryRate,next*.0012*1.4);
 });
-test('recovery line sits under the troop number: count and positive one-decimal rate, hidden when nobody can return',async()=>{
+test('recovery line sits under the troop number: count and positive one-decimal rate, hidden when nobody can return or nothing brings them back',async()=>{
   const {recoveryHudModel}=await import('../../assets/battle/hud-status.js');
-  const at=(pool,recoveryRate,phase='run',sp=[],autoRecoveryRate)=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp,autoRecoveryRate}});
+  const at=(pool,recoveryRate,phase='run',sp=[],autoRecoveryRate,mode={})=>recoveryHudModel({phase,squad:{n:50,pool,recoveryRate,sp,autoRecoveryRate},...mode});
   assert.deepEqual(at(292.9,.8),{pool:'292명',rate:'0.8명/초'});
-  assert.deepEqual(at(3,0),{pool:'3명',rate:null});
+  assert.equal(at(3,0),null,'a green +3 must not look like a gain when the squad has no way to bring them back');
+  assert.equal(at(3,0,'run',[{k:'sniper',lv:1}]),null);
+  assert.deepEqual(at(3,0,'run',[{k:'medic',lv:1}]),{pool:'3명',rate:null});
+  for(const mode of [{raid:{}},{endless:{}}])assert.deepEqual(at(3,0,'run',[],0,mode),{pool:'3명',rate:null},'facilities and relics return troops there');
   assert.equal(at(3,.02).rate,'<0.1명/초','positive sub-decimal recovery is never displayed as zero or rounded up');
   assert.equal(at(4,.06).rate,'<0.1명/초');
   assert.equal(at(3,.1).rate,'0.1명/초');

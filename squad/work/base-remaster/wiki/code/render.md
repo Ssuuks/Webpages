@@ -245,6 +245,7 @@
 - `groundPar`
 - `groundQuad`
 - `hbLine`
+- `healthBar`
 - `heroDrawX`
 - `heroDrawZ`
 - `heroPose`

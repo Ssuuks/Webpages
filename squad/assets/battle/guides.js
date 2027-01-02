@@ -5,6 +5,7 @@ import {HEROES} from '../roster.js';
 import {trainingCombatNotes} from '../training-guide.js';
 import {battle as allies} from '../catalog/battle-allies.js';
 import {ROAD} from './geometry.js';
+import {canRecover} from './hud-status.js';
 import {TROOP_PROMOTION_TRIAL,MAX_GROWTH_BONUS_PCT,growthPace,heroGrowthRole} from './growth.js';
 
 /** 본 안내를 저장하는 열쇠의 앞머리. */
@@ -98,7 +99,7 @@ export function heroSkillGuide(id,level,{manual=true,brief=false,mode='attack'}=
   return g('대장 스킬',`대장마다 스킬이 하나 있어요 — ${n.skillName}: ${n.leadSummary}\n${manual?'얼굴을 눌러 써요. ‘수동’을 누르면 자동으로 바뀌어요.':'지금은 자동이라 알아서 써요'}`);
 }
 
-const world=(x,z,w,h)=>({x,z,w,h});
+const world=(x,z,w,h)=>({x,z,w,h}),gateAfter=(c,n)=>c.op==='mul'?n*c.v:n+c.v;
 // 오른쪽 위 칸에서 설명하는 줄만 짚는다(hud-status.js가 만드는 줄).
 // 부대 옆 병력 숫자는 캔버스에 그려져 고를 요소가 없다. 화면이 렌더러에서 자리를 받는다.
 export const SQUAD_COUNT='@squad-count';
@@ -123,7 +124,8 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
     // 0을 넘길 수 없는 빨간 칸(거의 안 오르는 위기 칸)으로는 가르치지 않는다.
     for(const r of s.rows??[]){
       if(r.done||!ahead(r.z))continue;
-      const c=r.cells.find(x=>x.step>0&&x.v<x.cap&&x.cap>0&&(x.op==='add'||x.op==='mul'));
+      // 짚은 칸은 고르라는 말로 읽힌다. 오르는 칸이 여럿이면 지금 병력이 더 많이 남는 칸을 짚는다(최고점은 알려 주지 않는다).
+      const c=r.cells.filter(x=>x.step>0&&x.v<x.cap&&x.cap>0&&(x.op==='add'||x.op==='mul')).sort((a,b)=>gateAfter(b,q.n)-gateAfter(a,q.n))[0];
       if(c)add('gate',RULE_GUIDES.gate,world((c.x0+c.x1)/2,r.z,c.x1-c.x0,2.6),near(r.z));
     }
     for(const f of s.foes??[]){
@@ -180,7 +182,7 @@ export function nextGuide(s,{seen,since=Infinity,count=0,calm=0,manual=true,show
   }
   if(since>=CALM_GAP){
     say('promotion',RULE_GUIDES.promotion,'#hud',!!s.troopPromotionCue&&!(s.timedMods??[]).some(m=>m.promotion));
-    say('recovery',RULE_GUIDES.recovery,'#hudRecovery',q.pool>=3&&(q.autoRecoveryRate>0||(q.sp??[]).some(u=>u.k==='medic')));
+    say('recovery',RULE_GUIDES.recovery,'#hudRecovery',q.pool>=3&&canRecover(q));
     say('peak',RULE_GUIDES.peak,PEAK_ROW,armed&&gr?.segmentPeak>0&&q.n<gr.segmentPeak*.85);
     say('stars',RULE_GUIDES.stars,'#hudGoal',!s.raid&&s.L>1);
   }

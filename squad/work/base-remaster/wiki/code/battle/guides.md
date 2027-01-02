@@ -12,6 +12,7 @@ In-battle guides: which rule to explain, when, and what to point at
 | --- | --- | --- | --- |
 | `forkType` |  |  | 갈림길의 종류. 배치기가 적어 둔 값만 본다(막은 것은 아직 화면에 안 나왔을 수 있다) |
 | `g` |  |  |  |
+| `gateAfter` |  |  |  |
 | `heroGrowthGuide` | 공개 |  | 대장의 성장. 공통 규칙(전투 중에 강해진다)은 처음 한 번, 그 뒤에는 새 성장 유형일 때만 멈춘다 |
 | `heroSkillGuide` | 공개 |  | 대장 스킬. 쓰는 법은 첫 대장에서 한 번만 멈춰 알리고, 다음 대장부터는 효과만 한 줄(brief) |
 | `hud` |  |  |  |

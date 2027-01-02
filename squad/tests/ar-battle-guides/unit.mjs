@@ -99,6 +99,10 @@ test('사격 게이트는 쏴서 오르는 칸이 있을 때만',()=>{
   assert.equal(nextGuide(row([cell('add',6),cell('add',2)]),o),null);
   assert.equal(nextGuide(row([cell('add',6),cell('add',-3,{cap:2,step:4})]),o).id,'gate');
   assert.equal(nextGuide(row([cell('add',2,{cap:2,step:4})]),o),null,'다 오른 칸');
+  const left={cap:3,step:4,x0:-5,x1:0},right={cap:5,step:4,x0:0,x1:5};
+  assert.equal(nextGuide(row([cell('add',2,left),cell('add',4,right)]),o).at.x,2.5,'짚은 칸이 정답처럼 읽히므로 더 큰 칸을 짚는다');
+  assert.equal(nextGuide(row([cell('add',4,{...right,x0:-5,x1:0}),cell('add',2,{...left,x0:0,x1:5})]),o).at.x,-2.5);
+  assert.equal(nextGuide(row([cell('add',-3,{cap:9,step:4,x0:-5,x1:0}),cell('add',2,right)]),o).at.x,2.5,'최고점이 아니라 지금 숫자로 고른다');
   assert.equal(nextGuide(row([cell('add',-9,{cap:-7,step:4})]),o),null,'0을 넘길 수 없는 칸으로는 가르치지 않는다');
 });
 
