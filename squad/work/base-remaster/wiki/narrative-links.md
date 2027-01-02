@@ -9,7 +9,7 @@
 표와 집계는 `node squad/tools/wiki.mjs`가 만든다. 장면은 ID로, 원고는 적힌 제목으로 찾는다.
 
 <!-- narrative-summary:begin -->
-현재 C01 제품 등록: **421개 장면 · 2338프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **60개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
+현재 C01 제품 등록: **421개 장면 · 2339프레임 · 배경 키 58개 · 배우 아트 키 29개.** C02 별도 실제 등록: **60개 장면** ([C02 P별 조회](objects/chapters/c02.md)).
 
 C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · 대장과 동료 9 · 해금 장면 15 · 마을 귀환 9 · 합류 11 · 인연 55 · 모닥불 33 · 일상 212
 <!-- narrative-summary:end -->
@@ -48,7 +48,7 @@ C1-P01 10 · C1-P02 12 · C1-P03 15 · C1-P04 11 · C1-P05 13 · C1-P06 16 · �
 | [`boss_p01_l10`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `##### AP-BOSS-P01-L10` | `after` `(회차 = 1 그리고 클리어 = 10)` | 5 | `p01-infirmary` | `fullbody.urak.vn.general` |
 | [`prologue`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**prologue — L1 첫 출격 전 / MAIN.** “…서른아홉, 마흔,` | `first` `(클리어 = 0 그리고 회차 = 1)` | 9 | `black` · `p01-dawn` | `clean:mungchi` |
 | [`p01_ep2`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**EP2 — L5 휴게소 탈환.** 휴게소 앞, 기울어진 표지판.` | `card` `(회차 = 1 그리고 진입 = 5 그리고 클리어 = 4)` | 6 | `p01-pass` | `clean:mungchi` |
-| [`p01_ep3`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**EP3 — L10 보건소 구조.** 보건소 앞에도 그 표지판이 있었다. 뭉치가` | `card` `(회차 = 1 그리고 진입 = 10 그리고 클리어 = 9)` | 4 | `p01-pass` · `p01-infirmary` | `clean:mungchi` · `fullbody.medic.vn.base` |
+| [`p01_ep3`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**EP3 — L10 보건소 구조.** 보건소 앞에도 그 표지판이 있었다. 뭉치가` | `card` `(회차 = 1 그리고 진입 = 10 그리고 클리어 = 9)` | 5 | `p01-pass` · `p01-infirmary` | `clean:mungchi` |
 | [`p01_boss`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**L15 대왕전 — 기존 최종 출격 직전.** 셔틀 정류장 옆 표지판에 뭉치가 그은` | `card` `(회차 = 1 그리고 진입 = 15 그리고 클리어 = 14)` | 13 | `p01-shuttle` | `clean:mungchi` · `fullbody.urak.vn.general` · `fullbody.urak.vn.king` |
 | [`dawn1_1`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**dawn1_1 — L15 승리 뒤 / MAIN.** 우락이는 한참 빈 길을` | `after` `(회차 = 1 그리고 클리어 = 15)` | 6 | `p01-shuttle` · `p01-dawn` | `fullbody.urak.vn.king` · `clean:mungchi` |
 | [`p01_settlement`](../../../assets/catalog/narrative-product.js) | [SCENARIO.md](../../../lore/SCENARIO.md) · `**정착 에필로그 — dawn1_1에 이어지는 같은 메인 사건.** 모래 길이 끝나고` | `after` `(회차 = 1 그리고 클리어 = 15)` | 25 | `town-first-site` · `town-first-night` | `clean:mungchi` · `fullbody.resident.vn.base` · `clean:fox` · `fullbody.p01Elder.vn.base` |

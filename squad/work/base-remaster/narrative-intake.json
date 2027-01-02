@@ -2502,7 +2502,7 @@
         "until": "**L10 승리 뒤 — 보건소 구조 결과.**",
         "headingProsePrefix": "**EP3 — L10 보건소 구조.**",
         "regionId": "C1-P01",
-        "fingerprint": "085c4da59f0e958f",
+        "fingerprint": "2acab4bf61a42bc2",
         "excludeLines": [
           ""
         ]
@@ -2555,15 +2555,20 @@
           "actors": [
             {
               "who": "mungchi",
-              "slot": "left",
+              "slot": "center",
+              "art": "clean:mungchi",
+              "expression": "serious"
+            }
+          ]
+        },
+        {
+          "background": "p01-infirmary",
+          "actors": [
+            {
+              "who": "mungchi",
+              "slot": "center",
               "art": "clean:mungchi",
               "expression": "normal"
-            },
-            {
-              "who": "medic",
-              "art": "fullbody.medic.vn.base",
-              "expression": "normal",
-              "slot": "right"
             }
           ]
         }
@@ -26603,7 +26608,7 @@
         "kind": "cast",
         "path": "work/base-remaster/cast/bori.md",
         "regionId": "C1-P01",
-        "fingerprint": "37d435d9c08cace1",
+        "fingerprint": "c930517582272665",
         "approval": "VN-I02-user-approved-C1"
       },
       "runtime": {
