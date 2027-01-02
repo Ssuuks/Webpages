@@ -1,0 +1,179 @@
+{
+  "status": "APPROVED",
+  "tool": "ImageGen",
+  "root": "squad",
+  "records": [
+    {
+      "id": "broadcast",
+      "target": "ending2 14-17",
+      "refs": [
+        {
+          "path": "art-concepts/br-character/click/click-fullbody-v15-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 997435,
+          "sha256": "f128e0f5cc8eeb41660df0ec0a48a796007e7e3216cf93cbf51a220a2b049407"
+        },
+        {
+          "path": "assets/town/story-click-bond05.webp",
+          "size": [
+            900,
+            1600
+          ],
+          "bytes": 547006,
+          "sha256": "d7a4d53d5f33bc5f83f6d8ff8e9b5a4cad4446320fb976e393b5038f8296801a"
+        },
+        {
+          "path": "assets/town/story-c02-p06-farewell.webp",
+          "size": [
+            864,
+            1536
+          ],
+          "bytes": 485588,
+          "sha256": "d6b9f6a1ce97ead9f8177889d9f85462f774b87873f81ed7c06c9d576a409ca5"
+        },
+        {
+          "path": "assets/town/story-p06-reopened.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 473532,
+          "sha256": "c5e8c0a006ae4322a10c944b44fff599d441a44377c2b2fd9620fa40f1373cf5"
+        }
+      ],
+      "png": {
+        "path": "art-concepts/review-806/broadcast.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2439332,
+        "sha256": "1d47e8560860d1a82b8ef543bfd00b0a8126d47db27563bc80e2735ae9670909"
+      },
+      "webp": {
+        "path": "assets/town/story-c02-p06-broadcast.webp",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 211196,
+        "sha256": "c82c31dba8eb2c837cdae30d3acbce06c9e43d97cedaca1cc8f2f78f5c71011c"
+      }
+    },
+    {
+      "id": "lights",
+      "target": "ending2 18,21: wrecked float releases lights; name-call actor beats preserved",
+      "refs": [
+        {
+          "path": "assets/town/story-c02-p06-last-parade.webp",
+          "size": [
+            864,
+            1536
+          ],
+          "bytes": 524516,
+          "sha256": "0d6b89e177243ffb8c8a097e7810a1a5d95018a6ff6e7e07d093a842fb596f6f"
+        },
+        {
+          "path": "assets/town/story-p06-parade-v04.webp",
+          "size": [
+            900,
+            1600
+          ],
+          "bytes": 401362,
+          "sha256": "374c7634b083944da3a8a0b67ff6513f5e74ef2f2b1714ff06632d6aab86a35e"
+        },
+        {
+          "path": "assets/town/story-c02-p06-exit-morning.webp",
+          "size": [
+            1536,
+            864
+          ],
+          "bytes": 629570,
+          "sha256": "c390b629c266f0e5e7a823613f05a5cc1791c4c87ea1272f8795d77b33d272c9"
+        }
+      ],
+      "png": {
+        "path": "art-concepts/review-806/lights.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2515765,
+        "sha256": "32c19f3547fbcabcb0cd835ff0b27e8ca0f5d097af67af4cc59e51de96233af8"
+      },
+      "webp": {
+        "path": "assets/town/story-c02-p06-lights.webp",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 278506,
+        "sha256": "42497a3aa90333d33c7688cd0e534e3ce233125cf44578f66a3bdda65b0572eb"
+      }
+    },
+    {
+      "id": "mask",
+      "target": "ending2 35,39,40: center-text broadcast retains original staging",
+      "refs": [
+        {
+          "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 990516,
+          "sha256": "182f672c38add65602225b36756f4f66ef4ee3e0b2091399c751087d6d9cd742"
+        },
+        {
+          "path": "art-concepts/br-character/gomgom/gomgom-fullbody-general-v01-transparent.png",
+          "size": [
+            1024,
+            1536
+          ],
+          "bytes": 2829432,
+          "sha256": "45a3be01e325775359322a3ec712eefe0923ff549eddff1aaada5acd07fb576e"
+        },
+        {
+          "path": "assets/town/story-c02-p06-farewell.webp",
+          "size": [
+            864,
+            1536
+          ],
+          "bytes": 485588,
+          "sha256": "d6b9f6a1ce97ead9f8177889d9f85462f774b87873f81ed7c06c9d576a409ca5"
+        },
+        {
+          "path": "assets/town/story-p06-reopened.webp",
+          "size": [
+            1672,
+            941
+          ],
+          "bytes": 473532,
+          "sha256": "c5e8c0a006ae4322a10c944b44fff599d441a44377c2b2fd9620fa40f1373cf5"
+        }
+      ],
+      "png": {
+        "path": "art-concepts/review-806/mask.png",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 2215349,
+        "sha256": "16e0494bcfb54c01149cc12430f11f855a7be338483dfe2c995b19b35aff555b"
+      },
+      "webp": {
+        "path": "assets/town/story-c02-p06-mask.webp",
+        "size": [
+          941,
+          1672
+        ],
+        "bytes": 183106,
+        "sha256": "31e93c615c329e7ac4b0fce6206b6c21d90d961d5980f6024a12ce7331d1b965"
+      }
+    }
+  ],
+  "approval": "2027-01-02 09:22 and 09:27 KST, user approved revised broadcast/mask and wrecked-float farewell."
+}

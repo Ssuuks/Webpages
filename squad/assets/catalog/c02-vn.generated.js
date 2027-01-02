@@ -10463,23 +10463,16 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "방송실에서 딸깍이 마이크를 켰다.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "cg": "c02-p06-broadcast"
             }
           },
           {
             "who": "click",
             "text": "…기다리라고 했으니까. 내가.",
-            "framing": "upper",
             "visual": {
               "background": "p06-reopened",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p06-broadcast"
             }
           },
           {
@@ -10487,14 +10480,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "출구가 열렸습니다.",
             "visual": {
               "background": "p06-reopened",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p06-broadcast"
             }
           },
           {
@@ -10502,21 +10488,15 @@ export const C02_PREVIEW_REGIONS = [
             "text": "손님 여러분, 이제 집으로 돌아가십시오.",
             "visual": {
               "background": "p06-reopened",
-              "actors": [
-                {
-                  "who": "click",
-                  "art": "click",
-                  "slot": "center",
-                  "expression": "serious"
-                }
-              ]
+              "cg": "c02-p06-broadcast"
             }
           },
           {
             "who": "narr",
             "text": "작은 빛이 하나씩 문을 나섰다.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "cg": "c02-p06-lights"
             }
           },
           {
@@ -10565,7 +10545,8 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "한 사람씩 셌다.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "cg": "c02-p06-lights"
             }
           },
           {
@@ -10725,14 +10706,7 @@ export const C02_PREVIEW_REGIONS = [
             "text": "뭉치 손에는 탈 머리만 남았다.",
             "visual": {
               "background": "p06-reopened",
-              "actors": [
-                {
-                  "who": "mungchi",
-                  "art": "mungchi",
-                  "slot": "center",
-                  "expression": "sad"
-                }
-              ]
+              "cg": "c02-p06-mask"
             }
           },
           {
@@ -10766,14 +10740,16 @@ export const C02_PREVIEW_REGIONS = [
             "who": "narr",
             "text": "스피커가 꺼졌다.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "cg": "c02-p06-mask"
             }
           },
           {
             "who": "narr",
             "text": "다시는 켜지지 않았다.",
             "visual": {
-              "background": "p06-reopened"
+              "background": "p06-reopened",
+              "cg": "c02-p06-mask"
             }
           },
           {

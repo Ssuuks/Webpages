@@ -2059,6 +2059,9 @@ file:squad/art-concepts/review-773/breaker.png		art-source-tree	7378bd86bf3a25e9
 file:squad/art-concepts/review-773/breaker.webp		art-source-tree	37144c14947677c0607881cbd17ffc8c47727b80	-
 file:squad/art-concepts/review-773/wheel.png		art-source-tree	6d2042af5803352f18f8c542e2919e7fab6f8ba5	-
 file:squad/art-concepts/review-773/wheel.webp		art-source-tree	3f6e63924d087cb97449bc9a747e3f580280dcdb	-
+file:squad/art-concepts/review-806/broadcast.png		art-source-tree	6918db72b4c180ce4fbfebf4d115ec9edb496e20	-
+file:squad/art-concepts/review-806/lights.png		art-source-tree	f647d9471165fcf3460c26ef0358f83150d23d3a	-
+file:squad/art-concepts/review-806/mask.png		art-source-tree	b4aa5d4a689f68ffdd6ddffb499542e97a44a0d2	-
 file:squad/art-concepts/story/first-victory-recall-v01.png		art-source-tree	cfbfb8fa77343e4bec5d192cad22856a736b209e	-
 file:squad/art-concepts/story/first-victory-recall-v02.webp		art-source-tree	bfac2f5f2ac9e2c52d35ccd16565acc450e0cc1d	-
 file:squad/art-concepts/story/first-victory-result-v02.webp		art-source-tree	6a5d0bd3adef74927b97e462ee64014c4de3dc89	-
@@ -2330,9 +2333,12 @@ file:squad/assets/town/story-c02-p01-driver-rescue.webp	approved:scene.c02-p01-d
 file:squad/assets/town/story-c02-p02-captain-relief.webp	approved:scene.c2-p02.bingsu-recovery.cg.main,delivery:ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc,product.assets.town.story-c02-p02-captain-relief	product-export	2c3d8ab3a2e8b4b92edb868c0cd37ba5fe0472a4	delivery:ap-vn.cg.c02-p02-captain-relief.defe5d7f24bc
 file:squad/assets/town/story-c02-p03-sister-memorial.webp	approved:scene.c02-p03-sister-memorial.cg.main,delivery:ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6,product.assets.town.story-c02-p03-sister-memorial	product-export	ee032752c75bef00e4e0bc7f4cfe149c0528c5b2	delivery:ap-vn.cg.c02-p03-sister-memorial.d1b165d880e6
 file:squad/assets/town/story-c02-p04-breaker-shutdown.webp	approved:scene.c02-p04-breaker-shutdown.cg.main,delivery:ap-vn.cg.c02-p04-breaker-shutdown.d80738ff49e7,product.assets.town.story-c02-p04-breaker-shutdown	product-export	37144c14947677c0607881cbd17ffc8c47727b80	delivery:ap-vn.cg.c02-p04-breaker-shutdown.d80738ff49e7
+file:squad/assets/town/story-c02-p06-broadcast.webp	approved:scene.c02-p06-broadcast.cg.main,delivery:ap-vn.cg.c02-p06-broadcast.c82c31dba8eb,product.assets.town.story-c02-p06-broadcast	product-export	5e602efe6d8df8b45b330a1c871000a47e90b13b	delivery:ap-vn.cg.c02-p06-broadcast.c82c31dba8eb
 file:squad/assets/town/story-c02-p06-exit-morning.webp	approved:background.vn.c02-p06-exit-morning,delivery:ap-vn.bg.c02-p06-exit-morning.c390b629c266,product.assets.town.story-c02-p06-exit-morning	product-export	e6685de7d689a1c00b3740dae17ff88b3f4e7ee2	delivery:ap-vn.bg.c02-p06-exit-morning.c390b629c266
 file:squad/assets/town/story-c02-p06-farewell.webp	approved:scene.c2-p06.farewell.cg.main,delivery:ap-vn.cg.c02-p06-farewell.d6b9f6a1ce97,product.assets.town.story-c02-p06-farewell	product-export	fbcd15469e44ff3dafa1c985a79436c801c9ce32	delivery:ap-vn.cg.c02-p06-farewell.d6b9f6a1ce97
 file:squad/assets/town/story-c02-p06-last-parade.webp	approved:scene.c02-p06-last-parade.cg.main,delivery:ap-vn.cg.c02-p06-last-parade.0d6b89e17724,product.assets.town.story-c02-p06-last-parade	product-export	2e828bf7dc8ea67aad0d377757f19886027818cd	delivery:ap-vn.cg.c02-p06-last-parade.0d6b89e17724
+file:squad/assets/town/story-c02-p06-lights.webp	approved:scene.c02-p06-lights.cg.main,delivery:ap-vn.cg.c02-p06-lights.42497a3aa903,product.assets.town.story-c02-p06-lights	product-export	d41a2c49d5776b0791704a990a345b8f3e69efb5	delivery:ap-vn.cg.c02-p06-lights.42497a3aa903
+file:squad/assets/town/story-c02-p06-mask.webp	approved:scene.c02-p06-mask.cg.main,delivery:ap-vn.cg.c02-p06-mask.31e93c615c32,product.assets.town.story-c02-p06-mask	product-export	514c68ee6e9cc47a7aa78d613b7a13e995d4ea7b	delivery:ap-vn.cg.c02-p06-mask.31e93c615c32
 file:squad/assets/town/story-c02-p06-rift.webp	approved:background.vn.c02-p06-rift,delivery:ap-vn.bg.c02-p06-rift.315fa33de926,product.assets.town.story-c02-p06-rift	product-export	3c5b0883a092510e3382cd94be991f03fed15723	delivery:ap-vn.bg.c02-p06-rift.315fa33de926
 file:squad/assets/town/story-camp.webp	product.assets.town.story-camp	product-export	0dc8eeba165f50d92f9de81d0da304f0071fbc8e	current:assets/town/story-camp.webp
 file:squad/assets/town/story-campfire.webp	product.assets.town.story-campfire	product-export	2ef98893bed2e04329b1f7aa4a555a5e23acbcaa	current:assets/town/story-campfire.webp

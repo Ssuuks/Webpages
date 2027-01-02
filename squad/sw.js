@@ -1,5 +1,5 @@
 /* 오프라인 캐시 — 코드·CSS는 네트워크 우선, 버전이 확인된 제품 그림과 글꼴은 캐시 우선 */
-const VERSION = 'squad-v2.178.4';
+const VERSION = 'squad-v2.178.5';
 /* 게임이 불러오는 모든 파일 — tests/ar-product-rules/rules.mjs가 main.js의 import를 따라가며 빠진 것이 없는지 확인한다 */
 const SHELL = [
   // User-approved VN upper art and Puppy VN fullbody presentation.
@@ -344,6 +344,9 @@ const SHELL = [
   './assets/town/story-p06-parade-v04.webp',
   './assets/town/story-p06-plaza.webp',
   './assets/town/story-p06-reopened.webp',
+  './assets/town/story-c02-p06-mask.webp',
+  './assets/town/story-c02-p06-lights.webp',
+  './assets/town/story-c02-p06-broadcast.webp',
   './assets/town/story-c02-p04-breaker-shutdown.webp',
   './assets/town/story-c01-p05-wheel-power.webp',
   './assets/town/story-c02-p06-exit-morning.webp',
@@ -1092,9 +1095,12 @@ const STATIC_IMAGES = new Map([
   ['./assets/town/story-c02-p02-captain-relief.webp', 'defe5d7f24bc5e7b'],
   ['./assets/town/story-c02-p03-sister-memorial.webp', 'd1b165d880e61635'],
   ['./assets/town/story-c02-p04-breaker-shutdown.webp', 'd80738ff49e74423'],
+  ['./assets/town/story-c02-p06-broadcast.webp', 'c82c31dba8eb2c83'],
   ['./assets/town/story-c02-p06-exit-morning.webp', 'c390b629c266f0e5'],
   ['./assets/town/story-c02-p06-farewell.webp', 'd6b9f6a1ce97ead9'],
   ['./assets/town/story-c02-p06-last-parade.webp', '0d6b89e177243ffb'],
+  ['./assets/town/story-c02-p06-lights.webp', '42497a3aa90333d3'],
+  ['./assets/town/story-c02-p06-mask.webp', '31e93c615c329e7a'],
   ['./assets/town/story-c02-p06-rift.webp', '315fa33de926f45f'],
   ['./assets/town/story-camp.webp', '23a0fe799cea3565'],
   ['./assets/town/story-campfire.webp', 'e00413aabac8ac8f'],

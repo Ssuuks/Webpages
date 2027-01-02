@@ -628,7 +628,7 @@ export const C02_VN_PLAN = {
       f('뭉치: “…꺼내 준다고 했',0,'mungchi',null,close('upper','mungchi:sad')),
       f('지문: “문이 열렸는데도 ',0,'narr',null,show()),
       f('지문: “방송실에서 딸깍이',0,'narr',null,show()),
-      f('딸깍: “…기다리라고 했으',0,'click',null,close('upper','click:sad')),
+      f('딸깍: “…기다리라고 했으',0,'click',null,show('click:sad')),
       f('딸깍: “출구가 열렸습니다',0,'click',null,show('click:serious')),
       f('딸깍: “손님 여러분, 이',0,'click',null,show('click:serious')),
       f('지문: “작은 빛이 하나씩',0,'narr',null,show()),

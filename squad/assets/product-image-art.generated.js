@@ -739,7 +739,10 @@ export const PRODUCT_IMAGE_ROLES = Object.freeze({
   "product.art-concepts.br-character.bori.bori-vn-upper-sad-v02-roster": "./art-concepts/br-character/bori/bori-vn-upper-sad-v02-roster.webp",
   "product.art-concepts.br-character.bori.bori-vn-upper-serious-v02-roster": "./art-concepts/br-character/bori/bori-vn-upper-serious-v02-roster.webp",
   "product.art-concepts.br-character.bori.bori-vn-upper-signature-v02-roster": "./art-concepts/br-character/bori/bori-vn-upper-signature-v02-roster.webp",
-  "product.art-concepts.br-character.puppy.puppy-vn-base-v02-presentation": "./art-concepts/br-character/puppy/puppy-vn-base-v02-presentation.webp"
+  "product.art-concepts.br-character.puppy.puppy-vn-base-v02-presentation": "./art-concepts/br-character/puppy/puppy-vn-base-v02-presentation.webp",
+  "product.assets.town.story-c02-p06-broadcast": "./assets/town/story-c02-p06-broadcast.webp",
+  "product.assets.town.story-c02-p06-lights": "./assets/town/story-c02-p06-lights.webp",
+  "product.assets.town.story-c02-p06-mask": "./assets/town/story-c02-p06-mask.webp"
 });
 const byPath = new Set(Object.values(PRODUCT_IMAGE_ROLES));
 export function productImage(id) {
