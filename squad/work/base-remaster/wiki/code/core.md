@@ -241,7 +241,6 @@ E07 product game generation, progression, and mode policies; BR/L2 owns combat
 | `trimB` |  |  |  |
 | `trimT` | 공개 |  | 93절 정비(71절 병력 정리 + 51절 자동 보급을 한 번에 — 보스를 잡은 순간, 카드 · 다음 구간 전): 되찾은 마을의 의용군 S(k)(segSupply)가 합류하고, 그 뒤 적정 병력… |
 | `trimThreat` |  |  | 다음 구간을 만드는 병력(개편 판): min(정비 전 병력, 방금 끝난 구간의 T) — 정비의 보급은 빼고, 카드로 바뀐 몫은 더한다 |
-| `upgCap` | 공개 |  | 회차 c(열린 가장 높은 회차)에서는 10·(c−1) + (그 회차 진행 maxL에 따른 1회차 식) — 회차마다 +10단계가 진행에 따라 풀린다 |
 | `upgradeBuildGun` |  |  | G02 temporary owner command; B03 only requests the same synchronous upgrade |
 | `wallProp` |  |  |  |
 | `waveLeak` |  |  |  |

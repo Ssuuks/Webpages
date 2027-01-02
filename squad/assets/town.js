@@ -2,7 +2,8 @@
    주민 수 · 마을 단계 · 다음 단계까지는 저장하지 않고 별 · 회차 진행에서 셈한다(옛 저장도 처음 여는 순간 그만큼의 마을이 선다).
    저장하는 것은 `town.day`(출격 날짜 — 출격 1번 = 하루)와 7-E1에서 더한 꾸미기 · 이주민 · 알림 칸이다.
    판 규칙(core.js)은 건드리지 않는다 — 여기서 core에서 가져오는 것은 레벨 태그와 상한 식을 읽기만 한다. */
-import { levelTag, upgCap } from './core.js';
+import { levelTag } from './core.js';
+import { chapterOneUpgradeCap } from './domain/roster.js';
 import { heroCapC } from './roster.js';
 import { capStage, maxCycle, CYCLE_LEVELS, upgLv, upgMaxAt, heroMaxAt } from './store.js';
 import { isWorldEnd, worldOf, levelAt, worldEnd, C1_LEVELS } from './c1.js';
@@ -106,17 +107,17 @@ export const dayPhase = (d) => DAY_PHASES[townDay(d) % DAY_PHASES.length];
 
 /* ---------- 강화 · 영웅 상한의 상태(화면 main.js와 알림 점 alerts.js가 함께 읽는다) ---------- */
 /* 강화 하나 { lv, cap(지금 살 수 있는 끝), max(이 단계의 끝), canBuy, locked, maxed, at(더 올리려면 깨야 하는 레벨 — 1회차만), stage }.
-   1회차는 진행에 따라 10단계까지(예전 그대로), 2회차가 열리면 진행 조건 없이 20단계, 최종(2회차 엔딩 · 올 별3) 30단계 */
+   1회차는 진행에 따라 10단계(레벨 60) → 16단계(레벨 110)까지, 2회차가 열리면 진행 조건 없이 20단계, 최종(2회차 엔딩 · 올 별3) 30단계 */
 export function upgState(d, id) {
   const stage = capStage(d);
   const lv = upgLv(d, id);
   const max = upgMaxAt(stage);
   const m = d.maxL;
-  const cap = stage === 1 ? Math.min(max, upgCap(m, 1)) : max;
+  const cap = stage === 1 ? Math.min(max, chapterOneUpgradeCap(m)) : max;
   const maxed = lv >= max;
   const locked = !maxed && lv >= cap;
   let at = 0;
-  if (locked) for (let k = m + 1; k <= CYCLE_LEVELS + 1; k++) if (upgCap(k, 1) > lv) { at = k - 1; break; }
+  if (locked) for (let k = m + 1; k <= CYCLE_LEVELS + 1; k++) if (chapterOneUpgradeCap(k) > lv) { at = k - 1; break; }
   return { lv, cap, max, maxed, locked, canBuy: !maxed && !locked, at, stage };
 }
 /* 영웅 레벨 상한: 지금 살 수 있는 끝(cap)과 이 단계의 끝(max), 더 올리려면 깨야 하는 레벨(at — 1회차만) */

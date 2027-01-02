@@ -220,10 +220,10 @@ export const HERO_MAX_LV = 5;          // 1회차의 레벨 상한(수치 num의
 export const HERO_LV_PER_CYCLE = 2;    // 회차마다 상한 +2 (Lv5 → 7 → 9 …, ENDGAME.md 4절)
 export const HERO_LV_HARD = 99;        // 저장·시뮬레이션이 받아들이는 가장 높은 레벨
 /* 상한 해제(ENDGAME.md 57절 — 회차마다 끝없이 +10단계 · +2레벨을 멈춘다):
-   1회차(엔딩 전) = 진행에 따라 강화 10단계 · 영웅 Lv5(그대로), 2회차가 열리면 진행 조건 없이 open까지 바로,
+   1회차(엔딩 전) = 진행에 따라 강화 16단계 · 영웅 Lv5, 2회차가 열리면 진행 조건 없이 open까지 바로,
    그 뒤 보상 둘이 한 칸씩(57.7 — 단계적으로, 순서 상관없이): 2회차 엔딩 +step, 한 회차 L1~60 모두 별 3개(올 별3) +step —
    둘 다면 최종(final) = 3회차의 끝(30 · Lv9 — 2·3회차 보정표가 보는 범위 그대로). 그 위로는 오르지 않는다 */
-export const CAPS = { upgOpen: 20, upgStep: 5, upgFinal: 30, heroOpen: HERO_MAX_LV + HERO_LV_PER_CYCLE, heroStep: 1, heroFinal: HERO_MAX_LV + 2 * HERO_LV_PER_CYCLE };
+export const CAPS = { upgC1: 16, upgOpen: 20, upgStep: 5, upgFinal: 30, heroOpen: HERO_MAX_LV + HERO_LV_PER_CYCLE, heroStep: 1, heroFinal: HERO_MAX_LV + 2 * HERO_LV_PER_CYCLE };
 /* 최종 강화(ENDGAME.md 57.7 — 무한모드 개편 판에만, 캠페인 · 보정 · 별 기준은 그대로): 강화가 최종(CAPS.upgFinal)이면 그 칸이 '+N'으로 끝없이 이어진다.
    fire: 분대 화력 ×fire^N(곱 — 판의 화력 단계 s.fireLv를 그만큼 올려 dps 전부에. 위협을 만드는 기준 화력에는 안 든다)
    def: 게이트 밖 모든 손실 ÷(1 + def·N)(좀비 · 보스 · 톱날 · 벽 · 상자 · 독안개 · 웅덩이)

@@ -102,3 +102,10 @@ export const PRE_CITY_JOIN_IDENTITY=Object.freeze({
   rulesVersion:1,catalogHash:'9c9bf3a3',
   catalogDigest:'b66ba697106dfcefb94de6eb4a3a22822fee1ba9920bcd27b7474288218c5c56',
 });
+
+// Exact predecessor (up to v2.178.2) before upgrade prices joined up at stage 11 and chapter 1 opened stages 11-16.
+// Coins and bought stages are plain numbers in the save, so both stay exactly as they were.
+export const PRE_UPGRADE_LADDER_IDENTITY=Object.freeze({
+  rulesVersion:1,catalogHash:'3cfb2bbe',
+  catalogDigest:'026756cfbf11a6833e2761a6797912524c9b49ce9ec46f5e5d32a5e32e5ee2a5',
+});

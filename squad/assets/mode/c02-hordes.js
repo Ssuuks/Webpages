@@ -75,6 +75,9 @@ const SAW=Object.freeze({every:3,most:3,ahead:9,x:2.3,sway:2});
 /** A horde is as wide as the squad can sweep (m, half width) and at most eight across. Bodies within `near` m already count towards its size. */
 const HALF=4.2,ACROSS=8,ROW_GAP=1.5,NEAR=14,CLEAR=6,q=v=>Math.round(v*1000)/1000,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),most=v=>Math.max(1,q(v));
 
+/** Horde HP where a squad that has just come into chapter two (level 15-17 of 20) still loses too many on the road: same bodies, sooner down.
+ *  Count and gates stay. Fitted by bots, CD-BAL §3.37. */
+const ENTRY_SOFT=Object.freeze({14:.85,20:.6});
 /** 게이트 앞을 막는 무리(사용자 2026-12-29: "적들이 게이트 앞에 있어야하는데 앞에서 물리치고 게이트 강화하고"). Each gate row has a horde in
  *  front of it, `back` m short of the row; nobody stands in the first `after` m behind a row, where the gate hides a horde until the squad is through.
  *  Between two rows there is one about every `every` m, `apart` m from the next. HP starts at `ease` of its full weight and rises along the road. `hold` = times the HP on the first and the last stage of the chapter, `special` and `lead` = times that for a special and for the one in front, `grown` = how it follows the size of the squad
@@ -149,7 +152,7 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
   const saws=[...level.saws??[]],blocked=occupied({...level,rows:[]});
   let traps;const bodies=[];
   let id=level.nextId,end=0,ambushes=0;
-  const hold=(level.par/400)**GUARD.grown*(GUARD.hold[0]+(GUARD.hold[1]-GUARD.hold[0])*(level.L-1)/89),part=GUARD.share[level.L]??1;
+  const hold=(level.par/400)**GUARD.grown*(GUARD.hold[0]+(GUARD.hold[1]-GUARD.hold[0])*(level.L-1)/89),part=GUARD.share[level.L]??1,soft=ENTRY_SOFT[level.L]??1;
   const guard=guardPosts(level),shift=guard[0].first?1:0,last=guard.length-1,even=(slots+1)/(guard.length-shift); // even: size and HP of a horde do not depend on how many there are
   for(let p=0;p<=last;p++){
     const i=p-shift,first=i<0,at=guard[p].end,n=troops(at),beat=first?pace.beat[0]:p===last?Math.max(...pace.beat):pace.beat[i%pace.beat.length],kind0=first?HORDE_KINDS.crowd:HORDE_KINDS[kinds[(i+turn)%kinds.length]];
@@ -198,9 +201,9 @@ export function addHordes(level,{turn=0,pace=HORDE_PACE[level.tag]??HORDE_PACE['
     const each=press*(full?GUARD.firm:1)*hold*even*n*SQUAD.fire*pace.secs*beat*(GUARD.ease+(1-GUARD.ease)*Math.min(1,z/(level.peakZ??level.arenaZ)))*(count/want)/list.reduce((a,k)=>a+MAP_FOES[k].toughness,0),per=Math.ceil(count/Math.ceil(count/wide));
     list.forEach((key,j)=>{
       const f=MAP_FOES[key],row=Math.floor(j/per),m=Math.min(per,count-row*per);
-      const front=!dense&&j<leads;if(!j)bodies.push([z,each/scale]);
+      const front=!dense&&j<leads;if(!j)bodies.push([z,soft*each/scale]);
       const weight=front?Math.max(each*GUARD.lead,n*LEAD_HP[key]*pressure*GUARD.lead):f.elite?each*GUARD.special:each;
-      const hp=most(weight*f.toughness*(j<leads?kind.tough??1:1)/scale);
+      const hp=most(soft*weight*f.toughness*(j<leads?kind.tough??1:1)/scale);
       // 선두가 첫 줄 왼쪽에 몰리지 않게 길 양쪽으로 펼친다. 방패가 하나면 중앙에 둔다.
       const x=front?(leads===1?0:-3.6+7.2*j/(leads-1))
         :cx+(m<2?0:-half+2*half*(j%per)/(m-1));

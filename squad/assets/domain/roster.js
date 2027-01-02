@@ -3,7 +3,7 @@ import {callOpen,c02WorldUnlocks,c02AmmoUnlocked,c02AmmoEvent} from '../c02.js';
 import { ValidationError, requireCount, requireUint32 } from '../kernel/contracts.js';
 import { createRng, rand, snapshotRng, restoreRng } from '../kernel/rng.js';
 
-import { BASIC_UPGRADE_PRICE, progressOnlyJoin } from '../catalog/roster-legacy-data.js';
+import { BASIC_UPGRADE_PRICE, ROSTER_RULES, progressOnlyJoin } from '../catalog/roster-legacy-data.js';
 import { worldOf, settledBy, ammoUnlockRegion, regionAmmoUnlocked } from '../c1.js';
 
 const coin='currency:coins', parts='currency:parts', pick='currency:pick-signal';
@@ -52,9 +52,11 @@ const supportsOpen=f=>f.endedCycles>=1;
 const stage=f=>f.endedCycles<1?1:f.endedCycles>=2?4:f.perfectCycle?3:2;
 const heroCap=l=>Math.min(5,2+worldOf(l));   // BT-C: 지역마다 +1(roster.heroCap과 같다)
 const score=(r,l)=>r.upgCapByLevel[Math.min(r.upgCapByLevel.length,Math.max(1,l))-1];
-/** 다음 강화의 코인 가격(레벨과 구간이 오를수록 비싸진다). */
-export const upgradePrice=(l,{base,grow,levelsPerBand,bandGain}=BASIC_UPGRADE_PRICE)=>
-  Math.round(base*Math.pow(grow,l%levelsPerBand)*(1+bandGain*Math.floor(l/levelsPerBand)));
+/** 1장에서 열린 가장 높은 레벨까지 살 수 있는 강화 단계(레벨 60까지 10단계, 그 뒤 10판마다 +1). */
+export const chapterOneUpgradeCap=maxLevel=>score(ROSTER_RULES,maxLevel);
+/** 다음 강화의 코인 가격. 10단계까지는 1.5배씩, 그 뒤는 다시 싸지지 않고 10코인 단위로 천천히 오른다. */
+export const upgradePrice=(l,{base,grow,earlyLevels,lateBase,lateGrow}=BASIC_UPGRADE_PRICE)=>l<earlyLevels
+  ?Math.round(base*Math.pow(grow,l)):Math.round(lateBase*Math.pow(lateGrow,l-earlyLevels)/10)*10;
 export const leaderPrice=(c,l)=>{
   const {heroCost,leaderAfterTable:r}=rulesOf(c);
   return l>=heroCost.length?r.perLevel*l+r.base:heroCost[l];

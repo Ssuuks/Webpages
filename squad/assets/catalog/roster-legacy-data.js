@@ -45,7 +45,8 @@ export const COMBO_DATA = [
 ];
 // store.upgCost is still a live legacy caller. Share this plain data with C01
 // without compiling a catalog from the legacy pricing query.
-export const BASIC_UPGRADE_PRICE = Object.freeze({base:40,grow:1.5,levelsPerBand:10,bandGain:0.7});
+// Levels 1-10: 40 × 1.5 each. From 11 on one slow staircase, 1,600 up to 5,000 at level 30, where the endless finals (fin.base) go on.
+export const BASIC_UPGRADE_PRICE = Object.freeze({base:40,grow:1.5,earlyLevels:10,lateBase:1600,lateGrow:1.0618});
 export const ROSTER_RULES = {
   basicUpgradePrice: BASIC_UPGRADE_PRICE,
   leaderAfterTable: {base:200,perLevel:200},
@@ -73,7 +74,7 @@ export const ROSTER_RULES = {
     800
   ],
   "stageUpg": [
-    10,
+    16,
     20,
     25,
     30
@@ -145,7 +146,57 @@ export const ROSTER_RULES = {
     10,
     10,
     10,
-    10
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    16
   ],
   "start": 12,
   "heroFrom": 3,

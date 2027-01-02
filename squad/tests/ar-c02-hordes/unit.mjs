@@ -571,3 +571,14 @@ test('탄환이 게이트를 지나가도 2장 보스 앞에 서 있으면 지�
     assert.ok(still.bossS>0&&!still.won,`L${L} standing`);assert.ok(moving.won,`L${L} moving`);
   }
 });
+// 2027-01-02 독립 확인: 강화 값을 이은 뒤 2장에는 15~17단계로 들어온다. 20단계에 맞춰 둔 판에서 그 부대가 피해도 지면 안 된다.
+test('2장에 막 들어온 15단계 부대도 L8 · 14 · 20을 피하면 절반 넘게 이기고, 20단계라도 서 있으면 진다',async()=>{
+  const {playStage}=await import('../../tools/map-type-check.mjs'),content=await createProductBattleContent();
+  const run=(L,g,o)=>playStage(content,L,{unit:'medic',start:12+2*g,fire:g,heroLv:g<17?6:7,supports:[{id:'nabi',lv:5}],...o});
+  // [판, 대장 둘 × 총 셋 × 시드 셋 가운데 이겨야 할 수]. 맞추기 전에는 8 · 5 · 9번이었다.
+  for(const [L,least] of [[8,11],[14,9],[20,11]]){
+    const moving=[1,2,3].flatMap(seed=>['rifle','shotgun','marksman'].flatMap(weapon=>['mungchi','fox'].map(hero=>run(L,15,{hero,weapon,seed}))));
+    assert.ok(moving.filter(r=>r.won).length>=least,`L${L} ${moving.map(r=>r.left)}`);
+    for(const weapon of ['rifle','shotgun','marksman'])assert.equal(run(L,20,{hero:'mungchi',weapon,hold:0}).won,false,`L${L} ${weapon}`);
+  }
+});

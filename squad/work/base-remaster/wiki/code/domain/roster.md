@@ -13,6 +13,7 @@
 | `admittedCalls` |  |  |  |
 | `ammoUnlocked` | 공개 |  |  |
 | `callMembers` |  |  |  |
+| `chapterOneUpgradeCap` | 공개 |  | 1장에서 열린 가장 높은 레벨까지 살 수 있는 강화 단계(레벨 60까지 10단계, 그 뒤 10판마다 +1) |
 | `createRoster` | 공개 |  | 동료 · 강화 · 편성 · 장비의 처음 값을 만든다 |
 | `deepFreeze` | 공개 |  | 안쪽까지 모두 바꿀 수 없게 얼린다 |
 | `defaultMember` |  |  |  |
@@ -51,7 +52,7 @@
 | `supportSlots` |  |  | 전투·정산에는 기존의 밀집 배열을 전달한다 |
 | `supportsOpen` |  |  |  |
 | `u` |  |  |  |
-| `upgradePrice` | 공개 |  | 다음 강화의 코인 가격(레벨과 구간이 오를수록 비싸진다) |
+| `upgradePrice` | 공개 |  | 다음 강화의 코인 가격 |
 | `validRoster` |  |  |  |
 | `validTape` |  |  |  |
 | `validateRoster` | 공개 |  | 동료 · 편성 상태가 카탈로그 규칙에 맞는지 본다 |
