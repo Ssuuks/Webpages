@@ -51,6 +51,7 @@ test('base upgrades, hero costs and caps; Wallet rejection cannot give a candida
   assert.equal(first.roster.upgrades.fire,1);
   assert.deepEqual(doIt(first.roster,late,mk('raise-lead',m),first.wallet),{ok:false,code:'INSUFFICIENT'});
   assert.deepEqual(s,before);assert.equal(value(w,coin),189);
+  assert.deepEqual([60,61,91,115].map(maxLevel=>growthLimit(catalog,facts({maxLevel}),'upgrade')),[10,11,14,16]);
   assert.equal(growthLimit(catalog,late,'lead'),7);
   assert.equal(growthLimit(catalog,{...late,perfectCycle:true},'upgrade'),25);
   assert.equal(growthLimit(catalog,{...late,endedCycles:2},'upgrade'),30);

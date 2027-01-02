@@ -438,16 +438,6 @@ function expectLoadout(L, c = 1) {
   return { start: START_N + 2 * e.start, fire: e.fire, hero };
 }
 
-/* 지금 진행(열린 가장 높은 레벨 maxL)에서 코인으로 '새로' 살 수 있는 강화 단계 상한 = EXPECT(maxL) + 1.
-   이미 더 산 저장은 그대로 둔다(상한은 새로 사는 것만 막는다). 세 강화 모두 같은 값 */
-/* 회차 c(열린 가장 높은 회차)에서는 10·(c−1) + (그 회차 진행 maxL에 따른 1회차 식) — 회차마다 +10단계가 진행에 따라 풀린다.
-   57절: 이 식은 이제 보정(배치 검사 capLoadout)과 1회차 화면만 본다 — 2회차가 열리면 살 수 있는 상한은 진행과 상관없다(store.capStage).
-   최종 상한(CAPS.upgFinal) 위로는 안 오른다(2·3회차 값은 그대로) */
-export function upgCap(maxL, c = 1) {
-  const e = expectAt(maxL);
-  return Math.min(CAPS.upgFinal, (c > 1 ? CYCLE_UPG * (c - 1) : 0) + clamp(Math.max(e.start, e.fire, e.coin) + 1, 1, 10));
-}
-
 /* ---------- 레벨 생성 ---------- */
 /* 청크 종류: gate(게이트 줄) shoot(통짜 마이너스 게이트) guard(좋은 칸을 지키는 장애물) trap(×3 뒤 ÷2 함정, 한 청크 두 줄)
    wave(좀비 무리) wall(바리케이드) crate(보급 상자) spit(독침 좀비) saw(톱날) rest(숨 돌리기)

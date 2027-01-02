@@ -28,6 +28,7 @@ AR-I-A01: product composition root for the permanent save catalog
 | `PRE_PUPPY_RETIMING_IDENTITY` | 공개 |  | Exact v2.121.1/2 predecessor before the accepted Puppy recruitment retiming |
 | `PRE_STORY_SLOTS_IDENTITY` | 공개 |  | Removing slot prices changes the catalog, but earned and paid slots stay in ownedSlots |
 | `PRE_SUPPORT_V3_IDENTITY` | 공개 |  | Exact v2.122.0~v2.128.0 predecessor before #645 changed two heroes' support values |
+| `PRE_UPGRADE_LADDER_IDENTITY` | 공개 |  | Exact predecessor (up to v2.178.2) before upgrade prices joined up at stage 11 and chapter 1 opened stages… |
 | `VN_LOCAL_KEY` | 공개 |  | Only presentation data may cross the local editor boundary |
 | `appCatalog` | 공개 |  |  |
 | `publishedCatalog` | 공개 |  |  |

@@ -18,13 +18,13 @@ export const C02_GEAR=Object.freeze({start:20,fire:20}),C02_START=52;
 const across=(L,a,b)=>a+(b-a)*(L-1)/89;
 /** Road HP against the donor road, whose foes were fitted to 32 troops and fire 10. Less than the full rise in fire: the roads stay passable for a
  *  squad that has bought little, and the bosses ask for the upgrades. EASE: roads where one early row decided the run. */
-const ROAD_EASE=Object.freeze({11:1.05,22:.94,23:.68,24:1.05,29:.5,32:.5,38:.64,42:1.03,44:.62,46:.75,52:.52,62:.8,64:.7,67:1.05,68:.6,69:.85,75:.6,77:.6,79:.3,82:.5,84:.85,85:.43,90:.7});
+const ROAD_EASE=Object.freeze({11:1.05,14:.85,20:.6,22:.94,23:.68,24:1.05,29:.5,32:.5,38:.64,42:1.03,44:.62,46:.75,52:.52,62:.8,64:.7,67:1.05,68:.6,69:.85,75:.6,77:.6,79:.3,82:.5,84:.85,85:.43,90:.7});
 export const c02RoadHp=L=>across(L,1.2,1.5)*(ROAD_EASE[L]??1);
 /** Per stage: [troops in front of the boss that stars are counted from, boss HP multiplier]. Fitted by bots with that squad: gate-keepers 11-15 s,
  *  region bosses 19-25 s, the last parade 20 s. The only boss HP rule on top of the shared V3 road scale. */
 const C02_FIT=Object.freeze({
-  1:[145,7.34], 2:[305,11.9], 5:[525,11.7], 6:[535,8.15], 9:[935,8.99], 10:[395,2.9], 11:[1825,11.9], 12:[3155,12.474], 14:[385,32.7], 15:[200,6.73],
-  16:[1550,24.2], 17:[225,5.62], 18:[265,8.67], 20:[645,7.6], 21:[950,8.33], 22:[540,5], 23:[765,7.98], 24:[435,4.05], 25:[215,7.5], 26:[985,6.21],
+  1:[145,7.34], 2:[305,11.9], 5:[525,11.7], 6:[535,8.15], 9:[935,8.99], 10:[395,2.9], 11:[1825,11.9], 12:[3155,12.474], 14:[385,27.8], 15:[200,6.73],
+  16:[1550,24.2], 17:[225,5.62], 18:[265,8.67], 20:[645,10.26], 21:[950,8.33], 22:[540,5], 23:[765,7.98], 24:[435,4.05], 25:[215,7.5], 26:[985,6.21],
   27:[905,4.734], 29:[280,5.23], 30:[1625,7.08], 31:[1630,5.95], 32:[350,4.19], 33:[940,5], 34:[365,5.39], 35:[3630,5.832], 36:[990,5.42], 37:[210,4.82],
   38:[580,6.28], 39:[150,4.18], 40:[475,6.83], 41:[1245,7.47], 42:[670,5.33], 43:[750,5.44], 44:[425,7.93], 45:[950,8.02], 46:[1265,7.04], 47:[785,6.12],
   49:[860,4.4], 50:[2565,6.5], 51:[845,7.26], 52:[210,3.8], 53:[570,5.91], 54:[560,7.45], 55:[665,19.29], 56:[620,6.84], 57:[845,8.28], 58:[2595,9.54],
@@ -37,7 +37,7 @@ const C02_FIT=Object.freeze({
 const MID_BLOW=Object.freeze({'mid-demolition':.74,'mid-coal':.72,'mid-conductor':.92}),NAMED_BLOW=Object.freeze({desert:19.2,snow:13.2,city:16,forest:12.9,lava:16.4,park:14.9,parade:3.5});
 /** The gate-keepers a fully upgraded squad beat standing still, against the rise above (1): harder where dodging squads kept their wins at every growth,
  *  lighter where a dodging squad that missed half of the warnings lost. Fitted by bots, CD-BAL §3.21. */
-const BLOW=Object.freeze({10:1.15, 14:1.15, 20:1.3, 21:1.15, 22:1.3, 23:1.15, 24:1.15, 27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 46:1.3, 47:1.3, 49:.85, 51:1.3, 52:1.15, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:1.8, 77:1.3, 79:1.3, 82:1.3, 86:1.3});
+const BLOW=Object.freeze({8:.7, 10:1.15, 14:1.32, 20:1.1, 21:1.15, 22:1.3, 23:1.15, 24:1.15, 27:2.3, 29:1.3, 30:1.3, 31:1.6, 35:2.3, 43:1.3, 46:1.3, 47:1.3, 49:.85, 51:1.3, 52:1.15, 59:1.3, 64:.85, 66:1.3, 74:1.6, 76:1.8, 77:1.3, 79:1.3, 82:1.3, 86:1.3});
 export const c02BossAttack=(L,bossId)=>{const id=bossId.slice(6);return id.startsWith('mid-')?Math.round(across(L,18,34)*(MID_BLOW[id]??1)*(BLOW[L]??1)):NAMED_BLOW[id];};
 
 const GUARDED=Object.freeze({line:'상자가 많지만, 상자로 가는 길마다 위험물이 있어요',fits:Object.freeze({guns:Object.freeze([]),ammo:Object.freeze([]),heroes:Object.freeze(['puppy','sprite'])})});
@@ -48,7 +48,7 @@ export const C02_MAP_TYPES=Object.freeze({
   'C02-P01:3':{type:'basic',seed:101,bossSecs:21,mix:{grunt:6,runner:2,shield:2,brute:1,spit:1,bomb:2},pieces:{traps:['mine','rock']},vars:{waves:8,traps:2,troops:190,tough:165,crowd:14}},
   'C02-P01:4':{type:'rough',seed:101,bossSecs:19,mix:{grunt:7,runner:2,bomb:2},pieces:{traps:['rock','saw','mine','fire','roll']},vars:{waves:7,troops:190,tough:150,crowd:10}},
   'C02-P01:7':{type:'swarm',seed:101,bossSecs:23,mix:{grunt:12,runner:6,split:2,bomb:1},pieces:{traps:['mine','wind']},vars:{waves:9,crowd:24,traps:2,troops:190,tough:130}},
-  'C02-P01:8':{type:'elite',seed:101,bossSecs:18,mix:{brute:4,shield:5,leap:1},pieces:{traps:['rock','mine']},vars:{waves:7,traps:2,troops:190,tough:215,boxes:1}},
+  'C02-P01:8':{type:'elite',seed:101,bossSecs:30.5,mix:{brute:4,shield:5,leap:1},pieces:{traps:['rock','mine']},vars:{waves:7,traps:2,troops:190,tough:110,boxes:1}},
   'C02-P01:13':{type:'trick',seed:101,bossSecs:20,mix:{cannon:17,spit:16,bomb:15},pieces:{traps:['saw','rock']},vars:{waves:8,traps:2,troops:230,tough:175,boxes:1}},
   // 보급로: one per later region, 짤랑 joins after L63, so earlier stages cannot assume her. Stages whose quest is two crates, or free of road pieces.
   'C02-P02:4':{type:'supply',seed:101,bossSecs:25.8,mix:{grunt:6,runner:2,ice:2,brute:1},vars:{crowd:10,waves:7,traps:2,troops:190,tough:240}},
