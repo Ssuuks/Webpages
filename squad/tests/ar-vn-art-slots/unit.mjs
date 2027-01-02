@@ -80,26 +80,43 @@ test('approved power-restoration and shutdown CGs occupy the witnessed beats onl
   assert.ok(!ledger.bindings.some(x=>x.assetKey==='background.vn.c02-town-memorial'),'plaza proposal stays unapproved');
 });
 
-test('closing broadcast precedes the lights, and the mask follows the last parade and fade',()=>{
+test('approved farewell CGs preserve the name-call actors, count and center broadcast',()=>{
   const frames=scenes.get('ending2');
   const windows=[
-    ['broadcast',14,17],['lights',18,21],['farewell',28,32],['mask',35,40],
+    ['broadcast',[14,15,16,17]],['lights',[18,21]],['farewell',[28,29,30,31,32]],['mask',[35,39,40]],
   ];
-  const staged=applySlots('ending2',frames,SLOTS);
-  for(const [name,start,end] of windows){
-    const key='c02-p06-'+name;
-    const beats=staged.flatMap((f,i)=>f.visual.cg===key?[i]:[]);
-    assert.deepEqual(beats,Array.from({length:end-start+1},(_,i)=>start+i),key);
-    const slot=SLOTS.find(s=>s.key===key);
+  const ledger=JSON.parse(readFileSync(root+'art-concepts/ART-DELIVERY.json','utf8'));
+  const manifest=JSON.parse(readFileSync(root+'art-concepts/review-806/manifest.json','utf8'));
+  const sw=readFileSync(root+'sw.js','utf8');
+  for(const [name,beats] of windows){
+    const key='c02-p06-'+name, slot=SLOTS.find(s=>s.key===key);
+    assert.ok(readySlots().includes(slot),key);
+    assert.deepEqual(slotBeats(slot.place[0],frames),beats,key);
+    assert.deepEqual(frames.flatMap((f,i)=>f.visual.cg===key?[i]:[]),beats,key);
     const bytes=readFileSync(root+slotPath(slot));
     assert.deepEqual(problems(slot,bytes),[]);
-    if(readySlots().includes(slot)){
-      assert.deepEqual(frames.flatMap((f,i)=>f.visual.cg===key?[i]:[]),beats);
-      assert.ok(readFileSync(root+'sw.js','utf8').includes("'./"+slotPath(slot)+"'"));
+    assert.ok(sw.includes("'./"+slotPath(slot)+"'"));
+    if(name!=='farewell'){
+      const hash=createHash('sha256').update(bytes).digest('hex');
+      const binding=ledger.bindings.find(b=>b.assetKey===slotAssetKey(slot));
+      const asset=ledger.assets.find(a=>a.assetId===binding.assetId);
+      assert.equal(binding.approvalRef,'https://github.com/Ssuuks/Webpages/pull/806');
+      assert.equal(asset.review.adoption,'APPROVED');
+      assert.equal(asset.file.sha256,hash);
+      assert.equal(manifest.records.find(r=>r.id===name).webp.sha256,hash);
+      assert.ok(sw.includes("['./"+slotPath(slot)+"', '"+hash.slice(0,16)+"']"));
     }
   }
-  assert.equal(staged[22].type,'center_text');
-  assert.equal(staged[22].text,'1, 2, 3… 41');
-  assert.ok(staged[34].effects.some(e=>e.type==='fade'));
-  assert.equal(staged[41].visual.background,'c02-p06-exit-morning');
+  for(const i of [19,20]){
+    assert.deepEqual(frames[i].visual.actors.map(a=>a.who),['chief','sprite']);
+    assert.ok(!frames[i].visual.cg);
+  }
+  assert.equal(frames[22].type,'center_text');
+  assert.equal(frames[22].text,'1, 2, 3… 41');
+  assert.ok(frames[34].effects.some(e=>e.type==='fade'));
+  for(const i of [36,37,38]){
+    assert.equal(frames[i].type,'center_text');
+    assert.ok(!frames[i].visual.cg);
+  }
+  assert.equal(frames[41].visual.background,'c02-p06-exit-morning');
 });

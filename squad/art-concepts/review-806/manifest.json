@@ -1,5 +1,5 @@
 {
-  "status": "REVIEW",
+  "status": "APPROVED",
   "tool": "ImageGen",
   "root": "squad",
   "records": [
@@ -50,8 +50,8 @@
           941,
           1672
         ],
-        "bytes": 2866403,
-        "sha256": "5364dbb07219cbd0acf0574684d89442edddd70b06ee82a2374b1c0bbbd34350"
+        "bytes": 2439332,
+        "sha256": "1d47e8560860d1a82b8ef543bfd00b0a8126d47db27563bc80e2735ae9670909"
       },
       "webp": {
         "path": "assets/town/story-c02-p06-broadcast.webp",
@@ -59,31 +59,31 @@
           941,
           1672
         ],
-        "bytes": 395486,
-        "sha256": "03cb66ba21414429d8ca7602a59b929e5d948f0627427a42a02d53e1b5cba5d0"
+        "bytes": 211196,
+        "sha256": "c82c31dba8eb2c837cdae30d3acbce06c9e43d97cedaca1cc8f2f78f5c71011c"
       }
     },
     {
       "id": "lights",
-      "target": "ending2 18-21",
+      "target": "ending2 18,21: wrecked float releases lights; name-call actor beats preserved",
       "refs": [
         {
-          "path": "assets/town/story-p06-entrance.webp",
+          "path": "assets/town/story-c02-p06-last-parade.webp",
           "size": [
-            1672,
-            941
+            864,
+            1536
           ],
-          "bytes": 536862,
-          "sha256": "8ac69f2cf9159b9471b49487294beb0e7a66bb54557a6cebc87cc041a0c90eff"
+          "bytes": 524516,
+          "sha256": "0d6b89e177243ffb8c8a097e7810a1a5d95018a6ff6e7e07d093a842fb596f6f"
         },
         {
-          "path": "assets/town/story-p06-reopened.webp",
+          "path": "assets/town/story-p06-parade-v04.webp",
           "size": [
-            1672,
-            941
+            900,
+            1600
           ],
-          "bytes": 473532,
-          "sha256": "c5e8c0a006ae4322a10c944b44fff599d441a44377c2b2fd9620fa40f1373cf5"
+          "bytes": 401362,
+          "sha256": "374c7634b083944da3a8a0b67ff6513f5e74ef2f2b1714ff06632d6aab86a35e"
         },
         {
           "path": "assets/town/story-c02-p06-exit-morning.webp",
@@ -93,15 +93,6 @@
           ],
           "bytes": 629570,
           "sha256": "c390b629c266f0e5e7a823613f05a5cc1791c4c87ea1272f8795d77b33d272c9"
-        },
-        {
-          "path": "assets/town/story-c02-p06-farewell.webp",
-          "size": [
-            864,
-            1536
-          ],
-          "bytes": 485588,
-          "sha256": "d6b9f6a1ce97ead9f8177889d9f85462f774b87873f81ed7c06c9d576a409ca5"
         }
       ],
       "png": {
@@ -110,8 +101,8 @@
           941,
           1672
         ],
-        "bytes": 2975859,
-        "sha256": "c352656dcf6129a314f1e673c26e0cbca0cfdc9cce90ccbba112020d6f8f8813"
+        "bytes": 2515765,
+        "sha256": "32c19f3547fbcabcb0cd835ff0b27e8ca0f5d097af67af4cc59e51de96233af8"
       },
       "webp": {
         "path": "assets/town/story-c02-p06-lights.webp",
@@ -119,13 +110,13 @@
           941,
           1672
         ],
-        "bytes": 428402,
-        "sha256": "65c5a2dc4a78f86663e38a45fb89a1911e99981e54e2c05926b8056a60431236"
+        "bytes": 278506,
+        "sha256": "42497a3aa90333d33c7688cd0e534e3ce233125cf44578f66a3bdda65b0572eb"
       }
     },
     {
       "id": "mask",
-      "target": "ending2 35-40",
+      "target": "ending2 35,39,40: center-text broadcast retains original staging",
       "refs": [
         {
           "path": "art-concepts/br-character/mungchi/mungchi-hero-v07-transparent.png",
@@ -168,20 +159,21 @@
         "path": "art-concepts/review-806/mask.png",
         "size": [
           941,
-          1671
+          1672
         ],
-        "bytes": 2565389,
-        "sha256": "04e738f8afe706699aae2c931efc5555b32be581bc31c31fec51f72800a9c5ee"
+        "bytes": 2215349,
+        "sha256": "16e0494bcfb54c01149cc12430f11f855a7be338483dfe2c995b19b35aff555b"
       },
       "webp": {
         "path": "assets/town/story-c02-p06-mask.webp",
         "size": [
           941,
-          1671
+          1672
         ],
-        "bytes": 302134,
-        "sha256": "8315db5b059245b5532179ffacd6266b422b13b28ff4cada33887fc750d14dc9"
+        "bytes": 183106,
+        "sha256": "31e93c615c329e7ac4b0fce6206b6c21d90d961d5980f6024a12ce7331d1b965"
       }
     }
-  ]
+  ],
+  "approval": "2027-01-02 09:22 and 09:27 KST, user approved revised broadcast/mask and wrecked-float farewell."
 }

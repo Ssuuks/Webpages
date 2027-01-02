@@ -8177,6 +8177,54 @@
       "owner": "A1",
       "status": "READY",
       "notes": "2027-01-01 사용자 승인 VN 정지 그림. 기존 합류·전투·모션 원본 유지."
+    },
+    {
+      "demandId": "demand.scene.c02-p06-broadcast.cg.main",
+      "assetKey": "scene.c02-p06-broadcast.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c02-p06-broadcast",
+      "refs": [
+        "scene:ending2",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "딸깍의 마지막 방송. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.scene.c02-p06-lights.cg.main",
+      "assetKey": "scene.c02-p06-lights.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c02-p06-lights",
+      "refs": [
+        "scene:ending2",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "무너진 퍼레이드 차에서 출구로 향하는 빛. 장면 연결은 vn-art-slots.json을 따른다."
+    },
+    {
+      "demandId": "demand.scene.c02-p06-mask.cg.main",
+      "assetKey": "scene.c02-p06-mask.cg.main",
+      "scope": "V3",
+      "priority": "P1",
+      "required": false,
+      "kind": "cg",
+      "subjectId": "c02-p06-mask",
+      "refs": [
+        "scene:ending2",
+        "source:squad/work/base-remaster/vn-art-slots.json"
+      ],
+      "owner": "A2",
+      "status": "READY",
+      "notes": "곰곰이의 마지막. 장면 연결은 vn-art-slots.json을 따른다."
     }
   ],
   "assets": [
@@ -43699,6 +43747,153 @@
         ],
         "approvalRef": "squad/art-concepts/vn-pose/README.md#2027-01-01-상반신-프레이밍-보완"
       }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p06-broadcast.c82c31dba8eb",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 14",
+        "commit": "fd7c8b4a5c12472ebe2cab6756a932a3162d6141"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p06-broadcast.webp",
+        "mime": "image/webp",
+        "bytes": 211196,
+        "sha256": "c82c31dba8eb2c837cdae30d3acbce06c9e43d97cedaca1cc8f2f78f5c71011c",
+        "gitBlobSha": "5e602efe6d8df8b45b330a1c871000a47e90b13b",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "C2-P06",
+        "regionId": "C2-P06",
+        "sceneId": "ending2",
+        "variant": "c02-p06-broadcast"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/806"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 14",
+            "commit": "fd7c8b4a5c12472ebe2cab6756a932a3162d6141"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/806"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p06-lights.42497a3aa903",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 15",
+        "commit": "fd7c8b4a5c12472ebe2cab6756a932a3162d6141"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p06-lights.webp",
+        "mime": "image/webp",
+        "bytes": 278506,
+        "sha256": "42497a3aa90333d33c7688cd0e534e3ce233125cf44578f66a3bdda65b0572eb",
+        "gitBlobSha": "d41a2c49d5776b0791704a990a345b8f3e69efb5",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "C2-P06",
+        "regionId": "C2-P06",
+        "sceneId": "ending2",
+        "variant": "c02-p06-lights"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/806"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 15",
+            "commit": "fd7c8b4a5c12472ebe2cab6756a932a3162d6141"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/806"
+      }
+    },
+    {
+      "assetId": "ap-vn.cg.c02-p06-mask.31e93c615c32",
+      "category": "cg",
+      "owner": "A2",
+      "sourceRef": {
+        "path": "squad/work/base-remaster/vn-art-slots.json",
+        "recordId": "slot 16",
+        "commit": "fd7c8b4a5c12472ebe2cab6756a932a3162d6141"
+      },
+      "file": {
+        "path": "squad/assets/town/story-c02-p06-mask.webp",
+        "mime": "image/webp",
+        "bytes": 183106,
+        "sha256": "31e93c615c329e7ac4b0fce6206b6c21d90d961d5980f6024a12ce7331d1b965",
+        "gitBlobSha": "514c68ee6e9cc47a7aa78d613b7a13e995d4ea7b",
+        "width": 941,
+        "height": 1672
+      },
+      "semantic": {
+        "subjectId": "C2-P06",
+        "regionId": "C2-P06",
+        "sceneId": "ending2",
+        "variant": "c02-p06-mask"
+      },
+      "render": {
+        "fit": "contain",
+        "focalPoint": [
+          0.5,
+          0.5
+        ],
+        "alpha": "opaque",
+        "layer": "story-cg"
+      },
+      "review": {
+        "artReview": "PASS",
+        "adoption": "APPROVED",
+        "evidenceRefs": [
+          "https://github.com/Ssuuks/Webpages/pull/806"
+        ],
+        "reviewedSourceRefs": [
+          {
+            "path": "squad/work/base-remaster/vn-art-slots.json",
+            "recordId": "slot 16",
+            "commit": "fd7c8b4a5c12472ebe2cab6756a932a3162d6141"
+          }
+        ],
+        "approvalRef": "https://github.com/Ssuuks/Webpages/pull/806"
+      }
     }
   ],
   "bindings": [
@@ -47071,6 +47266,30 @@
       "visibilityRef": "actor:puppy",
       "assetId": "fullbody.puppy.vn.base.d58a7ae67782",
       "approvalRef": "squad/art-concepts/vn-pose/README.md#2027-01-01-상반신-프레이밍-보완"
+    },
+    {
+      "demandId": "demand.scene.c02-p06-broadcast.cg.main",
+      "assetKey": "scene.c02-p06-broadcast.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:ending2",
+      "assetId": "ap-vn.cg.c02-p06-broadcast.c82c31dba8eb",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/806"
+    },
+    {
+      "demandId": "demand.scene.c02-p06-lights.cg.main",
+      "assetKey": "scene.c02-p06-lights.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:ending2",
+      "assetId": "ap-vn.cg.c02-p06-lights.42497a3aa903",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/806"
+    },
+    {
+      "demandId": "demand.scene.c02-p06-mask.cg.main",
+      "assetKey": "scene.c02-p06-mask.cg.main",
+      "status": "APPROVED_ASSET",
+      "visibilityRef": "scene:ending2",
+      "assetId": "ap-vn.cg.c02-p06-mask.31e93c615c32",
+      "approvalRef": "https://github.com/Ssuuks/Webpages/pull/806"
     }
   ],
   "specialArt": {
@@ -50457,6 +50676,18 @@
     {
       "id": "product.art-concepts.br-character.puppy.puppy-vn-base-v02-presentation",
       "source": "delivery:fullbody.puppy.vn.base.d58a7ae67782"
+    },
+    {
+      "id": "product.assets.town.story-c02-p06-broadcast",
+      "source": "delivery:ap-vn.cg.c02-p06-broadcast.c82c31dba8eb"
+    },
+    {
+      "id": "product.assets.town.story-c02-p06-lights",
+      "source": "delivery:ap-vn.cg.c02-p06-lights.42497a3aa903"
+    },
+    {
+      "id": "product.assets.town.story-c02-p06-mask",
+      "source": "delivery:ap-vn.cg.c02-p06-mask.31e93c615c32"
     }
   ]
 }
